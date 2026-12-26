@@ -20,14 +20,19 @@
 
 ## See it in thirty seconds
 
-<table align="center">
-<tr>
-<td>
-
-https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
-
-</td>
-</tr>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6"><img src="docs/images/ai-work-europe-video.webp" alt="Preview of the report video: task scores, 433 occupations placed by exposure, the EU share of 11.31% and Spain on the map with 10.65%." width="100%"></a>
+      <br><strong>The report</strong><br>
+      <a href="https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6">▶ Watch with sound, 29 seconds</a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://aiexposure.eu/game/"><img src="docs/images/walk-europe-video.webp" alt="Preview of the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="100%"></a>
+      <br><strong>The game</strong><br>
+      <a href="https://aiexposure.eu/game/">▶ Play in your browser</a>
+    </td>
+  </tr>
 </table>
 
 ## Where does your job sit?
@@ -52,12 +57,8 @@ The higher the score, the more of the work AI could technically help with or car
 
 <p align="center">
   <a href="https://aiexposure.eu/game/">
-    <img src="docs/images/walk-europe-video.webp" alt="Preview of the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="480">
+    <img src="docs/images/walk-europe.webp" alt="A 3D miniature of Europe, with each country as an island and its own landmark: the Sagrada Família in front, the Belém Tower to the left, and the Eiffel Tower, the Atomium and a windmill behind." width="860">
   </a>
-</p>
-
-<p align="center">
-  <a href="https://aiexposure.eu/game/"><strong>Walk Europe in 3D</strong></a>
 </p>
 
 *Walk Europe* turns the report into a small world. Take a four-minute journey through five countries, wander or fly between the 27 countries, meet the jobs behind the figures, or switch to night and see where the exposed jobs light up. There are no points and no way to lose.
