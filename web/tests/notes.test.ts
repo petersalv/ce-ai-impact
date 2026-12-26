@@ -40,10 +40,15 @@ describe('Notes and sources (9.6)', () => {
     expect(shared[0]?.caveat.detail).toContain('740,798');
   });
 
-  it('names Ireland and Portugal beside the EU-27 rate and keeps the full line at home', () => {
-    expect(partialCoverageLine(getTerritoryBySlug('eu-27')!)).toBe(
-      'Partial coverage in Ireland and Portugal.',
-    );
+  it('keeps the missing sectors in the EU-27 note and beside the rate at home', () => {
+    expect(partialCoverageLine(getTerritoryBySlug('eu-27')!)).toBeNull();
+    const { shared, groups } = buildNotes(catalogFor('eu-27'));
+    const rate = groups.flatMap((g) => g.notes).find((n) => n.fig.id === 'national-share')!;
+    const details = [
+      ...rate.own,
+      ...shared.filter((s) => rate.shared.includes(s.key)).map((s) => s.caveat),
+    ].map((c) => c.detail);
+    expect(details.join(' ')).toContain('Ireland (B, D) · Portugal (B, C)');
     expect(partialCoverageLine(getTerritoryBySlug('pt')!)).toContain('mining and manufacturing');
     expect(partialCoverageLine(getTerritoryBySlug('es')!)).toBeNull();
   });
@@ -53,6 +58,8 @@ describe('Notes and sources (9.6)', () => {
     expect(sourceLine(figures['national-share'])).toBe(
       'Source: Eurostat, ILO/NASK, Microsoft Research',
     );
-    expect(sourceLine(figures['task-scores'])).toBe('Source: ILO/NASK');
+    expect(sourceLine(figures['task-scores'])).toBe(
+      'Source: ILO/NASK, Microsoft Research, Anthropic',
+    );
   });
 });

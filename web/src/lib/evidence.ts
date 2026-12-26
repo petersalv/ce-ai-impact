@@ -667,7 +667,7 @@ function buildWorkFigure(
       ? 'Eight equally weighted tasks per occupation'
       : 'ISCO-08 unit groups';
   const formula = tasks
-      ? 'Apply the technical advance to each task score, capped at 100. Count scores at or above the task cut. Each task carries the same weight.'
+      ? 'Apply the technical advance to each task score, capped at 100. Count scores at or above the task cut. Each task carries the same weight. The occupation score is the weighted average of the four measures below.'
       : 'With all inputs present, the score combines mean task exposure (30%), applicability (15%), task coverage (35%) and autonomy (20%). Missing lab weights move to the task mean.';
   const summary = tasks
       ? `${jobs.map((d) => `${d.name}: ${d.exposedTasks} of ${d.totalTasks} tasks reach ${o.centralTaskCut}.`).join(' ')} These proportions measure listed tasks, irrespective of how much time they take.`
@@ -735,6 +735,19 @@ function buildWorkFigure(
       agency: 'ILO',
       label: 'Occupation codes',
       url: findModule(s, 'exposure')!.urls['/ciuo.csv/url']!,
+      external: true,
+    },
+    // The occupation score also uses these two measures of AI use.
+    {
+      agency: 'Microsoft Research',
+      label: 'Working with AI: occupational applicability scores',
+      url: 'https://github.com/microsoft/working-with-ai',
+      external: true,
+    },
+    {
+      agency: 'Anthropic',
+      label: 'Anthropic Economic Index',
+      url: 'https://huggingface.co/datasets/Anthropic/EconomicIndex',
       external: true,
     },
   ];
@@ -1469,7 +1482,7 @@ function buildSectoralGapFigure(
   const summaryText = territory.isEu
     ? `${euSectorsOrdered[0]!.activity} accounts for the largest share of exposed employees. Each employee in a highly exposed occupation counts once, in the industry where they work.`
     : hasMissing
-      ? `${possessiveName(territory.name, true)} exposure rate differs from the EU share by ${formatSignedPp(decomp.netGapPp, 2)}. We cannot break down the gap by industry because counts for ${territory.opening.excludedSectors} are missing. We do not treat them as zero.`
+      ? `${possessiveName(territory.name, true)} exposure rate differs from the EU share by ${formatSignedPp(decomp.netGapPp, 2)}. We cannot break down the gap by industry because Eurostat publishes no employee figures for ${territory.opening.excludedSectors}. We do not treat them as zero.`
       : `${possessiveName(territory.name, true)} ${formatSignedPp(decomp.netGapPp, 2)} gap to the EU-27 share decomposes arithmetically across 17 NACE Rev. 2 sections, led by ${decomp.topThree.map((s) => `${s.activity} (${formatSignedPp(s.contributionPp, 2)})`).join(', ')}.`;
 
   const substitution = territory.isEu
@@ -1618,7 +1631,8 @@ function buildSectoralGapFigure(
         ? 'Where do the EU’s exposed employees work?'
         : 'Which business sectors account arithmetically for the gap to the EU-27 share?',
       summary: summaryText,
-      scope: '17 NACE Rev. 2 business economy sections (B–N, P–S).',
+      scope:
+        '17 NACE Rev. 2 business economy sections (B–N, P–S). Trade includes wholesale, retail and vehicle repair.',
       population: '2024 SBS covered business employees reconciled by NACE section.',
       period: '2024 employment · 2027 technical assumptions · Snapshot 22 December 2026',
       limit: `${PERSISTENT_NON_PREDICTION_LIMIT} This sectoral breakdown is purely arithmetic and does not establish causation.`,

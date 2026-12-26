@@ -15,9 +15,6 @@ const [count, share, comparison] = findings.items;
 const { includedEmployees } = territory.exposure;
 const { shareRank, countRank } = territory.acrossEurope;
 const source = territory.isEu ? 'eu-contribution' : 'dual-rank';
-// The summary keeps to the three figures. Partial coverage (Ireland and
-// Portugal) is stated beside the rate in chapter 03 and in the calculation of
-// the note of the exposure share, which the dagger flags.
 const coverageFlag = Boolean(findings.coverageGapNote);
 const clerical = territory.exposure.byOccupation
   .filter((g) => g.isco.startsWith('4'))
@@ -27,42 +24,37 @@ const clerical = territory.exposure.byOccupation
 <ChapterFrame
   id="key-findings"
   eyebrow="00 · Key findings"
-  heading="Three ways to read one estimate."
+  heading="Who is exposed, and where?"
   surface="paper"
   kinetic
 >
   <div class="v7-findings" data-synthesis-rule>
     <a href="#employee-share"
-      ><span class="type-meta">01 / Scale ↘</span><strong>{share.value}</strong>
+      ><span class="type-meta">Scale · Ch. 03 ↘</span><strong>{share.value}</strong>
       <span
-        >of covered employees work in highly exposed occupations. That is {count.value} out of {
-          formatCompactCount(includedEmployees)
-        }.</span
+        >of covered employees work in highly exposed occupations. That is {count.value} out of {formatCompactCount(includedEmployees)}.{' '}{findings.rankCoverageNote && <small class="scope-note">Excludes {territory.opening.excludedSectors}.</small>}</span
       >
     </a>
     <a href="#occupational-mix"
-      ><span class="type-meta">02 / Occupation ↘</span><strong>{formatPercent(clerical)}</strong>
+      ><span class="type-meta">Occupation · Ch. 03 ↘</span><strong>{formatPercent(clerical)}</strong>
       <span>of those exposed employees work in clerical support.</span>
     </a>
-    <a href="#across-europe-ranks"
-      ><span class="type-meta">03 / Geography ↘</span>
+    <a href={territory.isEu ? '#eu-concentration' : '#across-europe-ranks'}
+      ><span class="type-meta">Geography · Ch. 04 ↘</span>
       {
         territory.isEu ? (
           <>
-            <>
-              <strong>{comparison.value}</strong>
-              <span>of exposed EU employees work in Germany, France and Italy.</span>
-            </>
+            <strong>{comparison.value}</strong>
+            <span>of exposed EU employees work in Germany, France and Italy.</span>
           </>
         ) : (
           <>
-            <>
-              <strong>{formatOrdinal(shareRank!)}</strong>
-              <span>
-                by exposure rate in the EU. {placeName(territory.name, true)} ranks{' '}
-                {formatOrdinal(countRank!)} by exposed employees.
-              </span>
-            </>
+            <strong>{formatOrdinal(shareRank!)}</strong>
+            <span>
+              by exposure rate in the EU. {placeName(territory.name, true)} ranks{' '}
+              {formatOrdinal(countRank!)} by exposed employees.
+              {findings.rankCoverageNote && <small class="scope-note">{findings.rankCoverageNote}</small>}
+            </span>
           </>
         )
       }
@@ -70,5 +62,5 @@ const clerical = territory.exposure.byOccupation
   </div>
   <p class="v7-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
   <EvidenceLinks figure={['national-share', source]} flag={coverageFlag} />
-  <ChapterBridge href="#businesses" question={findings.transition} next="01 · Businesses" />
+  <ChapterBridge href="#businesses" question={findings.transition} next="01 · The workforce" />
 </ChapterFrame>

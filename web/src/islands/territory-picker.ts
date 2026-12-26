@@ -1,5 +1,5 @@
 import { matchesTerritoryQuery, normalizeSearchQuery } from '../lib/territory-search';
-import { activeChapter } from './chapter-navigation';
+import { readingStep } from './chapter-navigation';
 import { isPlainClick, switchTerritory } from './territory-switch';
 
 /**
@@ -101,22 +101,7 @@ export function initTerritoryPicker(): () => void {
   const list = backdrop?.querySelector<HTMLElement>('[data-picker-list]') ?? null;
 
   const syncAnchorLinks = (): void => {
-    const chapter = activeChapter();
-    const marker = innerHeight * 0.35;
-    const steps = document.querySelectorAll<HTMLElement>(
-      '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #workless, #flows, #borrowing, #arrears, #conclusion, #notes',
-    );
-    const step = Array.from(steps).reverse().find(el => el.id && el.offsetHeight && el.getBoundingClientRect().top<=marker);
-    let hash = step ? '#'+step.id : chapter?.hash;
-    let query = '';
-    for (const host of document.querySelectorAll<HTMLElement>('[data-comparison]')) {
-      const rect=host.getBoundingClientRect();
-      if (rect.top>marker || rect.bottom<marker) continue;
-      hash='#'+host.id;
-      if(host.dataset.side==='1') query='?view=2';
-    }
-    const choice=document.querySelector<HTMLSelectElement>('#occupation-choice')?.value;
-    if(hash==='#occupation-finder' && choice) query='?occupation='+encodeURIComponent(choice);
+    const { hash, query } = readingStep();
     const suffix = !lastTrigger?.hasAttribute('data-picker-restart') && hash && hash !== '#opening' ? query+hash : '';
     for (const li of items) {
       const link = li.querySelector<HTMLAnchorElement>('a[href]');

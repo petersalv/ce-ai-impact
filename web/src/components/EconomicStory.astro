@@ -19,6 +19,7 @@ interface Props {
 const { territory: t } = Astro.props;
 const x = exerciseFor(t);
 const name = t.isEu ? 'EU-27' : t.name;
+const balance = t.householdsAndFinances.forecastPublicBalancePctGdp2027;
 const tag = '07 · 2027 stress test';
 // The group whose rate rises most differs by country: tertiary in most, medium in some.
 const EDUCATION: Record<string, string> = {
@@ -64,19 +65,16 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
   <div class="container">
     <div class="story-pair">
       <div class="story-copy">
-        <p class="story-meta opener-label">07 · Economic impact<span class="folio-place"> · {name}</span></p>
+        <p class="story-meta opener-label">07 · 2027 stress test<span class="folio-place"> · {name}</span></p>
         <h2>One year <em>without pay.</em></h2>
         <p>
-          Imagine all {compact(x.added)} employees in highly exposed occupations lost their jobs on 1
-          January 2027. What would twelve months out of work mean for them and for public finances?
+          Our estimate puts {compact(x.added)} employees in highly exposed occupations. AI could help them do their jobs. What if employers used it to replace them instead?
         </p>
         <p>
-          Exposure leads to a year without work only if companies adopt AI, use it to replace people
-          rather than help them, and those people find no other job. This exercise assumes all three.
+          In this extreme scenario, every one of them loses their job on 1 January 2027 and remains out of work all year. No new jobs offset the loss.
         </p>
         <p class="story-note">
-          This is a stress test, not a forecast. We do not say how likely it is. The labour force
-          and GDP stay fixed.
+          This is a stress test, not a forecast. We hold the labour force and GDP fixed.
         </p>
       </div>
       <figure class="annual-clock">
@@ -121,11 +119,10 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
     </header>
     <div class="story-pair">
       <div class="story-copy">
-        <h3 class="opener">In this exercise, {compact(x.added)} more people are out of work.</h3>
+        <h3 class="opener">What would happen to unemployment?</h3>
         <strong class="v7-number">{pp(x.rate[2])}</strong>
         <p>
-          Unemployment would rise from {pct(x.rate[0])} to {pct(x.rate[1])}. This rate is
-          measured against the whole labour force: {compact(x.force)} people.
+          With {compact(x.added)} more people out of work, unemployment would rise from {pct(x.rate[0])} to {pct(x.rate[1])}. The rate uses the whole labour force of {compact(x.force)} people.
         </p>
       </div>
       <div>
@@ -154,12 +151,12 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
     </div>
     <div class="story-pair story-rule">
       <div class="story-copy">
-        <h3>Who feels the change?</h3>
+        <h3>Whose unemployment rate rises most?</h3>
         <p>
           The biggest rise would hit people with {hardest.education} education: {pp(hardest.rise)}.
         </p>
         <p class="story-note">
-          The breakdown uses estimated education levels. Unassigned cases remain in the total.
+          The breakdown uses estimated education levels.
         </p>
         <EvidenceLinks figure="one-year" />
       </div>
@@ -176,7 +173,7 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
         }
       </div>
     </div>
-    <ChapterBridge href="#flows" question="What happens to the missing wages?" />
+    <ChapterBridge href="#flows" question="How would both budgets change?" />
   </div>
 </section>
 <section class="chapter-frame story night exercise" id="flows" data-threaded data-surface="ink">
@@ -184,7 +181,7 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
     <header class="folio">
       <p class="story-meta">{tag}<span class="folio-place"> · {name}</span></p><h2 class="sr-only">Wages and budgets</h2>
     </header>
-    <h3 class="opener">One wage. Two budgets.</h3>
+    <h3 class="opener">One missing wage. Two budgets.</h3>
     <div class="fork-graphic">
       <p class="story-meta">Gross wages in the exercise · 2027 prices</p>
       <strong class="v7-number">{money(x.gross)}</strong>
@@ -229,20 +226,18 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
       </div>
     </div>
     <p class="v7-limit">
-      <strong>The two totals overlap. Never add them.</strong> Benefits replace {pct(benefitSpending(x))} of
-      lost take-home pay, averaged over everyone out of work, and add to public spending. Employer
-      contributions sit outside gross wages.
+      <strong>Both budgets include benefits. Do not add the totals.</strong> Chapter 05 counted people receiving support. Here we measure money. Net benefits would replace {pct(benefitSpending(x))} of lost take-home pay across the group, including those who receive nothing. Employer contributions sit outside gross wages.
     </p>
     {
-      x.excluded > 0 && (
+      !t.isEu && x.excluded > 0 && (
         <p class="story-note">
           Comparable earnings are missing for {count(x.excluded)} employees. They remain in the
           unemployment figures.
         </p>
       )
     }
-    <EvidenceLinks figure="one-year" />
-    <ChapterBridge href="#borrowing" question="What if the government borrowed the full amount?" />
+    <EvidenceLinks figure="one-year" flag={t.isEu && x.excluded > 0} />
+    <ChapterBridge href="#borrowing" question="What if the government borrowed to cover the gap?" />
   </div>
 </section>
 <section class="chapter-frame story exercise mist" data-surface="paper" id="borrowing" data-threaded>
@@ -255,18 +250,20 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
         <h3 class="opener">{money(x.borrowing)} in additional borrowing</h3>
         <p>
           Financing the entire shortfall with debt would add {count(x.debt[2], 2)} percentage points to
-          the debt ratio, with GDP held at {money(x.gdp)}.
+          the debt ratio.
         </p>
         <p>
           The pay behind these jobs, including employer contributions, equals {pct(x.payShare, 1)} of
-          {t.isEu ? 'EU' : possessiveName(t.name)} GDP. We keep GDP fixed: if AI did the same work, that
-          money would go mostly to company profits. We do not count any extra tax on them.
+          {t.isEu ? 'EU' : possessiveName(t.name)} GDP. The scenario holds GDP fixed and leaves out any
+          change in company profits or in the tax paid on them.
         </p>
         {
-          x.deficit[0] === 0 && (
+          balance !== null && balance > 0 && (
             <p class="story-note">
-              An initial surplus absorbs part or all of the shortfall before a deficit appears. The
-              debt exercise assumes borrowing for the full amount.
+              {x.deficit[1] > 0
+                ? `The forecast surplus of ${pct(balance)} of GDP would turn into a deficit of ${pct(x.deficit[1])}.`
+                : `The surplus would shrink from ${pct(balance)} to ${pct(balance - (100 * x.borrowing) / x.gdp)} of GDP. The deficit stays at zero.`}{' '}
+              The debt calculation assumes borrowing covers the full shortfall.
             </p>
           )
         }
@@ -291,7 +288,7 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
         </p>
       </div>
     </div>
-    <ChapterBridge href="#arrears" question="What would families struggle to pay?" />
+    <ChapterBridge href="#arrears" question="Could more households fall behind on housing payments?" />
   </div>
 </section>
 <section class="chapter-frame story exercise" data-surface="paper" id="arrears" data-threaded>
@@ -326,5 +323,6 @@ const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
         }
       </div>
     </div>
+    <ChapterBridge href="#closing" question="How would 2027 compare with the forecast?" next="08 · Figures & conclusion" />
   </div>
 </section>

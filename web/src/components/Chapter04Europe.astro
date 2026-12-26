@@ -193,12 +193,15 @@ const compactLabel = slope.activeEntry
         <p>{territory.isEu ? segment.headline : segment.body}</p>
         <p class="story-note">Differences from the EU share in percentage points (pp).</p>
         {
-          territory.opening.excludedSectors && (
+          !territory.isEu && territory.opening.excludedSectors && (
             <p class="story-note">{partialCoverageLine(territory)}</p>
           )
         }
         {segment.caveatNotes.map((note) => <p class="story-note">{note}</p>)}
-        <EvidenceLinks figure="national-share" />
+        <EvidenceLinks
+          figure="national-share"
+          flag={territory.isEu && Boolean(territory.opening.excludedSectors)}
+        />
       </div>
       <div class="ch04-map-shell">
         <svg
@@ -352,8 +355,13 @@ const compactLabel = slope.activeEntry
     >
       <div class="story-copy scene-head">
         <p class="story-meta">Rate and count</p>
-        <h3>What changes when we count employees?</h3>
-        <p>{territory.isEu ? segment.body : segment.headline}</p>
+        <h3>{territory.isEu ? 'Two rankings, two leaders.'
+          : territory.acrossEurope.isSameShareAndCountRank
+            ? `${placeName(territory.name, true)} ranks ${formatOrdinal(territory.acrossEurope.shareRank!)} on both measures.`
+            : `${placeName(territory.name, true)} ranks ${formatOrdinal(territory.acrossEurope.shareRank!)} by rate and ${formatOrdinal(territory.acrossEurope.countRank!)} by count.`}</h3>
+        <p>{territory.isEu
+          ? `${placeName(slope.allRankedByShare[0]!.name, true)} has the highest rate. ${placeName(countOrder[0]!.name, true)} has the most exposed employees. Workforce size changes the ranking.`
+          : territory.acrossEurope.isSameShareAndCountRank ? 'Elsewhere, workforce size changes the picture. Luxembourg leads by rate and Germany by count.' : `A rate of ${formatPercent(territory.exposure.exposureSharePct)} in a workforce of ${formatCompactCount(territory.exposure.includedEmployees)} covered employees means ${formatCompactCount(territory.exposure.exposedEmployees)} people in highly exposed occupations.`}</p>
         {segment.rankCoverageNote && <p class="story-note">{segment.rankCoverageNote}</p>}
       </div>
       <div class="ch04-rank stack-md scene-stage" data-ch04-slope-box>
@@ -654,7 +662,7 @@ const compactLabel = slope.activeEntry
           >
             {
               slope.activeEntry
-                ? `${slope.activeEntry.name}: ${formatDualRankSummary(slope.activeEntry)} · ${formatPercent(slope.activeEntry.euContributionPct, 2)} of EU-27 exposed employees.`
+                ? `Each line connects one country’s two ranks.`
                 : `Each line connects one country’s two ranks. Germany, France and Italy lead by count.`
             }
           </figcaption>
@@ -854,7 +862,7 @@ const compactLabel = slope.activeEntry
       </div>
       <div class="story-copy scene-body fold-body">
         <p class="fold-call">
-          Germany, France and Italy account for more than half of the EU’s exposed employees.
+          {territory.isEu ? 'Together these three countries account for more exposed employees than the other 24 combined.' : 'Germany, France and Italy account for more than half of the EU’s exposed employees.'}
         </p>
         <p class="story-note">
           The other 24 countries account for {formatPercent(fold.otherContributionPct)}.
@@ -923,14 +931,14 @@ const compactLabel = slope.activeEntry
         <h3>
           {
             territory.isEu
-              ? 'Which industries do they work in?'
+              ? 'Where do exposed employees work across the EU?'
               : balance
                 ? `Which sectors set ${placeName(territory.name)} apart from the EU?`
                 : 'Which industries are missing?'
           }
         </h3>
         <p>{segment.sectoralGapNote}</p>
-        <EvidenceLinks figure="sectoral-gap" />
+        <EvidenceLinks figure={['sectoral-gap', 'national-share']} />
       </div>
 
       {
@@ -1032,6 +1040,8 @@ const compactLabel = slope.activeEntry
     <ChapterBridge
       href="#pay-protection"
       question={segment.transition}
+      employees={formatCompactCount(territory.exposure.exposedEmployees)}
+      place={territory.isEu ? 'the EU' : placeName(territory.name)}
       next="05 · Pay & protection"
     />
   </div>

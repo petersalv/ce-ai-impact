@@ -41,19 +41,19 @@ describe('Chapter 05 payslip compared with the EU', () => {
         .segments.payAndProtection.averagePayNote;
     };
     expect(note('eu-27')).toBe(
-      'That is about the same as the average for all covered employees, €36,674.',
+      'Gross pay is about the same as the average for all covered employees, €36,674.',
     );
-    expect(note('es')).toBe('That is 3.57% below the average for all covered employees, €30,192.');
+    expect(note('es')).toBe('Gross pay is 3.57% below the average for all covered employees, €30,192.');
     // National totals keep the sections whose employee counts are missing.
     expect(note('pt')).toBe(
-      'The average across all employees, including mining and manufacturing, is €21,449.',
+      'Average gross pay across all employees, including mining and manufacturing, is €21,449.',
     );
     expect(note('ie')).toBe(
-      'The average across all employees, including mining and energy supply, is €48,012.',
+      'Average gross pay across all employees, including mining and energy supply, is €48,012.',
     );
     for (const t of states)
       expect(note(t.slug), t.slug).toMatch(
-        /^(That is (about the same as|[\d.]+% (above|below)) the average for all covered employees,|The average across all employees, including .+, is) €[\d,]+\.$/,
+        /^(Gross pay is (about the same as|[\d.]+% (above|below)) the average for all covered employees,|Average gross pay across all employees, including .+, is) €[\d,]+\.$/,
       );
   });
 

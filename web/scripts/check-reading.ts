@@ -3,7 +3,14 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { exerciseFor, finalMetrics } from '../src/lib/fixed';
 import { getAllTerritories } from '../src/lib/territories';
-import { formatSignedPp, formatPercent, formatCompactCount } from '../src/lib/format';
+import {
+  formatSignedPp,
+  formatPercent,
+  formatCompactCount,
+  formatOrdinal,
+  formatEur,
+  formatEurCompactFromMeur,
+} from '../src/lib/format';
 import { chromium } from 'playwright-core';
 
 // Run against a fresh build. Keep browser QA separate so building the study needs no browser.
@@ -109,6 +116,9 @@ try {
         'occupational-mix',
         'industry-comparison',
         'across-europe',
+        'across-europe-ranks',
+        'eu-concentration',
+        'pay-turn',
         'pay-protection',
         'households-finances',
         'impact',
@@ -117,6 +127,7 @@ try {
         'borrowing',
         'arrears',
         'closing',
+        'conclusion',
       ];
       const nodes = keys.map((k) => document.getElementById(k));
       const ordered = nodes.every(
@@ -132,9 +143,19 @@ try {
           td.textContent!.trim(),
         ),
         kpis: document.querySelectorAll('#closing .final-plate tbody tr').length,
-        ranks: ['key-findings', 'across-europe'].every((id) =>
-          ['14th', '4th'].every((v) => document.getElementById(id)!.textContent!.includes(v)),
+        findings: Array.from(
+          document.querySelectorAll<HTMLAnchorElement>('.v7-findings a'),
+          (a) => ({
+            label: a.innerText,
+            hash: a.hash,
+            target: document.querySelector<HTMLElement>(a.hash)?.innerText,
+          }),
         ),
+        payTurn: document.querySelector('.pay-engraving strong')?.textContent,
+        gross: document.querySelector('.pay-total strong')?.textContent,
+        sums: Array.from(document.querySelectorAll('.final-sums strong'), (el) => el.textContent),
+        surplus: document.querySelector('#borrowing .story-note')?.textContent,
+
         noReplay:
           !document.querySelector('.rewatch') && !document.body.innerText.includes('Replay chart'),
         noOverflow: document.documentElement.scrollWidth <= innerWidth + 1,
@@ -153,17 +174,64 @@ try {
     );
     if (expected.length !== check.values.length || expected.some((v, i) => check.values[i] !== v))
       fail('incorrect closing figures');
-    if (slug === 'es' && !check.ranks) fail('missing Spanish rank comparison');
+    const t = editions.get(slug)!;
+    const x = exerciseFor(t);
+    const exposed = formatCompactCount(t.exposure.exposedEmployees);
+    const clerical = t.exposure.byOccupation
+      .filter((o) => o.isco.startsWith('4'))
+      .reduce((sum, o) => sum + o.exposedEmployees, 0);
+    const geography = t.isEu
+      ? [
+          formatPercent(
+            (100 *
+              ['de', 'fr', 'it'].reduce(
+                (sum, id) => sum + editions.get(id)!.exposure.exposedEmployees,
+                0,
+              )) /
+              t.exposure.exposedEmployees,
+          ),
+        ]
+      : [formatOrdinal(t.acrossEurope.shareRank!), formatOrdinal(t.acrossEurope.countRank!)];
+    const findings = [
+      [
+        '#employee-share',
+        [
+          exposed,
+          formatPercent(t.exposure.exposureSharePct),
+          formatCompactCount(t.exposure.includedEmployees),
+        ],
+      ],
+      ['#occupational-mix', [formatPercent((100 * clerical) / t.exposure.exposedEmployees)]],
+      [t.isEu ? '#eu-concentration' : '#across-europe-ranks', geography],
+    ] as const;
+    for (const [i, [hash, figures]] of findings.entries()) {
+      const link = check.findings[i];
+      if (
+        link?.hash !== hash ||
+        figures.some((v) => !link.label.includes(v) || !link.target?.includes(v))
+      )
+        fail('missing or inconsistent finding at ' + hash);
+    }
+    if (
+      check.payTurn !== exposed + ' employees' ||
+      check.gross !== formatEur(t.payAndProtection.payGate.perValuedWorker2025Eur!.gross)
+    )
+      fail('inconsistent transition from employees to pay');
+    if (
+      check.sums[0] !== '−' + formatEurCompactFromMeur(x.loss) ||
+      check.sums[1] !== '+' + formatEurCompactFromMeur(x.borrowing)
+    )
+      fail('incorrect household or government total');
+    const balance = t.householdsAndFinances.forecastPublicBalancePctGdp2027;
+    if (balance && balance > 0 && !check.surplus?.includes(formatPercent(balance)))
+      fail('missing opening surplus');
     const limits: Record<string, string[]> = {
       pt: ['724,630', 'mining and manufacturing'],
       ie: ['16,170', 'mining and energy supply'],
-      // 9.6 · The EU-27 page names both member states beside the 03 rate; the
-      // sectors and the 740,798 net shortfall are in the note it flags.
-      'eu-27': ['Partial coverage in Ireland and Portugal'],
     };
     if (limits[slug]?.some((term) => notes.some((note) => !note.includes(term))))
       fail('missing coverage beside a rate');
-    if (slug === 'pt' && !prose.includes('Our AI estimate still has to leave this sector out'))
+    if (slug === 'pt' && !prose.includes('Our estimate still leaves this sector out'))
       fail('missing manufacturing note');
   }
 } finally {

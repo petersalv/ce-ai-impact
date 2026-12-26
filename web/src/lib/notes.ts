@@ -10,8 +10,6 @@ import {
   type EvidenceFigure,
   type EvidenceFigureId,
 } from './evidence';
-import { placeName } from './format';
-import { getMemberStates } from './territories';
 import type { TerritoryBundle } from './types';
 
 export function noteNumber(figure: EvidenceFigureId): number {
@@ -63,7 +61,7 @@ export interface NotesModel {
 }
 
 const CHAPTERS: Array<{ label: string; anchor: string; figures: EvidenceFigureId[] }> = [
-  { label: '01 · Businesses', anchor: '#businesses', figures: ['opening-economy'] },
+  { label: '01 · The workforce', anchor: '#businesses', figures: ['opening-economy'] },
   { label: '02 · People & tasks', anchor: '#people-tasks', figures: ['task-scores'] },
   { label: '03 · Exposure', anchor: '#exposure', figures: ['occupation-scores', 'national-share'] },
   {
@@ -75,7 +73,7 @@ const CHAPTERS: Array<{ label: string; anchor: string; figures: EvidenceFigureId
 
 /** Chapters 05 and 06 take the remaining (context) figures in catalogue order. */
 function chapterFor(id: EvidenceFigureId): { label: string; anchor: string } {
-  if(id==='one-year') return {label:'07 · Economic impact',anchor:'#impact'};
+  if(id==='one-year') return {label:'07 · 2027 stress test',anchor:'#impact'};
   const hit = CHAPTERS.find((c) => c.figures.includes(id));
   if (hit) return hit;
   return id.startsWith('housing') || id === 'public-finances'
@@ -129,17 +127,10 @@ export function buildNotes(catalog: EvidenceCatalog): NotesModel {
 }
 
 /**
- * Short form of the partial-coverage note for the EU-27 page: it names the
- * member states beside the rate; the sectors and counts live in the notes.
+ * The sectors a member state leaves out, for its own page and its place on the
+ * map. The EU-27 page has no such line: its missing sectors are in note 4.
  */
 export function partialCoverageLine(territory: TerritoryBundle): string | null {
-  if (!territory.opening.excludedSectors) return null;
-  if (!territory.isEu) return `Excludes ${territory.opening.excludedSectors}.`;
-  const names = getMemberStates()
-    .filter((m) => m.opening.excludedSectors)
-    .map((m) => placeName(m.name))
-    .sort((a, b) => a.localeCompare(b, 'en-GB'));
-  const list =
-    names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
-  return `Partial coverage in ${list}.`;
+  if (territory.isEu || !territory.opening.excludedSectors) return null;
+  return `Excludes ${territory.opening.excludedSectors}.`;
 }

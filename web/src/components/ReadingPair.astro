@@ -97,7 +97,6 @@ const base = first
               {views[i]!.map((r) => (
                 <tr
                   class:list={['pair-line', { emphasis: r.code === lead!.code || r.code === other?.code }]}
-                  data-sector={r.code}
                 >
                   <th scope="row">{r.label}</th>
                   <td>

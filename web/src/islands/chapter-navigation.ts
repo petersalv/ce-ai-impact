@@ -1,3 +1,5 @@
+import { READING_CONTEXT_KEY } from './reading-context';
+
 /** The visible chapter owns both the header and the territory links.
  * A fragment identifies the original landing point, not the current scroll position. */
 function chapterLinks() {
@@ -12,6 +14,28 @@ export function activeChapter(links = chapterLinks()) {
     if (section && section.getBoundingClientRect().top <= marker) active = link;
   }
   return active;
+}
+
+/** Resolve the part being read even when the last clicked fragment is far behind. */
+export function readingStep() {
+  const marker = innerHeight * 0.35;
+  const steps = document.querySelectorAll<HTMLElement>(
+    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #pay-turn, #workless, #flows, #borrowing, #arrears, #conclusion, #notes',
+  );
+  const step = Array.from(steps)
+    .reverse()
+    .find((el) => el.id && el.getClientRects().length && el.getBoundingClientRect().top <= marker);
+  let hash = step ? '#' + step.id : activeChapter()?.hash;
+  let query = '';
+  for (const host of document.querySelectorAll<HTMLElement>('[data-comparison]')) {
+    const rect = host.getBoundingClientRect();
+    if (rect.top > marker || rect.bottom < marker) continue;
+    hash = '#' + host.id;
+    if (host.dataset.side === '1') query = '?view=2';
+  }
+  const choice = document.querySelector<HTMLSelectElement>('#occupation-choice')?.value;
+  if (hash === '#occupation-finder' && choice) query = '?occupation=' + encodeURIComponent(choice);
+  return { hash: hash === '#opening' ? '' : hash, query };
 }
 
 export function initChapterNavigation(): void {
@@ -57,5 +81,39 @@ export function initChapterNavigation(): void {
       menu.open = false;
       summary.focus({ preventScroll: true });
     }
+  });
+}
+
+/** Report pages: keep the latest chapter, open panel and tab. */
+export function initReadingContext(): void {
+  const slug = document.querySelector<HTMLElement>('[data-report-slug]')?.dataset.reportSlug;
+  if (!slug) return;
+  const save = (): void => {
+    try {
+      const panel = new URLSearchParams(location.search).has('figure');
+      const { hash, query } = panel
+        ? { hash: location.hash, query: location.search }
+        : readingStep();
+      window.sessionStorage.setItem(
+        READING_CONTEXT_KEY,
+        JSON.stringify({ slug, search: query, hash }),
+      );
+    } catch {
+      // Storage can be unavailable in private modes. Reading carries on.
+    }
+  };
+  save();
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="/project/"]')) save();
+    },
+    true,
+  );
+  window.addEventListener('pagehide', save);
+  window.addEventListener('hashchange', save);
+  window.addEventListener('popstate', save);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') save();
   });
 }

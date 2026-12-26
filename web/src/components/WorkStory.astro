@@ -32,33 +32,62 @@ const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 const word = (n: number) => words[n] ?? String(n);
 // Covered employees get a figure of their own only where sector counts are missing.
 const partial = Boolean(t.opening.excludedSectors);
+const coveredPct = (t.opening.includedEmployees / t.opening.officialEmployees2024) * 100;
 const totals: [string, number][] = [
   ['Enterprises', t.opening.enterprises2024],
   ['People employed', t.opening.peopleEmployed2024],
   ['Paid employees', t.opening.officialEmployees2024],
 ];
 if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
+// 02C: the four measures in plain words, grouped by where they come from.
+const cut = occupations.centralTaskCut;
+const measureGroups = [
+  {
+    title: 'From the task list',
+    rows: [
+      { key: 'Mean task score · ILO', text: 'Average task score', source: 'ILO/NASK' },
+      { key: 'Task coverage · ILO', text: `Share of tasks scoring ${cut} or more`, source: 'ILO/NASK' },
+    ],
+  },
+  {
+    title: 'From real AI use',
+    rows: [
+      { key: 'Applicability · Microsoft', text: 'How well AI fits the work', source: 'Microsoft' },
+      { key: 'Autonomy · Anthropic', text: 'How independently AI works', source: 'Anthropic' },
+    ],
+  },
+];
+const scored = examples.map((d) => ({
+  ...d,
+  groups: measureGroups.map((g) => ({
+    title: g.title,
+    rows: g.rows.map((row) => {
+      const i = d.components.findIndex((c) => c.label === row.key);
+      if (i < 0) throw new Error(`ISCO ${d.code} has no measure "${row.key}"`);
+      return { ...row, ...d.components[i]!, tone: tones[i] };
+    }),
+  })),
+}));
+const taskWeight = scored[0]!.groups[0]!.rows.reduce((sum, row) => sum + row.weight, 0);
 ---
 
 <section id="businesses" data-threaded data-surface="paper" class="chapter-frame story" data-chapter-frame>
   <div class="container">
     <header class="folio">
-      <div class="story-meta">01 · Businesses<span class="folio-place"> · {place}</span></div>
-      <h2 class="sr-only">Businesses</h2>
+      <div class="story-meta">01 · The workforce<span class="folio-place"> · {place}</span></div>
+      <h2 class="sr-only">The workforce</h2>
     </header>
-    <h3 class="opener">Count firms first. Then count people.</h3>
+    <h3 class="opener">Start with paid employees.</h3>
     <!-- Macro to micro: the territory's totals first, then the split by sector. -->
     <div class:list={['v7-totals', { 'v7-totals--three': !partial }]}>
       {totals.map(([label, value]) => <div><span>{label}</span><strong>{compact(value)}</strong></div>)}
     </div>
     <p class="totals-note">
-      {
-        partial
-          ? 'Employees covered are the paid employees in our AI estimate. The others work in sectors whose employee counts are missing.'
-          : 'Our AI estimate covers these paid employees. The report calls them covered employees.'
-      }
+      Covered employees are the paid employees in our estimate: {compact(t.exposure.includedEmployees)} in
+      2024. We estimate that {pct(t.exposure.exposureSharePct)} of them work in highly exposed occupations.
     </p>
-    <EvidenceLinks figure="opening-economy"/>
+    {partial && <p class="story-note">The estimate covers {pct(coveredPct, 1)} of paid employees.{!t.isEu && ` Eurostat publishes no employee figures for ${t.opening.excludedSectors}, so we leave them out.`}</p>}
+    <EvidenceLinks figure={['opening-economy', 'national-share']} />
     <div class="story-pair compare-spread">
       <div class="story-copy">
         <h3>{businesses.claim[0]}{' '}<br />{businesses.claim[1]}</h3>
@@ -67,8 +96,8 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
       <ReadingPair territory={t} kind="business"/>
     </div>
     <p class="story-note chart-note">
-      Each view shows the {word(SECTORS_SHOWN)} largest of {sections.length} sectors. People employed include
-      working owners. The AI estimate leaves out public administration and agriculture.
+      Each view shows the {word(SECTORS_SHOWN)} largest of {sections.length} sectors. The AI estimate
+      leaves out public administration and agriculture.
     </p>
     <details class="story-table"><summary>How does firm size change the picture?</summary>
     <div class="story-pair story-rule" id="business-size" data-story-step>
@@ -151,10 +180,9 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
       data-scene="tasks"
     >
       <div class="story-copy notebook-note scene-head">
-        <h3 class="opener">A job is a collection of tasks.</h3>
+        <h3 class="opener">Look inside a job.</h3>
         <p>
-          Our scores start from the tasks that the International Labour Organization lists for each
-          job. Pick an example to see its tasks.
+          A clerk and a software developer can work for the same firm. Their tasks differ. Choose a job to explore the International Labour Organization’s task list.
         </p>
         <!-- The choice works without JavaScript: story.css shows the parts of the checked one. -->
         <fieldset class="example-choice">
@@ -247,17 +275,21 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         <!-- While the list is held, one line for each step scrolls under it or beside it. -->
         <ol class="xray-steps" aria-hidden="true">
           <li data-xray-caption="1">
-            Each task gets a technical exposure score out of 100.
+            <div>Each task gets a technical exposure score out of 100.</div>
           </li>
           <li data-xray-caption="2">
+            <div>
             {examples.map((d) => (
               <span class="giant" data-example={d.code}>{d.exposedTasks} <small>of</small> {d.totalTasks}</span>
             ))}
             score <b>{occupations.centralTaskCut}</b> or more. We count those tasks as exposed.
+            </div>
           </li>
           <li data-xray-caption="3">
+            <div>
             Those tasks, plus two other measures, give the whole job a score:{' '}
             {examples.map((d) => <b data-example={d.code}>{count(d.exposureScore2027, 2)}.</b>)}
+            </div>
           </li>
         </ol>
         <!-- The answer comes after the chart. While the list is held, the second line above shows it. -->
@@ -268,7 +300,6 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
           <p>score {occupations.centralTaskCut} or more. We count those tasks as exposed.</p>
         </div>
         <p>{peopleAndTasks.taskVsHoursDisclaimer}</p>
-        <p class="story-note">Tasks vary by speciality.</p>
       </div>
     </div>
     <div class="story-rule score-call" id="occupation-formula" data-story-step>
@@ -276,9 +307,7 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         <p class="story-meta">From tasks to occupations</p>
         <h3>How do tasks become a score?</h3>
         <p>
-          The tasks give two measures: their average score and how many reach {occupations.centralTaskCut}. Two more
-          come from how people already use AI: how well it fits this work, from Microsoft, and how
-          independently it does it, from Anthropic.{' '}
+          The score is a weighted average of four measures. Two come from the task list and carry {taskWeight}% of the weight. The other two show how people already use AI.{' '}
           {examples.map((d) => (
             <span data-example={d.code}>
               {d.name} score <strong>{count(d.exposureScore2027, 2)} out of 100</strong>.
@@ -288,29 +317,32 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         <EvidenceLinks figure="task-scores" />
       </div>
       {
-        examples.map((d) => (
+        scored.map((d) => (
           <div class="formula" data-example={d.code}>
             <table>
               <caption class="sr-only">{d.name} · weighted score</caption>
-              <thead><tr><th>Measure</th><th>Score</th><th>Weight</th></tr></thead>
-              <tbody
-                >{
-                  d.components.map((c) => (
+              <thead><tr><th scope="col">Measure</th><th scope="col">Score</th><th scope="col">Weight</th></tr></thead>
+              {d.groups.map((g) => (
+                <tbody>
+                  <tr class="formula-group"><th scope="rowgroup" colspan="3">{g.title}</th></tr>
+                  {g.rows.map((row) => (
                     <tr>
-                      <>
-                        <th scope="row">{c.label}</th>
-                        <td>{count(c.score, 2)}</td>
-                        <td>{c.weight}%</td>
-                      </>
+                      <th scope="row">
+                        <span class="formula-measure" style={`--tone:${row.tone}`}>
+                          <span>{row.text}{' '}<small>{row.source}</small></span>
+                        </span>
+                      </th>
+                      <td>{count(row.score, 2)}</td>
+                      <td>{row.weight}%</td>
                     </tr>
-                  ))
-                }</tbody
-              >
+                  ))}
+                </tbody>
+              ))}
             </table>
             <div class="formula-band" aria-hidden="true">
               {
-                d.components.map((c, i) => (
-                  <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
+                d.groups.flatMap((g) => g.rows).map((row) => (
+                  <i style={`width:${(row.score * row.weight) / 100}%;background:${row.tone}`} />
                 ))
               }
             </div>

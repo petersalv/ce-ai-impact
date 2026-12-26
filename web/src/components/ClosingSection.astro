@@ -23,18 +23,19 @@ const conclusion = conclusionFor(t);
 <section
   id="closing"
   class="chapter-frame story night exercise closing--brief"
+  data-threaded
   data-surface="ink"
   data-chapter-frame
 >
   <div class="container">
     <header class="folio">
-      <p class="story-meta">08 · Final figures<span class="folio-place"> · {name}</span></p><h2
+      <p class="story-meta">08 · Figures &amp; conclusion<span class="folio-place"> · {name}</span></p><h2
         class="sr-only"
       >
         Final figures
       </h2>
     </header>
-    <h3 class="opener">The year in figures.</h3>
+    <h3 class="opener">Two paths through 2027.</h3>
     <div class="final-reader">
       <div class="final-plate">
         <p class="story-meta">{name} · 2027 <span>Hypothetical stress test</span></p>
@@ -66,6 +67,9 @@ const conclusion = conclusionFor(t);
           >
         </table>
         <p class="v7-key">pp = percentage points · changes use unrounded inputs</p>
+        {x.deficit[0] === 0 && (
+          <p class="v7-key">A surplus counts as zero deficit. It absorbs some or all of the shortfall.</p>
+        )}
       </div>
       <div class="final-sums">
         <div class="account-row">
@@ -82,13 +86,13 @@ const conclusion = conclusionFor(t);
           <p>
             The 2027 baseline combines the Commission’s November 2026 forecast with the study’s
             reconstruction of the labour force. All {compact(x.added)} exposed employees remain
-            out of work for a year. No new jobs offset the shock. The labour force and GDP stay
-            fixed.
+            out of work for a year.
           </p>
         </details>
       </div>
     </div>
     <EvidenceLinks figure="one-year" />
+    <a class="conclusion-link" href="#conclusion">Read the conclusion ↓</a>
   </div>
 </section>
 <ConclusionStory territory={t} conclusion={conclusion} />

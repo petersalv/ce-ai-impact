@@ -1,7 +1,7 @@
 ---
 import ChapterBridge from './ChapterBridge.astro';
 import type { IllustrativeOccupation, TerritoryBundle } from '../lib/types';
-import { formatPercent as pct, formatCompactCount as compact, formatCount } from '../lib/format';
+import { formatPercent as pct, formatCompactCount as compact, formatCount, placeName } from '../lib/format';
 import ReadingPair from './ReadingPair.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
 interface Props {
@@ -94,7 +94,7 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
       <div class="story-copy">
         <p>
           Clerical support accounts for {pct(groups[0]!.share)} of exposed employees in {
-            t.isEu ? 'the EU' : t.name
+            t.isEu ? 'the EU' : placeName(t.name)
           }.{' '}
           {
             followed.map((d) => (
@@ -139,22 +139,22 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
     </header>
     <div class="story-pair compare-spread">
       <div class="story-copy">
-        <h3 class="opener">High rates. Large workforces.</h3>
+        <h3 class="opener">{available && trade.exposedEmployees > finance.exposedEmployees ? 'Higher rate in finance. More people in trade.' : 'How much does industry size matter?'}</h3>
         {
           available ? (
             <p>
-              The exposure rate in finance is {formatCount(ratio, 1)} times the rate in trade. What
-              happens when we count people?
+              The exposure rate in finance is {formatCount(ratio, 1)} times the rate in trade. {trade.exposedEmployees > finance.exposedEmployees
+                ? 'Trade employs enough people to reverse the ranking when we count exposed employees.'
+                : 'Finance also has more exposed employees.'}
             </p>
           ) : (
             <p>The industry comparison covers only sectors with available employee counts.</p>
           )
         }
-        <p class="story-note">Trade includes wholesale, retail and vehicle repair.</p>
       </div>
       <ReadingPair territory={t} kind="sector" />
     </div>
     <EvidenceLinks figure="sectoral-gap" />
-    <ChapterBridge href="#across-europe" question="Does the same pattern hold across countries?" next="04 · Across Europe" />
+    <ChapterBridge href="#across-europe" question="Which countries lead by rate and by count?" next="04 · Across Europe" />
   </div>
 </section>

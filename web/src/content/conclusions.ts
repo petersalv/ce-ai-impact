@@ -35,7 +35,7 @@ export interface Conclusion {
 
 /** One line per edition, also shown as a door from other reports. */
 export const HEADLINES: Record<string, string> = {
-  'eu-27': 'The risk starts in the office. Households and public accounts would feel it.',
+  'eu-27': 'Most exposed employees do clerical work. A lost wage would hit two budgets.',
   at: 'The risk starts in banking and ends in the public accounts.',
   be: 'An office risk for a state already deep in debt.',
   bg: 'The risk points to technology and to skilled jobs.',
@@ -61,7 +61,7 @@ export const HEADLINES: Record<string, string> = {
   ro: 'Less exposed than most, but few of its unemployed get support.',
   sk: 'The risk is spread out, with no single sector to protect.',
   si: 'Unemployment would more than double from a low level.',
-  es: 'The shock would land on a country already short of work.',
+  es: 'Spain’s exposure rate is below the EU’s. Its unemployment forecast is among the highest.',
   se: 'Exposed technology jobs in a heavily mortgaged country.',
 };
 
@@ -130,7 +130,7 @@ const HOUSEHOLDS: Place = {
 };
 const MORTGAGES: Place = { ...HOUSEHOLDS, figure: 'housing-loans' };
 const ACCOUNTS: Place = { ...HOUSEHOLDS, href: '#public-accounts', figure: 'public-finances' };
-const YEAR: Place = { chapter: '07 · Economic impact', href: '#impact', figure: 'one-year' };
+const YEAR: Place = { chapter: '07 · 2027 stress test', href: '#impact', figure: 'one-year' };
 const JOBS: Place = { ...YEAR, href: '#workless' };
 const WAGES: Place = { ...YEAR, href: '#flows' };
 const DEBT: Place = { ...YEAR, href: '#borrowing' };
@@ -157,7 +157,7 @@ const EDITIONS: Record<string, (t: TerritoryBundle, x: Exercise) => Entry> = {
     ],
     harder: [
       pct(x.rate[1]),
-      `unemployment after a year without these jobs, up from a ${pct(x.rate[0])} forecast. Households would lose ${money(x.loss)} in income, and the public deficit would go from ${pct(x.deficit[0])} to ${pct(x.deficit[1])} of GDP.`,
+      `unemployment in the stress test, up from a forecast of ${pct(x.rate[0])}. Households would lose ${money(x.loss)} in income, and the public deficit would go from ${pct(x.deficit[0])} to ${pct(x.deficit[1])} of GDP.`,
       YEAR,
     ],
     softer: [pct(benefitSpending(x)), AVERAGE, WAGES],

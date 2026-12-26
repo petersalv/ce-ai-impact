@@ -309,72 +309,16 @@ export function readingMotion() {
       }),
     );
   }
-  // When the two views rank their rows differently, each row travels from its
-  // old place to its new one and its bar goes from the old length to the new.
-  // A sector missing from the other view stays put and draws its bar.
-  function reorderRows(t: gsap.core.Timeline, host: HTMLElement, active: HTMLElement) {
-    const rows = many('.pair-line', active);
-    const before = many('.pair-view[hidden] .pair-line', host);
-    const from = rows.map((row) =>
-      before.findIndex((r) => r.dataset.sector === row.dataset.sector),
-    );
-    if (from.every((place, i) => place === i)) return false;
-    const width = (row: HTMLElement) =>
-      parseFloat(row.querySelector<HTMLElement>('.pair-track i')!.style.width);
-    const tops = rows.map((row) => row.offsetTop);
-    rows.forEach((row, i) => {
-      const place = from[i]!;
-      if (place === -1) {
-        // A sector that only this view shows has no old place: its bar draws in.
-        t.from(
-          row.querySelector('.pair-track i'),
-          {
-            scaleX: 0,
-            transformOrigin: 'left',
-            duration: 0.48,
-            clearProps: 'transform,transformOrigin',
-          },
-          0,
-        );
-        return;
-      }
-      t.fromTo(
-        row,
-        // Rows are opaque while they cross, so names never overprint: a rising
-        // row covers a falling one, and highlighted sectors cover the rest.
-        {
-          y: tops[place]! - tops[i]!,
-          zIndex: place - i + (row.classList.contains('emphasis') ? 14 : 4),
-          background: 'var(--surface-bg)',
-        },
-        { y: 0, duration: 0.48, clearProps: 'transform,zIndex,background' },
-        0,
-      ).fromTo(
-        row.querySelector('.pair-track i'),
-        { scaleX: width(before[place]!) / width(row), transformOrigin: 'left' },
-        { scaleX: 1, duration: 0.48, clearProps: 'transform,transformOrigin' },
-        0,
-      );
-    });
-    return true;
-  }
+  // A change of denominator or unit is a cut. Draw the new scale independently,
+  // with the new labels and exact values readable throughout.
   for (const host of many('[data-comparison]')) {
     const plate = host.querySelector<HTMLElement>('.comparison-plate')!;
-    const bars = (tl: gsap.core.Timeline, changed = false) => {
+    const bars = (tl: gsap.core.Timeline) => {
       const active = host.querySelector<HTMLElement>('.pair-view:not([hidden])')!;
-      const moved = changed ? reorderRows(tl, host, active) : false;
-      if (!moved) drawBars(tl, many('.pair-track i', active));
-      if (changed) {
-        // New words replace the old ones: a label swap, not a movement.
-        tl.fromTo(
-          [...many('.pair-value', active), host.querySelector('.pair-insight')],
-          { opacity: 0.4 },
-          { opacity: 1, duration: 0.16, ease: 'none', clearProps: 'opacity' },
-          0,
-        );
-      }
+      drawBars(tl, many('.pair-track i', active));
     };
-    const redraw = () => play(plate, (tl) => bars(tl, true));
+    // A fresh recipe discards any opening pose armed for the previous view.
+    const redraw = () => play(plate, (tl) => bars(tl));
     const measure = () => {
       // The caption sits below the pinned portion and has its own reserved space.
       host.classList.add('guided', 'ready');
@@ -440,6 +384,8 @@ export function readingMotion() {
     cleanups.push(() => {
       host.classList.remove('guided');
       host.style.removeProperty('--part');
+      host.style.removeProperty('--rest');
+      host.style.removeProperty('padding-bottom');
       host.classList.add('ready');
       showView(host, Number(host.dataset.side));
       host.removeEventListener('comparisonchange', redraw);

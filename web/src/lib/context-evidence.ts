@@ -511,7 +511,7 @@ export function buildContextFigures(
     period:'2027 · hypothetical year',nature:'Model estimate',
     question:'What if everyone in the highly exposed group went a year without work?',
     summary:'All exposed employees leave employment on 1 January. Nobody returns to work during the year. The labour force and nominal GDP stay fixed.',
-    population:'Covered employees in '+place+'. Labour force rates include people already unemployed.',
+    population:'Covered employees in '+place+'. Labour force rates include people already unemployed. The breakdown by education is estimated. Unassigned cases remain in the total.',
     limit:'Technical exposure is an estimate. It does not predict job losses. The two budgets overlap and must never be added.',
     formula:'Add exposed employees to baseline unemployment and divide by the labour force. For households subtract estimated net benefits from lost take-home pay. Those benefits use average spending per unemployed person, including people who receive nothing. Dividing them by lost take-home pay compares the two amounts. It is not what one person would receive. For government add gross benefits to lost receipts. Borrow that amount and add it to debt. The pay behind these jobs adds employer contributions to gross wages and divides by GDP.',
     substitution:'Household loss in € million = '+formatExact(x.net)+' − '+formatExact(x.netSupport)+'. Government shortfall = '+formatExact(x.revenue)+' + '+formatExact(x.benefits)+'. Pay behind these jobs = 100 × ('+formatExact(x.gross)+' + '+formatExact(x.employer)+') ÷ '+formatExact(x.gdp)+' ≈ '+formatPercent(x.payShare)+' of GDP.',
@@ -525,7 +525,7 @@ export function buildContextFigures(
       excludedScope:formatCount(x.excluded)+' employees without comparable earnings remain in the headcount.'+(x.excluded>0?' Their pay is missing from the share of GDP.':''),
       sensitivitySummary:'Housing and banking estimates can extend beyond historical observations. Loan balances differ from eventual losses.'
     },
-    warnings:[residence,...(t.isEu?['Partial coverage in Ireland and Portugal. The EBA has no EU observation.']:[])],
+    warnings:[residence,...(t.isEu?['Partial coverage in Ireland and Portugal. The EBA has no EU observation.']:[]),...(t.isEu&&x.excluded>0?['Comparable earnings are missing for '+formatCount(x.excluded)+' employees in Greece, Cyprus and Latvia. They remain in the unemployment figures.']:[])],
     components:[['Labour force',formatExact(x.force)],['Additional people',formatExact(x.added)],['GDP (€ million)',formatExact(x.gdp)]],
     rows:fixedRows(x).map(r=>row(r.measure,r.value,r.unit,r.period,r.source)),
     links:[...forecast.sources.officialLinks,link('budget','/urls/edat.json','Education by employment status','edat_lfs_9902'),

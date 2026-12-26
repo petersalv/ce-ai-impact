@@ -103,6 +103,20 @@ export function fixedExercise(territories: TerritoryBundle[], read: Read) {
       b('deterioration_meur'),
       geo + ' government',
     );
+    // A deterioration first uses up any surplus. Only a negative balance is a deficit.
+    const balance = t.householdsAndFinances.forecastPublicBalancePctGdp2027;
+    if (balance == null) throw Error('Missing opening balance for ' + geo);
+    reconcile(Math.max(0, -balance), b('baseline_deficit_pct'), geo + ' initial deficit');
+    reconcile(
+      (100 * b('deterioration_meur')) / h('gdp_meur'),
+      b('deterioration_pp'),
+      geo + ' change in balance',
+    );
+    reconcile(
+      Math.max(0, b('deterioration_pp') - balance),
+      b('simulated_deficit_pct'),
+      geo + ' final deficit',
+    );
     reconcile(h('additional_borrowing_meur'), b('deterioration_meur'), geo + ' financing');
     reconcile(
       h('baseline_debt_meur') + h('additional_borrowing_meur'),

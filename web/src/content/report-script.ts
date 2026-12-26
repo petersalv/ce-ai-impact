@@ -37,7 +37,7 @@ export const PERSISTENT_EXPOSURE_DISCLAIMER =
   'Technical exposure is an estimate. It does not predict job losses.';
 
 export const TASK_VS_HOURS_DISCLAIMER =
-  'The share of tasks is not a share of the working day. The hours spent on each one are unknown.';
+  'This is a count of tasks, not hours. The same task can take minutes in one job and most of the day in another.';
 
 export const SECTORAL_GAP_NON_CAUSAL_NOTE = 'The figures cannot tell us why the gap exists.';
 
@@ -148,6 +148,8 @@ export interface PayAndProtectionSegment extends ReportSegmentBase {
   payBasisNote: string;
   /** Mean gross pay to read beside the exposed figure; null when pay is not split. */
   averagePayNote: string | null;
+  /** Says why the story turns from counting people to their pay. */
+  payLead: string | null;
   supportNote: string;
   spendingDetail: string;
   caveatNotes: string[];
@@ -357,7 +359,7 @@ function comparePay(gross: number, mean: number): string {
     Math.abs(gap) < 1
       ? 'about the same as'
       : `${formatPercent(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'}`;
-  return `That is ${place} the average for all covered employees, ${formatEur(mean)}.`;
+  return `Gross pay is ${place} the average for all covered employees, ${formatEur(mean)}.`;
 }
 
 function buildAcrossEuropeHeadline(
@@ -396,11 +398,11 @@ function buildSectoralGapNote(territory: TerritoryBundle): string {
       .sort((a, b) => b - a)
       .slice(0, 3)
       .reduce((sum, share) => sum + share, 0);
-    return `Three countries hold more than half of the EU’s exposed employees. The top three industries hold ${formatPercent(topThree)}.`;
+    return `Across the EU, three industries account for ${formatPercent(topThree)} of exposed employees. Trade alone accounts for the largest share.`;
   }
   const list = territory.opening.excludedSectors;
   if (list) {
-    return `We cannot break down the gap. Counts for ${list} are missing. We do not treat them as zero.`;
+    return `We cannot break down the gap by sector, because Eurostat publishes no employee figures for ${list}. We do not treat them as zero.`;
   }
   const balance = buildSectorBalance(territory)!;
   const lead = ({ id, parts }: SectorBalanceSide) => {
@@ -436,9 +438,7 @@ export function buildReportScript(
   const highExposureCount = euSummary.centralCase.highExposureOccupationCount;
 
   // 0. Opening
-  const openingHeadline = territory.isEu
-    ? 'Europe’s businesses, from firms to people'
-    : `${possessiveName(territory.name, true)} business economy`;
+  const openingHeadline = `AI & work in ${territory.isEu ? 'Europe' : placeName(territory.name)}`;
 
   const openingSummary = territory.isEu
     ? `Across the EU-27 business economy in 2024, Eurostat records ${formatCompactCount(territory.opening.enterprises2024)} enterprises, ${formatCompactCount(territory.opening.peopleEmployed2024)} people employed and ${formatCompactCount(territory.opening.officialEmployees2024)} employees.`
@@ -510,7 +510,7 @@ export function buildReportScript(
     ],
     rankCoverageNote,
     coverageGapNote,
-    transition: `Where do people in ${territory.isEu ? 'Europe' : placeName(territory.name)} work?`,
+    transition: `Which employees in ${territory.isEu ? 'Europe' : placeName(territory.name)} do we count?`,
   };
 
   // 2. Ch. 01 · Businesses
@@ -524,15 +524,15 @@ export function buildReportScript(
 
   const businesses: BusinessesSegment = {
     id: 'businesses',
-    indexLabel: '01 · Businesses',
-    title: 'Businesses',
+    indexLabel: '01 · The workforce',
+    title: 'The workforce',
     surface: 'paper',
     claim: [`${formatCount(lead.firm)}% of firms.`, `${formatCount(lead.people)}% of people employed.`],
     claimBody:
       `That is ${sectorPhrase(lead.nace)} in ${leadPlace}. ` +
       (leadMissing
-        ? 'Count only firms and you miss where people work. Our AI estimate still has to leave this sector out, because its paid employee counts are missing.'
-        : 'Count only firms and you miss where people work, so this report follows the people.'),
+        ? 'A corner shop and a car plant each count as one firm. That is why this report counts people. Our estimate still leaves this sector out, because Eurostat publishes no employee figures for it.'
+        : 'A corner shop and a car plant each count as one firm. That is why this report counts people.'),
     headline: businessesHeadline,
     unitChangeAnnouncement: 'Unit change: from share of enterprises to share of people employed.',
     stepLabels: {
@@ -542,7 +542,7 @@ export function buildReportScript(
     },
     body: 'People employed include working proprietors. Implied mean size divides people employed by enterprises and does not represent the median firm.',
     caveatNotes: businessesCaveats,
-    transition: 'What does a job actually involve?',
+    transition: 'Which tasks could AI help with?',
   };
 
   // 3. Ch. 02 · People & tasks
@@ -551,7 +551,7 @@ export function buildReportScript(
     indexLabel: '02 · People & tasks',
     title: 'People & tasks',
     surface: 'paper',
-    question: 'What does a job actually involve?',
+    question: 'Which tasks could AI help with?',
     headline: 'From employees to the tasks they perform',
     illustrativeLabel: 'Illustrative occupation',
     body: `As an illustrative example, the modelled score for ${illustrativeName.toLowerCase()} (ISCO 4110) is ${formatCount(illustrativeScore, 2)} out of 100.`,
@@ -631,7 +631,7 @@ export function buildReportScript(
     headline: buildAcrossEuropeHeadline(territory, euSummary),
     body: acrossEuropeBody,
     contribution: territory.isEu
-      ? `Each segment shows one country’s share of the EU’s ${formatCompactCount(euSummary.headline.exposedEmployees)} exposed employees.`
+      ? `Germany, France and Italy together account for ${formatPercent(euSummary.headline.topThreeContributionPct)} of the EU’s ${formatCompactCount(euSummary.headline.exposedEmployees)} exposed employees.`
       : `${placeName(territory.name, true)} accounts for ${formatPercent(territory.acrossEurope.euContributionPct)} of the EU total.`,
     sectoralGapNote: buildSectoralGapNote(territory),
     rankCoverageNote,
@@ -641,7 +641,7 @@ export function buildReportScript(
     transition:
       territory.payAndProtection.payGate.status === 'reconciled_2025_valued' &&
       territory.payAndProtection.payGate.perValuedWorker2025Eur
-        ? 'What do employees in highly exposed occupations earn?'
+        ? 'Who depends on their pay?'
         : 'The rankings tell us about work. What support do people receive when they are out of work?',
   };
 
@@ -689,22 +689,25 @@ export function buildReportScript(
       coverage === null
         ? `There is no comparable figure for ${place}.`
         : `Among people aged 15–\u206074 unemployed for under a year, ${formatCoveragePercent(coverage)} reported receiving benefits or assistance${supportComparison}.`,
-    payBasisNote: `Modelled average for ${formatCount(payGate.valuedEmployees)} employees · covered workforce`,
+    payBasisNote: 'Modelled average for highly exposed occupations.',
     // The Irish and Portuguese means come from national totals, which keep the
     // sections that the exposure estimate leaves out.
     averagePayNote:
       pay && payGate.referenceMeanWage2025Eur !== null
         ? !territory.isEu && excludedSectors
-          ? `The average across all employees, including ${excludedSectors}, is ${formatEur(payGate.referenceMeanWage2025Eur)}.`
+          ? `Average gross pay across all employees, including ${excludedSectors}, is ${formatEur(payGate.referenceMeanWage2025Eur)}.`
           : comparePay(pay.gross, payGate.referenceMeanWage2025Eur)
         : null,
-    supportNote: 'The figures below come from official statistics, not from the AI model.',
+    payLead: pay
+      ? 'Households receive take-home pay. Governments collect tax and contributions. A year without those wages would affect both budgets.'
+      : null,
+    supportNote: `${pay ? 'If wages stopped, benefits could cushion the loss. ' : ''}The 2025 survey measures how many people received support. Chapter 07 looks at how much income benefits could replace.`,
     spendingDetail: `In 2024, spending on regular cash benefits for full unemployment totalled ${formatEurCompactFromMeur(support.expenditureMeur2024)}. That works out at ${formatEur(support.eurosPerUnemployed2024)} per unemployed person, including people who received nothing.`,
     caveatNotes: payCaveats,
     transition:
       hf.housingArrearsPct2025 === null
         ? 'What do the public accounts tell us?'
-        : 'What do household budgets show?',
+        : 'Who is already struggling to pay for housing?',
   };
 
   const householdsAndFinances: HouseholdsAndFinancesSegment = {
@@ -712,15 +715,15 @@ export function buildReportScript(
     indexLabel: '06 · Households & public finances',
     title: 'Households & public finances',
     surface: 'paper',
-    question: 'Who fell behind on rent or mortgages?',
+    question: 'Late rent and mortgage payments.',
     headline:
       hf.housingArrearsPct2025 === null
         ? `No comparable housing figure is available for ${place}.`
-        : `In ${place}, ${formatPercent(hf.housingArrearsPct2025, 1)} of people lived in households that paid late for financial reasons.`,
+        : `In 2025, ${formatPercent(hf.housingArrearsPct2025, 1)} of people in ${place} lived in households that fell behind on rent or mortgage payments for financial reasons.`,
     forecastHeading: 'European Commission forecast · 2027',
     publicFinancesNote: `Gross public debt ${formatPercent(hf.forecastGrossDebtPctGdp2027)} of GDP. Government balance ${formatSignedPercent(hf.forecastPublicBalancePctGdp2027)} of GDP.`,
     surveyNote:
-      'The survey covers the previous 12 months. It does not follow the employees in our estimate.',
+      'This survey covers the wider population, including people in work. It asks about the previous 12 months.',
     residenceNote:
       territory.geo === 'LU'
         ? 'This survey counts residents. The workplace figures include cross-border commuters.'
@@ -731,9 +734,9 @@ export function buildReportScript(
         : hf.ownersWithLoanPct < 10
           ? `Few people have a mortgage to pay when wages stop: ${formatPercent(hf.ownersWithLoanPct, 1)} lived in a home owned with a loan.`
           : `Mortgage payments continue when pay stops. ${formatPercent(hf.ownersWithLoanPct, 1)} of people lived in a home owned with a loan.`,
-    accountsQuestion: 'What does the government owe?',
+    accountsQuestion: 'Where would public finances start?',
     accountsBody:
-      'Debt is the total owed. The balance is what one year adds or takes away. In the exercise ahead, lost wages cut tax revenue while benefits push spending up.',
+      'If wages stopped, governments would collect less tax and spend more on benefits. The Commission’s 2027 forecast gives us a baseline for both debt and the annual balance.',
     accountsUnitNote: `Both figures are shares of gross domestic product (GDP).`,
     transition: `What does high exposure mean for the ${formatCompactCount(territory.exposure.exposedEmployees)} employees we counted?`,
   };
@@ -880,6 +883,7 @@ export function extractMainReadingText(script: ReportScript): string {
     s.payAndProtection.question,
     s.payAndProtection.headline,
     s.payAndProtection.unitChangeAnnouncement,
+    ...(s.payAndProtection.payLead ? [s.payAndProtection.payLead] : []),
     s.payAndProtection.body,
     s.payAndProtection.safetyNetContext,
     s.payAndProtection.payBasisNote,

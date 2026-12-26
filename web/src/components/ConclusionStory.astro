@@ -72,10 +72,9 @@ const elsewhere = conclusion.elsewhere.map((slug) => {
         }
       </ul>
       <p class="reasons-limit">
-        Technical exposure is an estimate. It does not predict job losses. The 2027 figures come
-        from a hypothetical year without work.{
-          t.opening.missingSections &&
-            ` The estimate leaves out ${t.opening.excludedSectors}, where employee counts are missing.`
+        The 2027 figures come from a hypothetical year without work.{
+          !t.isEu && t.opening.missingSections &&
+            ` The estimate leaves out ${t.opening.excludedSectors}, where Eurostat publishes no employee figures.`
         }
       </p>
       <EvidenceLinks figure={figures} />

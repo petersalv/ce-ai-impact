@@ -94,6 +94,10 @@
     opacity 0.35s ease-out,
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* Reserve space for the label and header on short, wide displays. */
+.report-layout main .arrival[data-live] h2 {
+  font-size: min(clamp(43px, calc(25px + 5vw), 104px), 10svh);
+}
 .arrival[data-left] .arrival-question {
   opacity: 0;
 }

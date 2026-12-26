@@ -5,12 +5,10 @@ import {
   formatCompactCount as compact,
   formatCount as count,
   formatPercent as pct,
-  formatSignedPp,
 } from '../lib/format';
-import { PERSISTENT_EXPOSURE_DISCLAIMER, type ExposureSegment } from '../content/report-script';
+import type { ExposureSegment } from '../content/report-script';
 import ExposureMix from './ExposureMix.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
-import { partialCoverageLine } from '../lib/notes';
 import { getEuTerritory } from '../lib/territories';
 import { FAMILY_ROWS, OCCUPATION_FAMILIES, byListOrder, familyOf } from '../lib/occupation-families';
 interface Props {
@@ -22,12 +20,8 @@ interface Props {
 const { territory: t, occupations: o, summary, exposure } = Astro.props;
 const e = t.exposure;
 const place = t.isEu ? 'EU-27' : t.name;
-// 9.6 · Same rule as Key findings: the EU-27 page names the member states only.
-const coverageLine = exposure.coverageGapNote
-  ? t.isEu
-    ? partialCoverageLine(t)
-    : exposure.coverageGapNote
-  : null;
+// The EU-27 page leaves the missing sectors to note 4, marked †. Portugal and Ireland say it here.
+const coverageLine = t.isEu ? null : exposure.coverageGapNote;
 const { dots, half } = scoreLayout(o.unitGroups);
 const eu = summary.headline.exposureSharePct;
 const examples = o.illustrativeOccupations;
@@ -84,18 +78,17 @@ const sets = [
     <div class="story-pair scene scene--stacked constellation-scene" data-scene="swarm">
       <span id="occupation-location" aria-hidden="true"></span>
       <div class="story-copy scene-head">
-        <h3 class="opener">A line at sixty.</h3>
+        <h3 class="opener">When is exposure high?</h3>
         {
           examples.map((d) => (
             <p data-example={d.code}>
-              {d.name} score {count(d.exposureScore2027, 2)}. We draw the line at{' '}
-              {o.thresholdStrictAbove}: any occupation above it counts as highly exposed.
+              {d.name} score {count(d.exposureScore2027, 2)}. A task counts as exposed at {o.centralTaskCut} or above. A whole occupation must score more than{' '}
+              {o.thresholdStrictAbove} to count as highly exposed.
             </p>
           ))
         }
         <p>
-          Why {o.thresholdStrictAbove}? It is where the study’s “high” band starts. In all {o.counts.highExposureCentral} occupations
-          above it, AI could technically help with or carry out at least seven in ten of the listed tasks.
+          In each occupation above that threshold, AI could help with or carry out at least seven in ten of the listed tasks.
         </p>
         <p class="line-count">
           <strong class="giant">{o.counts.highExposureCentral}</strong>
@@ -276,7 +269,6 @@ const sets = [
               <ol></ol>
               <p class="finder-range" data-finder-range></p>
             </details>
-            <p class="finder-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
             <a class="story-link finder-locate" href="#occupation-location">Locate on the chart ↑</a>
           </div>
           <button type="button" class="finder-more" data-finder-more>Show all {above.length}</button>
@@ -293,15 +285,14 @@ const sets = [
     >
       <div class="story-copy scene-head">
         <p class="story-meta">From occupations to people · {place}</p>
-        <h3>How common is high exposure?</h3>
+        <h3>How many people do those jobs?</h3>
         <p class="giant">{pct(e.exposureSharePct)}</p>
         <p id="coverage">
           <strong>{compact(e.exposedEmployees)}</strong> of {compact(e.includedEmployees)} covered employees
-          work in those {o.counts.highExposureCentral} occupations.
+          work in the {o.counts.highExposureCentral} occupations scoring above {o.thresholdStrictAbove}.
         </p>
         <p>
-          This counts only occupations scoring above {o.thresholdStrictAbove}. Many others also have
-          exposed tasks, but score lower.
+          We use survey data to estimate the mix of occupations in each industry, then add up the employees in those above the threshold.
         </p>
         {coverageLine && <p class="coverage-note">{coverageLine}</p>}
       </div>
@@ -335,16 +326,7 @@ const sets = [
         </div>
       </figure>
       <div class="story-copy scene-body">
-        {
-          !t.isEu && (
-            <p class="story-note">
-              {t.acrossEurope.isNearEuBenchmark ? 'Close to the EU share. ' : ''}Difference from the
-              EU · {formatSignedPp(t.acrossEurope.euGapPp)}.
-            </p>
-          )
-        }
-        <p class="field-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
-        <EvidenceLinks figure="national-share" flag={t.isEu && Boolean(coverageLine)} />
+        <EvidenceLinks figure="national-share" flag={t.isEu && Boolean(exposure.coverageGapNote)} />
       </div>
     </div>
   </div>

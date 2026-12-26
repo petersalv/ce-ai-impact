@@ -10,6 +10,7 @@ const pages = [
   'Chapter04Europe',
   'ContextStory',
   'EconomicStory',
+  'ClosingSection',
 ]
   .map((name) => read(`components/${name}.astro`))
   .join('\n');
@@ -17,14 +18,14 @@ const bridges = pages.match(/<ChapterBridge[\s\S]*?\/>/g) ?? [];
 const target = (tag: string) => tag.match(/href="#([\w-]+)"/)![1];
 
 describe('bridges between chapters', () => {
-  it('uses one component for every bridge, seven of them to a new chapter', () => {
-    expect(bridges).toHaveLength(10);
+  it('uses one component for every bridge, eight of them to a new chapter', () => {
+    expect(bridges).toHaveLength(11);
     expect(pages).not.toMatch(/class="(?:context-)?bridge"/);
     const chapters = bridges.filter((tag) => /\bnext=/.test(tag));
     expect(chapters.map((tag) => tag.match(/next="(\d\d) · /)![1])).toEqual(
-      expect.arrayContaining(['01', '02', '03', '04', '05', '06', '07']),
+      expect.arrayContaining(['01', '02', '03', '04', '05', '06', '07', '08']),
     );
-    expect(chapters).toHaveLength(7);
+    expect(chapters).toHaveLength(8);
   });
 
   it('lands every thread on the section it opens, and on no other', () => {

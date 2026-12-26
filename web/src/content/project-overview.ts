@@ -115,7 +115,7 @@ export function reportModels(): ReportModel[] {
   return [
     {
       number: '01',
-      title: 'Businesses',
+      title: 'The workforce',
       anchor: 'businesses',
       nature: 'Observed',
       idea: 'Compares each sector’s share of firms with its share of people.',
@@ -198,13 +198,13 @@ export function reportModels(): ReportModel[] {
         'Debt ratio = (forecast debt + shortfall) ÷ fixed GDP',
         'Pay behind these jobs, share of GDP = (gross wages + employer contributions) ÷ fixed GDP',
       ],
-      note: 'Two regressions estimate the effect on late housing payments, shown in the chapter, and on bank loans, shown only in the data for Note 15. They use 405 yearly changes in 27 countries and 420 in 21 countries, with country and period fixed effects. They show past associations and do not prove cause. The exercise has no assigned probability.',
+      note: 'Two regressions estimate the effect on late housing payments, shown in the chapter, and on bank loans, shown only in the data for Note 14. They use 405 yearly changes in 27 countries and 420 in 21 countries, with country and period fixed effects. They show past associations and do not prove cause. The exercise has no assigned probability.',
       methods: ['unemployment', 'budget', 'incomedebt', 'mortgages'],
       walkthrough: { label: 'The stress test, step by step', anchor: 'stress-test' },
     },
     {
       number: '08',
-      title: 'Final figures',
+      title: 'Figures & conclusion',
       anchor: 'closing',
       nature: 'Summary',
       idea: 'Puts the forecast, the stress test and the difference side by side. It adds no new model.',

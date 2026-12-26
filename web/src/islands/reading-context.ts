@@ -13,7 +13,7 @@ export interface ReadingContext {
 
 const SLUG_PATTERN = /^[a-z]{2}$|^eu-27$/;
 const HASH_PATTERN = /^#[a-z0-9-]+$/;
-const KEPT_PARAMS = ['figure', 'detail'] as const;
+const KEPT_PARAMS = ['figure', 'detail', 'occupation', 'view'] as const;
 
 /** Rebuild a safe same-site report URL, or null if anything looks wrong. */
 export function sanitiseReadingContext(
@@ -43,27 +43,4 @@ export function readReadingContext(allowedSlugs: readonly string[]): ReadingCont
   } catch {
     return null;
   }
-}
-
-/** Report pages: keep the latest chapter, open panel and tab. */
-export function initReadingContext(): void {
-  const slug = document.querySelector<HTMLElement>('[data-report-slug]')?.dataset.reportSlug;
-  if (!slug) return;
-  const save = (): void => {
-    try {
-      window.sessionStorage.setItem(
-        READING_CONTEXT_KEY,
-        JSON.stringify({ slug, search: window.location.search, hash: window.location.hash }),
-      );
-    } catch {
-      // Storage can be unavailable in private modes. Reading carries on.
-    }
-  };
-  save();
-  window.addEventListener('pagehide', save);
-  window.addEventListener('hashchange', save);
-  window.addEventListener('popstate', save);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') save();
-  });
 }

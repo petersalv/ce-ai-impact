@@ -85,12 +85,12 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
     expect(allScripts.some((s) => s.slug === 'el')).toBe(true);
   });
 
-  it('leads to chapter 01 by asking where people in the territory work', () => {
+  it('leads to chapter 01 by asking which employees the estimate covers', () => {
     const question = (slug: string) =>
       allScripts.find((s) => s.slug === slug)!.segments.keyFindings.transition;
-    expect(question('eu-27')).toBe('Where do people in Europe work?');
-    expect(question('es')).toBe('Where do people in Spain work?');
-    expect(question('nl')).toBe('Where do people in the Netherlands work?');
+    expect(question('eu-27')).toBe('Which employees in Europe do we count?');
+    expect(question('es')).toBe('Which employees in Spain do we count?');
+    expect(question('nl')).toBe('Which employees in the Netherlands do we count?');
   });
 
   it('preserves the substantive reading in all territories without a maximum word count', () => {

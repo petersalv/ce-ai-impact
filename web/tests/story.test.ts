@@ -56,8 +56,8 @@ describe('From businesses to high-exposure employees', () => {
       ]);
       const missing = t.exposure.bySector.some((r) => r.missing && r.nace === highlight.nace);
       expect(missing, t.name).toBe(t.geo === 'PT');
-      expect(claimBody.includes('follows the people'), t.name).toBe(!missing);
-      expect(claimBody.includes('leave this sector out'), t.name).toBe(missing);
+      expect(claimBody, t.name).toContain('this report counts people');
+      expect(claimBody.includes('leaves this sector out'), t.name).toBe(missing);
     }
     const body = (slug: string) =>
       buildReportScript(getTerritoryBySlug(slug)!, getEuSummary(), getSourcesCatalog(), catalogue).segments.businesses

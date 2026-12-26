@@ -82,6 +82,7 @@ export function buildReportMarkdown(report: LlmsFullReport, site: URL | undefine
       s.payAndProtection.title,
       s.payAndProtection.question,
       s.payAndProtection.headline,
+      ...(s.payAndProtection.payLead ? [s.payAndProtection.payLead] : []),
       s.payAndProtection.body,
       s.payAndProtection.safetyNetContext,
       s.payAndProtection.payBasisNote,

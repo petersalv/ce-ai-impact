@@ -46,8 +46,9 @@ const payFlag = t.isEu && a.caveatNotes.length > 0;
       pay ? (
         <div class="story-pair">
           <div class="story-copy">
-            <h3 class="opener">Inside a payslip.</h3>
-            <p class="story-meta">Estimated annual take-home pay</p>
+            <h3 class="opener">One payslip, two budgets.</h3>
+            <p>{a.payLead}</p>
+            <p class="story-meta">Annual take-home pay · 2025 euros</p>
             <p class="giant">{formatEur(pay.netTakeHome)}</p>
             <p>{a.body}</p>
             <p class="story-note">{a.payBasisNote}</p>
@@ -163,8 +164,8 @@ const payFlag = t.isEu && a.caveatNotes.length > 0;
     <div class="story-pair">
       <div class="story-copy">
         <h3 class="opener">{z.question}</h3>
-        <p>{z.headline}</p>
         <p class="story-note">{z.surveyNote}</p>
+        <p>{z.headline}</p>
         {z.residenceNote && <p class="context-warning">{z.residenceNote}</p>}
       </div>
       <div>
@@ -221,6 +222,6 @@ const payFlag = t.isEu && a.caveatNotes.length > 0;
         <EvidenceLinks figure={['public-finances', 'annual-pay']} />
       </div>
     </div>
-    <ChapterBridge href="#impact" question="What would a full year without those wages mean?" next="07 · Economic impact" />
+    <ChapterBridge href="#impact" question="What if everyone in a highly exposed job lost a year’s pay?" next="07 · 2027 stress test" />
   </div>
 </section>

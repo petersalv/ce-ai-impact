@@ -329,10 +329,12 @@
   max-width: 62ch;
   margin-top: 10px;
 }
+.totals-note + .story-note,
 .exercise .story-note + .story-note {
   margin-top: 10px;
 }
 .totals-note + .evidence-links,
+.totals-note + .story-note + .evidence-links,
 .exercise .evidence-links,
 .mist > .container > .evidence-links {
   margin-block: 14px;
@@ -1124,4 +1126,129 @@
   min-height: 44px;
   color: var(--surface-accent);
   font-weight: 500;
+}
+
+.report-layout main #opening .opening-lede {
+  text-wrap: pretty;
+}
+.report-layout main #businesses .compare-spread {
+  margin-top: var(--gutter);
+}
+.report-layout main #closing[data-threaded] > .container::before,
+.report-layout main #closing[data-threaded] > .container::after {
+  justify-self: start;
+  left: var(--edge, var(--space-8));
+}
+@media (max-width: 899px) {
+  .report-layout main #closing {
+    --edge: 6vw;
+  }
+}
+@media (max-width: 370px) {
+  .report-layout main #closing {
+    --edge: 5vw;
+  }
+}
+/* The turn from the exposure estimate to the two budgets. */
+.report-layout main .bridge--pay {
+  margin-top: var(--gutter);
+  border-top: 1px solid var(--surface-border);
+  align-items: center;
+  grid-template-columns: 1.15fr 1fr;
+  row-gap: 16px;
+  padding-top: clamp(42px, 7svh, 80px);
+}
+.bridge--pay .bridge-next {
+  align-self: end;
+}
+.report-layout main .bridge--pay .bridge-question {
+  align-self: start;
+  max-width: 12ch;
+}
+.pay-engraving {
+  grid-area: 1 / 2 / 3;
+  width: min(100%, 430px);
+  display: grid;
+  justify-self: center;
+  text-align: center;
+}
+.pay-caption,
+.pay-sides,
+.report-island .report-part {
+  font: 500 12px/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--color-ice);
+}
+.pay-engraving strong {
+  font: 600 clamp(26px, 3vw, 40px)/1.1 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+}
+.pay-engraving svg {
+  --pay-draw: 0;
+  width: 100%;
+  margin-bottom: 6px;
+}
+.pay-engraving path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--pay-draw);
+}
+.pay-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pay-sides span:last-child {
+  color: var(--color-warm);
+}
+.report-island .report-part {
+  display: block;
+  padding: 12px 12px 4px;
+  margin: 4px 0 0;
+  border-top: 1px solid rgba(195, 219, 229, 0.18);
+}
+.report-layout .scope-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.report-layout .conclusion-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-ice);
+  margin-top: 8px;
+  text-underline-offset: 4px;
+}
+.report-island[data-report-slug][data-island-state='mini']
+  .report-island__summary
+  .report-island__fold {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  padding-right: 10px;
+}
+@media (max-width: 740px) {
+  .report-layout main .bridge--pay {
+    grid-template-columns: 1fr;
+  }
+  .pay-engraving {
+    grid-area: 1 / 1;
+    max-width: 330px;
+    margin-bottom: 20px;
+  }
+  .pay-engraving svg {
+    width: 84%;
+    justify-self: center;
+  }
+  .pay-caption,
+  .pay-sides {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .report-island[data-report-slug] .report-island__name {
+    max-width: calc(100vw - 212px);
+    font-size: 13px;
+  }
 }

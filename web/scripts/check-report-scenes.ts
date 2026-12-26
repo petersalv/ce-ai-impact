@@ -66,6 +66,56 @@ try {
       if (done) assert(state.inView && state.filled, 'conclusion cut or with sea in view');
     }
   };
+  // A true mouse viewport as well as a touch viewport. Check both directions
+  // on the transition into pay and the passage retained across a pause.
+  const desktop = await browser.newPage({ viewport: { width: 1366, height: 650 } });
+  await setup(desktop);
+  for (const screen of [desktop, page]) {
+    await screen.goto(origin + '/report/es/');
+    await screen.evaluate(() => document.fonts.ready);
+    await screen.waitForSelector('[data-arrival][data-live]', { state: 'attached' });
+    const plate = screen.locator('.pay-engraving svg');
+    for (const position of [1, 0.9, 0.55, 0.9, 1]) {
+      await plate.evaluate((el, p) => {
+        scrollBy({ top: el.getBoundingClientRect().top - innerHeight * p, behavior: 'instant' });
+      }, position);
+      await screen.waitForFunction((p) => {
+        const path = document.querySelector('.pay-engraving path')!;
+        const amount = parseFloat(getComputedStyle(path).strokeDashoffset);
+        return p === 1 ? amount === 1 : p < 0.6 ? amount === 0 : amount > 0 && amount < 1;
+      }, position);
+    }
+    const turn = screen.locator('#pay-turn');
+    await turn.evaluate((el) =>
+      scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }),
+    );
+    await screen.waitForTimeout(300);
+    for (const paused of ['true', 'false']) {
+      const toggle = screen.locator('[data-motion-toggle]');
+      await toggle.click();
+      await screen.waitForSelector('[data-motion-toggle][data-paused="' + paused + '"]', {
+        state: 'attached',
+      });
+      await screen.waitForTimeout(280);
+      assert(
+        Math.abs((await turn.evaluate((el) => el.getBoundingClientRect().top)) - 100) < 3,
+        'lost the transition when changing motion',
+      );
+    }
+    const label = screen.locator('.arrival-label');
+    const top = await label.evaluate(
+      (el) => el.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().top,
+    );
+    assert(top >= 64, 'conclusion overlaps the header');
+  }
+  await desktop.close();
+  await page.setViewportSize({ width: 390, height: 580 });
+  await settle();
+  assert.equal(await page.locator('[data-arrival][data-live]').count(), 0);
+  await page.setViewportSize(viewport);
+  await settle();
+  assert.equal(await page.locator('[data-arrival][data-live]').count(), 1);
+  console.log('Pay transition, reading position and conclusion across viewport changes passed.');
   for (const slug of ['eu-27', 'es']) {
     await page.goto(origin + '/report/' + slug + '/');
     await settle();
@@ -99,19 +149,29 @@ try {
           [250, '1'],
           [0, '0'],
         ] as const) {
-          await scroll(selector, rest - offset);
-          await expectState(selector, 'data-side', expected);
           if (expected === '1') {
-            const intermediate = await chart
-              .locator('.pair-view:visible .pair-track i')
-              .evaluateAll((nodes) =>
-                nodes.some((el) => {
-                  const scale = new DOMMatrix(getComputedStyle(el).transform).a;
-                  return scale > 0 && scale < 1;
-                }),
-              );
+            // Observe the switch in the same frame as the scroll. A single delayed
+            // sample can miss the whole animation on a busy test machine.
+            const intermediate = await chart.evaluate(async (el, top) => {
+              scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
+              const until = performance.now() + 1500;
+              while (performance.now() < until) {
+                await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+                if (el.dataset.side !== '1') continue;
+                const marks = [...el.querySelectorAll('.pair-view:not([hidden]) .pair-track i')];
+                if (
+                  marks.some((mark) => {
+                    const scale = new DOMMatrix(getComputedStyle(mark).transform).a;
+                    return scale > 0 && scale < 1;
+                  })
+                )
+                  return true;
+              }
+              return false;
+            }, rest - offset);
             assert(intermediate, kind + ' did not draw after switching');
-          }
+          } else await scroll(selector, rest - offset);
+          await expectState(selector, 'data-side', expected);
           const rect = await plate.boundingBox();
           assert(rect && rect.y >= 65 && rect.y + rect.height < height);
         }
@@ -190,6 +250,9 @@ try {
     await expectState('[data-ch04-metric="count"]', 'aria-pressed', 'true');
     // The three parts of gross pay enter separately, without changing their widths.
     // Observe the actual intermediate frames as well as the final percentages.
+    // A jump to the conclusion may already have crossed this once-only figure.
+    await page.goto(origin + '/report/' + slug + '/');
+    await settle();
     await scroll('[data-payslip]', viewport.height + 5);
     const pay = await page.locator('[data-payslip]').evaluate(async (slip) => {
       const marks = [...slip.querySelectorAll('.pay-band > i')];

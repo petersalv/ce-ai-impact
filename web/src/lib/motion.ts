@@ -96,6 +96,12 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       for (const synthesis of document.querySelectorAll('[data-synthesis-rule]')) {
         reveal(synthesis, [synthesis], { '--synthesis-rule': 0 });
       }
+      // The two strands return in the household and public accounts in chapter 07.
+      // A unitless property preserves fractional path lengths instead of rounding
+      // the entire stroke to either zero or one CSS pixel.
+      for (const svg of document.querySelectorAll('.pay-engraving svg')) {
+        reveal(svg, [svg], { '--pay-draw': 1 });
+      }
       // The payslip and in-flow task rails use the shared chart timeline.
       for (const element of document.querySelectorAll('.formula-band,.track i.here')) {
         reveal(element, [element], { scaleY: 0.4, transformOrigin: '50% 50%' });
@@ -113,12 +119,12 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
         const words = split.words.filter((word) => !/\d/.test(word.textContent ?? ''));
         if (words.length) {
           gsap.from(words, {
-            yPercent: 34,
-            opacity: 0,
+            yPercent: 24,
+            opacity: 0.65,
             stagger: 0.07,
             duration: 0.5,
             ease: 'power2.out',
-            scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 80%', scrub: true },
+            scrollTrigger: { trigger: h, start: 'top 100%', end: 'top 84%', scrub: true },
           });
         }
         return split;
@@ -134,12 +140,12 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
           aria: 'none',
         });
         gsap.from(split.words, {
-          yPercent: 34,
-          opacity: 0,
+          yPercent: 24,
+          opacity: 0.65,
           stagger: 0.07,
           duration: 0.5,
           ease: 'power2.out',
-          scrollTrigger: { trigger: question, start: 'top 96%', end: 'top 80%', scrub: true },
+          scrollTrigger: { trigger: question, start: 'top 100%', end: 'top 84%', scrub: true },
         });
         splits.push(split);
       }
@@ -189,6 +195,8 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       if (layoutWidth === innerWidth && layoutHeight === height) return;
       layoutWidth = innerWidth;
       layoutHeight = height;
+      // The graphic caps and sticky offsets depend on svh even within a breakpoint.
+      gsap.matchMediaRefresh();
       ScrollTrigger.refresh();
     }, 180);
   };
@@ -201,10 +209,28 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
     syncTimeline();
   };
   const onMotionChange = () => {
+    // Switching off sticky stages removes whole screens above the reader.
+    // Preserve the nearest passage across that deliberate layout change.
+    const line = innerHeight * 0.3;
+    const passage = Array.from(
+      document.querySelectorAll(
+        'main :is(h2,h3,p,[data-bridge],.comparison-plate,#conclusion):not(.arrival-stage *)',
+      ),
+    )
+      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      .filter(({ box }) => box.height && box.bottom > 68 && box.top < innerHeight)
+      .sort((a, b) => Math.abs(a.box.top - line) - Math.abs(b.box.top - line))[0];
     // Revert incomplete reveals to their readable final state before pausing.
     gsap.matchMediaRefresh();
     syncTimeline();
     ScrollTrigger.refresh();
+    if (passage && passage.el.getClientRects().length) {
+      scrollBy({
+        top: passage.el.getBoundingClientRect().top - passage.box.top,
+        behavior: 'instant',
+      });
+      ScrollTrigger.update();
+    }
   };
   document.addEventListener('visibilitychange', syncTimeline);
   window.addEventListener('ce:evidence-state', onEvidence);

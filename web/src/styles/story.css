@@ -316,9 +316,6 @@
 .field canvas:not([data-ready]) {
   display: none;
 }
-.field-limit {
-  font-weight: 550;
-}
 /* The marks show the share themselves; the band stands in only when they cannot be drawn. */
 .field canvas[data-ready] ~ .field-band {
   display: none;
@@ -409,6 +406,30 @@
   padding-left: 8px;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+.formula .formula-group th {
+  padding-block: 18px 8px;
+  color: var(--surface-muted);
+  font-size: 0.82rem;
+}
+/* The square is the key to the band under the table. */
+.formula-measure {
+  display: flex;
+  gap: 10px;
+}
+.formula-measure::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.42em;
+  background: var(--tone);
+}
+.formula-measure small {
+  display: block;
+  color: var(--surface-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
 }
 .formula-band {
   display: flex;
@@ -808,12 +829,6 @@ html:not(.story-live) .swarm :is(label, select, output) {
   color: var(--surface-muted);
   font-size: 0.9rem;
 }
-.finder-limit {
-  border-left: 3px solid var(--color-warm);
-  padding-left: 12px;
-  font-weight: 550;
-  margin-top: 4px;
-}
 @media (scripting: none) {
   .finder {
     display: none;
@@ -1085,18 +1100,18 @@ html:not(.story-live) .swarm :is(label, select, output) {
   box-shadow: none;
 }
 /* Three lines set the pace of the held list, one for each step: the scores,
-   the cut and the combined score. Below 900 px they scroll under the list,
-   each no taller than it, so a finished line stays hidden behind it. From
-   900 px they scroll beside it, like the copy of the other scenes. */
+   the cut and the combined score. Below 900 px each one rests under the list
+   while its step runs, then slides behind it. From 900 px they scroll beside
+   it, like the copy of the other scenes. */
 .xray-steps {
   display: none;
 }
 .xray-scene[data-scene-live] .xray-steps {
-  --xray-line: min(34svh, var(--stage-height, 34svh));
+  --xray-line: 56svh;
   display: block;
   list-style: none;
   margin: 0;
-  padding: calc(var(--xray-line) / 3) 0 0;
+  padding: 11svh 0 0;
 }
 .xray-steps li {
   min-height: var(--xray-line);
@@ -1105,7 +1120,11 @@ html:not(.story-live) .swarm :is(label, select, output) {
 }
 /* The last line hands over to the copy without a full step of air. */
 .xray-steps li:last-child {
-  min-height: calc(var(--xray-line) * 0.6);
+  min-height: calc(var(--xray-line) * 0.75);
+}
+.xray-scene[data-scene-live='narrow'] .xray-steps li > div {
+  position: sticky;
+  top: calc(var(--scene-top, 66px) + var(--stage-height, 50svh) + 20px);
 }
 .xray-steps li,
 .xray-call p:last-child {
@@ -1161,6 +1180,9 @@ html:not(.story-live) .swarm :is(label, select, output) {
   }
   .xray-steps li {
     padding-top: 0;
+  }
+  .xray-steps li:last-child {
+    min-height: calc(var(--xray-line) * 0.6);
   }
   .xray-steps li[data-state='past'] {
     opacity: 0.35;

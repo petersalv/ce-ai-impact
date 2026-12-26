@@ -15,14 +15,14 @@ const { territory } = Astro.props;
 // Overview runs from the opening map to the end of Key findings: one entry for both.
 const railItems = [
   { href: '#opening', short: '00 / 08', mark: '00', name: 'Overview', title: 'Overview' },
-  { href: '#businesses', short: '01 / 08', mark: '01', name: 'Businesses', title: 'Businesses' },
-  { href: '#people-tasks', short: '02 / 08', mark: '02', name: 'People & tasks', title: 'People & tasks' },
+  { href: '#businesses', short: '01 / 08', mark: '01', name: 'The workforce', title: 'Workforce' },
+  { href: '#people-tasks', short: '02 / 08', mark: '02', name: 'People & tasks', title: 'Tasks' },
   { href: '#exposure', short: '03 / 08', mark: '03', name: 'Exposure', title: 'Exposure' },
-  { href: '#across-europe', short: '04 / 08', mark: '04', name: 'Across Europe', title: 'Across Europe' },
+  { href: '#across-europe', short: '04 / 08', mark: '04', name: 'Across Europe', title: 'Europe' },
   { href: '#pay-protection', short: '05 / 08', mark: '05', name: 'Pay & protection', title: 'Pay' },
   { href: '#households-finances', short: '06 / 08', mark: '06', name: 'Households & public finances', title: 'Households' },
-  { href: '#impact', short: '07 / 08', mark: '07', name: 'Economic impact', title: 'Impact' },
-  { href: '#closing', short: '08 / 08', mark: '08', name: 'Final figures', title: 'Final figures' },
+  { href: '#impact', short: '07 / 08', mark: '07', name: '2027 stress test', title: 'Stress test' },
+  { href: '#closing', short: '08 / 08', mark: '08', name: 'Figures & conclusion', title: 'Conclusion' },
 ] as const;
 
 const triggerCode = territory.isEu ? 'EU-27' : territory.geo;
@@ -72,6 +72,8 @@ const triggerCode = territory.isEu ? 'EU-27' : territory.geo;
         <ul class="report-island__list" aria-label="Report sections">
           {railItems.map((item) => (
             <li>
+              {item.mark === '01' && <span class="report-part">Who is exposed?</span>}
+              {item.mark === '05' && <span class="report-part">What is at stake?</span>}
               <a
                 class="report-island__link"
                 href={item.href}
@@ -165,8 +167,7 @@ const triggerCode = territory.isEu ? 'EU-27' : territory.geo;
   import { initAtlasParallax } from '../islands/atlas-parallax';
   import { initScrollDirector } from '../islands/scroll-director';
   import { initTerritoryPicker } from '../islands/territory-picker';
-  import { initChapterNavigation } from '../islands/chapter-navigation';
-  import { initReadingContext } from '../islands/reading-context';
+  import { initChapterNavigation, initReadingContext } from '../islands/chapter-navigation';
   import { initReportIsland } from '../islands/report-island';
   import { initIslandHints } from '../islands/island-hints';
   initReadingContext();

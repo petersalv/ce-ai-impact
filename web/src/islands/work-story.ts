@@ -220,25 +220,28 @@ function swarmScene(root: HTMLElement) {
 /** 0–1 position of p between a and b. */
 const span = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
-/**
- * The X-ray of an occupation (02B). The title opens in two halves,
- * the eight tasks come out of the gap and draw their scores, a light line runs
- * down the cut at 50 and marks those that reach it, and the weighted band
- * closes at the occupation's score. Both examples take every state, so the
- * reader can switch at any point. Every state is set from the scroll position alone.
- */
-/** 02B on a phone: how far the first line under the list has risen past the
- * list's lower edge, in lines, to the scene's own progress. The scores draw
- * under the first line, the cut runs under the second and the weighted band
- * closes under the third. */
-function pace(risen: number): number {
-  const stops = [
-    [-0.4, 0.28],
-    [0.15, 0.52],
-    [1.15, 0.76],
-    [1.9, 1],
-  ] as const;
-  if (risen <= stops[0][0]) return stops[0][1];
+/** 02B: how far the first line has risen past its edge, in lines, to the scene's
+ * own progress. The scores draw with the first line, the cut runs with the
+ * second and the weighted band closes with the third. */
+type Stops = readonly (readonly [risen: number, progress: number])[];
+const BESIDE: Stops = [
+  [-0.4, 0.28],
+  [0.15, 0.52],
+  [1.15, 0.76],
+  [1.9, 1],
+];
+/** Under the list each line rests while its step runs, and the figure waits
+ * between steps while one line gives way to the next. */
+const UNDER: Stops = [
+  [-0.25, 0.28],
+  [0.3, 0.52],
+  [0.7, 0.52],
+  [1.35, 0.76],
+  [1.7, 0.76],
+  [2.2, 1],
+];
+function pace(risen: number, stops: Stops): number {
+  if (risen <= stops[0]![0]) return stops[0]![1];
   for (let i = 1; i < stops.length; i++) {
     const [x1, y1] = stops[i]!;
     const [x0, y0] = stops[i - 1]!;
@@ -247,6 +250,13 @@ function pace(risen: number): number {
   return 1;
 }
 
+/**
+ * The X-ray of an occupation (02B). The title opens in two halves,
+ * the eight tasks come out of the gap and draw their scores, a light line runs
+ * down the cut at 50 and marks those that reach it, and the weighted band
+ * closes at the occupation's score. Both examples take every state, so the
+ * reader can switch at any point. Every state is set from the scroll position alone.
+ */
 function tasksScene() {
   const scene = document.querySelector<HTMLElement>('[data-scene="tasks"]');
   if (!scene) return;
@@ -271,15 +281,23 @@ function tasksScene() {
       let p = raw;
       if (stage && first && first.height > 0) {
         const beside = scene.dataset.sceneLive === 'wide';
-        // A line is current from when it is well in view until it slips under the
-        // list or, beside it, until it rises past the middle of the window.
+        // A line is current from when it is well in view until the list covers all
+        // of it or, beside it, until it rises past the middle of the window.
         const edge = beside ? window.innerHeight * 0.4 : stage.getBoundingClientRect().bottom;
         const at = (first.top - edge) / first.height;
-        p = pace(-at);
+        p = pace(-at, beside ? BESIDE : UNDER);
+        // Read every position before writing, so the browser lays the page out once a frame.
+        const covered = captions.map(
+          (line) => !beside && line.firstElementChild!.getBoundingClientRect().bottom <= edge,
+        );
         captions.forEach((line, i) => {
           const pos = at + i;
-          const past = pos < (beside && i < captions.length - 1 ? -0.6 : beside ? -2 : -0.15);
-          line.dataset.state = past ? 'past' : i === 0 || pos < 0.85 ? 'now' : 'next';
+          const past = beside ? pos < (i < captions.length - 1 ? -0.6 : -2) : covered[i];
+          line.dataset.state = past
+            ? 'past'
+            : i === 0 || pos < (beside ? 0.85 : 0.5)
+              ? 'now'
+              : 'next';
         });
       }
       for (const { tasks, rails, cut, track, band, late } of sheets) {

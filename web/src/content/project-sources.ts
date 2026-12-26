@@ -261,12 +261,7 @@ function definitions(sources: SourcesCatalog): SourceDefinition[] {
       queries: [
         archived(sources, 'exposure', '/claude.csv/url', 'Economic Index · job exposure file'),
       ],
-      reportLinks: [
-        {
-          label: 'Exposure by occupation',
-          url: buildEvidenceUrl('/report/eu-27/', 'occupation-scores', 'calculation'),
-        },
-      ],
+      urlIncludes: ['datasets/Anthropic/EconomicIndex'],
       licence: {
         label: 'CC BY',
         url: 'https://huggingface.co/datasets/Anthropic/EconomicIndex#license',
