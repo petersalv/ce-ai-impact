@@ -1,0 +1,58 @@
+/Composicion/Composicion_2024.zip
+/Composicion/Composicion_2025.zip
+/Composicion/Ejemplos_ES.csv
+/Composicion/Resumen_paises.csv
+/Composicion/calibracion_familias.json
+/Composicion/contraste_paises.json
+/Composicion/datos.json
+/Composicion/equivalencias_SOC_CIUO.csv
+/Composicion/procedencia.json
+/Composicion/ref.json
+/Composicion/validacion.json
+/Composicion/validacion_tramos.json
+/Datos y metodología Eurostat/Empresas_2024.csv
+/Datos y metodología Eurostat/Empresas_2025.csv
+/Datos y metodología Eurostat/fuentes_empresas.json
+/Fiscal/Detalle.csv
+/Fiscal/Paises.csv
+/Fiscal/Perfiles.csv
+/Fiscal/Sectores.csv
+/Fiscal/Tramos.csv
+/Fiscal/cuotas.json
+/Fiscal/datos.json
+/Fiscal/procedencia.json
+/Hipotecas/Banca.csv
+/Hipotecas/Paises.csv
+/Hipotecas/Resumen.csv
+/Hipotecas/Vivienda.csv
+/Hipotecas/datos.json
+/Hipotecas/procedencia.json
+/IA2027/base.json
+/IA2027/procedencia.json
+/Paro2027/AMECO.csv
+/Paro2027/Paises.csv
+/Paro2027/Perfiles.csv
+/Paro2027/Sectores.csv
+/Paro2027/datos.json
+/Paro2027/procedencia.json
+/Perfiles2027/Amenaza_alta_2027.csv
+/Perfiles2027/CIUO_2027.csv
+/Perfiles2027/ESCO_2027.csv
+/Perfiles2027/datos.json
+/Perfiles2027/escenarios.json
+/Perfiles2027/evidencia.json
+/Perfiles2027/procedencia.json
+/Social2027/Cruces.csv
+/Social2027/Educacion.csv
+/Social2027/Ocupaciones.csv
+/Social2027/Originales.csv
+/Social2027/Paises.csv
+/Social2027/datos.json
+/Social2027/procedencia.json
+/Tools/matrix-checks.json
+/Tools/reference/Composición profesional de las empresas.html.source
+/Tools/reference/Empleo en Europa.html.source
+/Tools/reference/Perfiles e IA 2027.html.source
+/output/
+/Composicion/tablas/
+__pycache__/

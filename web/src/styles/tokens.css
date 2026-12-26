@@ -1,0 +1,90 @@
+/* Design Tokens */
+:root {
+  /* Core palette */
+  --color-ink: #091d2b;
+  --color-ink-radial: #113d53;
+  --color-paper: #f8f7f2;
+  --color-plate: #fffefa;
+  --color-plate-border: #c0cbce;
+
+  /* Text & reference lines */
+  --color-text-paper: #11212d;
+  --color-text-ink: #f8f7f2;
+  --color-muted-paper: #526572;
+  --color-muted-ink: #c3dbe5;
+
+  /* Accents (polarity-bound) */
+  --color-signal: #124ad1; /* Active / primary on paper */
+  --color-ice: #7ddeff; /* Active / accent on ink */
+  --color-warm: #ffbd7a; /* Active arrival on ink ONLY — never text on paper */
+  --color-attention: #92430b; /* Caveat / attention on paper (+ symbol + text) */
+  --color-focus: #df7400; /* Universal WCAG 2.2 AA focus ring */
+
+  /* Decorative grid hairlines (8–16% opacity, never text) */
+  --color-grid-paper: rgba(17, 33, 45, 0.12);
+  --color-grid-ink: rgba(195, 219, 229, 0.14);
+
+  /* Default surface tokens (paper) */
+  --surface-bg: var(--color-paper);
+  --surface-card: var(--color-plate);
+  --surface-border: var(--color-plate-border);
+  --surface-text: var(--color-text-paper);
+  --surface-muted: var(--color-muted-paper);
+  --surface-accent: var(--color-signal);
+  --surface-accent-strong: var(--color-signal);
+  --surface-grid: var(--color-grid-paper);
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-control: 8px;
+  --radius-sheet: 20px;
+
+  /* Shadows — overlays only */
+  --shadow-overlay: 0 12px 32px rgba(9, 29, 43, 0.28);
+
+  /* Layout metrics */
+  --max-width-page: 1440px;
+  --measure-body: 62ch;
+  --topbar-height: 48px;
+  --touch-target-min: 44px;
+
+  /* Z-index layers */
+  --z-sticky: 10;
+  --z-topbar: 20;
+  --z-drawer: 40;
+  --z-skip: 100;
+}
+
+[data-surface='ink'] {
+  --surface-bg: var(--color-ink);
+  --surface-card: rgba(17, 61, 83, 0.42);
+  --surface-border: rgba(195, 219, 229, 0.24);
+  --surface-text: var(--color-text-ink);
+  --surface-muted: var(--color-muted-ink);
+  --surface-accent: var(--color-ice);
+  --surface-accent-strong: var(--color-warm);
+  --surface-grid: var(--color-grid-ink);
+  color-scheme: dark;
+}
+
+[data-surface='paper'] {
+  --surface-bg: var(--color-paper);
+  --surface-card: var(--color-plate);
+  --surface-border: var(--color-plate-border);
+  --surface-text: var(--color-text-paper);
+  --surface-muted: var(--color-muted-paper);
+  --surface-accent: var(--color-signal);
+  --surface-accent-strong: var(--color-signal);
+  --surface-grid: var(--color-grid-paper);
+  color-scheme: light;
+}

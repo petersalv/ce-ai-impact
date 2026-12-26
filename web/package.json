@@ -1,0 +1,51 @@
+{
+  "name": "ce-ai-impact-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive web edition (The Report, The Project, and reserved Game route) for EU-27 AI Workforce Exposure (22 Dec 2026 snapshot).",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "data:build": "tsx scripts/build-data.ts",
+    "data:extract": "tsx scripts/workforce-extract.ts",
+    "indexnow": "tsx scripts/indexnow.ts",
+    "dev": "npm run data:build && astro dev",
+    "build": "npm run data:build && astro build",
+    "preview": "astro preview",
+    "release:check": "tsx scripts/check-release.ts",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "qa:scenes": "tsx scripts/check-report-scenes.ts",
+    "qa:reading": "tsx scripts/check-reading.ts",
+    "qa:budgets": "tsx scripts/check-budgets.ts",
+    "qa": "npm run data:build && npm run check && npm run lint && npm test && astro build && tsx scripts/check-links.ts && tsx scripts/check-pages.ts && tsx scripts/check-budgets.ts"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "d3-scale": "^4.0.2",
+    "gsap": "^3.12.7",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@eslint/js": "^9.24.0",
+    "@types/d3-scale": "^4.0.9",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.24.0",
+    "eslint-plugin-astro": "^1.3.1",
+    "fflate": "^0.8.2",
+    "parse5": "^8.1.1",
+    "playwright-core": "1.66.1",
+    "prettier": "^3.5.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^3.1.0"
+  }
+}

@@ -1,0 +1,372 @@
+---
+import '../styles/evidence-panel.css';
+import { placeName } from '../lib/format';
+import {
+  EVIDENCE_FIGURE_IDS,
+  formatCsvCellForDisplay,
+} from '../lib/evidence';
+const { catalog } = Astro.locals.reportEvidence!;
+const safeJsonPayload = JSON.stringify(catalog).replace(/<\//g, '<\\/');
+const allFigures = EVIDENCE_FIGURE_IDS.map((id) => catalog.figures[id]);
+---
+
+<!-- Interactive Accessible EvidencePanel Dialog (Paper Surface) -->
+<div class="evidence-backdrop" data-evidence-backdrop data-state="closed" hidden>
+  <div
+    id="evidence-panel-dialog"
+    class="evidence-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="evidence-panel-title"
+    aria-describedby="evidence-panel-kpi-line"
+    data-surface="paper"
+    data-evidence-dialog
+    data-expanded="false"
+    tabindex="-1"
+    hidden
+  >
+    <div class="evidence-dialog__handle-bar" data-evidence-handle aria-hidden="true">
+      <span class="evidence-dialog__handle-pill"></span>
+    </div>
+
+    <header class="evidence-dialog__header">
+      <div class="evidence-dialog__top-row">
+        <div class="evidence-dialog__meta-group">
+          <p class="type-meta" data-evidence-eyebrow>
+            {catalog.territoryName} · Evidence · {catalog.snapshotDate}
+          </p>
+          <h2 id="evidence-panel-title" class="evidence-dialog__title" tabindex="-1" data-evidence-title>
+            Evidence &amp; calculation
+          </h2>
+        </div>
+
+        <div class="evidence-dialog__header-actions">
+          <button
+            type="button"
+            class="touch-target ui-control evidence-btn-secondary evidence-dialog__expand-btn"
+            data-evidence-expand
+            aria-expanded="false"
+            aria-label="Expand evidence sheet to full screen"
+          >
+            Expand
+          </button>
+          <button
+            type="button"
+            class="touch-target ui-control evidence-btn-secondary"
+            data-evidence-close
+            aria-label="Close evidence panel"
+          >
+            Close ×
+          </button>
+        </div>
+      </div>
+
+      <div id="evidence-panel-kpi-line" class="evidence-dialog__kpi-row">
+        <span class="evidence-dialog__kpi" data-evidence-kpi></span>
+        <span class="nature-badge" data-evidence-nature></span>
+        <span class="evidence-dialog__unit" data-evidence-unit></span>
+      </div>
+    </header>
+
+    <div class="evidence-tabs" role="tablist" aria-label="Evidence detail tabs" data-evidence-tablist>
+      <button
+        type="button"
+        id="evidence-tab-overview"
+        class="evidence-tab"
+        role="tab"
+        aria-selected="true"
+        aria-controls="evidence-tabpanel-overview"
+        tabindex="0"
+        data-evidence-tab="overview"
+      >
+        Overview
+      </button>
+      <button
+        type="button"
+        id="evidence-tab-calculation"
+        class="evidence-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="evidence-tabpanel-calculation"
+        tabindex="-1"
+        data-evidence-tab="calculation"
+      >
+        Calculation
+      </button>
+      <button
+        type="button"
+        id="evidence-tab-parameters"
+        class="evidence-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="evidence-tabpanel-parameters"
+        tabindex="-1"
+        data-evidence-tab="parameters"
+      >
+        Parameters
+      </button>
+      <button
+        type="button"
+        id="evidence-tab-sources"
+        class="evidence-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="evidence-tabpanel-sources"
+        tabindex="-1"
+        data-evidence-tab="sources"
+      >
+        Data &amp; sources
+      </button>
+    </div>
+
+    <div class="evidence-dialog__body" data-evidence-body>
+      <section
+        id="evidence-tabpanel-overview"
+        class="evidence-tabpanel"
+        role="tabpanel"
+        aria-labelledby="evidence-tab-overview"
+        tabindex="0"
+        data-evidence-tabpanel="overview"
+      ></section>
+
+      <section
+        id="evidence-tabpanel-calculation"
+        class="evidence-tabpanel"
+        role="tabpanel"
+        aria-labelledby="evidence-tab-calculation"
+        tabindex="0"
+        data-evidence-tabpanel="calculation"
+        hidden
+      ></section>
+
+      <section
+        id="evidence-tabpanel-parameters"
+        class="evidence-tabpanel"
+        role="tabpanel"
+        aria-labelledby="evidence-tab-parameters"
+        tabindex="0"
+        data-evidence-tabpanel="parameters"
+        hidden
+      ></section>
+
+      <section
+        id="evidence-tabpanel-sources"
+        class="evidence-tabpanel"
+        role="tabpanel"
+        aria-labelledby="evidence-tab-sources"
+        tabindex="0"
+        data-evidence-tabpanel="sources"
+        hidden
+      ></section>
+    </div>
+
+    <footer class="evidence-dialog__footer">
+      <div class="evidence-dialog__footer-actions">
+        <button
+          type="button"
+          class="touch-target ui-control evidence-btn-secondary"
+          data-evidence-back
+        >
+          Back to the story
+        </button>
+        <button
+          type="button"
+          class="touch-target ui-control evidence-btn-primary"
+          data-evidence-download
+        >
+          Download CSV
+        </button>
+        <button
+          type="button"
+          class="touch-target ui-control evidence-btn-secondary"
+          data-evidence-copy-citation
+        >
+          Copy citation
+        </button>
+        <button
+          type="button"
+          class="touch-target ui-control evidence-btn-secondary"
+          data-evidence-copy-link
+        >
+          Copy link
+        </button>
+      </div>
+
+      <p class="evidence-status" role="status" aria-live="polite" data-evidence-status></p>
+
+      <div class="evidence-copy-fallback" data-evidence-copy-fallback hidden>
+        <label for="evidence-copy-fallback-input" class="type-meta" data-evidence-copy-fallback-label>
+          Select and copy manually
+        </label>
+        <input
+          id="evidence-copy-fallback-input"
+          type="text"
+          readonly
+          data-evidence-copy-fallback-input
+        />
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Strictly Allowlisted Evidence JSON Payload (Zero Banned Simulation Keys) -->
+<script is:inline type="application/json" id="evidence-panel-payload" set:html={safeJsonPayload} />
+
+<!-- No-JS Static Semantic Evidence Fallback (Exact Calculations, Parameters & Sources) -->
+<noscript>
+  <section
+    id="evidence-noscript-catalog"
+    class="evidence-noscript-section"
+    data-surface="paper"
+    aria-label="Evidence, calculations and data sources"
+  >
+    <div class="container stack-md">
+      <div class="stack-sm">
+        <p class="type-meta">Evidence &amp; traceability · {catalog.territoryName} · {catalog.snapshotDate}</p>
+        <h2>Calculations, parameters and sources</h2>
+        <p class="type-note">
+          JavaScript is disabled. Every verified calculation, model parameter, caveat and filtered data table for {placeName(catalog.territoryName)} is available below.
+        </p>
+      </div>
+
+      {allFigures.map((fig) => (
+        <details id={`evidence-fallback-${fig.id}`} class="evidence-noscript-details">
+          <summary class="evidence-noscript-summary">
+            <span>{fig.title} — {fig.primaryKpi}</span>
+            <span class="nature-badge">{fig.dataNature}</span>
+          </summary>
+
+          <div class="evidence-noscript-body">
+            <div class="evidence-card">
+              <p class="type-meta">Overview · {fig.overview.period}</p>
+              <p class="evidence-lead">{fig.overview.summary}</p>
+              <p class="type-note"><strong>Scope:</strong> {fig.overview.scope}</p>
+              <p class="type-note"><strong>Population:</strong> {fig.overview.population}</p>
+              <p class="evidence-limit">{fig.overview.limit}</p>
+              {fig.overview.caveats.map((cav) => (
+                <p class="evidence-caveat">
+                  <span class="evidence-caveat__label">{cav.label}:</span> {cav.detail}
+                </p>
+              ))}
+            </div>
+
+            <div class="evidence-card">
+              <p class="type-meta">{fig.calculation.tabLabel} · {fig.calculation.versionNote}</p>
+              <p class="type-note">{fig.calculation.formulaWords}</p>
+              <p class="evidence-formula-box">{fig.calculation.substitution}</p>
+              <p class="type-note">{fig.calculation.roundingNote} {fig.calculation.aggregationRule}</p>
+              {fig.calculation.tieNote && (
+                <p class="evidence-caveat">
+                  <span class="evidence-caveat__label">Two-decimal rank tie:</span> {fig.calculation.tieNote}
+                </p>
+              )}
+              <dl class="evidence-dl">
+                {fig.calculation.components.map((comp) => (
+                  <div class="evidence-dl__row">
+                    <dt>{comp.label}</dt>
+                    <dd>
+                      <strong>{comp.value}</strong>
+                      {comp.rawValue && <span class="evidence-dl__sub">Full precision: {comp.rawValue}</span>}
+                      {comp.note && <span class="evidence-dl__sub">{comp.note}</span>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {fig.parameters && (
+              <div class="evidence-card">
+                <p class="type-meta">Parameters (fixed central model)</p>
+                <p class="type-note">{fig.parameters.intro}</p>
+                <dl class="evidence-dl">
+                  {fig.parameters.items.map((param) => (
+                    <div class="evidence-dl__row">
+                      <dt>{param.name}</dt>
+                      <dd>
+                        <strong>{param.value}</strong>
+                        <span class="evidence-dl__sub">{param.rationale}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {fig.parameters.sensitivitySummary && (
+                  <p class="type-note">{fig.parameters.sensitivitySummary}</p>
+                )}
+              </div>
+            )}
+
+            <div class="evidence-card" id={`evidence-sources-${fig.id}`}>
+              <p class="type-meta">Data &amp; sources</p>
+              <div class="evidence-table-wrap">
+                <table class="evidence-table">
+                  <caption class="sr-only">{fig.sources.tableCaption}</caption>
+                  <thead>
+                    <tr>
+                      {fig.sources.csvDataset.columns.map((col) => (
+                        <th scope="col" class={col.align === 'right' ? 'num' : undefined}>
+                          {col.label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fig.sources.csvDataset.rows.map((row) => (
+                      <tr>
+                        {fig.sources.csvDataset.columns.map((col) => (
+                          <td class={col.align === 'right' ? 'num' : undefined}>
+                            {formatCsvCellForDisplay(row[col.key], col.displayFormat)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <ul class="evidence-links-list">
+                {fig.sources.officialLinks.map((link) => (
+                  <li>
+                    <a
+                      class="evidence-source-link"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{link.agency}: {link.label}{link.external && ' ↗'}</span>
+                      <span class="evidence-source-link__meta">
+                        Opens in a new tab{link.datasetCode ? ` · ${link.datasetCode}` : ''}{link.updatedOrEdition ? ` · ${link.updatedOrEdition}` : ''}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+                {fig.sources.methodRefs.map((ref) => (
+                  <li>
+                    <a class="evidence-source-link" href={ref.projectAnchor}>
+                      <span>Method: {ref.title}</span>
+                      <span class="evidence-source-link__meta">
+                        Archived: {ref.archivedPath} · SHA-256 {ref.sha256Short}…
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <p class="evidence-citation-box">{fig.sources.citation}</p>
+              <p class="type-note">{fig.sources.liveSourceNotice}</p>
+              <p>
+                <a class="evidence-fallback-link" href={fig.defaultAnchor}>
+                  Back to figure ↑
+                </a>
+              </p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</noscript>
+
+<script>
+  import { initEvidencePanel } from '../islands/evidence-panel';
+  initEvidencePanel();
+</script>

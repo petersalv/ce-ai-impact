@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Interactive web application (/web)
+/web/node_modules/
+/web/dist/
+/web/.astro/
+/web/coverage/
+/web/src/data/generated/

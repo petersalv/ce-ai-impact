@@ -1,0 +1,116 @@
+/* Motion Tokens & Reduced-Motion / Manual Pause Guards */
+:root {
+  --dur-touch: 120ms;
+  --dur-label: 160ms;
+  --dur-panel-open: 210ms;
+  --dur-panel-close: 160ms;
+  --dur-territory: 300ms;
+  --dur-reorder: 360ms;
+
+  --ease-touch: ease-out;
+  --ease-label: linear;
+  --ease-panel: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-territory: cubic-bezier(0.2, 0.75, 0.22, 1);
+  --ease-reveal: ease-out;
+}
+
+.ui-control {
+  transition:
+    background-color var(--dur-touch) var(--ease-touch),
+    border-color var(--dur-touch) var(--ease-touch),
+    color var(--dur-touch) var(--ease-touch);
+}
+
+/* A press answers at once, with a finger too; :where() keeps every control's own
+   transition. Hover styles live in (hover: hover), so a tap never leaves one on. */
+:is(.report-layout, .report-island, .picker-backdrop, .evidence-backdrop) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.report-layout, .report-island, .picker-backdrop, .evidence-backdrop)
+  :where(a, button, summary, [role='option']) {
+  transition: opacity var(--dur-touch) var(--ease-touch);
+}
+:is(.report-layout, .report-island, .picker-backdrop, .evidence-backdrop)
+  :is(a, button:enabled, summary, [role='option']):active {
+  opacity: 0.62;
+}
+
+/* Direct-cut state swaps under prefers-reduced-motion OR manual pause toggle */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-motion='paused'] {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='paused'] *,
+html[data-motion='paused'] *::before,
+html[data-motion='paused'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/*
+ * Cross-document view transitions. Home → report, country
+ * switch and The Project. Off under reduced motion; the inline head script
+ * skips them when motion is paused. Short cross-fade, the top bar stays put
+ * and the atlas travels only when it is on screen on both pages.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* The @view-transition opt-in itself is inlined in BaseLayout's head: from
+     a bundled stylesheet Chrome sometimes misses it when the next page paints
+     quickly. */
+  /* Staggered so two headlines never sit on top of each other for long. */
+  ::view-transition-old(root) {
+    animation: 120ms ease-out both vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 180ms ease-out 60ms both vt-fade-in;
+  }
+
+  ::view-transition-group(topbar),
+  ::view-transition-group(atlas) {
+    animation-duration: var(--dur-reorder);
+    animation-timing-function: var(--ease-territory);
+  }
+
+  ::view-transition-old(topbar),
+  ::view-transition-new(topbar),
+  ::view-transition-old(atlas),
+  ::view-transition-new(atlas) {
+    animation-duration: var(--dur-territory);
+  }
+
+  ::view-transition-group(atlas) {
+    animation-duration: var(--dur-territory);
+  }
+}
+
+.report-topbar {
+  view-transition-name: topbar;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}

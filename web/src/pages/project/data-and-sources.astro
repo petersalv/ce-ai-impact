@@ -1,0 +1,278 @@
+---
+import AnchorHeading from '../../components/project/AnchorHeading.astro';
+import FigureLinks from '../../components/project/FigureLinks.astro';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { METHOD_ENTRIES, getEuEvidenceCatalog, getMethodTitles, getSourceRegistry, methodSearchText } from '../../content/project';
+import { FIGURE_LABELS, SOURCE_TOPICS } from '../../content/project-sources';
+import { EXPOSURE_CSV_PATH } from '../../lib/exposure-by-country';
+import { formatCount } from '../../lib/format';
+import { EDITION_DISPLAY_DATE, SITE_NAME } from '../../lib/site';
+import { splitLastWord } from '../../lib/search-text';
+import { datasetSchema } from '../../lib/structured-data';
+import { AUTHOR_PROFILE } from '../../content/author';
+import { getDataManifest } from '../../lib/territories';
+import type { EvidenceFigureId } from '../../lib/evidence';
+
+const records = getSourceRegistry();
+const methodTitles = getMethodTitles();
+const manifest = getDataManifest();
+const catalog = getEuEvidenceCatalog();
+
+const topics = SOURCE_TOPICS.map((topic) => ({
+  ...topic,
+  records: records.filter((record) => record.topic === topic.id),
+})).filter((topic) => topic.records.length > 0);
+
+const organisations = [...new Set(records.map((record) => record.organisation))].sort((a, b) =>
+  a.localeCompare(b, 'en-GB'),
+);
+
+// Which figures read each archived file, keyed without the leading "English/".
+const fileUsage = new Map<string, EvidenceFigureId[]>();
+for (const figure of Object.values(catalog.figures)) {
+  for (const ref of figure.sources.archivedDatasetRefs) {
+    const key = ref.replace(/^English\//, '');
+    const list = fileUsage.get(key) ?? [];
+    if (!list.includes(figure.id)) list.push(figure.id);
+    fileUsage.set(key, list);
+  }
+}
+
+const dataset = datasetSchema(
+  'Estimated exposure of employees in the business economy of the 27 EU member states to AI, built from Eurostat business and labour force statistics and task-level AI exposure research. Technical exposure is an estimate. It does not predict job losses.',
+  records.map((record) => ({ title: record.title, organisation: record.organisation, url: record.queries[0]!.url })),
+  Astro.site,
+  AUTHOR_PROFILE,
+);
+
+function citation(record: (typeof records)[number]): string {
+  const code = record.codes[0] && !record.title.includes(record.codes[0]) ? ` (${record.codes[0]})` : '';
+  return `${record.organisation}. ${record.title}${code}, ${record.years}. Archived for ${SITE_NAME}, edition of ${EDITION_DISPLAY_DATE}.`;
+}
+---
+
+<ProjectLayout
+  section="data-and-sources"
+  heading="Data and sources"
+  lede="Every figure in the report comes from official statistics or published research. Each record below says what a source measures, how the study uses it, the exact query, and which figures rely on it."
+  structuredData={[dataset]}
+>
+  <section class="project-section" aria-labelledby="search">
+    <AnchorHeading id="search" text="Search sources and methods" />
+    <div class="source-search" data-source-search hidden>
+      <label for="source-search-input">Search by organisation, topic, year, code or figure</label>
+      <div class="source-search__row">
+        <input
+          id="source-search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="80"
+          placeholder="Eurostat, wages, 2024…"
+        />
+        <button type="button" class="touch-target ui-control" data-source-clear hidden>Clear</button>
+      </div>
+      <p
+        class="type-note"
+        role="status"
+        data-source-status
+        data-sources={`${formatCount(records.length)} ${records.length === 1 ? 'source' : 'sources'}`}
+        data-methods={`${formatCount(METHOD_ENTRIES.length)} ${METHOD_ENTRIES.length === 1 ? 'method' : 'methods'}`}
+      ></p>
+    </div>
+    <noscript>
+      <p class="type-note">Search needs JavaScript. Every source and method is listed below.</p>
+    </noscript>
+    <p class="source-empty" data-source-empty hidden>
+      Nothing matches “<span data-source-empty-term></span>”. Try an organisation such as Eurostat, a code such as
+      sbs_ovw_act or a year such as 2024.
+    </p>
+    <p class="type-meta">Organisations</p>
+    <ul class="chip-list">
+      {organisations.map((name) => (
+        <li><a href={`?q=${encodeURIComponent(name)}#search`}>{name}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="project-section" aria-labelledby="download">
+    <AnchorHeading id="download" text="Download the results" />
+    <p>
+      One file with the EU-27 and its 27 countries: covered employees, employees in highly exposed occupations, their
+      share, the country’s rank and the range across assumptions. It is an estimate of technical exposure, not a
+      forecast of job losses. You can reuse it under CC BY 4.0 with a link to this site.
+    </p>
+    <p><a class="touch-target" href={EXPOSURE_CSV_PATH} download>Download AI exposure by country (CSV)</a></p>
+  </section>
+
+  <section class="project-section" aria-labelledby="index" data-search-group>
+    <AnchorHeading id="index" text="All sources at a glance" />
+    <div class="table-scroll" tabindex="0" role="region" aria-label="All sources at a glance">
+      <table class="data-table source-index">
+        <caption class="sr-only">Official sources by organisation, code, years and topic</caption>
+        <thead>
+          <tr>
+            <th scope="col">Source</th>
+            <th scope="col">Organisation</th>
+            <th scope="col">Codes</th>
+            <th scope="col">Years</th>
+          </tr>
+        </thead>
+        <tbody>
+          {records.map((record) => (
+            <tr data-search-item data-search-kind="row" data-search-text={record.searchText}>
+              <th scope="row"><a href={`#source-${record.id}`}>{record.title}</a></th>
+              <td>{record.organisation}</td>
+              <td><code>{record.codes.join(' · ')}</code></td>
+              <td>{record.years}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {topics.map((topic) => (
+    <section class="project-section" aria-labelledby={`topic-${topic.id}`} data-search-group>
+      <AnchorHeading id={`topic-${topic.id}`} text={topic.title} />
+      <p>{topic.intro}</p>
+      <div class="source-records">
+        {topic.records.map((record) => (
+          <article
+            class="source-record"
+            id={`source-${record.id}`}
+            data-search-item
+            data-search-kind="source"
+            data-search-text={record.searchText}
+          >
+            <header>
+              <p class="type-meta">{record.organisation}</p>
+              <h3>
+                {splitLastWord(record.title)[0]}<span class="anchor-tail"
+                  >{splitLastWord(record.title)[1]}<a
+                    class="anchor-link"
+                    href={`#source-${record.id}`}
+                    aria-label={`Link to this source: ${record.title}`}>#</a
+                  ></span
+                >
+              </h3>
+            </header>
+            <p>{record.usedFor}</p>
+            <dl class="source-facts">
+              <div>
+                <dt>Codes</dt>
+                <dd><code>{record.codes.join(' · ')}</code></dd>
+              </div>
+              <div>
+                <dt>Years</dt>
+                <dd>{record.years}</dd>
+              </div>
+              <div>
+                <dt>Archived</dt>
+                <dd>{record.updated ? `${record.updated} · edition of ${EDITION_DISPLAY_DATE}` : `Edition of ${EDITION_DISPLAY_DATE}`}</dd>
+              </div>
+              <div>
+                <dt>Licence</dt>
+                <dd>
+                  <a href={record.licence.url} rel="external">{record.licence.label}</a>
+                </dd>
+              </div>
+            </dl>
+            {record.notes.length > 0 && (
+              <ul class="source-notes">
+                {record.notes.map((note) => <li>{note}</li>)}
+              </ul>
+            )}
+            {record.queries.length > 0 && (
+              <div class="source-queries">
+                <p class="type-meta">Exact {record.queries.length === 1 ? 'query' : 'queries'}</p>
+                <ul>
+                  {record.queries.map((query) => (
+                    <li>
+                      <a href={query.url} rel="external">{query.label}&nbsp;<span aria-hidden="true">↗</span></a>
+                      {query.url.includes('EU27_2020')
+                        ? <code>{query.url.split('?')[1]?.split('&').filter((filter) => !filter.startsWith('geo=')).join(' · ')} · EU-27</code>
+                        : <code>{query.url}</code>}
+                    </li>
+                  ))}
+                </ul>
+                {record.queries.some((query) => query.url.includes('EU27_2020')) && (
+                  <p class="type-note">
+                    These are the EU queries. Country reports use the same queries with that country’s code.
+                  </p>
+                )}
+                <p class="type-note">Live tables may have changed since the archive.</p>
+              </div>
+            )}
+            <FigureLinks figures={record.figures} />
+            {record.reportLinks.length > 0 && (
+              <div class="figure-links">
+                <p class="type-meta">Also in the report</p>
+                <ul>
+                  {record.reportLinks.map((link) => (
+                    <li><a href={link.url}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p class="source-method">
+              Method:{' '}
+              {record.methods.map((id, i) => (
+                <>{i > 0 && ', '}<a href={`/project/under-the-hood/#method-${id}`}>{methodTitles[id]}</a></>
+              ))}
+            </p>
+            <p class="source-citation"><span class="type-meta">Cite as</span> {citation(record)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="project-section" aria-labelledby="methods" data-search-group>
+    <AnchorHeading id="methods" text="Methods" />
+    <ul class="method-list">
+      {METHOD_ENTRIES.map((entry) => (
+        <li data-search-item data-search-kind="method" data-search-text={methodSearchText(entry)}>
+          <a href={`/project/under-the-hood/#method-${entry.id}`}>{entry.title}</a>
+          <span>{entry.summary}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="project-section" aria-labelledby="archived-files">
+    <AnchorHeading id="archived-files" text="Archived files checked on every build" />
+    <p>
+      The build reads {manifest.verifiedFiles.length} files from the English edition and checks each fingerprint
+      before any page is made. Figures name the files they use in their Data &amp; sources tab.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Archived files">
+      <table class="data-table">
+        <caption class="sr-only">Verified archived files, row counts, fingerprints and figures that use them</caption>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col" class="num">Rows</th>
+            <th scope="col">SHA-256 (first 16)</th>
+            <th scope="col">Used by</th>
+          </tr>
+        </thead>
+        <tbody>
+          {manifest.verifiedFiles.map((file) => (
+            <tr>
+              <th scope="row"><code>English/{file.relativePath}</code></th>
+              <td class="num">{file.actualRows === null ? '—' : formatCount(file.actualRows)}</td>
+              <td><code>{file.sha256.slice(0, 16)}</code></td>
+              <td>{(fileUsage.get(file.relativePath) ?? []).map((id) => FIGURE_LABELS[id]).join(' · ') || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</ProjectLayout>
+
+<script>
+  import { initSourceSearch } from '../../islands/source-search';
+  initSourceSearch();
+</script>

@@ -1,0 +1,33 @@
+{
+  "source_manifest_sha256": "85a3f0cc71fa679a28b8eb61818fdae349477170feda0ed4eb262f3b826a961c",
+  "key_convention": "Original paths retained as source identifiers.",
+  "urls": {
+    "/net.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?time=2025&currency=EUR",
+    "/ses.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses22_28?time=2022&sex=T&age=TOTAL",
+    "/cuña.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_taxwedge?time=2025",
+    "/sal2024.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?time=2024&indic_sbs=SAL_NR",
+    "/net24.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?time=2024&currency=EUR",
+    "/masa.json/url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?time=2024&indic_sbs=WAGE_MEUR"
+  },
+  "sha256": {
+    "/net.json/sha256": "2c803737262aa6f7db91086085a4f20a44172e0d446e94b8bca523798c8ad851",
+    "/ses.json/sha256": "5f561aa4b4c7bca6f115dca47b9d0303a8f0f40a576c8f36db03d6cdbce19488",
+    "/cuña.json/sha256": "1dac414436de6a7ddd47a3a190288733ad56cb6cff5eda6244072755d2c8bf18",
+    "/sal2024.json/sha256": "89257784ebb90eae4ab8e4494601e8d5ac85e777c97bceea54cca95b6b2fbefd",
+    "/net24.json/sha256": "ffe6ad0e125122d151ab0bf6a5e6c9dc606b7bcab01ac643233b96059f664886",
+    "/masa.json/sha256": "0b9efc59b5b9ec1863bc5e24b797b52b74033f1d2ed001b90f5d1bf7c09fad21",
+    "/Composicion/datos.json/sha256": "6b665a469428f1036baaa709d15b971cc1ef11c7b84dd1e86f47aefe617e682e",
+    "/Composicion/motor.js/sha256": "5afb47ab6bee88206fde5138e6c9af265a96a36b2656136f4869a929e7915145",
+    "/Perfiles2027/escenarios.json/sha256": "9b43e28fc188c7b990585934e0fc03890e8251db14906feaf05a3ba7cf277b61",
+    "/Fiscal/cuotas.json/sha256": "2d51cd5a572e21fcbab16c81dd2f0219952c6f2c1a12721caa697892231829e7",
+    "/Fiscal/datos.json/sha256": "965ae5f8bb591f0b941d3177d87a32a1968bb9227e53092ffc943823c9a17ad2"
+  },
+  "dates": {
+    "/net.json/actualizado": "2026-11-10T11:00:00+0100",
+    "/ses.json/actualizado": "2026-02-09T23:00:00+0100",
+    "/cuña.json/actualizado": "2026-09-04T23:00:00+0200",
+    "/sal2024.json/actualizado": "2026-09-30T11:00:00+0200",
+    "/net24.json/actualizado": "2026-11-10T11:00:00+0100",
+    "/masa.json/actualizado": "2026-09-30T11:00:00+0200"
+  }
+}

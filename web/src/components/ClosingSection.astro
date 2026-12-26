@@ -1,0 +1,94 @@
+---
+import type { TerritoryBundle } from '../lib/types';
+import { exerciseFor, finalMetrics } from '../lib/fixed';
+import {
+  formatPercent as pct,
+  formatCompactCount as compact,
+  formatEurCompactFromMeur as money,
+  formatSignedPp as pp,
+} from '../lib/format';
+import EvidenceLinks from './EvidenceLinks.astro';
+import ConclusionStory from './ConclusionStory.astro';
+import { conclusionFor } from '../content/conclusions';
+interface Props {
+  territory: TerritoryBundle;
+}
+const { territory: t } = Astro.props;
+const x = exerciseFor(t);
+const name = t.isEu ? 'EU-27' : t.name;
+// The table is seen in one view; the conclusion closes the report.
+const conclusion = conclusionFor(t);
+---
+
+<section
+  id="closing"
+  class="chapter-frame story night exercise closing--brief"
+  data-surface="ink"
+  data-chapter-frame
+>
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">08 · Final figures<span class="folio-place"> · {name}</span></p><h2
+        class="sr-only"
+      >
+        Final figures
+      </h2>
+    </header>
+    <h3 class="opener">The year in figures.</h3>
+    <div class="final-reader">
+      <div class="final-plate">
+        <p class="story-meta">{name} · 2027 <span>Hypothetical stress test</span></p>
+        <table>
+          <caption class="sr-only">2027 baseline, one year without work and the difference</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" id="baseline">Baseline</th>
+              <th scope="col" id="stress">Stress</th>
+              <th scope="col" id="difference">Change</th>
+            </tr>
+          </thead>
+          <tbody
+            >{
+              finalMetrics(x).map((r) => (
+                <tr>
+                  <th scope="row">{r.name}</th>
+                  {r.values.map((v, i) => (
+                    <td>
+                      <span>
+                        {r.people ? (i === 2 ? '+' : '') + compact(v) : i === 2 ? pp(v) : pct(v)}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+        <p class="v7-key">pp = percentage points · changes use unrounded inputs</p>
+      </div>
+      <div class="final-sums">
+        <div class="account-row">
+          <span>Household income</span>
+          <strong>−{money(x.loss)}</strong>
+        </div>
+        <div class="account-row">
+          <span>Additional borrowing</span>
+          <strong>+{money(x.borrowing)}</strong>
+        </div>
+        <p class="v7-key">2027 prices · totals overlap, do not add</p>
+        <details class="v7-periods">
+          <summary>How the year is built</summary>
+          <p>
+            The 2027 baseline combines the Commission’s November 2026 forecast with the study’s
+            reconstruction of the labour force. All {compact(x.added)} exposed employees remain
+            out of work for a year. No new jobs offset the shock. The labour force and GDP stay
+            fixed.
+          </p>
+        </details>
+      </div>
+    </div>
+    <EvidenceLinks figure="one-year" />
+  </div>
+</section>
+<ConclusionStory territory={t} conclusion={conclusion} />

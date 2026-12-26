@@ -1,0 +1,134 @@
+---
+import AtlasMap from '../components/AtlasMap.astro';
+import ContactIcon from '../components/ContactIcon.astro';
+import { AUTHOR_PROFILE } from '../content/author';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME_DESCRIPTION, SITE_NAME } from '../lib/site';
+import { placeName } from '../lib/format';
+import { buildHomePoints } from '../lib/home-points';
+import { websiteSchema } from '../lib/structured-data';
+import { getAllTerritories } from '../lib/territories';
+import '../styles/cover.css';
+
+// Home reopens the country read earlier in the same visit, and the
+// door names the report it opens.
+const reportLabels = Object.fromEntries(
+  getAllTerritories().map((territory) => [
+    territory.slug,
+    territory.isEu ? 'EU-27' : placeName(territory.name),
+  ]),
+);
+
+// The masthead links are the author's own, shared with About Me.
+const contact = AUTHOR_PROFILE?.contact ?? [];
+
+// The points are placed at build time and fetched from /data/home-points.bin, the lit ones first.
+const litPoints = buildHomePoints().warm.length;
+---
+
+<BaseLayout
+  title={`${SITE_NAME} · How exposed is Europe’s workforce to AI?`}
+  description={HOME_DESCRIPTION}
+  structuredData={[websiteSchema(HOME_DESCRIPTION, Astro.site)]}
+  surface="ink"
+  skipTarget="#home-main"
+  skipLabel="Skip to main content"
+  renderExpect="#home-main"
+>
+  <div class="cover cover--home">
+    <div class="container cover-shell">
+      <header class="cover-mast">
+        <p class="cover-wordmark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" />
+            <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(32 16 16)" />
+            <path d="M1 16h30M16 1v30" />
+            <circle cx="25" cy="5.5" r="2.5" fill="var(--color-warm)" stroke="none" />
+          </svg>
+          {SITE_NAME}
+        </p>
+        <div class="cover-mast-end">
+          <ul class="cover-social" aria-label="Contact and code">
+            {contact.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  rel={link.url.startsWith('mailto:') ? undefined : 'noopener'}
+                  aria-label={link.label}
+                ><ContactIcon icon={link.icon} /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      <main id="home-main" tabindex="-1" class="cover-main">
+        <div class="cover-story">
+          <h1>How exposed is Europe’s workforce <span>to AI?</span></h1>
+          <p class="cover-lede">An estimate, task by task, for 27 countries.</p>
+        </div>
+
+        <div class="cover-plate" aria-hidden="true">
+          <div class="cover-plate-map">
+            <AtlasMap variant="home" />
+            <canvas class="cover-field" data-home-field data-lit={litPoints}></canvas>
+            <canvas class="cover-field" data-home-warm></canvas>
+            <div class="cover-light"><canvas class="cover-field" data-home-glow></canvas></div>
+            <svg class="cover-orbit" viewBox="0 0 560 524" fill="none">
+              {[0.75, 0.4, 0.15].map((opacity, i) => (
+                <circle cx="280" cy="262" r="251" pathLength="360" stroke-dasharray="12 348" transform={`rotate(${-102 - i * 12} 280 262)`} opacity={opacity} />
+              ))}
+              <g><circle cx="280" cy="11" r="11" opacity="0.28" /><circle cx="280" cy="11" r="4.5" /></g>
+            </svg>
+            <span class="cover-wave" data-home-wave></span>
+            <span class="cover-sweep"></span>
+          </div>
+        </div>
+
+        <nav class="cover-doors" aria-label="Choose where to start">
+          <a class="cover-door" href="/report/eu-27/" data-home-report data-labels={JSON.stringify(reportLabels)}>
+            <span class="cover-door-num" aria-hidden="true">01</span>
+            <span class="cover-door-text">
+              <span class="cover-door-label">The Report</span>
+              <span class="cover-door-note" data-home-label>{reportLabels['eu-27']}</span>
+            </span>
+            <span class="cover-door-go" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16m-6-6 6 6-6 6" /></svg></span>
+          </a>
+          <a class="cover-door" href="/project/">
+            <span class="cover-door-num" aria-hidden="true">02</span>
+            <span class="cover-door-text">
+              <span class="cover-door-label">The Project</span>
+            </span>
+            <span class="cover-door-go" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16m-6-6 6 6-6 6" /></svg></span>
+          </a>
+          <a class="cover-door" href="/game/">
+            <span class="cover-door-num" aria-hidden="true">03</span>
+            <span class="cover-door-text">
+              <span class="cover-door-label">The Game</span>
+            </span>
+            <span class="cover-door-go" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16m-6-6 6 6-6 6" /></svg></span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initHomeField } from '../islands/home-field';
+  import { readReadingContext } from '../islands/reading-context';
+
+  initHomeField();
+
+  const link = document.querySelector<HTMLAnchorElement>('[data-home-report]');
+  const label = document.querySelector<HTMLElement>('[data-home-label]');
+  if (link && label) {
+    const labels = JSON.parse(link.dataset.labels ?? '{}') as Record<string, string>;
+    const context = readReadingContext(Object.keys(labels));
+    const text = context ? labels[context.slug] : undefined;
+    if (context && text) {
+      link.href = `/report/${context.slug}/`;
+      label.textContent = text;
+    }
+  }
+</script>

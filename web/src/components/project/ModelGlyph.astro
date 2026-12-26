@@ -1,0 +1,118 @@
+---
+/**
+ * One small drawing per section of the report. Each shows the idea of the
+ * calculation and carries no data. `ink` strokes draw with the scroll and
+ * `drop` marks appear after them; without scroll timelines all are complete.
+ */
+interface Props {
+  number: string;
+}
+const { number } = Astro.props;
+---
+
+<svg
+  class="glyph"
+  viewBox="0 0 56 44"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    number === '01' && (
+      <>
+        <path class="ink" pathLength="1" d="M28 4V40" stroke-width="1" />
+        <path class="ink" pathLength="1" d="M24 10H4M24 22H14M24 34H18" />
+        <path class="ink" pathLength="1" d="M32 10H40M32 22H52M32 34H46" stroke-width="5" />
+      </>
+    )
+  }
+  {
+    number === '02' && (
+      <>
+        <circle class="ink" pathLength="1" cx="11" cy="22" r="7" />
+        <path
+          class="ink"
+          pathLength="1"
+          d="M18 22C28 22 26 6 38 6M18 22C28 22 28 17 38 17M18 22C28 22 28 28 38 28M18 22C28 22 26 38 38 38"
+          stroke-width="1.4"
+        />
+        <path class="drop" d="M43 6H52M43 17H49M43 28H53M43 38H47" stroke-width="4" />
+      </>
+    )
+  }
+  {
+    number === '03' && (
+      <>
+        <path class="ink" pathLength="1" d="M3 24H53" stroke-width="1.4" />
+        <g class="drop" fill="currentColor" stroke="none">
+          {[10, 22, 34, 46].map((x, i) => (
+            <circle cx={x} cy={i % 2 ? 8 : 15} r="3.6" />
+          ))}
+        </g>
+        <g stroke-width="1.4">
+          {[10, 22, 34, 46].map((x, i) => (
+            <circle cx={x} cy={i % 2 ? 39 : 33} r="2.9" />
+          ))}
+        </g>
+      </>
+    )
+  }
+  {
+    number === '04' && (
+      <>
+        <path class="ink" pathLength="1" d="M10 8C28 8 28 36 46 36" stroke-width="1.4" />
+        <path class="ink" pathLength="1" d="M10 22C28 22 28 8 46 8" />
+        <path class="ink" pathLength="1" d="M10 36C28 36 28 22 46 22" stroke-width="1.4" />
+        <g class="drop" fill="currentColor" stroke="none">
+          {[8, 22, 36].map((y) => (
+            <>
+              <circle cx="8" cy={y} r="3.2" />
+              <circle cx="48" cy={y} r="3.2" />
+            </>
+          ))}
+        </g>
+      </>
+    )
+  }
+  {
+    number === '05' && (
+      <>
+        <rect class="ink" pathLength="1" x="4" y="13" width="48" height="18" rx="2" />
+        <rect class="drop" x="4" y="13" width="27" height="18" rx="2" fill="currentColor" />
+        <path class="ink" pathLength="1" d="M42 13V31" />
+        <path class="drop" d="M4 38H31M35 38H42M46 38H52" stroke-width="1.4" />
+      </>
+    )
+  }
+  {
+    number === '06' && (
+      <>
+        <path class="ink" pathLength="1" d="M4 20 16 8 28 20M8 17V38H24V17" />
+        <path class="ink" pathLength="1" d="M34 38V24M42 38V17M50 38V10" stroke-width="4" />
+      </>
+    )
+  }
+  {
+    number === '07' && (
+      <>
+        <path class="ink" pathLength="1" d="M4 30 22 24 52 12" />
+        <path class="drop" d="M22 24C32 24 40 32 52 38" stroke-dasharray="1 5" />
+        <circle class="drop" cx="22" cy="24" r="3.6" fill="currentColor" stroke="none" />
+        <path class="drop" d="M52 18V32" stroke-width="1.2" />
+      </>
+    )
+  }
+  {
+    number === '08' && (
+      <>
+        <path class="ink" pathLength="1" d="M3 40H53" stroke-width="1.4" />
+        <rect class="ink" pathLength="1" x="6" y="8" width="11" height="32" />
+        <rect class="drop" x="23" y="18" width="11" height="22" fill="currentColor" />
+        <path class="drop" d="M40 8H51M40 18H51M45.5 8V18" stroke-width="1.6" />
+      </>
+    )
+  }
+</svg>

@@ -1,0 +1,155 @@
+---
+import { formatPercent, placeName } from '../../lib/format';
+import AtlasMap from '../../components/AtlasMap.astro';
+import Chapter04Europe from '../../components/Chapter04Europe.astro';
+import ChapterFrame from '../../components/ChapterFrame.astro';
+import EconomicStory from '../../components/EconomicStory.astro';
+import '../../styles/reader.css';
+import ClosingSection from '../../components/ClosingSection.astro';
+import ReportNotes from '../../components/ReportNotes.astro';
+import WorkStory from '../../components/WorkStory.astro';
+import KeyFindings from '../../components/KeyFindings.astro';
+import EvidencePanel from '../../components/EvidencePanel.astro';
+import { buildEvidenceCatalog } from '../../lib/evidence';
+import ReportShell from '../../components/ReportShell.astro';
+import { buildReportScript } from '../../content/report-script';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildReportDescription, buildReportTitle } from '../../lib/site';
+import ContextStory from '../../components/ContextStory.astro';
+import {
+  getAllTerritories,
+  getEuSummary,
+  getMemberStatesByName,
+  getOccupationsCatalog,
+  getSourcesCatalog,
+} from '../../lib/territories';
+import type { TerritoryBundle } from '../../lib/types';
+import { AUTHOR_PROFILE } from '../../content/author';
+import { getReportSocialCard } from '../../content/social-cards';
+import { breadcrumbSchema, reportSchema } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return getAllTerritories().map((territory) => ({
+    params: { geo: territory.slug },
+    props: { territory },
+  }));
+}
+
+interface Props {
+  territory: TerritoryBundle;
+}
+
+const { territory } = Astro.props;
+const summary = getEuSummary();
+const sources = getSourcesCatalog();
+const occupations = getOccupationsCatalog();
+const memberStates = getMemberStatesByName();
+const script = buildReportScript(territory, summary, sources, occupations);
+
+// The links and panel share the same figure definitions for this static route.
+Astro.locals.reportEvidence = {
+  catalog: buildEvidenceCatalog(territory, summary, sources, occupations),
+  labels: script.ui.evidencePanel,
+};
+const pageTitle = buildReportTitle(territory);
+const reportName = territory.isEu ? 'EU-27' : territory.name;
+const socialImage = getReportSocialCard(territory.slug);
+const structuredData = [
+  reportSchema(territory, script.segments.opening.headline, Astro.site, AUTHOR_PROFILE, socialImage.path),
+  breadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: `${reportName} · The Report`, path: `/report/${territory.slug}/` },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={buildReportDescription(territory)}
+  ogType="article"
+  surface="ink"
+  structuredData={structuredData}
+  socialImage={socialImage}
+  renderExpect="#opening"
+>
+  <div id="top"></div>
+  <ReportShell territory={territory} surface="ink">
+    <!-- Opening: 5-Plane Engraved Atlas (Dark Ink) -->
+    <section id="opening" class="chapter-frame" data-surface="ink" data-chapter-frame>
+      <div class="container opening-grid">
+        <div class="spread-narrative level-1-claim">
+          <p class="type-meta">The report &nbsp; — &nbsp; {territory.isEu?'EU-27':territory.name}</p>
+          <h1 class:list={{ 'long-name': !territory.isEu && territory.name.length > 9 }}>AI &amp; work in <em>{territory.isEu?'Europe':placeName(territory.name)}.</em></h1>
+          <p class="opening-lede">An estimated {formatPercent(territory.exposure.exposureSharePct)} of covered employees work in occupations highly exposed to AI. Who are they, what do they do, and what would a year without their pay mean?</p>
+          <div class="opening-actions">
+            <a class="touch-target touch-target--primary ui-control" href="#key-findings">Read the report ↓</a>
+            <a class="touch-target opening-about" href="/project/">About the project →</a>
+          </div>
+        </div>
+
+        <div class="spread-figure level-2-figure">
+          <AtlasMap variant="opening" territory={territory} />
+        </div>
+      </div>
+    </section>
+
+    <KeyFindings territory={territory} findings={script.segments.keyFindings} />
+
+    <WorkStory {territory} {summary} {script} {occupations} />
+
+    <!-- Ch. 04 · Across Europe (Complete Interactive Vertical Slice: 04A Map + 04B/04C Slopegraph + 04D Sectoral Gap) -->
+    <Chapter04Europe
+      territory={territory}
+      euSummary={summary}
+      segment={script.segments.acrossEurope}
+    />
+
+    <ContextStory {territory} {script} {summary} />
+
+    <EconomicStory {territory} />
+    <ClosingSection {territory} />
+
+    <!-- 9.6 · Notes and sources: one numbered note per figure -->
+    <ReportNotes />
+
+    <!-- Full 28-Route Accessible Territory Directory (No-JS Fallback) -->
+    <noscript>
+    <ChapterFrame
+      id="territories"
+      eyebrow="All 27 countries and the EU"
+      heading="Read another territory"
+      surface="paper"
+    >
+      <nav aria-label="EU-27 and member-state routes" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a
+          class={`touch-target ui-control ${territory.isEu ? 'touch-target--primary' : ''}`}
+          href="/report/eu-27/"
+          aria-current={territory.isEu ? 'page' : undefined}
+        >
+          EU-27
+        </a>
+        {memberStates.map((item) => (
+          <a
+            class={`touch-target ui-control ${item.geo === territory.geo ? 'touch-target--primary' : ''}`}
+            href={`/report/${item.slug}/`}
+            aria-current={item.geo === territory.geo ? 'page' : undefined}
+          >
+            {item.name} ({item.geo})
+          </a>
+        ))}
+      </nav>
+    </ChapterFrame>
+    </noscript>
+
+    <!-- Contextual EvidencePanel (Bottom-sheet mobile / Right modal desktop + noscript fallbacks) -->
+    <EvidencePanel />
+  </ReportShell>
+</BaseLayout>
+
+<script>
+  import { initEuropeRankings } from '../../islands/europe-rankings';
+  initEuropeRankings();
+</script>

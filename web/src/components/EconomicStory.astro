@@ -1,0 +1,330 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import type { TerritoryBundle } from '../lib/types';
+import { exerciseFor } from '../lib/fixed';
+import { benefitSpending } from '../content/conclusions';
+import {
+  formatPercent as pct,
+  formatCompactCount as compact,
+  formatCount as count,
+  formatEurCompactFromMeur as money,
+  formatSignedPp as pp,
+  possessiveName,
+} from '../lib/format';
+import EvidenceLinks from './EvidenceLinks.astro';
+import ImpactMeasure from './ImpactMeasure.astro';
+interface Props {
+  territory: TerritoryBundle;
+}
+const { territory: t } = Astro.props;
+const x = exerciseFor(t);
+const name = t.isEu ? 'EU-27' : t.name;
+const tag = '07 · 2027 stress test';
+// The group whose rate rises most differs by country: tertiary in most, medium in some.
+const EDUCATION: Record<string, string> = {
+  Low: 'low-level',
+  Medium: 'medium-level',
+  Tertiary: 'tertiary',
+};
+const hardest = x.groups
+  .flatMap((g) =>
+    g.base === null || g.stress === null
+      ? []
+      : [{ education: EDUCATION[g.label]!, rise: g.stress - g.base }],
+  )
+  .reduce((a, b) => (b.rise > a.rise ? b : a));
+const books = [
+  {
+    label: 'Households',
+    a: 'Take-home pay lost',
+    b: 'Less net benefits',
+    sum: 'Household income lost',
+    values: [x.net, x.netSupport, x.loss],
+  },
+  {
+    label: 'Government',
+    a: 'Tax and contributions lost',
+    b: 'Plus gross benefits',
+    sum: 'Budget deterioration',
+    values: [x.revenue, x.benefits, x.borrowing],
+  },
+];
+const limit = Math.ceil(Math.max(...x.groups.map((g) => g.stress ?? 0)) / 2) * 2;
+const debtFloor = Math.max(0, Math.floor(x.debt[0] / 10) * 10 - 5);
+const debtCeiling = Math.max(debtFloor + 25, Math.ceil(x.debt[1] / 5) * 5);
+---
+
+<section
+  class="chapter-frame story night exercise"
+  id="impact"
+  data-threaded
+  data-surface="ink"
+  data-chapter-frame
+>
+  <div class="container">
+    <div class="story-pair">
+      <div class="story-copy">
+        <p class="story-meta opener-label">07 · Economic impact<span class="folio-place"> · {name}</span></p>
+        <h2>One year <em>without pay.</em></h2>
+        <p>
+          Imagine all {compact(x.added)} employees in highly exposed occupations lost their jobs on 1
+          January 2027. What would twelve months out of work mean for them and for public finances?
+        </p>
+        <p>
+          Exposure leads to a year without work only if companies adopt AI, use it to replace people
+          rather than help them, and those people find no other job. This exercise assumes all three.
+        </p>
+        <p class="story-note">
+          This is a stress test, not a forecast. We do not say how likely it is. The labour force
+          and GDP stay fixed.
+        </p>
+      </div>
+      <figure class="annual-clock">
+        <svg viewBox="-145 -145 290 290" fill="none" aria-hidden="true">
+          <circle
+            r="136"
+            stroke="currentColor"
+            stroke-width="5"
+            pathLength="365"
+            stroke-dasharray=".22 .78"></circle>
+          <circle
+            r="122"
+            stroke="var(--color-warm)"
+            stroke-width="2"
+            data-ink
+            pathLength="1"
+            transform="rotate(-90)"></circle>
+          <g class="month-dial">
+          {
+            Array.from({ length: 12 }, (_, i) => (
+              <path
+                d="M0 -112V-94 M-4 -88 Q-34 -43 0 -7 Q34 -43 -4 -88"
+                transform={`rotate(${i * 30})`}
+                stroke="currentColor"
+                stroke-width=".7"
+              />
+            ))
+          }
+          </g>
+          <path d="M0 -106V0L59 42" stroke="var(--color-warm)" stroke-width="2"></path>
+          <circle r="4" fill="var(--color-warm)"></circle>
+        </svg>
+        <figcaption class="type-meta">1 Jan — 31 Dec 2027</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="chapter-frame story exercise" data-surface="paper" id="workless">
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">{tag}<span class="folio-place"> · {name}</span></p><h2 class="sr-only">Unemployment</h2>
+    </header>
+    <div class="story-pair">
+      <div class="story-copy">
+        <h3 class="opener">In this exercise, {compact(x.added)} more people are out of work.</h3>
+        <strong class="v7-number">{pp(x.rate[2])}</strong>
+        <p>
+          Unemployment would rise from {pct(x.rate[0])} to {pct(x.rate[1])}. This rate is
+          measured against the whole labour force: {compact(x.force)} people.
+        </p>
+      </div>
+      <div>
+        <p class="story-meta">People unemployed · {name}</p>
+        <div class="job-river" aria-hidden="true">
+          <i style={`width:${(100 * x.unemployed[0]) / x.unemployed[1]}%`}></i><i></i>
+        </div>
+        {
+          // x.unemployed holds baseline, stress and change, in that order.
+          (
+            [
+              ['Baseline', 0],
+              ['Additional unemployment', 2],
+              ['Under stress', 1],
+            ] as const
+          ).map(([l, i]) => (
+            <div class="account-row">
+              <>
+                <span>{l}</span>
+                <b>{(i === 2 ? '+' : '') + compact(x.unemployed[i])}</b>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="story-pair story-rule">
+      <div class="story-copy">
+        <h3>Who feels the change?</h3>
+        <p>
+          The biggest rise would hit people with {hardest.education} education: {pp(hardest.rise)}.
+        </p>
+        <p class="story-note">
+          The breakdown uses estimated education levels. Unassigned cases remain in the total.
+        </p>
+        <EvidenceLinks figure="one-year" />
+      </div>
+      <div>
+        <p class="story-meta">By education · baseline → stress</p>
+        {
+          x.groups.map(
+            (g) =>
+              g.base !== null &&
+              g.stress !== null && (
+                <ImpactMeasure label={g.label} start={g.base} end={g.stress} high={limit} />
+              ),
+          )
+        }
+      </div>
+    </div>
+    <ChapterBridge href="#flows" question="What happens to the missing wages?" />
+  </div>
+</section>
+<section class="chapter-frame story night exercise" id="flows" data-threaded data-surface="ink">
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">{tag}<span class="folio-place"> · {name}</span></p><h2 class="sr-only">Wages and budgets</h2>
+    </header>
+    <h3 class="opener">One wage. Two budgets.</h3>
+    <div class="fork-graphic">
+      <p class="story-meta">Gross wages in the exercise · 2027 prices</p>
+      <strong class="v7-number">{money(x.gross)}</strong>
+      <svg viewBox="0 0 500 160" fill="none" aria-hidden="true">
+        {
+          [0, 1].map((side) => (
+            <g stroke={side ? 'var(--color-warm)' : '#8edbea'}>
+              {Array.from({ length: 14 }, (_, i) => {
+                const end = side ? 462.5 - i * 12.5 : 37.5 + i * 12.5;
+                return <path d={`M250 5 C250 98 ${end} 70 ${end} 157`} pathLength="1" />;
+              })}
+            </g>
+          ))
+        }
+      </svg>
+      <div class="two-ledgers">
+        {
+          books.map((book) => (
+            <div>
+              <h3>{book.label}</h3>
+              <div class="account-row">
+                <>
+                  <span>{book.a}</span>
+                  <b>{money(book.values[0])}</b>
+                </>
+              </div>
+              <div class="account-row">
+                <>
+                  <span>{book.b}</span>
+                  <b>{money(book.values[1])}</b>
+                </>
+              </div>
+              <div class="ledger-sum">
+                <>
+                  <span>{book.sum}</span>
+                  <strong>{money(book.values[2])}</strong>
+                </>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="v7-limit">
+      <strong>The two totals overlap. Never add them.</strong> Benefits replace {pct(benefitSpending(x))} of
+      lost take-home pay, averaged over everyone out of work, and add to public spending. Employer
+      contributions sit outside gross wages.
+    </p>
+    {
+      x.excluded > 0 && (
+        <p class="story-note">
+          Comparable earnings are missing for {count(x.excluded)} employees. They remain in the
+          unemployment figures.
+        </p>
+      )
+    }
+    <EvidenceLinks figure="one-year" />
+    <ChapterBridge href="#borrowing" question="What if the government borrowed the full amount?" />
+  </div>
+</section>
+<section class="chapter-frame story exercise mist" data-surface="paper" id="borrowing" data-threaded>
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">{tag}<span class="folio-place"> · {name}</span></p><h2 class="sr-only">Borrowing</h2>
+    </header>
+    <div class="story-pair">
+      <div class="story-copy">
+        <h3 class="opener">{money(x.borrowing)} in additional borrowing</h3>
+        <p>
+          Financing the entire shortfall with debt would add {count(x.debt[2], 2)} percentage points to
+          the debt ratio, with GDP held at {money(x.gdp)}.
+        </p>
+        <p>
+          The pay behind these jobs, including employer contributions, equals {pct(x.payShare, 1)} of
+          {t.isEu ? 'EU' : possessiveName(t.name)} GDP. We keep GDP fixed: if AI did the same work, that
+          money would go mostly to company profits. We do not count any extra tax on them.
+        </p>
+        {
+          x.deficit[0] === 0 && (
+            <p class="story-note">
+              An initial surplus absorbs part or all of the shortfall before a deficit appears. The
+              debt exercise assumes borrowing for the full amount.
+            </p>
+          )
+        }
+        <EvidenceLinks figure="one-year" />
+      </div>
+      <div>
+        <ImpactMeasure
+          label="Deficit / GDP"
+          start={x.deficit[0]}
+          end={x.deficit[1]}
+          high={Math.max(8, Math.ceil(x.deficit[1]))}
+        />
+        <ImpactMeasure
+          label="Gross debt / GDP"
+          start={x.debt[0]}
+          end={x.debt[1]}
+          low={debtFloor}
+          high={debtCeiling}
+        />
+        <p class="story-note">
+          Baseline → stress · separate scales for the annual deficit and year-end debt.
+        </p>
+      </div>
+    </div>
+    <ChapterBridge href="#arrears" question="What would families struggle to pay?" />
+  </div>
+</section>
+<section class="chapter-frame story exercise" data-surface="paper" id="arrears" data-threaded>
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">{tag}<span class="folio-place"> · {name}</span></p><h2 class="sr-only">Arrears</h2>
+    </header>
+    <div class="story-pair">
+      <div class="story-copy">
+        <h3 class="opener">Late rent and mortgage payments</h3>
+        <p>
+          Chapter 06 showed that {pct(x.arrears[0], 1)} of people lived in households that paid their rent
+          or mortgage late. In this exercise, that share reaches {pct(x.arrears[1])}.
+        </p>
+        <EvidenceLinks figure="one-year" />
+      </div>
+      <div>
+        <ImpactMeasure
+          label="People in households in arrears"
+          start={x.arrears[0]}
+          end={x.arrears[1]}
+          high={Math.max(8, Math.ceil(x.arrears[1] + 1))}
+        />
+        <p class="story-note">Household survey → hypothetical 2027 stress test</p>
+        {
+          x.housingBeyond && (
+            <p class="story-note">
+              No rise in unemployment this large appears in the data behind this estimate, so read the
+              result with caution.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

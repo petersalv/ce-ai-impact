@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this study, please cite it as below.
+title: AI & Work in Europe
+type: dataset
+abstract: A study of businesses, occupations and tasks across the 27 member states of the European Union, with the evidence behind every figure.
+authors:
+  - family-names: Sánchez Álvarez
+    given-names: Pedro
+version: 2026-12-22
+date-released: 2026-12-22
+url: https://aiexposure.eu
+repository-code: https://github.com/petersalv/ce-ai-impact
+license: CC-BY-4.0
+keywords:
+  - artificial intelligence
+  - labour market
+  - occupational exposure
+  - European Union

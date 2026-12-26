@@ -1,0 +1,379 @@
+---
+import type { TerritoryBundle, OccupationsCatalog, EuSummary } from '../lib/types';
+import { fieldCount, scoreLayout, sectorLabel } from '../lib/story';
+import {
+  formatCompactCount as compact,
+  formatCount as count,
+  formatPercent as pct,
+  formatSignedPp,
+} from '../lib/format';
+import { PERSISTENT_EXPOSURE_DISCLAIMER, type ExposureSegment } from '../content/report-script';
+import ExposureMix from './ExposureMix.astro';
+import EvidenceLinks from './EvidenceLinks.astro';
+import { partialCoverageLine } from '../lib/notes';
+import { getEuTerritory } from '../lib/territories';
+import { FAMILY_ROWS, OCCUPATION_FAMILIES, byListOrder, familyOf } from '../lib/occupation-families';
+interface Props {
+  territory: TerritoryBundle;
+  occupations: OccupationsCatalog;
+  summary: EuSummary;
+  exposure: ExposureSegment;
+}
+const { territory: t, occupations: o, summary, exposure } = Astro.props;
+const e = t.exposure;
+const place = t.isEu ? 'EU-27' : t.name;
+// 9.6 · Same rule as Key findings: the EU-27 page names the member states only.
+const coverageLine = exposure.coverageGapNote
+  ? t.isEu
+    ? partialCoverageLine(t)
+    : exposure.coverageGapNote
+  : null;
+const { dots, half } = scoreLayout(o.unitGroups);
+const eu = summary.headline.exposureSharePct;
+const selected = o.illustrativeOccupation;
+// 03A · Families of work, in the order of the wheel that follows, with their count above the line.
+const noEmployees = new Set(
+  getEuTerritory()
+    .exposure.byOccupation.filter((r) => Math.round(r.exposedEmployees) === 0)
+    .map((r) => r.isco),
+);
+const above = dots
+  .filter((g) => g.isHighExposure)
+  .map((g) => ({ ...g, value: g.score, high: true, noEmployees: noEmployees.has(g.code) }))
+  .sort(byListOrder);
+const families = OCCUPATION_FAMILIES.map(([key, name]) => ({
+  key,
+  name,
+  above: above.filter((g) => familyOf(g.code) === key).length,
+}));
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const highFamilies = words[families.filter((f) => f.above > 0).length];
+const sets = [
+  {
+    label: 'Occupation',
+    figure: 'national-share',
+    rows: e.byOccupation.map((r) => ({
+      name: r.name,
+      code: r.isco,
+      value: r.exposedEmployees,
+      share: r.shareOfExposedPct,
+    })),
+  },
+  {
+    label: 'Sector',
+    figure: 'sectoral-gap',
+    rows: e.bySector
+      .map((r) => ({
+        name: sectorLabel(r.nace),
+        code: r.nace,
+        value: r.missing ? null : r.exposedEmployees,
+        share: r.missing ? null : r.shareOfExposedPct,
+      }))
+      .sort((a, b) => (b.share ?? -1) - (a.share ?? -1)),
+  },
+] as const;
+---
+
+<section id="exposure" data-threaded class="chapter-frame story night" data-surface="ink" data-chapter-frame>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">03 · Exposure<span class="folio-place"> · {place}</span></div>
+      <h2 class="sr-only">Exposure</h2>
+    </header>
+    <div class="story-pair scene scene--stacked constellation-scene" data-scene="swarm">
+      <span id="occupation-location" aria-hidden="true"></span>
+      <div class="story-copy scene-head">
+        <h3 class="opener">A line at sixty.</h3>
+        <p>{selected.name} score {count(selected.exposureScore2027, 2)}, just above the line.</p>
+        <p>
+          Why {o.thresholdStrictAbove}? It is where the study’s “high” band starts. In all {o.counts.highExposureCentral} occupations
+          above it, AI could technically help with or carry out at least seven in ten of the listed tasks.
+        </p>
+        <p class="line-count">
+          <strong class="giant">{o.counts.highExposureCentral}</strong>
+          <span>of {dots.length} occupations score above {o.thresholdStrictAbove}</span>
+        </p>
+        <p class="story-note">Each dot is one occupation. Further right, more exposed to AI.</p>
+      </div>
+      <div
+        class="swarm scene-stage"
+        data-swarm
+        data-unscored={o.counts.unscoredArmedForces}
+        data-threshold={o.thresholdStrictAbove}
+      >
+        <p class="sr-only">
+          {o.counts.unscoredArmedForces} armed forces groups have no score.
+        </p>
+        <!-- The constellation: one canvas across the window, drawn only with
+             JavaScript. The SVG below is the same chart for every other case. -->
+        <div class="bleed constellation-bleed" data-scene-fit hidden data-constellation>
+          <canvas class="constellation" aria-hidden="true"></canvas>
+        </div>
+        <svg viewBox={`-6 ${-half - 26} 352 ${half * 2 + 52}`} aria-hidden="true" data-scene-fit>
+          {
+            [0, 20, 40, 60, 80, 100].map((v) => (
+              <g>
+                <line
+                  x1={v * 3.4}
+                  x2={v * 3.4}
+                  y1={-half - 4}
+                  y2={half + 6}
+                  stroke={v === 60 ? '#ffbd7a' : '#38505d'}
+                  stroke-dasharray={v === 60 ? '3 2' : '1 3'}
+                  stroke-width=".8"
+                />
+                <text x={v * 3.4} y={half + 20} text-anchor={v === 100 ? 'end' : 'middle'}>
+                  {v}
+                </text>
+              </g>
+            ))
+          }
+          <text x="210" y={-half - 10} class="gold">Above 60 →</text>
+          {
+            dots.map((g) => (
+              <circle
+                cx={g.x}
+                cy={g.y}
+                r="2.15"
+                data-code={g.code}
+                class:list={{
+                  high: g.isHighExposure,
+                  inherited: g.iscoType === 'inherited',
+                  marked: g.code === '2512',
+                }}
+              />
+            ))
+          }
+          <circle
+            class="locator"
+            r="5"
+            cx={dots.find((g) => g.code === '2512')!.x}
+            cy={dots.find((g) => g.code === '2512')!.y}></circle>
+        </svg>
+        <label for="occupation-choice">Select a dot or choose an occupation</label>
+        <select id="occupation-choice">
+          {
+            [...dots]
+              .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'))
+              .map((g) => (
+                <option
+                  value={g.code}
+                  selected={g.code === '2512'}
+                  data-score={count(g.score, 2)}
+                  data-kind={g.iscoType}
+                  data-name={g.name}
+                  data-tasks={
+                    g.exposedTasks === null ? undefined : `${g.exposedTasks} ${g.totalTasks}`
+                  }
+                  data-range={`${count(g.sensitivityMin ?? g.score, 2)} ${count(g.sensitivityMax ?? g.score, 2)}`}
+                  data-high={g.isHighExposure ? '' : undefined}
+                  data-no-employees={noEmployees.has(g.code) ? '' : undefined}
+                >
+                  {g.name} · {g.code}
+                </option>
+              ))
+          }
+        </select>
+        <output for="occupation-choice" aria-live="polite"
+          >{count(selected.exposureScore2027, 2)} / 100 · direct score</output
+        >
+      </div>
+      <!-- Explore by family of work or by job name while the chart stays in view. -->
+      <div
+        id="occupation-finder"
+        class="scene-body finder"
+        data-occupation-finder
+        data-threshold={o.thresholdStrictAbove}
+        data-task-cut={o.centralTaskCut}
+        data-families={highFamilies}
+      >
+        <div class="finder-controls">
+          <h3 data-scene-track>Where do you fit in?</h3>
+          <div class="finder-families" role="group" aria-label="Type of work">
+            <button type="button" aria-pressed="true" data-family="">
+              All <b aria-hidden="true">{above.length}</b><span class="sr-only">, {above.length} above {o.thresholdStrictAbove}</span>
+            </button>
+            {
+              families.map((f) => (
+                <button type="button" aria-pressed="false" data-family={f.key}>
+                  {f.name}
+                  {f.above > 0 && (
+                    <>
+                      <b aria-hidden="true">{f.above}</b>
+                      <span class="sr-only">
+                        , {f.above} above {o.thresholdStrictAbove}
+                      </span>
+                    </>
+                  )}
+                </button>
+              ))
+            }
+          </div>
+          <div class="finder-box">
+            <input
+              id="occupation-search"
+              type="search"
+              role="combobox"
+              aria-label="Search for your occupation"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="occupation-options"
+              aria-describedby="occupation-hint"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+              placeholder="Search a job, such as nurse"
+              data-finder-input
+            />
+            <ul
+              id="occupation-options"
+              role="listbox"
+              aria-label="Matching occupations"
+              hidden
+              data-finder-list
+            >
+            </ul>
+          </div>
+          <span id="occupation-hint" class="sr-only">
+            {dots.length} scored occupations. Use the arrow keys to move through matches.
+          </span>
+          <span class="sr-only" aria-live="polite" data-finder-status></span>
+        </div>
+        <div class="finder-result">
+          <p class="finder-readout" data-finder-readout data-high>
+            <strong>{above.length}</strong>
+            <span>above {o.thresholdStrictAbove}, in {highFamilies} types of work</span>
+          </p>
+          <ul class="finder-rows" aria-label="Occupations by score" data-finder-rows>
+            {
+              above.slice(0, FAMILY_ROWS).map((g) => (
+                <li>
+                  <button type="button" data-code={g.code} data-high aria-pressed="false">
+                    <span>{g.name}</span>
+                    <b>{count(g.score, 2)}</b>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="finder-card" data-finder-card hidden>
+            <p data-finder-inherited hidden></p>
+            <details data-finder-tasklist>
+              <summary data-finder-tasks></summary>
+              <p class="story-meta">
+                ILO and NASK task list <span>● reaches {o.centralTaskCut} ○ below</span>
+              </p>
+              <ol></ol>
+              <p class="finder-range" data-finder-range></p>
+            </details>
+            <p class="finder-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
+            <a class="story-link finder-locate" href="#occupation-location">Locate on the chart ↑</a>
+          </div>
+          <button type="button" class="finder-more" data-finder-more>Show all {above.length}</button>
+        </div>
+      </div>
+      <EvidenceLinks figure="occupation-scores" />
+    </div>
+
+    <div
+      class="story-pair story-rule field-stage scene"
+      id="employee-share"
+      data-story-step
+      data-scene="field"
+    >
+      <div class="story-copy scene-head">
+        <p class="story-meta">From occupations to people · {place}</p>
+        <h3>How common is high exposure?</h3>
+        <p class="giant">{pct(e.exposureSharePct)}</p>
+        <p id="coverage">
+          <strong>{compact(e.exposedEmployees)}</strong> of {compact(e.includedEmployees)} covered employees
+          work in those {o.counts.highExposureCentral} occupations.
+        </p>
+        {coverageLine && <p class="coverage-note">{coverageLine}</p>}
+      </div>
+      <figure class="field scene-stage" style={`--share:${e.exposureSharePct}%;--eu:${eu}%`}>
+        <canvas
+          aria-hidden="true"
+          data-scene-fit
+          data-count={fieldCount(e.exposureSharePct)}
+          data-eu-count={t.isEu ? undefined : fieldCount(eu)}
+          data-geo={t.isEu ? 'EU' : t.geo}></canvas>
+        <div class="field-band" aria-hidden="true">{!t.isEu && <i />}</div>
+        <p class="field-key">
+          <span class="lit">{compact(e.exposedEmployees)} highly exposed</span>
+          <span>All other covered</span>
+          {!t.isEu && <span class="eu">EU-27 share · {pct(eu)}</span>}
+        </p>
+        <figcaption class="story-note">
+          1 mark = 0.01% of covered employees
+        </figcaption>
+        <div class="sr-only">
+          <table>
+            <caption>Estimated technical exposure</caption><tbody>
+              <tr
+                ><th>Employees in high-exposure groups</th><td>{count(e.exposedEmployees, 2)}</td
+                ></tr
+              >
+              <tr><th>Covered employees</th><td>{count(e.includedEmployees)}</td></tr>
+              <tr><th>Exposure share</th><td>{pct(e.exposureSharePct)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+      <div class="story-copy scene-body">
+        {
+          !t.isEu && (
+            <p class="story-note">
+              {t.acrossEurope.isNearEuBenchmark ? 'Close to the EU share. ' : ''}Difference from the
+              EU · {formatSignedPp(t.acrossEurope.euGapPp)}.
+            </p>
+          )
+        }
+        <p class="field-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
+        <EvidenceLinks figure="national-share" flag={t.isEu && Boolean(coverageLine)} />
+      </div>
+    </div>
+  </div>
+</section>
+<ExposureMix territory={t}>
+  <div id="exposed-mix" data-story-step>
+   {sets.map(set=>(
+              <details class="story-table">
+                <summary>
+                  All {set.rows.length} {set.label.toLowerCase()}s
+                </summary>
+                <div
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label={set.label + ' breakdown'}
+                >
+                  <table class="data-table">
+                    <caption>Estimated exposed employees · {t.name}</caption>
+                    <thead>
+                      <tr>
+                        <>
+                          <th>{set.label}</th>
+                          <th>Employees</th>
+                          <th>Share</th>
+                        </>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {set.rows.map((r) => (
+                        <tr>
+                          <th scope="row">
+                            {r.code} · {r.name}
+                          </th>
+                          <td>{count(r.value, 2)}</td>
+                          <td>{pct(r.share)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+   ))}
+  </div>
+</ExposureMix>

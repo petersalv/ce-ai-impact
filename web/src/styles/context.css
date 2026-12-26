@@ -1,0 +1,499 @@
+.economics {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.economics .story-copy {
+  gap: 12px;
+}
+.economics .story-copy .giant {
+  font-family: var(--font-body);
+  font-size: clamp(2.6rem, 12vw, 5.25rem);
+  letter-spacing: -0.065em;
+}
+.economics .context-warning {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--surface-muted);
+}
+.economics table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.economics caption {
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+  padding-bottom: 16px;
+}
+.economics th,
+.economics td {
+  padding: 10px 0;
+  font-weight: 450;
+  font-size: clamp(0.93rem, 1.3vw, 1.15rem);
+  line-height: 1.35;
+  border-bottom: 1px solid var(--surface-border);
+}
+.economics td {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-left: 8px;
+}
+.story .payslip {
+  background: var(--color-plate);
+  border: 1px solid var(--surface-border);
+  border-top: 3px solid var(--color-signal);
+  padding: clamp(14px, 2.4vw, 32px);
+  position: relative;
+}
+.payslip::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: repeating-linear-gradient(115deg, var(--surface-border) 0 1px, transparent 1px 5px);
+}
+.pay-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 14px 0 8px;
+}
+.pay-total strong {
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.story .payslip .pay-average {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.pay-band {
+  display: flex;
+  height: clamp(36px, 4vw, 56px);
+  position: relative;
+  isolation: isolate;
+}
+.pay-band i + i {
+  box-shadow: inset 2px 0 var(--color-plate);
+}
+.net {
+  background: var(--color-signal);
+}
+/* Fine engraved lines on the net amount echo the atlas without changing its extent. */
+.pay-band .net {
+  background:
+    repeating-radial-gradient(
+      ellipse at 30% 160%,
+      transparent 0 6px,
+      #ffffff35 7px,
+      transparent 8px 11px
+    ),
+    repeating-radial-gradient(
+      ellipse at 75% -80%,
+      transparent 0 6px,
+      #ffffff29 7px,
+      transparent 8px 11px
+    ),
+    var(--color-signal);
+}
+.tax {
+  background: var(--color-ink);
+}
+.social {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--color-muted-paper) 0 2px,
+    transparent 2px 4px
+  );
+  outline: 1px solid var(--color-muted-paper);
+  outline-offset: -1px;
+}
+.payslip th i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+}
+.payslip tbody tr:first-child {
+  color: var(--color-signal);
+}
+.payslip tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.pay-toggle {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--surface-muted);
+}
+.pay-toggle input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  cursor: pointer;
+  color: inherit;
+  background: var(--color-paper);
+}
+.pay-toggle input::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pay-toggle input:checked {
+  color: var(--color-signal);
+}
+.pay-toggle input:checked::before {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) .pay-toggle input::before {
+    transition: transform 0.12s ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .pay-toggle input {
+    appearance: auto;
+  }
+  .pay-toggle input::before {
+    display: none;
+  }
+}
+.fraction,
+.pay-toggle {
+  display: none;
+}
+@supports selector(:has(input)) {
+  .pay-toggle {
+    display: flex;
+  }
+  .payslip:has(:checked) .money {
+    display: none;
+  }
+  .payslip:has(:checked) .fraction {
+    display: inline;
+  }
+}
+.employer {
+  color: var(--surface-muted);
+  font-size: 0.9rem;
+  margin: 20px 0 8px;
+  border-top: 1px dashed;
+  padding-top: 10px;
+}
+.employer .pay-total {
+  margin: 0;
+}
+.employer strong {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.bracket {
+  display: block;
+  border: solid currentColor;
+  border-width: 0 2px 2px;
+  height: 8px;
+  margin: 6px 0;
+}
+.survey-plot :is(table, caption, tbody) {
+  display: block;
+  width: 100%;
+}
+.survey-plot tr {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 28px;
+  color: var(--color-signal);
+}
+.survey-plot :is(th, td) {
+  border: 0;
+  padding: 0;
+}
+.survey-plot th {
+  font-size: 1.15rem;
+}
+.survey-plot td {
+  font-weight: 550;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  letter-spacing: -0.06em;
+}
+.survey-plot .benchmark {
+  color: var(--surface-muted);
+}
+.survey-axis {
+  position: absolute;
+  inset: auto 6px 14px;
+  height: 13px;
+  border-inline: 1px solid var(--surface-muted);
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(5% - 1px),
+    var(--surface-border) calc(5% - 1px) 5%
+  );
+}
+.survey-axis::before,
+.survey-axis i {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  border-top: 1px solid var(--surface-muted);
+}
+.survey-axis i {
+  border-top: 3px solid currentColor;
+  width: var(--position);
+  top: 5px;
+}
+.survey-axis i::after {
+  content: '';
+  background: currentColor;
+  position: absolute;
+  top: -9px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.benchmark i {
+  border-top-style: dashed;
+}
+.benchmark i::after {
+  border: 3px solid currentColor;
+  background: var(--surface-bg);
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  top: -8px;
+  right: -7px;
+}
+.survey-ticks {
+  margin-inline: 7px;
+  position: relative;
+  height: 1.5em;
+  font: 400 0.8125rem var(--font-mono);
+  color: var(--surface-muted);
+  margin-bottom: 12px;
+}
+.survey-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.survey-ticks span:first-child {
+  transform: translateX(-7px);
+}
+.survey-ticks span:last-child {
+  transform: translateX(calc(-100% + 7px));
+}
+.report-layout main .home-loan {
+  margin-top: 20px;
+}
+.context-note {
+  scroll-margin-top: 64px;
+  border-top: 1px solid var(--surface-border);
+  margin-top: 8px;
+  font-size: 1rem;
+}
+.context-note summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 12px;
+  color: var(--surface-accent);
+  font-weight: 500;
+}
+.context-note p + p,
+.context-note table {
+  margin-top: 14px;
+}
+@media (hover: hover) {
+  .context-note summary:hover {
+    text-decoration: underline;
+  }
+}
+/* The bridge under the table is one large link: leave room for the note's whole 44 px target. */
+#public-accounts .evidence-links {
+  margin-bottom: 12px;
+}
+.accounts {
+  border-bottom: 3px double var(--color-text-paper);
+  margin-bottom: 12px;
+}
+.accounts caption {
+  border-bottom: 2px solid currentColor;
+}
+.accounts td {
+  font-size: clamp(1.8rem, 4.2vw, 3.8rem);
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  padding-block: 20px;
+}
+.accounts small {
+  display: block;
+  font: 400 0.875rem/1.5 var(--font-body);
+  color: var(--surface-muted);
+}
+@media (max-width: 359px) {
+  .accounts td {
+    font-size: 1.65rem;
+  }
+}
+@media (forced-colors: active) {
+  .pay-band i,
+  .payslip th i {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .survey-axis i::after {
+    border: 3px solid CanvasText;
+  }
+}
+
+.economics .folio h2 {
+  max-width: 23ch;
+  margin-block: 12px clamp(28px, 3vw, 48px);
+}
+.economics .story-copy .story-note {
+  font-size: 0.94rem;
+}
+.context-note p {
+  line-height: 1.55;
+}
+.economics .story-meta {
+  letter-spacing: 0.04em;
+}
+#pay-protection {
+  padding-bottom: 0;
+  border: 0;
+}
+#households-finances {
+  padding-top: clamp(36px, 6vw, 80px);
+}
+@media (min-width: 1024px) {
+  .economics {
+    padding-block: clamp(44px, 5vw, 72px);
+  }
+}
+@media (scripting: none) {
+  [data-evidence-trigger],
+  [data-picker-open],
+  [data-motion-toggle] {
+    display: none !important;
+  }
+  .evidence-noscript-details,
+  [id^="evidence-sources-"] {
+    scroll-margin-top: 60px;
+  }
+}
+
+/* EU-27 take-home share of gross pay as a dashed mark on the band. */
+.pay-band .eu-mark {
+  position: absolute;
+  inset-block: -8px;
+  width: 0;
+  /* EU-27 reference on paper: muted, dashed and labelled. */
+  border-left: 2px dashed var(--color-muted-paper);
+  box-shadow:
+    -1px 0 var(--color-plate),
+    1px 0 var(--color-plate);
+  z-index: 1;
+}
+/* Clears the EU-27 mark, which hangs 8px below the bar. */
+.story .payslip .pay-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 16px;
+  font-size: 0.94rem;
+}
+.pay-compare strong {
+  color: var(--color-signal);
+}
+.pay-compare span {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--surface-muted);
+}
+@media (forced-colors: active) {
+  .pay-band .eu-mark {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* Denser Chapters 05–06 on wide screens. The folio joins the
+   5-column text track and the first plate rises to the folio rule, so the
+   figure starts where the chapter starts (layout studies §2: 5-col copy +
+   7-col plate). Chapter titles use the 48–56 px desktop size. Without a first
+   plate (pay fallback) the folio keeps its full-width band. */
+@media (min-width: 1180px) {
+  .economics .container:has(> .story-pair:not(.story-rule)) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 8%;
+  }
+  .economics .container:has(> .story-pair:not(.story-rule)) > * {
+    grid-column: 1 / -1;
+  }
+  .economics .container:has(> .story-pair:not(.story-rule)) > .folio {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .economics .container:has(> .story-pair:not(.story-rule)) > .folio::after {
+    display: none;
+  }
+  .economics .container:has(> .story-pair:not(.story-rule)) > .folio h2 {
+    font-size: clamp(2.6rem, 3.7vw, 3.5rem);
+    line-height: 1.06;
+    margin-bottom: 32px;
+  }
+  .economics .container:has(> .story-pair:not(.story-rule)) > .story-pair:not(.story-rule) {
+    display: contents;
+  }
+  .economics
+    .container:has(> .story-pair:not(.story-rule))
+    > .story-pair:not(.story-rule)
+    > .story-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-content: start;
+  }
+  .economics
+    .container:has(> .story-pair:not(.story-rule))
+    > .story-pair:not(.story-rule)
+    > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .economics .story-pair.story-rule {
+    align-items: start;
+    margin-top: 56px;
+    padding-top: 48px;
+  }
+  .economics .story-rule .story-copy {
+    align-content: start;
+  }
+}

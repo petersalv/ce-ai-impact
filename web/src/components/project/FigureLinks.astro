@@ -1,0 +1,27 @@
+---
+/** "Used in the report": links that open a figure's evidence in the EU report. */
+import type { FigureLink } from '../../content/project-sources';
+
+interface Props {
+  figures: FigureLink[];
+  label?: string;
+}
+
+const { figures, label = 'Used in the report' } = Astro.props;
+---
+
+{figures.length > 0 && (
+  <div class="figure-links">
+    <p class="type-meta">{label}</p>
+    <ul>
+      {figures.map((figure) => (
+        <li>
+          <a href={figure.href}>
+            <span class="type-meta">{figure.chapter}</span>
+            {figure.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

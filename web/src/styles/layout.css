@@ -1,0 +1,289 @@
+/* Layout & Responsive Grid — Mobile-first 4/8/12-column system (max 1440px) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width-page);
+  margin-inline: auto;
+  padding-inline: var(--space-4); /* 16px at 320px */
+}
+
+@media (min-width: 390px) {
+  .container {
+    padding-inline: var(--space-5); /* 20px at 390px */
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-8); /* 32px tablet+ */
+  }
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Asymmetric 5-col narrative / 7-col figure spread on desktop */
+.spread-narrative {
+  grid-column: 1 / -1;
+}
+
+.spread-figure {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .spread-narrative {
+    grid-column: span 5;
+  }
+
+  .spread-figure {
+    grid-column: span 7;
+  }
+}
+
+.plate {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-5);
+}
+
+/* Sticky top bar (48px + safe-area) */
+.report-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  min-height: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background-color: var(--surface-bg);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.report-topbar .touch-target {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.report-chapters-menu {
+  position: relative;
+}
+
+/* Anchored sections clear the report's floating island: 8 px, a 48 px capsule, 16 px of air. */
+.report-layout :is(.chapter-frame[id], #closing, #context) {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+[id^="method-"] { scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 619px) {
+  .report-topbar .touch-target {
+    padding-inline: 7px;
+    gap: 3px;
+  }
+}
+@media (max-width: 374px) {
+  .report-topbar .touch-target {
+    padding-inline: 4px;
+    font-size: .75rem;
+  }
+}
+
+.report-layout {
+  position: relative;
+}
+
+/* Chapter frame sections */
+.chapter-frame {
+  background-color: var(--surface-bg);
+  color: var(--surface-text);
+  padding-block: var(--space-10);
+  border-bottom: 1px solid var(--surface-grid);
+}
+
+@media (min-width: 1024px) {
+  .chapter-frame {
+    padding-block: var(--space-16);
+  }
+}
+
+/* TerritoryPicker modal / mobile bottom-sheet */
+html:has(.picker-backdrop[open]) { overflow: hidden; }
+.picker-backdrop::backdrop { background: transparent; }
+.picker-backdrop {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: rgba(9, 29, 43, 0.68);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.picker-backdrop:not([open]) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .picker-backdrop {
+    align-items: center;
+    padding: var(--space-6);
+  }
+}
+
+.picker-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 82svh;
+  background-color: var(--color-paper);
+  color: var(--color-text-paper);
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-overlay);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .picker-panel {
+    border-radius: var(--radius-control);
+    max-height: 78svh;
+  }
+}
+
+.picker-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.picker-panel__title {
+  font-size: var(--text-display-md);
+  line-height: 1.15;
+}
+
+.picker-panel__search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The current report stays open, with the reason and a retry. */
+.picker-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-attention);
+}
+
+.picker-error[hidden] {
+  display: none;
+}
+
+.picker-error p {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.picker-input {
+  min-width: 0;
+  flex: 1 1 200px;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-muted-paper);
+  border-radius: var(--radius-control);
+  background-color: var(--color-plate);
+  color: var(--color-text-paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.picker-row {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-paper);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+@media (hover: hover) {
+  .picker-row:hover {
+    background-color: var(--color-plate);
+    border-color: var(--color-plate-border);
+  }
+}
+
+.picker-row--active {
+  background-color: var(--color-plate);
+  border-color: var(--color-signal);
+  font-weight: 600;
+}
+
+.picker-row__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.picker-row__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-muted-paper);
+  min-width: 44px;
+}
+
+.picker-row__share {
+  font-family: var(--font-mono);
+  font-size: var(--text-axis);
+  color: var(--color-signal);
+  white-space: nowrap;
+}
+
+@media (max-height: 540px) {
+  .picker-backdrop { padding: 0; }
+  .picker-panel { max-height: 100dvh; padding: 10px; gap: 6px; overflow-y: auto; }
+  .picker-panel__title { font-size: 1.15rem; }
+  .picker-list { min-height: 88px; }
+}

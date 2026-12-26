@@ -1,0 +1,1015 @@
+/* The shell supplies the side margins once the section index is visible. */
+@media (width < 1024px) {
+  .container.project-shell--essay { padding-inline: 0; }
+}
+@media (min-width: 1024px) {
+  .project-shell--essay .essay { --gutter: 0px; }
+}
+.essay {
+  container: essay / inline-size;
+  --gutter: clamp(18px, 5vw, 72px);
+  --space: clamp(38px, 5vw, 80px);
+  font-variant-numeric: tabular-nums;
+}
+.essay .folio {
+  width: min(calc(100% - 2 * var(--gutter)), 1176px);
+  margin-inline: auto;
+}
+.essay section.folio {
+  padding-block: var(--space);
+}
+.essay [id] {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+.essay a {
+  color: var(--surface-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.essay a:hover {
+  text-decoration-thickness: 2px;
+}
+.essay dl,
+.essay dd {
+  margin: 0;
+}
+.essay .essay-atlas {
+  display: grid;
+  width: 100%;
+  color: var(--surface-accent);
+}
+.essay h1,
+.essay h2 {
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+.essay h2 {
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  max-width: 21ch;
+}
+.essay h2 + .essay-copy,
+.essay h2 + p {
+  margin-top: clamp(24px, 3vw, 44px);
+}
+.essay .essay-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--surface-accent);
+  margin-bottom: 22px;
+}
+.essay-label span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.essay-label span::before {
+  content: '';
+  width: clamp(36px, 6vw, 76px);
+  height: 2px;
+  background: currentColor;
+}
+.essay section:target .essay-label span::before {
+  height: 3px;
+  border-radius: 2px;
+}
+.essay-copy {
+  display: grid;
+  gap: 1em;
+  align-content: start;
+}
+.essay-copy p {
+  text-wrap: pretty;
+}
+.essay-spread,
+.essay-opening {
+  display: grid;
+  gap: 36px;
+  align-items: start;
+}
+.essay section.folio + section {
+  border-top: 1px solid var(--surface-border);
+}
+.essay-opening {
+  padding-top: clamp(24px, 4vw, 72px);
+  align-items: center;
+  gap: 22px;
+}
+.essay-opening h1 {
+  font-size: clamp(2.16rem, 9.3cqw, 5rem);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.essay-opening h1 em {
+  color: var(--surface-accent);
+  font-style: normal;
+}
+.essay-opening h1 + p {
+  margin: 24px 0 12px;
+  max-width: 39ch;
+  font-size: clamp(1.07rem, 1.55vw, 1.35rem);
+  line-height: 1.45;
+}
+.essay-atlas {
+  max-width: 520px;
+  justify-self: center;
+}
+.essay summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  border-block: 1px solid var(--surface-border);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--surface-accent);
+}
+.essay summary::-webkit-details-marker {
+  display: none;
+}
+.essay summary::after {
+  content: '';
+  flex: 0 0 9px;
+  height: 9px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  margin-inline: 5px;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-label) var(--ease-panel);
+}
+.essay details[open] > summary::after {
+  transform: rotate(45deg);
+}
+.essay details > p {
+  margin: 16px 0;
+}
+.essay details > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.essay .essay-copy,
+.essay-spread > div {
+  min-width: 0;
+}
+@container essay (min-width: 820px) {
+  .essay-spread,
+  .essay-opening {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 7vw, 110px);
+  }
+  .essay-opening {
+    grid-template-columns: 1.04fr 1fr;
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .essay-opening h1 {
+    font-size: clamp(3.2rem, 6.35cqw, 5.75rem);
+  }
+}
+@container essay (width < 820px) {
+  .essay-opening .essay-atlas {
+    max-width: min(86cqw, 420px);
+  }
+}
+@supports (animation-timeline: view()) and (animation-range: cover 12% cover 30%) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Only the rule moves. The number and label keep their positions. */
+    html:not([data-motion='paused']) .essay section .essay-label span::before {
+      transform-origin: left;
+      animation: essay-rule auto linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 42%;
+    }
+  }
+}
+@keyframes essay-rule {
+  from { transform: scaleX(0.06); }
+  to { transform: scaleX(1); }
+}
+@keyframes atlas-arrival {
+  from { transform: rotate(-32deg); opacity: 0.1; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) .essay-opening .essay-label span::before {
+    transform-origin: left;
+    animation: essay-rule 850ms var(--ease-panel) both;
+  }
+  html:not([data-motion='paused']) .essay-atlas .atlas-dial {
+    animation: atlas-arrival 900ms var(--ease-panel) 500ms both;
+  }
+  html:not([data-motion='paused']) .essay-atlas {
+    .atlas-grid { animation: essay-print 350ms ease-out both; }
+    .atlas-land { animation: essay-print 600ms ease-out 150ms both; }
+    .atlas-country {
+      animation: essay-print 500ms ease-out calc(var(--start) + var(--at) * var(--build)) backwards;
+    }
+    .atlas-flash {
+      animation:
+        atlas-flash 1100ms ease-out calc(var(--start) + var(--at) * var(--build)),
+        atlas-pass var(--lap) linear calc(var(--start) + var(--build) + var(--at) * var(--lap))
+          infinite;
+    }
+    /* One quick lap that builds the map, then a slow one that never hurries. */
+    .atlas-satellite {
+      animation:
+        atlas-orbit var(--build) linear calc(var(--start) + var(--lag) * 45ms),
+        atlas-orbit var(--lap) linear calc(var(--start) + var(--build) + var(--lag) * 170ms)
+          infinite;
+    }
+  }
+}
+@keyframes essay-print {
+  from { opacity: 0; }
+}
+
+/* 02 · Volumes. Counts of inputs and coverage, never a result of the study. */
+.volume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+  padding-block: 22px 26px;
+  border-top: 1px solid var(--surface-text);
+}
+.essay .volume-grid {
+  margin-block: clamp(24px, 3vw, 44px) 8px;
+}
+.volume-grid > div {
+  display: flex;
+  flex-direction: column;
+}
+.volume-grid dd {
+  order: -1;
+  font: 600 clamp(1.7rem, 8.6vw, 2.9rem)/1.12 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.volume-grid dt {
+  color: var(--surface-muted);
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+}
+#data details + details summary {
+  border-top: 0;
+}
+
+/* 03 and 04 · One row per section of the report, then one per kind of source. */
+.project-rows {
+  margin-top: 28px;
+  border-top: 1px solid var(--surface-text);
+}
+.essay .project-rows summary {
+  min-height: 72px;
+  padding-block: 14px;
+  border-top: 0;
+  color: var(--surface-text);
+  font-weight: 400;
+}
+.project-rows .row-mark {
+  flex: none;
+  align-self: start;
+  width: 44px;
+  padding-top: 0.35em;
+  color: var(--surface-accent);
+}
+.project-rows .row-number {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 0.8rem var(--font-mono);
+  color: var(--surface-accent);
+}
+.project-rows .row-main {
+  flex: 1;
+  min-width: 0;
+}
+.project-rows .row-title {
+  display: block;
+  font: 600 clamp(1.2rem, 2vw, 1.5rem)/1.25 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.project-rows .row-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--surface-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.project-rows .row-tag {
+  display: none;
+  color: var(--surface-muted);
+}
+.project-rows summary::after {
+  color: var(--surface-accent);
+}
+.project-rows .row-body {
+  padding-block: 18px 26px;
+}
+.project-rows details[open] {
+  border-bottom: 1px solid var(--surface-border);
+}
+.project-rows .row-body > p {
+  max-width: 68ch;
+  margin-block: 16px 0;
+}
+.row-formulas,
+.row-links,
+.row-sources {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row-formulas {
+  gap: 10px;
+}
+.row-formulas li {
+  padding-left: 14px;
+  border-left: 2px solid var(--surface-accent);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.row-links {
+  margin-top: 12px;
+}
+.row-links a,
+.row-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.row-sources li + li {
+  border-top: 1px solid var(--surface-grid);
+}
+.row-sources li {
+  padding-bottom: 10px;
+}
+.row-sources span {
+  display: block;
+  color: var(--surface-muted);
+  font-size: 0.9rem;
+}
+
+/* 05 · The author's signature, then the contact links with their names. */
+.author-signature {
+  margin-top: 10px;
+}
+.author-signature strong {
+  display: block;
+  font: 600 1.35rem/1.25 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.author-signature span {
+  display: block;
+  margin-top: 4px;
+  color: var(--surface-muted);
+  font-size: 0.95rem;
+}
+.author-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.author-contact a {
+  gap: 8px;
+  height: var(--touch-target-min);
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--surface-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.author-contact a:is(:hover, :focus-visible) {
+  color: var(--color-signal);
+  border-color: var(--color-signal);
+}
+@container essay (min-width: 640px) {
+  .volume-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .volume-grid dd {
+    font-size: clamp(1.9rem, 4.2cqw, 2.9rem);
+  }
+  .project-rows .row-tag {
+    display: block;
+    flex: 0 0 12.5em;
+    text-align: right;
+  }
+  .project-rows .row-mark {
+    width: 96px;
+  }
+  #models .row-mark {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    padding-right: 14px;
+  }
+  .glyph {
+    width: 52px;
+  }
+  .project-rows .row-main {
+    max-width: 62ch;
+  }
+  #models .row-body {
+    padding-left: 110px;
+  }
+  .project-rows .row-tag {
+    margin-left: auto;
+  }
+  .row-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+}
+
+/* The desktop rail already lists these destinations. */
+.essay-next__rest {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.essay-next__rest li + li { border-top: 1px solid var(--surface-grid); }
+.essay .essay-next__rest a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  color: var(--surface-text);
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+.essay-next__rest .type-tabular {
+  font: 500 0.78rem var(--font-mono);
+  color: var(--surface-muted);
+}
+.essay-next__rest .section-arrow {
+  margin-left: auto;
+  color: var(--surface-muted);
+  font-size: 1.15rem;
+  transition: transform var(--dur-label) var(--ease-panel);
+}
+.essay-next__rest a:is(:hover, :focus-visible, :active) { color: var(--color-signal); }
+.essay-next__rest a:is(:hover, :focus-visible, :active) .section-arrow {
+  color: inherit;
+  transform: translateX(3px);
+}
+@media (min-width: 1024px) {
+  .essay-next__rest { display: none; }
+}
+
+.essay details[open] > summary { border-bottom-color: var(--surface-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) .essay {
+    summary {
+      transition: border-color var(--dur-panel-open) ease-out;
+    }
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    html:not([data-motion='paused']) .essay details:not(:has(:target))::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      block-size: 0;
+      opacity: 0;
+      transition:
+        block-size var(--fold-time, 160ms) var(--ease-panel),
+        opacity var(--fold-time, 160ms) ease-out,
+        content-visibility var(--fold-time, 160ms) allow-discrete;
+    }
+    html:not([data-motion='paused']) .essay details[open]:not(:has(:target))::details-content {
+      --fold-time: var(--dur-panel-open);
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* Ink plates: the opening and the data, as in the report. Edge to edge on a phone. */
+.ink-band {
+  color: var(--surface-text);
+  background: radial-gradient(ellipse at 78% 40%, #10394d 0%, transparent 58%), var(--color-ink);
+}
+.essay section.ink-band {
+  padding-block: var(--space);
+  border-top: 0;
+}
+.ink-band--opening {
+  --island-space: calc(56px + env(safe-area-inset-top, 0px));
+  overflow: clip;
+  /* The ink starts at the top of the page, under the floating island. */
+  margin-top: calc(-1 * var(--island-space));
+  padding-block: var(--island-space) clamp(20px, 4vw, 56px);
+}
+/* The opening map (EssayAtlas.astro): the satellite and the light it leaves. */
+.essay-atlas {
+  --start: 500ms;
+  --build: 3200ms;
+  --lap: 20s;
+}
+.essay-atlas > svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-flash {
+  fill: var(--color-warm);
+  opacity: 0;
+}
+.atlas-satellite {
+  fill: var(--color-warm);
+  opacity: calc(1 - var(--lag) * 0.24);
+}
+.essay-atlas.is-away * {
+  animation-play-state: paused !important;
+}
+@keyframes atlas-flash {
+  0% { opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+@keyframes atlas-pass {
+  0% { opacity: 0; }
+  2.5% { opacity: 0.8; }
+  11%, 100% { opacity: 0; }
+}
+@media (min-width: 1024px) {
+  .essay .ink-band {
+    --plate: clamp(28px, 3.4vw, 56px);
+    margin-top: 0;
+    padding: var(--plate);
+    border-radius: var(--radius-sheet);
+  }
+}
+
+/* 01 · The chain. Vertical on a phone, across the page on a wide screen. */
+.chain {
+  --node: 18px;
+  display: grid;
+  margin: clamp(32px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chain li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 26px 44px;
+}
+.chain li:last-child {
+  padding-bottom: 0;
+}
+.chain strong {
+  font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.15 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.chain span {
+  color: var(--surface-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.chain__study strong {
+  color: var(--surface-accent);
+}
+.chain li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 5px;
+  width: var(--node);
+  height: var(--node);
+  border: 2px solid var(--surface-text);
+  border-radius: 50%;
+  background: var(--surface-bg);
+}
+.chain .chain__study::before {
+  border-color: var(--surface-accent);
+  background: var(--surface-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--surface-accent) 16%, transparent);
+}
+.chain .chain__open::before {
+  border-style: dashed;
+  border-color: var(--surface-muted);
+}
+.chain li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--node) / 2 - 1px);
+  top: 14px;
+  bottom: -14px;
+  border-left: 2px solid var(--surface-accent);
+  transform-origin: top;
+}
+.chain li:nth-last-child(2)::after {
+  border-left: 2px dashed var(--surface-muted);
+}
+@container essay (min-width: 820px) {
+  .chain {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .chain li,
+  .chain li:last-child {
+    align-content: start;
+    padding: 40px 18px 0 0;
+  }
+  .chain li:not(:last-child)::after {
+    left: 9px;
+    right: -9px;
+    top: 13px;
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px solid var(--surface-accent);
+    transform-origin: left;
+  }
+  .chain li:nth-last-child(2)::after {
+    border-top: 2px dashed var(--surface-muted);
+  }
+}
+
+/* 02 · The field: 4,896 dots, painted by CSS until the script draws them. */
+.field {
+  margin: clamp(26px, 4vw, 48px) 0 0;
+}
+.field__stage {
+  --columns: 87;
+  --rows: 57;
+  aspect-ratio: var(--columns) / var(--rows);
+  background: radial-gradient(circle, var(--surface-accent) 32%, transparent 38%) 0 0 /
+    calc(100% / var(--columns)) calc(100% / var(--rows));
+}
+.field__stage.is-live {
+  background: none;
+}
+.field canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+.is-live canvas {
+  display: block;
+}
+.field figcaption {
+  margin-top: 12px;
+  color: var(--surface-muted);
+  font-size: 0.9rem;
+}
+@container essay (min-width: 740px) {
+  .field__stage {
+    --columns: 171;
+    --rows: 29;
+  }
+}
+.volume-grid.is-waiting dd {
+  opacity: 0;
+}
+
+/* 03 and 04 · A drawing for each model, a dot for each source. */
+.glyph {
+  display: block;
+  width: 40px;
+  height: auto;
+  overflow: visible;
+}
+.glyph .ink {
+  stroke-dasharray: 1;
+}
+.row-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 9px);
+  gap: 5px;
+}
+.essay .project-rows .row-dots {
+  padding-top: 0.7em;
+}
+.row-dots i {
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-rows .row-title {
+    transition: transform var(--dur-panel-open) var(--ease-panel);
+  }
+  .project-rows summary:hover .row-title {
+    transform: translateX(6px);
+    color: var(--surface-accent);
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: cover 12% cover 30%) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='paused']) .essay {
+      .kinetic {
+        view-timeline: --heading;
+      }
+      .kinetic__word {
+        display: inline-block;
+        animation: word-rise auto ease-out both;
+        animation-timeline: --heading;
+        animation-range: cover calc(3% + var(--i) * 1.2%) cover calc(13% + var(--i) * 1.2%);
+      }
+      .ink-band--opening {
+        view-timeline: --opening;
+      }
+      .ink-band--opening .essay-atlas {
+        animation: atlas-leave auto linear both;
+        animation-timeline: --opening;
+        animation-range: exit 0% exit 100%;
+      }
+      .chain li {
+        --from: calc(12% + var(--step, 0) * 6%);
+        view-timeline: --link;
+      }
+      .chain li::before {
+        animation: node-light auto ease-out both;
+        animation-timeline: --link;
+        animation-range: cover var(--from) cover calc(var(--from) + 8%);
+      }
+      .chain li:not(:last-child)::after {
+        animation: link-down auto linear both;
+        animation-timeline: --link;
+        animation-range: cover calc(var(--from) + 6%) cover calc(var(--from) + 18%);
+      }
+      .project-rows summary {
+        view-timeline: --row;
+      }
+      .glyph .ink {
+        animation: glyph-draw auto ease-out both;
+        animation-timeline: --row;
+        animation-range: cover 8% cover 30%;
+      }
+      .glyph .drop {
+        animation: essay-print auto linear both;
+        animation-timeline: --row;
+        animation-range: cover 22% cover 34%;
+      }
+      .row-dots i {
+        animation: dot-land auto var(--ease-panel) both;
+        animation-timeline: --row;
+        animation-range: cover calc(8% + var(--i) * 3%) cover calc(18% + var(--i) * 3%);
+      }
+    }
+    @container essay (min-width: 820px) {
+      html:not([data-motion='paused']) .essay .chain li {
+        --step: var(--i);
+      }
+      html:not([data-motion='paused']) .essay .chain li:not(:last-child)::after {
+        animation-name: link-across;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening a model sets its formulas one after another. */
+  html:not([data-motion='paused']) .essay details[open] .row-formulas li {
+    animation: formula-set 420ms var(--ease-panel) both;
+  }
+  html:not([data-motion='paused']) .essay .row-formulas li:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  html:not([data-motion='paused']) .essay .row-formulas li:nth-child(n + 3) {
+    animation-delay: 140ms;
+  }
+}
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(34%); }
+}
+@keyframes atlas-leave {
+  to { transform: translateY(12%) scale(0.9); }
+}
+@keyframes node-light {
+  from { background: var(--surface-bg); box-shadow: 0 0 0 0 transparent; transform: scale(0.55); }
+}
+@keyframes link-down {
+  from { transform: scaleY(0); }
+}
+@keyframes link-across {
+  from { transform: scaleX(0); }
+}
+@keyframes glyph-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dot-land {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes formula-set {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+
+/* The last row already closes the list: no second rule before the next block. */
+.essay #sources,
+.essay #about-me {
+  border-top: 0;
+  padding-top: 0;
+}
+@container essay (min-width: 640px) {
+  #sources .row-body {
+    padding-left: 110px;
+  }
+}
+
+/* 03 · How far the exposure rate moves: the central case is the filled cell. */
+.range {
+  align-self: start;
+  width: 100%;
+  max-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.range caption {
+  padding-bottom: 12px;
+  color: var(--surface-muted);
+  text-align: left;
+  text-wrap: pretty;
+}
+.range th,
+.range td {
+  padding: 10px 6px;
+  text-align: right;
+}
+.range th {
+  color: var(--surface-muted);
+  font-weight: 500;
+}
+.range tr > :first-child {
+  width: 31%;
+  padding-left: 0;
+  text-align: left;
+}
+.range tbody tr {
+  border-top: 1px solid var(--surface-border);
+}
+.range td:has(strong) {
+  background: var(--surface-accent);
+  color: var(--surface-bg);
+}
+.assumption ul {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+}
+.assumption h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.assumption h4 + p {
+  margin-top: 6px;
+}
+
+/* 03 · The year in the stress test: twelve months, then the ones it leaves out. */
+.assumption {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.assumption h3 {
+  font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.assumption p {
+  max-width: 62ch;
+  margin-block: 12px 0;
+  text-wrap: pretty;
+}
+.assumption__year {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 4px;
+  align-self: start;
+  max-width: 420px;
+}
+.assumption__year i {
+  height: 26px;
+  border-radius: 3px;
+  background: var(--surface-accent);
+}
+.assumption__year i:nth-child(n + 13) {
+  border: 1px dashed var(--surface-muted);
+  background: none;
+}
+@container essay (min-width: 820px) {
+  .assumption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(40px, 6vw, 90px);
+  }
+  .assumption__year {
+    margin-top: 6px;
+  }
+  .assumption--range {
+    row-gap: 22px;
+  }
+  .range {
+    grid-area: 1 / 1 / span 2;
+    margin-top: 6px;
+  }
+  .assumption--range > div {
+    grid-column: 2;
+  }
+}
+@supports (animation-timeline: view()) and (animation-range: cover 12% cover 30%) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='paused']) .assumption__year {
+      view-timeline: --year;
+    }
+    html:not([data-motion='paused']) .assumption__year i {
+      animation: month-set auto ease-out both;
+      animation-timeline: --year;
+      animation-range: cover calc(8% + var(--i) * 1.2%) cover calc(16% + var(--i) * 1.2%);
+    }
+  }
+}
+@keyframes month-set {
+  from { opacity: 0; transform: scaleY(0.2); }
+}
+
+/* 01 · The one sentence a reader should keep: a hypothesis, not a forecast. */
+.what-if {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 3px solid var(--surface-accent);
+}
+.what-if h3 {
+  max-width: 24ch;
+  font: 600 clamp(1.85rem, 3.4vw, 3rem)/1.08 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.what-if em {
+  display: block;
+  color: var(--surface-accent);
+  font-style: normal;
+}
+.what-if p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(1.07rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.what-if p + p {
+  margin-top: 1em;
+}
+@container essay (min-width: 820px) {
+  .what-if {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 7vw, 110px);
+  }
+}
+
+/* 04 · Other studies, set apart from the sources of data. */
+.compare {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.compare h3 {
+  font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.compare p {
+  max-width: 62ch;
+  margin-block: 12px 0;
+  text-wrap: pretty;
+}
+.compare ul {
+  display: grid;
+  gap: 24px clamp(28px, 4vw, 56px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.compare li {
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-border);
+}
+.compare li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.compare strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.compare li p {
+  margin-top: 8px;
+  color: var(--surface-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+@container essay (min-width: 820px) {
+  .compare ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

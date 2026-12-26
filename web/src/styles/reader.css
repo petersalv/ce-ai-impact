@@ -1,0 +1,1127 @@
+/* V7. The existing report island owns all navigation and reading progress. */
+.report-layout main {
+  --sea: #00666a;
+  --paper: #f9f6ee;
+  --mist: #e6efee;
+  --gutter: clamp(28px, 3.2vw, 52px);
+  --inside: 26px;
+  --serif: var(--font-display);
+  --mono: var(--font-mono);
+}
+.report-layout .chapter-frame[data-surface='paper'] {
+  --surface-bg: var(--paper);
+  --surface-accent: var(--sea);
+  --surface-accent-strong: var(--sea);
+}
+.report-layout .chapter-frame.mist,
+.report-layout #people-tasks,
+.report-layout #households-finances {
+  --surface-bg: var(--mist);
+}
+.report-layout main .chapter-frame:not(#opening) {
+  --chapter-start: clamp(48px, 5vw, 78px);
+  --chapter-end: clamp(36px, 3.8vw, 60px);
+  padding-block: var(--chapter-start) var(--chapter-end);
+}
+.report-layout main .container {
+  max-width: 1220px;
+}
+.report-layout main :is(h1, h2, h3) em {
+  color: var(--surface-accent);
+  font-weight: inherit;
+}
+.report-layout main [data-surface='ink'] :is(h1, h2, h3) em {
+  color: var(--color-warm);
+}
+.report-layout main [id]:not(.chapter-frame) {
+  scroll-margin-top: 78px;
+}
+.report-layout main .story .folio .story-meta {
+  display: block;
+  padding: 0 0 14px;
+  border: 0;
+  color: var(--surface-accent);
+}
+.report-layout main #key-findings header .type-meta {
+  color: var(--surface-accent);
+}
+.report-layout main .night .opener-label,
+.report-layout main .night .folio .story-meta {
+  color: var(--color-ice);
+}
+/* The island always names the country, so a phone keeps the label to one line. */
+@media (max-width: 599px) {
+  .folio-place {
+    display: none;
+  }
+}
+/* One opening headline per section, a step above the headlines inside it. */
+.report-layout main .story .opener {
+  font-size: clamp(2rem, 3.7vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.report-layout main .container > .opener {
+  margin-bottom: var(--inside);
+}
+.report-layout main .container > .opener + .v7-totals {
+  margin-top: 0;
+}
+/* The opening headline stays under its label beside a taller figure. */
+.report-layout main .folio + .story-pair > .story-copy,
+.report-layout main .compare-spread > .story-copy {
+  align-self: start;
+  align-content: start;
+}
+.report-layout main .story .story-rule {
+  margin-top: var(--gutter);
+  padding-top: var(--gutter);
+}
+.report-layout main .story-table + .story-table {
+  margin-top: 0;
+  border-top: 0;
+}
+/* One rule between blocks. A table toggle's lower rule also opens the next step,
+   and a chapter's own edge closes a toggle that ends it. */
+.report-layout main .story .story-table + .story-rule {
+  margin-top: 0;
+  border-top: 0;
+}
+.report-layout main .container > :last-child > .story-table:last-child,
+.report-layout main .container > .story-table:last-child {
+  border-bottom: 0;
+}
+/* The bridge: a question large enough to turn the page, and a thread that runs
+   through the section edge to the label of the section that answers it. The
+   thread is complete by default; lib/motion.ts draws it with the scroll. */
+.report-layout main .bridge {
+  --thread: 1;
+  position: relative;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding: clamp(64px, 11svh, 112px) 0 80px;
+  color: inherit;
+  text-decoration: none;
+}
+.report-layout main .bridge-question {
+  max-width: 17ch;
+  font: 600 clamp(34px, calc(24px + 3.9vw), 78px)/1.05 var(--serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.report-layout main .bridge-next {
+  color: var(--surface-accent);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.report-layout main .bridge--step {
+  padding: clamp(44px, 7svh, 68px) 0 56px;
+}
+.report-layout main .bridge--step .bridge-question {
+  max-width: 24ch;
+  font-size: clamp(26px, calc(20px + 1.8vw), 44px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+/* Split words are inline blocks, which do not inherit the underline. */
+@media (hover: hover) {
+  .report-layout main .bridge:hover :is(.bridge-question, .bridge-word) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+}
+.report-layout main .bridge-thread {
+  position: absolute;
+  left: 0;
+  bottom: calc(-1 * var(--chapter-end) - 1px);
+  width: 2px;
+  height: calc(var(--chapter-end) + 57px);
+  background: var(--surface-accent);
+  transform: scaleY(var(--thread));
+  transform-origin: top;
+}
+.report-layout main .bridge--step .bridge-thread {
+  height: calc(var(--chapter-end) + 33px);
+}
+.report-layout main [data-threaded] {
+  --thread: 1;
+}
+.report-layout main [data-threaded] > .container {
+  position: relative;
+}
+.report-layout main [data-threaded] > .container::before,
+.report-layout main [data-threaded] > .container::after {
+  content: '';
+  /* No `left`: the static position is the container's text edge at any width.
+     The column does the same where Chapters 05 and 06 turn it into a grid. */
+  position: absolute;
+  grid-column: 1 / -1;
+  background: var(--surface-accent);
+}
+.report-layout main [data-threaded] > .container::before {
+  top: calc(-1 * var(--chapter-start));
+  width: 2px;
+  height: calc(var(--chapter-start) - 16px);
+  transform: scaleY(var(--thread));
+  transform-origin: top;
+}
+.report-layout main [data-threaded] > .container::after {
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  margin-left: -4px;
+  border-radius: 50%;
+  transform: scale(clamp(0, (var(--thread) - 0.75) * 4, 1));
+}
+.report-layout .story .story-table {
+  margin-top: var(--inside);
+}
+.report-layout main .story-copy {
+  gap: 14px;
+}
+.report-layout #opening {
+  background:
+    radial-gradient(ellipse at 74% 44%, #133e50 0, transparent 54%),
+    linear-gradient(112deg, #061927, #092533);
+}
+.report-layout #opening h1 {
+  font-size: clamp(48px, 7vw, 100px);
+  line-height: 1.02;
+  max-width: 12ch;
+  text-wrap: balance;
+  letter-spacing: -0.055em;
+}
+/* Luxembourg and Netherlands are wider than the column at full size. */
+@media (min-width: 1200px) {
+  .report-layout #opening h1.long-name {
+    font-size: 84px;
+  }
+}
+.report-layout #opening .opening-lede {
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+.report-layout #opening .atlas-kpis,
+.report-layout #opening .atlas-evidence {
+  display: none;
+}
+.report-layout #opening .spread-narrative {
+  align-self: center;
+}
+.report-layout #opening .type-meta {
+  color: var(--color-muted-ink);
+}
+.report-layout #opening .opening-actions {
+  align-items: center;
+  column-gap: 28px;
+}
+.report-layout #opening .opening-actions .opening-about {
+  padding-inline: 0;
+  border-radius: var(--radius-control);
+  color: var(--color-paper);
+  font-size: 15px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+.report-layout main .touch-target--primary {
+  background: var(--color-warm);
+  border-radius: 40px;
+  color: var(--color-ink);
+  padding: 13px 20px;
+  min-height: 48px;
+}
+.v7-findings,
+.v7-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+.v7-findings a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--surface-border);
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .v7-findings a:hover {
+    border-color: var(--sea);
+  }
+}
+.v7-findings strong,
+.v7-totals strong,
+.v7-number,
+.ledger-sum strong {
+  font: 600 clamp(38px, 5vw, 80px)/1.12 var(--serif);
+  color: var(--sea);
+  letter-spacing: -0.05em;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.v7-findings .type-meta {
+  color: var(--sea);
+}
+.v7-limit,
+.story p.v7-limit {
+  border-left: 2px solid var(--surface-accent);
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: var(--inside) 0;
+  max-width: 78ch;
+}
+.story-copy p.v7-limit {
+  margin: 0;
+}
+/* Key findings: the stack gap already separates the blocks, so the limit line
+   adds no margin and the source line sits close under it, as one footer. */
+#key-findings .v7-limit {
+  margin-block: 0;
+}
+#key-findings .v7-limit + .evidence-links {
+  margin-top: -8px;
+}
+.story.night .v7-limit {
+  border-color: var(--color-warm);
+}
+.v7-totals {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin-top: var(--gutter);
+}
+.v7-totals > div {
+  border-top: 1px solid var(--surface-border);
+  padding: 14px 0;
+  min-width: 0;
+}
+.v7-totals span,
+.ledger-sum span {
+  font: 12px/1.45 var(--mono);
+  color: var(--surface-muted);
+}
+.v7-totals strong {
+  font-size: clamp(30px, 3vw, 54px);
+  margin-top: 8px;
+}
+.v7-totals > div:not(:last-child) strong {
+  color: var(--surface-text);
+}
+.night .v7-number,
+.ledger-sum strong {
+  color: var(--color-warm);
+}
+/* Three totals where every paid employee is covered; firms lead alone on a phone. */
+.v7-totals--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.totals-note {
+  max-width: 62ch;
+  margin-top: 10px;
+}
+.exercise .story-note + .story-note {
+  margin-top: 10px;
+}
+.totals-note + .evidence-links,
+.exercise .evidence-links,
+.mist > .container > .evidence-links {
+  margin-block: 14px;
+}
+.compare-spread {
+  position: relative;
+}
+.comparison {
+  align-self: start;
+  min-width: 0;
+}
+.story .chart-note {
+  max-width: 62ch;
+  margin-top: 14px;
+}
+.comparison-plate {
+  display: flow-root;
+}
+.pair-tabs {
+  display: none;
+}
+.comparison.ready .pair-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--surface-border);
+  gap: 4px;
+}
+.pair-tabs button,
+.mix-rows button {
+  appearance: none;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 500 15px/1.28 var(--font-body);
+  padding: 4px;
+}
+.pair-tabs button {
+  flex: 1;
+  border-bottom: 2px solid transparent;
+  color: var(--surface-muted);
+}
+.pair-tabs button[aria-pressed='true'] {
+  color: var(--sea);
+  border-bottom-color: currentColor;
+  font-weight: 650;
+}
+.pair-view table,
+.mix-rows {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.pair-view caption {
+  font: 500 18px var(--serif);
+  text-align: left;
+  padding-top: 20px;
+}
+.comparison.ready caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}
+.pair-view table {
+  margin-top: 12px;
+}
+.pair-line {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 7px 0 19px;
+  font-size: 15px;
+  line-height: 1.22;
+}
+.pair-line th,
+.mix-rows th {
+  text-align: left;
+  font-weight: 450;
+}
+.pair-line td,
+.mix-rows td {
+  font: 14px var(--mono);
+  white-space: nowrap;
+}
+.pair-track {
+  position: absolute;
+  inset: auto 0 6px;
+  height: 8px;
+  background: #bfcac8;
+}
+.pair-track i,
+.job-river i {
+  display: block;
+  height: 100%;
+  background: #52777b;
+  transform-origin: left;
+}
+.emphasis .pair-track i {
+  background: var(--sea);
+}
+.story p.pair-scale,
+.v7-key,
+.delta-ends {
+  font: 12px/1.4 var(--mono);
+  color: var(--surface-muted);
+  margin-top: 9px;
+}
+.comparison.guided {
+  display: flex;
+  flex-direction: column;
+}
+.comparison.guided:after {
+  content: '';
+  flex: none;
+  height: clamp(280px, 44svh, 465px);
+}
+.guided .comparison-plate {
+  position: sticky;
+  top: var(--rest);
+}
+@media (min-width: 900px) {
+  .compare-spread:has(.guided) > .story-copy {
+    position: sticky;
+    align-self: start;
+    top: calc(70px + 13svh);
+  }
+}
+.group-wheel {
+  position: relative;
+  width: min(100%, 440px);
+  justify-self: center;
+}
+.group-wheel svg {
+  width: 100%;
+  display: block;
+}
+.group-wheel figcaption {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+}
+.group-wheel strong {
+  font: 600 clamp(25px, 6.7vw, 40px)/1 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--sea);
+}
+.group-wheel span {
+  font: clamp(9px, 2.5vw, 12px) var(--mono);
+}
+.mix-rows tr {
+  border-top: 1px solid var(--surface-border);
+}
+.mix-rows button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 8px 0;
+}
+.mix-rows button[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--sea);
+}
+.mix-rows button i {
+  height: 11px;
+  width: 11px;
+  flex: none;
+}
+.mix-rows td {
+  text-align: right;
+}
+.report-layout main .exercise .story-meta {
+  color: var(--surface-muted);
+}
+.exercise h2 {
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.046em;
+}
+.exercise .v7-number {
+  margin-top: 10px;
+}
+.annual-clock {
+  text-align: center;
+  color: #8edbea;
+}
+.annual-clock svg {
+  width: min(90%, 420px);
+  display: block;
+  margin: auto;
+}
+.annual-clock figcaption {
+  margin-top: 12px;
+}
+.job-river {
+  height: 20px;
+  background: #c4d2d0;
+  display: flex;
+  gap: 2px;
+  margin: 20px 0;
+}
+.job-river i + i {
+  background: var(--sea);
+  flex: 1;
+}
+.account-row,
+.delta-ends,
+.delta-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.account-row {
+  border-top: 1px solid var(--surface-border);
+  padding: 15px 0;
+  font-size: 16px;
+}
+.account-row b,
+.delta-row b {
+  font: 15px var(--mono);
+  white-space: nowrap;
+}
+.delta-row {
+  margin-block: 22px;
+}
+.delta-row b i {
+  font-style: normal;
+  color: var(--sea);
+}
+.delta-track {
+  height: 3px;
+  background: #bfcac8;
+  position: relative;
+  margin: 15px 0 12px;
+}
+.delta-track i,
+.delta-track b,
+.delta-track s {
+  position: absolute;
+  background: var(--sea);
+  display: block;
+  left: var(--start);
+  height: 100%;
+  transform-origin: left;
+}
+.delta-track i {
+  width: var(--distance);
+}
+.delta-track b,
+.delta-track s {
+  width: 14px;
+  height: 14px;
+  top: 50%;
+  margin: -7px;
+  border-radius: 50%;
+}
+.delta-track b {
+  border: 2px solid var(--sea);
+  background: var(--paper);
+}
+.delta-track s {
+  left: calc(var(--start) + var(--distance));
+}
+.fork-graphic {
+  max-width: 980px;
+  margin: auto;
+  text-align: center;
+}
+.report-layout main .fork-graphic .story-meta {
+  justify-content: center;
+  max-width: none;
+}
+/* Full width, so each bundle (centred at 23.75% / 76.25%) sits over its ledger. */
+.fork-graphic svg {
+  width: 100%;
+  display: block;
+  margin: 10px auto;
+  stroke-width: 1.05;
+}
+.two-ledgers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%; /* the bundles above are drawn for this gap */
+  text-align: left;
+}
+.report-layout .story .two-ledgers h3 {
+  margin: 0 0 14px;
+}
+.two-ledgers h3,
+.two-ledgers .ledger-sum {
+  text-align: center;
+}
+.ledger-sum {
+  border-block: 1px solid var(--surface-border);
+  padding-block: 16px;
+}
+.ledger-sum strong {
+  font-size: clamp(23px, 4vw, 58px);
+  margin-top: 10px;
+}
+.two-ledgers > div:first-child strong {
+  color: #8edbea;
+}
+.v7-periods {
+  margin-bottom: 20px;
+  border-block: 1px solid var(--surface-border);
+}
+.v7-periods summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 12px;
+}
+.v7-periods p {
+  max-width: 65ch;
+}
+.final-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 6%;
+}
+.final-plate {
+  background: var(--color-ink);
+  padding: 14px 0;
+  z-index: 2;
+  box-shadow: 0 0 0 10px var(--color-ink);
+}
+.final-plate table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+.final-plate tr > * {
+  font: clamp(14px, 1.25vw, 19px) var(--mono);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--surface-border);
+  padding: 18px 0;
+  text-align: right;
+}
+/* Room on the right of each figure, so the active column's band frames it. */
+.final-plate tr > :not(:first-child) {
+  padding-inline: 4px 8px;
+}
+.final-plate thead tr > :not(:first-child) {
+  padding-inline: 0;
+}
+.final-plate tr > th:first-child {
+  text-align: left;
+  white-space: normal;
+  width: 30%;
+  font: 15px var(--font-body);
+}
+.final-plate thead th {
+  font: 14px var(--font-body);
+  color: var(--surface-muted);
+}
+.final-plate tr > :nth-child(3) {
+  color: var(--color-warm);
+}
+.final-plate tr > :nth-child(4) {
+  color: #8edbea;
+}
+/* Keep the column headers in place. Each one links to its explanation. */
+.final-reader .final-plate thead tr > * {
+  padding-block: 0;
+}
+.final-plate tbody td span {
+  display: inline-block;
+}
+/* Once a new explanation reaches the reading line, keep the previous
+   paragraph's last line from peeking out beneath the held table. */
+@media (hover: hover) {
+  .report-layout main a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (max-width: 899px) {
+  .report-layout main {
+    --gutter: 26px;
+    --inside: 18px;
+  }
+  .report-layout main .chapter-frame:not(#opening) {
+    --chapter-start: 36px;
+    --chapter-end: 26px;
+  }
+  .report-layout main .container {
+    width: 100%;
+    padding-inline: 6vw;
+  }
+  .report-layout #opening .spread-narrative {
+    text-align: center;
+    align-items: center;
+    justify-items: center;
+  }
+  .report-layout #opening h1 {
+    font-size: clamp(43px, 13.4vw, 70px);
+    margin: 14px auto;
+  }
+  .report-layout #opening .opening-actions {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .report-layout #opening .opening-actions a {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .report-layout #opening .opening-lede {
+    margin: 0 auto 15px;
+  }
+  .v7-findings,
+  .final-reader {
+    display: block;
+  }
+  .v7-findings a {
+    padding: 16px 0;
+    gap: 8px;
+  }
+  .v7-findings strong {
+    font-size: 50px;
+  }
+  .report-layout main .story .story-rule {
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+  .report-layout main .story-pair:not(.scene) {
+    gap: 24px;
+  }
+  .v7-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+  }
+  .v7-totals > div {
+    padding-block: 10px;
+  }
+  .v7-totals--three > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .v7-totals span {
+    font-size: 11px;
+  }
+  .v7-periods summary {
+    font-size: 14px;
+  }
+  .group-wheel {
+    max-width: 350px;
+  }
+  .group-wheel strong {
+    font-size: clamp(24px, 6.6vw, 32px);
+  }
+  .annual-clock svg {
+    max-width: 290px;
+  }
+  .pair-line {
+    font-size: 14px;
+    padding-block: 6px 21px;
+  }
+  .pair-tabs button {
+    font-size: 14px;
+  }
+  .pair-line td,
+  .delta-row b,
+  .account-row b {
+    font-size: 13px;
+  }
+  .story p.pair-scale {
+    font-size: 11px;
+  }
+  .fork-graphic svg {
+    stroke-width: 1.45;
+  }
+  .two-ledgers {
+    text-align: center;
+  }
+  .report-layout .story .two-ledgers h3 {
+    font-size: clamp(20px, 5.6vw, 32px);
+  }
+  .two-ledgers .account-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
+    font-size: 14px;
+    padding-block: 10px;
+  }
+  .two-ledgers .account-row b {
+    font-size: 16px;
+  }
+  .ledger-sum span {
+    display: block;
+    min-height: 36px;
+    font-size: 11px;
+  }
+  .ledger-sum strong {
+    font-size: clamp(22px, 6.4vw, 34px);
+  }
+  .final-plate tr > * {
+    font-size: clamp(12px, 3.35vw, 16px);
+    padding: 11px 0;
+  }
+  .final-plate tr > th:first-child {
+    width: 28%;
+    font-size: 12px;
+  }
+  .final-plate thead th {
+    font-size: 12px;
+  }
+  .final-plate table {
+    margin-block: 8px;
+  }
+  .final-plate .story-meta,
+  .v7-key,
+  .delta-ends {
+    font-size: 11px;
+  }
+  .final-plate {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .report-layout main .container {
+    padding-inline: 5vw;
+  }
+  .report-layout .story .two-ledgers h3 {
+    font-size: 19px;
+  }
+  .pair-line,
+  .pair-tabs button,
+  .mix-rows button {
+    font-size: 13px;
+  }
+  .final-plate tr > * {
+    font-size: 11px;
+  }
+  .final-plate tr > th:first-child,
+  .final-plate thead th {
+    font-size: 10.5px;
+  }
+  .final-plate .story-meta,
+  .v7-key {
+    font-size: 10px;
+  }
+  .ledger-sum strong {
+    font-size: 20px;
+  }
+  .report-layout #opening .opening-actions a {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+@media print {
+  .report-layout main .bridge {
+    padding: 24px 0 0;
+    break-inside: avoid;
+  }
+  .report-layout main .bridge-question {
+    font-size: 24px;
+  }
+  .bridge-thread,
+  .report-layout main [data-threaded] > .container::before,
+  .report-layout main [data-threaded] > .container::after {
+    display: none;
+  }
+  .comparison.guided:after {
+    display: none;
+  }
+  .pair-view[hidden] {
+    display: block !important;
+  }
+  .guided .comparison-plate {
+    position: static;
+  }
+}
+
+.pair-insight {
+  display: none;
+}
+.ready .pair-insight {
+  display: block;
+  color: var(--surface-text);
+  font: 500 clamp(18px, 1.55vw, 24px)/1.34 var(--serif);
+  letter-spacing: -0.02em;
+  border-top: 1px solid var(--surface-border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.guided .pair-insight {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+.comparison.guided {
+  padding-bottom: 130px;
+}
+/* Both lines share one cell, so the caption keeps the height of the longer
+   one and the space reserved under the pinned bars can match it. */
+.ready .pair-insight {
+  display: grid;
+}
+.ready .pair-insight p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+.comparison[data-side='0'] [data-insight='1'],
+.comparison[data-side='1'] [data-insight='0'] {
+  visibility: hidden;
+}
+.pair-scale span {
+  display: inline-block;
+  color: var(--sea);
+  font-weight: 600;
+  margin-right: 8px;
+}
+.story .two-ledgers > div {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+}
+.two-ledgers .account-row {
+  align-self: stretch;
+}
+.report-layout main #key-findings h2 {
+  font-size: clamp(34px, 5.6vw, 4.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  max-width: 23ch;
+}
+.report-layout main #closing .final-plate .story-meta {
+  font-size: 11px;
+}
+@media (max-width: 899px) {
+  .comparison.guided {
+    padding-bottom: 124px;
+  }
+  .story p.pair-scale {
+    font-size: 10px;
+  }
+  .story .two-ledgers .account-row {
+    font-size: 13px;
+  }
+}
+
+.report-layout main #notes {
+  padding-block: 1.5rem;
+}
+.notes-disclosure > summary {
+  cursor: pointer;
+  padding-block: 14px;
+  min-height: 48px;
+}
+.notes-disclosure[open] > summary {
+  margin-bottom: 20px;
+}
+/* Keep the two scales together in short, narrow and static views. */
+@media (max-width: 359px), (max-height: 499px), (prefers-reduced-motion: reduce), print {
+  .comparison.ready .pair-tabs,
+  .comparison .pair-insight {
+    display: none;
+  }
+  .comparison.ready caption {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+  .comparison .pair-view[hidden] {
+    display: block !important;
+  }
+}
+
+/* Adapt to the visible height with the browser bars open. Keep all touch
+   controls full-sized. Only the space between marks becomes tighter. */
+.pair-value {
+  display: inline-block;
+}
+.guided .pair-insight::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--sea);
+  transform: scaleX(var(--part, 0));
+  transform-origin: left;
+}
+.guided:not([data-manual]) .pair-scale span::after {
+  content: ' ↓';
+}
+.guided:not([data-manual])[data-side='1'] .pair-scale span::after {
+  content: ' ↑';
+}
+@media (max-width: 899px) {
+  .comparison.guided {
+    --trim: clamp(0px, calc(32px - 4.1svh), 5px);
+  }
+  .guided .pair-view table {
+    margin-top: calc(12px - var(--trim));
+  }
+  .guided .pair-line {
+    padding-block: calc(7px - var(--trim)) calc(19px - var(--trim));
+  }
+  .guided .pair-track {
+    bottom: calc(6px - var(--trim));
+  }
+}
+.ledger-sum {
+  position: relative;
+}
+.ledger-sum::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(var(--arrival, 0));
+}
+.two-ledgers > :first-child .ledger-sum {
+  color: #8edbea;
+}
+.two-ledgers > :last-child .ledger-sum {
+  color: var(--color-warm);
+}
+@media print {
+  .pair-insight::before {
+    display: none;
+  }
+}
+
+/* Where "Locate on the chart" lands when the chart is not held. */
+.constellation-scene {
+  position: relative;
+}
+#occupation-location {
+  position: absolute;
+  top: 0;
+}
+
+/* 08 before a conclusion: the table and both totals in one view. */
+.report-layout main .closing--brief.chapter-frame {
+  --chapter-end: 12px;
+}
+.closing--brief .final-plate tr > * {
+  padding-block: 12px;
+}
+.closing--brief .final-plate thead th {
+  height: 44px;
+}
+.closing--brief .final-plate thead tr > :not(:first-child) {
+  padding-inline: 4px 8px;
+}
+.closing--brief .final-sums strong {
+  font: 600 clamp(23px, 2.1vw, 34px)/1.12 var(--serif);
+  letter-spacing: -0.05em;
+  color: var(--color-warm);
+}
+.closing--brief .final-sums .account-row:first-child strong {
+  color: #8edbea;
+}
+.closing--brief .v7-periods {
+  margin: 10px 0 0;
+}
+@media (min-width: 900px) {
+  .closing--brief .final-reader {
+    align-items: center;
+  }
+}
+@media (max-width: 899px) {
+  .closing--brief .final-reader {
+    display: block;
+  }
+}
+
+/* The full activity file under the sector table in Chapter 01. */
+.activities-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--surface-accent);
+  font-weight: 500;
+}

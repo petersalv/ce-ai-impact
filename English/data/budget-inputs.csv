@@ -1,0 +1,1191 @@
+﻿geo;table;series;period;unit;value;flag
+BE;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5146.6;
+BE;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;339.5;
+BE;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1496.1;
+BE;lfsa_ugpis;isco08=OC2;2025;THS_PER;34.5;
+BE;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;14.5;
+BE;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;135.2;
+BE;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1346.4;
+BE;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;779.1;
+BE;lfsa_ugpis;isco08=OC3;2025;THS_PER;24.5;
+BE;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;33.3;
+BE;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;258.5;
+BE;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;487.3;
+BE;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;533.5;
+BE;lfsa_ugpis;isco08=OC4;2025;THS_PER;25.4;
+BE;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;39.3;
+BE;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;249.9;
+BE;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;244.3;
+BE;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;685.9;
+BE;lfsa_ugpis;isco08=OC5;2025;THS_PER;55.0;
+BE;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;119.9;
+BE;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;432.9;
+BE;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;133.1;
+BE;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;5138.2;
+BE;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;553.2;
+BE;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1915.9;
+BE;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;2669.1;
+BE;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;339.3;
+BE;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;99.2;
+BE;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;136.7;
+BE;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;103.4;
+BE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;4113.37;
+BE;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;306;
+BE;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;39.7;
+BE;AMECO;BEL.1.0.99.0.UVGD;2027;Mrd ECU/EUR;682.74235;
+BE;AMECO;BEL.1.0.99.0.UBLG;2027;(Mrd EUR);-37.44542;
+BE;AMECO;BEL.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-5.48456;
+BE;AMECO;BEL.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;126.75047;
+BE;AMECO;BEL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;117.89008;
+BE;AMECO;BEL.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;120.84536;
+BE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;3908.29;
+BE;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;294;
+BE;AMECO;BEL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;117.89008;
+BE;AMECO;BEL.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;115.83197;
+BG;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2930.1;
+BG;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;106.9;
+BG;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;635.9;
+BG;lfsa_ugpis;isco08=OC2;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;44.2;
+BG;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;590.7;
+BG;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;322.1;
+BG;lfsa_ugpis;isco08=OC3;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;154.4;
+BG;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;167.3;
+BG;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;181.1;
+BG;lfsa_ugpis;isco08=OC4;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+BG;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;95.2;
+BG;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;84.4;
+BG;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;556.7;
+BG;lfsa_ugpis;isco08=OC5;2025;THS_PER;21.5;
+BG;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;35.1;
+BG;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;427.3;
+BG;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;94.3;
+BG;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;2921.1;
+BG;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;227.3;
+BG;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1531.2;
+BG;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1162.7;
+BG;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;106.9;
+BG;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;32.7;
+BG;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;57.1;
+BG;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;17.1;
+BG;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;291.63;
+BG;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;127;b
+BG;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;23.8;
+BG;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;64448;
+BG;AMECO;BGR.1.0.99.0.UVGD;2027;Mrd ECU/EUR;137.5978;
+BG;AMECO;BGR.1.0.99.0.UBLG;2027;(Mrd EUR);-5.51151;
+BG;AMECO;BGR.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.00552;
+BG;AMECO;BGR.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;178.03248;
+BG;AMECO;BGR.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;147.09276;
+BG;AMECO;BGR.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;158.06997;
+BG;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;244.3;
+BG;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;132;
+BG;AMECO;BGR.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;147.09276;
+BG;AMECO;BGR.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;137.2568;
+CZ;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5253.3;
+CZ;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;150.5;
+CZ;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1117.6;
+CZ;lfsa_ugpis;isco08=OC2;2025;THS_PER;11.5;
+CZ;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+CZ;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;212.1;
+CZ;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;904.3;
+CZ;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;880.8;
+CZ;lfsa_ugpis;isco08=OC3;2025;THS_PER;12.3;
+CZ;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;6.2;
+CZ;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;640.7;
+CZ;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;233.8;
+CZ;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;371.9;
+CZ;lfsa_ugpis;isco08=OC4;2025;THS_PER;7.5;u
+CZ;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;7.2;
+CZ;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;294.1;
+CZ;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;70.6;
+CZ;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;799.6;
+CZ;lfsa_ugpis;isco08=OC5;2025;THS_PER;27.7;
+CZ;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;62.0;
+CZ;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;665.5;
+CZ;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;72.0;
+CZ;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;5227.7;
+CZ;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;239.3;
+CZ;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;3486.7;
+CZ;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1500.8;
+CZ;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;150.5;
+CZ;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;37.6;
+CZ;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;92.4;
+CZ;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;20.6;
+CZ;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;512.95;
+CZ;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;139;
+CZ;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;38.1;
+CZ;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;88129;
+CZ;AMECO;CZE.1.0.99.0.UVGD;2027;Mrd ECU/EUR;388.30686;
+CZ;AMECO;CZE.1.0.99.0.UBLG;2027;(Mrd EUR);-12.62194;
+CZ;AMECO;CZE.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-3.25051;
+CZ;AMECO;CZE.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;151.74638;
+CZ;AMECO;CZE.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;134.39786;
+CZ;AMECO;CZE.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;141.56619;
+CZ;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;433.98;
+CZ;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;134;
+CZ;AMECO;CZE.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;134.39786;
+CZ;AMECO;CZE.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;135.27458;
+DK;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;3098.4;
+DK;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;208.9;
+DK;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;900.1;
+DK;lfsa_ugpis;isco08=OC2;2025;THS_PER;29.4;
+DK;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;18.0;
+DK;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;86.4;
+DK;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;795.4;
+DK;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;509.9;
+DK;lfsa_ugpis;isco08=OC3;2025;THS_PER;20.1;
+DK;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;52.3;
+DK;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;250.9;
+DK;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;206.5;
+DK;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;230.5;
+DK;lfsa_ugpis;isco08=OC4;2025;THS_PER;13.4;
+DK;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;28.9;
+DK;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;134.9;
+DK;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;66.7;
+DK;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;584.8;
+DK;lfsa_ugpis;isco08=OC5;2025;THS_PER;46.7;
+DK;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;169.2;
+DK;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;335.6;
+DK;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;79.6;
+DK;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;3072.6;
+DK;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;531.8;
+DK;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1221.7;
+DK;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1315.9;
+DK;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;208.9;
+DK;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;66.3;
+DK;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;70.5;
+DK;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;71.5;
+DK;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;2167.44;
+DK;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;202;
+DK;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;32.0;
+DK;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;;
+DK;AMECO;DNK.1.0.99.0.UVGD;2027;Mrd ECU/EUR;444.0218;
+DK;AMECO;DNK.1.0.99.0.UBLG;2027;(Mrd EUR);2.04042;
+DK;AMECO;DNK.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));0.45953;
+DK;AMECO;DNK.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;114.8005;
+DK;AMECO;DNK.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;114.13985;
+DK;AMECO;DNK.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;115.17371;
+DK;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;1905.88;
+DK;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;162;b
+DK;AMECO;DNK.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;114.13985;
+DK;AMECO;DNK.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;110.55596;
+DE;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;42553.4;
+DE;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;1692.1;
+DE;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;10042.9;
+DE;lfsa_ugpis;isco08=OC2;2025;THS_PER;224.2;
+DE;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;163.6;
+DE;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1940.0;
+DE;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;7939.1;
+DE;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;8481.3;
+DE;lfsa_ugpis;isco08=OC3;2025;THS_PER;160.8;
+DE;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;489.6;
+DE;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;5130.1;
+DE;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;2860.4;
+DE;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5246.2;
+DE;lfsa_ugpis;isco08=OC4;2025;THS_PER;145.4;
+DE;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;495.6;
+DE;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;3749.2;
+DE;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1000.2;
+DE;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5949.5;
+DE;lfsa_ugpis;isco08=OC5;2025;THS_PER;245.7;
+DE;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1263.0;
+DE;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;3851.8;
+DE;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;833.0;
+DE;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;42312.3;
+DE;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;5559.2;
+DE;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;21818.0;
+DE;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;14925.7;
+DE;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;1692.1;
+DE;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;529.6;
+DE;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;697.4;
+DE;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;461.9;
+DE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;33940.08;p
+DE;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;1518;
+DE;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;56.6;
+DE;AMECO;DEU.1.0.99.0.UVGD;2027;Mrd ECU/EUR;4910.9369;
+DE;AMECO;DEU.1.0.99.0.UBLG;2027;(Mrd EUR);-217.37187;
+DE;AMECO;DEU.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.42628;
+DE;AMECO;DEU.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;131.41904;
+DE;AMECO;DEU.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;120.33383;
+DE;AMECO;DEU.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;123.9662;
+DE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;29194.71;
+DE;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;1342;
+DE;AMECO;DEU.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;120.33383;
+DE;AMECO;DEU.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;116.71279;
+EE;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;698.8;
+EE;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;56.2;
+EE;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;170.7;
+EE;lfsa_ugpis;isco08=OC2;2025;THS_PER;6.6;
+EE;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+EE;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;24.1;
+EE;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;145.8;
+EE;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;94.9;
+EE;lfsa_ugpis;isco08=OC3;2025;THS_PER;5.0;
+EE;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.2;u
+EE;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;45.8;
+EE;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;46.9;
+EE;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;46.7;
+EE;lfsa_ugpis;isco08=OC4;2025;THS_PER;3.5;
+EE;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;5.2;
+EE;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;27.6;
+EE;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;13.9;
+EE;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;94.2;
+EE;lfsa_ugpis;isco08=OC5;2025;THS_PER;8.2;
+EE;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;10.4;
+EE;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;62.6;
+EE;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;21.1;
+EE;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;693.1;
+EE;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;62.7;
+EE;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;332.1;
+EE;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;298.4;
+EE;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;56.2;
+EE;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;14.3;
+EE;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;26.6;
+EE;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;15.3;
+EE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;183.41;
+EE;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;57;
+EE;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;43.1;
+EE;AMECO;EST.1.0.99.0.UVGD;2027;Mrd ECU/EUR;46.3856;
+EE;AMECO;EST.1.0.99.0.UBLG;2027;(Mrd EUR);-1.78884;
+EE;AMECO;EST.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-3.85646;
+EE;AMECO;EST.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;148.6953;
+EE;AMECO;EST.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;135.14528;
+EE;AMECO;EST.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;140.09769;
+EE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;173.18;
+EE;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;48;
+EE;AMECO;EST.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;135.14528;
+EE;AMECO;EST.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;129.43573;
+IE;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2817.6;
+IE;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;146.5;
+IE;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;817.1;
+IE;lfsa_ugpis;isco08=OC2;2025;THS_PER;13.7;
+IE;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;7.0;u
+IE;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;55.3;
+IE;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;747.9;
+IE;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;336.3;
+IE;lfsa_ugpis;isco08=OC3;2025;THS_PER;11.0;u
+IE;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;13.9;
+IE;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;94.8;
+IE;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;221.7;
+IE;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;232.8;
+IE;lfsa_ugpis;isco08=OC4;2025;THS_PER;8.6;u
+IE;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;12.7;
+IE;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;88.3;
+IE;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;127.6;
+IE;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;472.8;
+IE;lfsa_ugpis;isco08=OC5;2025;THS_PER;23.0;
+IE;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;59.2;
+IE;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;248.7;
+IE;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;154.8;
+IE;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;2796.9;
+IE;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;232.9;
+IE;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;925.3;
+IE;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1582.5;
+IE;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;137.2;
+IE;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;25.1;
+IE;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;54.1;
+IE;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;54.1;
+IE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;2367.05;
+IE;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;123;
+IE;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;34.9;
+IE;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;171995;
+IE;AMECO;IRL.1.0.99.0.UVGD;2027;Mrd ECU/EUR;658.07544;
+IE;AMECO;IRL.1.0.99.0.UBLG;2027;(Mrd EUR);9.40234;
+IE;AMECO;IRL.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));1.42876;
+IE;AMECO;IRL.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;122.56887;
+IE;AMECO;IRL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;116.85776;
+IE;AMECO;IRL.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;116.03173;
+IE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;2270.74;
+IE;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;120;
+IE;AMECO;IRL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;116.85776;
+IE;AMECO;IRL.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;112.22356;
+EL;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4339.7;
+EL;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;422.0;
+EL;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;979.1;
+EL;lfsa_ugpis;isco08=OC2;2025;THS_PER;35.4;
+EL;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.7;u
+EL;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;100.2;
+EL;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;876.2;
+EL;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;300.1;
+EL;lfsa_ugpis;isco08=OC3;2025;THS_PER;19.4;
+EL;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;5.7;
+EL;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;125.3;
+EL;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;169.1;
+EL;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;493.1;
+EL;lfsa_ugpis;isco08=OC4;2025;THS_PER;32.5;
+EL;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;13.5;
+EL;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;277.7;
+EL;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;201.9;
+EL;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;988.5;
+EL;lfsa_ugpis;isco08=OC5;2025;THS_PER;97.2;
+EL;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;116.5;
+EL;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;666.5;
+EL;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;205.5;
+EL;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;4329.7;
+EL;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;641.3;
+EL;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;2039.4;
+EL;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1649.1;
+EL;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;422.0;
+EL;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;85.6;
+EL;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;218.9;
+EL;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;117.4;
+EL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;1328.95;p
+EL;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;480;
+EL;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;31.8;
+EL;AMECO;GRC.1.0.99.0.UVGD;2027;Mrd ECU/EUR;276.73377;
+EL;AMECO;GRC.1.0.99.0.UBLG;2027;(Mrd EUR);1.80455;
+EL;AMECO;GRC.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));0.65209;
+EL;AMECO;GRC.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;131.02126;
+EL;AMECO;GRC.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;118.69894;
+EL;AMECO;GRC.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;122.18893;
+EL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;1254.58;p
+EL;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;522;
+EL;AMECO;GRC.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;118.69894;
+EL;AMECO;GRC.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;114.78685;
+ES;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;22221.1;d
+ES;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;2608.1;d
+ES;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4509.6;d
+ES;lfsa_ugpis;isco08=OC2;2025;THS_PER;172.3;d
+ES;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;16.0;d
+ES;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;90.4;d
+ES;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;4403.3;d
+ES;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2731.2;d
+ES;lfsa_ugpis;isco08=OC3;2025;THS_PER;201.9;d
+ES;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;258.8;d
+ES;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;657.8;d
+ES;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1814.6;d
+ES;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2179.1;d
+ES;lfsa_ugpis;isco08=OC4;2025;THS_PER;200.1;d
+ES;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;275.6;d
+ES;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;628.8;d
+ES;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1274.7;d
+ES;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4584.3;d
+ES;lfsa_ugpis;isco08=OC5;2025;THS_PER;605.0;d
+ES;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1679.5;d
+ES;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1744.9;d
+ES;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1159.9;d
+ES;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;22202.9;d
+ES;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;6466.9;d
+ES;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;5317.6;d
+ES;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;10418.3;d
+ES;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;2608.1;d
+ES;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;1206.0;d
+ES;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;693.3;d
+ES;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;708.9;d
+ES;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;16215.12;p
+ES;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;2771;d
+ES;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;37.0;d
+ES;AMECO;ESP.1.0.99.0.UVGD;2027;Mrd ECU/EUR;1881.01706;
+ES;AMECO;ESP.1.0.99.0.UBLG;2027;(Mrd EUR);-41.77612;
+ES;AMECO;ESP.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-2.22093;
+ES;AMECO;ESP.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;128.64719;
+ES;AMECO;ESP.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;117.5581;
+ES;AMECO;ESP.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;121.1413;
+ES;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;15603.89;
+ES;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;2937;d
+ES;AMECO;ESP.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;117.5581;
+ES;AMECO;ESP.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;114.07472;
+FR;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;29382.9;d
+FR;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;2451.2;d
+FR;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;7488.4;d
+FR;lfsa_ugpis;isco08=OC2;2025;THS_PER;249.3;d
+FR;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;86.6;d
+FR;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;693.3;d
+FR;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;6677.6;d
+FR;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5172.3;d
+FR;lfsa_ugpis;isco08=OC3;2025;THS_PER;270.0;d
+FR;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;273.8;d
+FR;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1825.7;d
+FR;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;3052.2;d
+FR;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2281.6;d
+FR;lfsa_ugpis;isco08=OC4;2025;THS_PER;192.0;d
+FR;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;187.4;d
+FR;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1059.5;d
+FR;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1024.9;d
+FR;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4119.5;d
+FR;lfsa_ugpis;isco08=OC5;2025;THS_PER;417.1;d
+FR;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;657.8;d
+FR;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;2654.5;d
+FR;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;791.3;d
+FR;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;29330.9;d
+FR;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;3282.2;d
+FR;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;11613.0;d
+FR;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;14305.7;d
+FR;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;2451.2;d
+FR;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;567.2;d
+FR;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;1069.7;d
+FR;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;805.4;d
+FR;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;36377.45;p
+FR;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;2343;d
+FR;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;43.4;d
+FR;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;;
+FR;AMECO;FRA.1.0.99.0.UVGD;2027;Mrd ECU/EUR;3133.24217;
+FR;AMECO;FRA.1.0.99.0.UBLG;2027;(Mrd EUR);-168.20367;
+FR;AMECO;FRA.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-5.36836;
+FR;AMECO;FRA.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;117.19659;
+FR;AMECO;FRA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;111.79203;
+FR;AMECO;FRA.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;113.00882;
+FR;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;34427.99;
+FR;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;2300;d
+FR;AMECO;FRA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;111.79203;
+FR;AMECO;FRA.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;109.55346;
+HR;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1702.2;
+HR;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;86.8;
+HR;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;353.1;
+HR;lfsa_ugpis;isco08=OC2;2025;THS_PER;3.7;u
+HR;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+HR;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;12.4;
+HR;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;340.6;
+HR;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;261.3;
+HR;lfsa_ugpis;isco08=OC3;2025;THS_PER;6.1;u
+HR;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1.8;u
+HR;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;148.9;
+HR;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;110.6;
+HR;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;156.8;
+HR;lfsa_ugpis;isco08=OC4;2025;THS_PER;4.3;u
+HR;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1.7;u
+HR;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;122.9;
+HR;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;32.3;
+HR;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;292.6;
+HR;lfsa_ugpis;isco08=OC5;2025;THS_PER;18.5;
+HR;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;14.1;
+HR;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;251.0;
+HR;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;27.5;
+HR;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;1699.7;
+HR;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;87.2;
+HR;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1021.5;
+HR;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;591.0;
+HR;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;86.8;
+HR;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;9.1;u
+HR;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;60.8;
+HR;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;17.0;
+HR;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;115.15;
+HR;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;89;
+HR;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;17.8;u
+HR;AMECO;HRV.1.0.99.0.UVGD;2027;Mrd ECU/EUR;105.68323;
+HR;AMECO;HRV.1.0.99.0.UBLG;2027;(Mrd EUR);-2.98347;
+HR;AMECO;HRV.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-2.82303;
+HR;AMECO;HRV.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;146.48573;
+HR;AMECO;HRV.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;130.85833;
+HR;AMECO;HRV.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;136.18748;
+HR;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;110.54;
+HR;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;106;
+HR;AMECO;HRV.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;130.85833;
+HR;AMECO;HRV.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;124.40109;
+IT;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;24117.2;
+IT;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;1575.6;
+IT;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;3861.7;
+IT;lfsa_ugpis;isco08=OC2;2025;THS_PER;53.1;
+IT;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;28.4;
+IT;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;747.2;
+IT;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;3086.1;
+IT;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4185.0;
+IT;lfsa_ugpis;isco08=OC3;2025;THS_PER;64.2;
+IT;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;321.6;
+IT;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;2317.7;
+IT;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1545.7;
+IT;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2852.9;
+IT;lfsa_ugpis;isco08=OC4;2025;THS_PER;89.1;
+IT;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;283.1;
+IT;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1862.6;
+IT;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;707.2;
+IT;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4246.7;
+IT;lfsa_ugpis;isco08=OC5;2025;THS_PER;311.5;
+IT;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1409.6;
+IT;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;2494.9;
+IT;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;342.2;
+IT;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;24053.3;
+IT;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;6282.1;
+IT;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;11536.8;
+IT;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;6234.4;
+IT;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;1575.6;
+IT;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;631.8;
+IT;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;735.4;
+IT;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;208.4;
+IT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;13715;p
+IT;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;1664;
+IT;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;31.4;
+IT;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;;
+IT;AMECO;ITA.1.0.99.0.UVGD;2027;Mrd ECU/EUR;2400.05651;
+IT;AMECO;ITA.1.0.99.0.UBLG;2027;(Mrd EUR);-84.72864;
+IT;AMECO;ITA.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-3.53028;
+IT;AMECO;ITA.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;120.42476;
+IT;AMECO;ITA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;113.45776;
+IT;AMECO;ITA.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;115.53654;
+IT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;12974;p
+IT;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;1947;
+IT;AMECO;ITA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;113.45776;
+IT;AMECO;ITA.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;111.09533;
+CY;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;504.6;
+CY;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;23.0;
+CY;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;120.4;
+CY;lfsa_ugpis;isco08=OC2;2025;THS_PER;2.8;
+CY;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+CY;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;2.8;
+CY;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;117.4;
+CY;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;75.6;
+CY;lfsa_ugpis;isco08=OC3;2025;THS_PER;2.6;
+CY;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.1;
+CY;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;21.7;
+CY;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;51.8;
+CY;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;47.9;
+CY;lfsa_ugpis;isco08=OC4;2025;THS_PER;2.2;
+CY;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.0;
+CY;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;21.5;
+CY;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;24.4;
+CY;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;83.8;
+CY;lfsa_ugpis;isco08=OC5;2025;THS_PER;4.6;
+CY;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;9.0;
+CY;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;45.0;
+CY;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;29.8;
+CY;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;501.7;
+CY;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;61.6;
+CY;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;176.6;
+CY;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;263.5;
+CY;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;23.0;
+CY;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;3.8;
+CY;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;9.2;
+CY;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;10.0;
+CY;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;67.48;
+CY;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;25;
+CY;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;22.1;
+CY;AMECO;CYP.1.0.99.0.UVGD;2027;Mrd ECU/EUR;43.0789;
+CY;AMECO;CYP.1.0.99.0.UBLG;2027;(Mrd EUR);1.38888;
+CY;AMECO;CYP.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));3.22403;
+CY;AMECO;CYP.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;125.91337;
+CY;AMECO;CYP.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;118.34849;
+CY;AMECO;CYP.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;119.21622;
+CY;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;67.65;
+CY;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;29;
+CY;AMECO;CYP.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;118.34849;
+CY;AMECO;CYP.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;115.21265;
+LV;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;889.7;
+LV;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;65.8;
+LV;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;186.1;
+LV;lfsa_ugpis;isco08=OC2;2025;THS_PER;;u
+LV;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+LV;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;25.5;
+LV;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;160.0;
+LV;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;123.3;
+LV;lfsa_ugpis;isco08=OC3;2025;THS_PER;5.3;u
+LV;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+LV;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;44.8;
+LV;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;76.6;
+LV;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;46.4;
+LV;lfsa_ugpis;isco08=OC4;2025;THS_PER;;u
+LV;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.3;u
+LV;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;26.9;
+LV;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;17.1;
+LV;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;135.0;
+LV;lfsa_ugpis;isco08=OC5;2025;THS_PER;9.7;
+LV;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;11.1;
+LV;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;97.3;
+LV;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;26.6;
+LV;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;883.1;
+LV;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;61.9;
+LV;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;441.9;
+LV;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;379.2;
+LV;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;65.8;
+LV;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;11.9;
+LV;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;38.8;
+LV;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;15.0;
+LV;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;185.26;
+LV;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;65;
+LV;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;31.4;
+LV;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;32670;
+LV;AMECO;LVA.1.0.99.0.UVGD;2027;Mrd ECU/EUR;48.94822;
+LV;AMECO;LVA.1.0.99.0.UBLG;2027;(Mrd EUR);-2.13713;
+LV;AMECO;LVA.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.3661;
+LV;AMECO;LVA.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;144.9948;
+LV;AMECO;LVA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;130.01679;
+LV;AMECO;LVA.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;135.03887;
+LV;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;156.13;
+LV;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;62;
+LV;AMECO;LVA.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;130.01679;
+LV;AMECO;LVA.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;125.43813;
+LT;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1462.8;
+LT;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;107.8;
+LT;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;456.5;
+LT;lfsa_ugpis;isco08=OC2;2025;THS_PER;12.1;
+LT;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.8;u
+LT;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;50.4;
+LT;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;403.3;
+LT;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;134.7;
+LT;lfsa_ugpis;isco08=OC3;2025;THS_PER;9.1;
+LT;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+LT;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;41.9;
+LT;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;92.4;
+LT;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;65.3;
+LT;lfsa_ugpis;isco08=OC4;2025;THS_PER;4.7;
+LT;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+LT;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;22.8;
+LT;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;42.0;
+LT;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;178.7;
+LT;lfsa_ugpis;isco08=OC5;2025;THS_PER;13.4;
+LT;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;7.0;
+LT;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;118.1;
+LT;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;53.6;
+LT;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;1458.2;
+LT;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;41.2;
+LT;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;639.2;
+LT;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;777.7;
+LT;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;107.8;
+LT;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;10.1;
+LT;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;66.0;
+LT;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;31.8;
+LT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;468.1;
+LT;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;112;
+LT;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;45.8;
+LT;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;81819;
+LT;AMECO;LTU.1.0.99.0.UVGD;2027;Mrd ECU/EUR;97.76005;
+LT;AMECO;LTU.1.0.99.0.UBLG;2027;(Mrd EUR);-4.20359;
+LT;AMECO;LTU.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.29991;
+LT;AMECO;LTU.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;155.77896;
+LT;AMECO;LTU.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;137.48494;
+LT;AMECO;LTU.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;142.37516;
+LT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;384.81;
+LT;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;106;
+LT;AMECO;LTU.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;137.48494;
+LT;AMECO;LTU.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;134.03843;
+LU;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;328.4;
+LU;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;22.8;
+LU;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;159.0;
+LU;lfsa_ugpis;isco08=OC2;2025;THS_PER;5.7;
+LU;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+LU;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;7.7;
+LU;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;149.1;
+LU;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;50.7;
+LU;lfsa_ugpis;isco08=OC3;2025;THS_PER;2.2;u
+LU;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;3.7;u
+LU;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;29.2;
+LU;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;17.0;
+LU;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;19.6;
+LU;lfsa_ugpis;isco08=OC4;2025;THS_PER;;u
+LU;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;3.9;u
+LU;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;11.7;
+LU;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;3.3;u
+LU;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;30.1;
+LU;lfsa_ugpis;isco08=OC5;2025;THS_PER;2.5;u
+LU;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;9.6;
+LU;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;15.6;
+LU;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;4.3;
+LU;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;327.6;
+LU;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;43.9;
+LU;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;85.8;
+LU;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;192.3;
+LU;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;22.8;
+LU;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;5.4;
+LU;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;6.3;
+LU;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;11.0;
+LU;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;442.81;
+LU;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;22;
+LU;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;26.1;
+LU;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;12260;
+LU;AMECO;LUX.1.0.99.0.UVGD;2027;Mrd ECU/EUR;100.45669;
+LU;AMECO;LUX.1.0.99.0.UBLG;2027;(Mrd EUR);-1.00404;
+LU;AMECO;LUX.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-0.99948;
+LU;AMECO;LUX.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;137.78774;
+LU;AMECO;LUX.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;125.29952;
+LU;AMECO;LUX.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;129.28092;
+LU;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;324.54;
+LU;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;18;
+LU;AMECO;LUX.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;125.29952;
+LU;AMECO;LUX.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;120.26316;
+HU;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4686.7;
+HU;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;216.5;
+HU;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;990.7;
+HU;lfsa_ugpis;isco08=OC2;2025;THS_PER;14.6;
+HU;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+HU;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;83.4;
+HU;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;906.2;
+HU;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;744.9;
+HU;lfsa_ugpis;isco08=OC3;2025;THS_PER;13.9;
+HU;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;8.9;
+HU;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;459.4;
+HU;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;276.6;
+HU;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;333.4;
+HU;lfsa_ugpis;isco08=OC4;2025;THS_PER;10.8;
+HU;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;7.5;
+HU;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;240.6;
+HU;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;85.3;
+HU;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;670.4;
+HU;lfsa_ugpis;isco08=OC5;2025;THS_PER;32.8;
+HU;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;46.2;
+HU;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;548.6;
+HU;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;75.6;
+HU;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;4668.6;
+HU;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;419.0;
+HU;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;2689.7;
+HU;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1559.9;
+HU;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;216.5;
+HU;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;62.6;
+HU;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;122.3;
+HU;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;31.6;
+HU;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;445.17;
+HU;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;220;
+HU;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;22.8;
+HU;AMECO;HUN.1.0.99.0.UVGD;2027;Mrd ECU/EUR;268.65216;
+HU;AMECO;HUN.1.0.99.0.UBLG;2027;(Mrd EUR);-14.00689;
+HU;AMECO;HUN.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-5.21376;
+HU;AMECO;HUN.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;164.29802;
+HU;AMECO;HUN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;132.88176;
+HU;AMECO;HUN.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;140.50149;
+HU;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;380.95;
+HU;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;201;
+HU;AMECO;HUN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;132.88176;
+HU;AMECO;HUN.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;128.02153;
+MT;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;331.0;
+MT;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;9.8;
+MT;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;71.0;
+MT;lfsa_ugpis;isco08=OC2;2025;THS_PER;;u
+MT;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;1.1;u
+MT;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;10.1;
+MT;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;59.9;
+MT;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;44.5;
+MT;lfsa_ugpis;isco08=OC3;2025;THS_PER;;u
+MT;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;6.8;
+MT;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;21.0;
+MT;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;16.7;
+MT;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;31.9;
+MT;lfsa_ugpis;isco08=OC4;2025;THS_PER;;u
+MT;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;6.7;
+MT;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;17.9;
+MT;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;7.4;
+MT;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;61.4;
+MT;lfsa_ugpis;isco08=OC5;2025;THS_PER;1.2;u
+MT;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;19.4;
+MT;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;29.4;
+MT;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;12.5;
+MT;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;329.5;
+MT;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;82.9;
+MT;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;117.5;
+MT;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;129.1;
+MT;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;9.8;
+MT;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;3.6;
+MT;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;3.8;
+MT;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;2.4;
+MT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;15.93;
+MT;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;10;
+MT;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;15.2;u
+MT;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;2672;
+MT;AMECO;MLT.1.0.99.0.UVGD;2027;Mrd ECU/EUR;28.01859;
+MT;AMECO;MLT.1.0.99.0.UBLG;2027;(Mrd EUR);-0.779;
+MT;AMECO;MLT.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-2.78031;
+MT;AMECO;MLT.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;130.30013;
+MT;AMECO;MLT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;120.86485;
+MT;AMECO;MLT.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;123.36286;
+MT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;13.93;
+MT;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;10;
+MT;AMECO;MLT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;120.86485;
+MT;AMECO;MLT.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;115.31781;
+NL;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;9899.0;
+NL;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;396.1;
+NL;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;3262.0;
+NL;lfsa_ugpis;isco08=OC2;2025;THS_PER;67.4;
+NL;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;117.3;
+NL;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;535.3;
+NL;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;2603.1;
+NL;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1702.2;
+NL;lfsa_ugpis;isco08=OC3;2025;THS_PER;39.8;
+NL;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;201.6;
+NL;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;823.7;
+NL;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;672.7;
+NL;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;807.3;
+NL;lfsa_ugpis;isco08=OC4;2025;THS_PER;26.8;
+NL;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;166.5;
+NL;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;430.0;
+NL;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;208.2;
+NL;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1605.1;
+NL;lfsa_ugpis;isco08=OC5;2025;THS_PER;70.8;
+NL;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;488.9;
+NL;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;873.3;
+NL;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;236.2;
+NL;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;9832.9;
+NL;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;1925.9;
+NL;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;3628.2;
+NL;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;4234.9;
+NL;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;396.1;
+NL;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;123.4;
+NL;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;136.7;
+NL;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;133.7;
+NL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;7265;
+NL;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;372;
+NL;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;29.2;
+NL;AMECO;NLD.1.0.99.0.UVGD;2027;Mrd ECU/EUR;1287.81622;
+NL;AMECO;NLD.1.0.99.0.UBLG;2027;(Mrd EUR);-27.4871;
+NL;AMECO;NLD.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-2.1344;
+NL;AMECO;NLD.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;134.04004;
+NL;AMECO;NLD.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;121.83287;
+NL;AMECO;NLD.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;125.90682;
+NL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;4866;
+NL;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;359;
+NL;AMECO;NLD.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;121.83287;
+NL;AMECO;NLD.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;115.94582;
+AT;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4500.0;
+AT;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;269.5;
+AT;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1024.0;
+AT;lfsa_ugpis;isco08=OC2;2025;THS_PER;27.3;
+AT;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;12.0;
+AT;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;206.1;
+AT;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;805.9;
+AT;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;824.5;
+AT;lfsa_ugpis;isco08=OC3;2025;THS_PER;31.3;
+AT;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;49.7;
+AT;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;426.0;
+AT;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;348.8;
+AT;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;422.4;
+AT;lfsa_ugpis;isco08=OC4;2025;THS_PER;20.7;
+AT;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;36.4;
+AT;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;254.2;
+AT;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;131.8;
+AT;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;766.3;
+AT;lfsa_ugpis;isco08=OC5;2025;THS_PER;55.4;
+AT;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;148.3;
+AT;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;489.1;
+AT;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;128.8;
+AT;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;4488.2;
+AT;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;543.1;
+AT;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;2166.1;
+AT;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1779.0;
+AT;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;269.5;
+AT;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;80.0;
+AT;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;117.7;
+AT;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;71.9;
+AT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;3403.39;
+AT;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;244;
+AT;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;54.3;
+AT;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;262370;
+AT;AMECO;AUT.1.0.99.0.UVGD;2027;Mrd ECU/EUR;554.90133;
+AT;AMECO;AUT.1.0.99.0.UBLG;2027;(Mrd EUR);-19.78026;
+AT;AMECO;AUT.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-3.56464;
+AT;AMECO;AUT.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;129.61306;
+AT;AMECO;AUT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;119.967;
+AT;AMECO;AUT.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;123.52136;
+AT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;2906.77;
+AT;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;241;
+AT;AMECO;AUT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;119.967;
+AT;AMECO;AUT.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;114.82688;
+PL;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;17240.9;
+PL;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;557.9;
+PL;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;4154.0;
+PL;lfsa_ugpis;isco08=OC2;2025;THS_PER;43.9;
+PL;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+PL;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;358.6;
+PL;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;3793.0;
+PL;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2344.7;
+PL;lfsa_ugpis;isco08=OC3;2025;THS_PER;32.5;
+PL;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;10.2;u
+PL;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1110.8;
+PL;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1223.8;
+PL;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1351.9;
+PL;lfsa_ugpis;isco08=OC4;2025;THS_PER;44.7;
+PL;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;31.1;
+PL;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;737.9;
+PL;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;582.9;
+PL;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2112.2;
+PL;lfsa_ugpis;isco08=OC5;2025;THS_PER;92.5;
+PL;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;87.4;
+PL;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1606.5;
+PL;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;418.3;
+PL;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;17186.9;
+PL;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;583.6;
+PL;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;9163.1;
+PL;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;7440.2;
+PL;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;557.9;
+PL;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;67.2;
+PL;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;378.1;
+PL;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;112.7;
+PL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;587.93;
+PL;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;512;
+PL;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;14.9;
+PL;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;142019;
+PL;AMECO;POL.1.0.99.0.UVGD;2027;Mrd ECU/EUR;1005.70753;
+PL;AMECO;POL.1.0.99.0.UBLG;2027;(Mrd EUR);-70.91998;
+PL;AMECO;POL.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-7.05175;
+PL;AMECO;POL.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;146.93788;
+PL;AMECO;POL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;137.52375;
+PL;AMECO;POL.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;143.53319;
+PL;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;487.53;
+PL;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;502;
+PL;AMECO;POL.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;137.52375;
+PL;AMECO;POL.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;125.33065;
+PT;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5275.3;
+PT;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;337.1;
+PT;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1239.3;
+PT;lfsa_ugpis;isco08=OC2;2025;THS_PER;33.3;
+PT;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;10.8;
+PT;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;92.9;
+PT;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1135.6;
+PT;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;619.8;
+PT;lfsa_ugpis;isco08=OC3;2025;THS_PER;23.0;
+PT;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;95.3;
+PT;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;301.5;
+PT;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;223.0;
+PT;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;485.7;
+PT;lfsa_ugpis;isco08=OC4;2025;THS_PER;30.7;
+PT;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;83.9;
+PT;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;282.9;
+PT;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;118.9;
+PT;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;984.4;
+PT;lfsa_ugpis;isco08=OC5;2025;THS_PER;69.5;
+PT;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;377.1;
+PT;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;501.5;
+PT;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;105.8;
+PT;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;5245.2;
+PT;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;1622.9;
+PT;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1774.9;
+PT;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1847.4;
+PT;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;337.1;
+PT;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;116.3;
+PT;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;130.8;
+PT;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;89.9;
+PT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;1445.3;
+PT;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;351;
+PT;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;32.4;
+PT;AMECO;PRT.1.0.99.0.UVGD;2027;Mrd ECU/EUR;342.38664;
+PT;AMECO;PRT.1.0.99.0.UBLG;2027;(Mrd EUR);-0.27849;
+PT;AMECO;PRT.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-0.08134;
+PT;AMECO;PRT.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;133.99783;
+PT;AMECO;PRT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;121.1199;
+PT;AMECO;PRT.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;125.97885;
+PT;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;1274.93;
+PT;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;351;
+PT;AMECO;PRT.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;121.1199;
+PT;AMECO;PRT.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;115.50072;
+RO;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;7694.3;
+RO;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;500.3;
+RO;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1412.3;
+RO;lfsa_ugpis;isco08=OC2;2025;THS_PER;6.8;u
+RO;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;
+RO;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;223.7;
+RO;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1188.6;
+RO;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;567.0;
+RO;lfsa_ugpis;isco08=OC3;2025;THS_PER;;u
+RO;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+RO;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;354.6;
+RO;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;208.7;
+RO;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;388.9;
+RO;lfsa_ugpis;isco08=OC4;2025;THS_PER;;u
+RO;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+RO;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;262.2;
+RO;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;121.7;
+RO;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1416.1;
+RO;lfsa_ugpis;isco08=OC5;2025;THS_PER;24.3;
+RO;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;95.6;
+RO;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;1205.5;
+RO;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;115.0;
+RO;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;7689.2;
+RO;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;960.9;
+RO;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;4891.7;
+RO;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1836.6;
+RO;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;500.3;
+RO;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;205.3;
+RO;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;262.1;
+RO;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;32.8;
+RO;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;116.75;
+RO;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;451;
+RO;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;10.8;
+RO;AMECO;ROM.1.0.99.0.UVGD;2027;Mrd ECU/EUR;419.92941;
+RO;AMECO;ROM.1.0.99.0.UBLG;2027;(Mrd EUR);-24.41996;
+RO;AMECO;ROM.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-5.81525;
+RO;AMECO;ROM.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;163.26114;
+RO;AMECO;ROM.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;141.29612;
+RO;AMECO;ROM.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;151.06335;
+RO;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;76.55;
+RO;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;456;
+RO;AMECO;ROM.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;141.29612;
+RO;AMECO;ROM.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;129.06916;
+SI;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;996.6;
+SI;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;40.2;
+SI;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;233.9;
+SI;lfsa_ugpis;isco08=OC2;2025;THS_PER;2.7;u
+SI;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+SI;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;27.4;
+SI;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;205.9;
+SI;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;149.0;
+SI;lfsa_ugpis;isco08=OC3;2025;THS_PER;;u
+SI;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;2.2;u
+SI;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;80.8;
+SI;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;66.0;
+SI;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;80.1;
+SI;lfsa_ugpis;isco08=OC4;2025;THS_PER;2.6;u
+SI;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;3.9;u
+SI;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;50.1;
+SI;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;26.1;
+SI;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;132.2;
+SI;lfsa_ugpis;isco08=OC5;2025;THS_PER;5.1;u
+SI;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;9.1;
+SI;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;97.4;
+SI;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;25.7;
+SI;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;994.3;
+SI;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;82.1;
+SI;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;539.3;
+SI;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;372.9;
+SI;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;40.2;
+SI;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;7.2;
+SI;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;23.8;
+SI;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;9.2;
+SI;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;101.97;
+SI;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;38;
+SI;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;16.0;u
+SI;AMECO;SVN.1.0.99.0.UVGD;2027;Mrd ECU/EUR;81.07764;
+SI;AMECO;SVN.1.0.99.0.UBLG;2027;(Mrd EUR);-3.63138;
+SI;AMECO;SVN.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.4789;
+SI;AMECO;SVN.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;137.12289;
+SI;AMECO;SVN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;123.91093;
+SI;AMECO;SVN.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;128.70406;
+SI;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;103.79;
+SI;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;38;
+SI;AMECO;SVN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;123.91093;
+SI;AMECO;SVN.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;120.13853;
+SK;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2610.7;
+SK;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;149.5;
+SK;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;504.7;
+SK;lfsa_ugpis;isco08=OC2;2025;THS_PER;5.0;u
+SK;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+SK;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;112.7;
+SK;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;391.2;
+SK;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;420.4;
+SK;lfsa_ugpis;isco08=OC3;2025;THS_PER;6.6;u
+SK;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+SK;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;238.1;
+SK;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;180.7;
+SK;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;257.5;
+SK;lfsa_ugpis;isco08=OC4;2025;THS_PER;11.4;
+SK;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;;u
+SK;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;164.1;
+SK;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;90.1;
+SK;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;441.1;
+SK;lfsa_ugpis;isco08=OC5;2025;THS_PER;18.0;
+SK;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;14.0;
+SK;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;370.3;
+SK;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;56.8;
+SK;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;2605.9;
+SK;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;73.7;
+SK;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1685.2;
+SK;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;847.1;
+SK;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;149.5;
+SK;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;45.8;
+SK;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;84.3;
+SK;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;19.5;
+SK;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;297.19;
+SK;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;148;
+SK;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;30.9;
+SK;spr_ubr_ben;spdep=CASH_P_UNE_FULL,sex=T,age=TOTAL,indic_sp=AAS;2024;PERS;38871;
+SK;AMECO;SVK.1.0.99.0.UVGD;2027;Mrd ECU/EUR;152.39858;
+SK;AMECO;SVK.1.0.99.0.UBLG;2027;(Mrd EUR);-7.55685;
+SK;AMECO;SVK.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.95861;
+SK;AMECO;SVK.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;139.83027;
+SK;AMECO;SVK.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;125.17454;
+SK;AMECO;SVK.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;130.39306;
+SK;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;269.59;
+SK;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;162;
+SK;AMECO;SVK.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;125.17454;
+SK;AMECO;SVK.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;120.75466;
+FI;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;2613.1;
+FI;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;277.8;
+FI;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;689.8;
+FI;lfsa_ugpis;isco08=OC2;2025;THS_PER;33.3;
+FI;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;12.2;
+FI;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;114.3;
+FI;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;563.3;
+FI;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;473.4;
+FI;lfsa_ugpis;isco08=OC3;2025;THS_PER;30.1;
+FI;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;25.6;
+FI;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;153.7;
+FI;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;294.1;
+FI;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;125.7;
+FI;lfsa_ugpis;isco08=OC4;2025;THS_PER;15.9;
+FI;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;9.8;
+FI;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;65.7;
+FI;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;50.1;
+FI;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;481.7;
+FI;lfsa_ugpis;isco08=OC5;2025;THS_PER;55.3;
+FI;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;62.8;
+FI;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;344.1;
+FI;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;74.6;
+FI;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;2590.2;
+FI;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;264.3;
+FI;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;1195.2;
+FI;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;1129.8;
+FI;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;277.8;
+FI;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;78.6;
+FI;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;137.7;
+FI;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;60.8;
+FI;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;3934.01;
+FI;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;238;
+FI;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;51.0;
+FI;AMECO;FIN.1.0.99.0.UVGD;2027;Mrd ECU/EUR;305.05222;
+FI;AMECO;FIN.1.0.99.0.UBLG;2027;(Mrd EUR);-13.78635;
+FI;AMECO;FIN.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-4.51934;
+FI;AMECO;FIN.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;120.25062;
+FI;AMECO;FIN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;113.39373;
+FI;AMECO;FIN.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;114.73928;
+FI;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;3786.09;
+FI;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;204;
+FI;AMECO;FIN.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;113.39373;
+FI;AMECO;FIN.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;113.10403;
+SE;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;5328.9;
+SE;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;510.4;
+SE;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;1774.9;
+SE;lfsa_ugpis;isco08=OC2;2025;THS_PER;63.6;
+SE;lfsa_egised;isco08=OC2,isced11=ED0-2,age=Y_GE15;2025;THS_PER;19.2;
+SE;lfsa_egised;isco08=OC2,isced11=ED3_4,age=Y_GE15;2025;THS_PER;233.3;
+SE;lfsa_egised;isco08=OC2,isced11=ED5-8,age=Y_GE15;2025;THS_PER;1519.6;
+SE;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;968.3;
+SE;lfsa_ugpis;isco08=OC3;2025;THS_PER;45.4;
+SE;lfsa_egised;isco08=OC3,isced11=ED0-2,age=Y_GE15;2025;THS_PER;56.1;
+SE;lfsa_egised;isco08=OC3,isced11=ED3_4,age=Y_GE15;2025;THS_PER;422.4;
+SE;lfsa_egised;isco08=OC3,isced11=ED5-8,age=Y_GE15;2025;THS_PER;487.2;
+SE;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;295.7;
+SE;lfsa_ugpis;isco08=OC4;2025;THS_PER;29.7;
+SE;lfsa_egised;isco08=OC4,isced11=ED0-2,age=Y_GE15;2025;THS_PER;30.1;
+SE;lfsa_egised;isco08=OC4,isced11=ED3_4,age=Y_GE15;2025;THS_PER;171.0;
+SE;lfsa_egised;isco08=OC4,isced11=ED5-8,age=Y_GE15;2025;THS_PER;93.4;
+SE;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;867.1;
+SE;lfsa_ugpis;isco08=OC5;2025;THS_PER;132.5;
+SE;lfsa_egised;isco08=OC5,isced11=ED0-2,age=Y_GE15;2025;THS_PER;168.0;
+SE;lfsa_egised;isco08=OC5,isced11=ED3_4,age=Y_GE15;2025;THS_PER;532.0;
+SE;lfsa_egised;isco08=OC5,isced11=ED5-8,age=Y_GE15;2025;THS_PER;161.5;
+SE;edat;isced11=TOTAL,wstatus=EMP,age=Y15-74;2025;THS_PER;5263.0;
+SE;edat;isced11=ED0-2,wstatus=EMP,age=Y15-74;2025;THS_PER;550.5;
+SE;edat;isced11=ED3_4,wstatus=EMP,age=Y15-74;2025;THS_PER;2106.3;
+SE;edat;isced11=ED5-8,wstatus=EMP,age=Y15-74;2025;THS_PER;2585.4;
+SE;edat;isced11=TOTAL,wstatus=UNE,age=Y15-74;2025;THS_PER;510.4;
+SE;edat;isced11=ED0-2,wstatus=UNE,age=Y15-74;2025;THS_PER;205.9;
+SE;edat;isced11=ED3_4,wstatus=UNE,age=Y15-74;2025;THS_PER;153.8;
+SE;edat;isced11=ED5-8,wstatus=UNE,age=Y15-74;2025;THS_PER;144.7;
+SE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;1882.09;p
+SE;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;480;
+SE;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;31.7;
+SE;AMECO;SWE.1.0.99.0.UVGD;2027;Mrd ECU/EUR;652.24934;
+SE;AMECO;SWE.1.0.99.0.UBLG;2027;(Mrd EUR);-9.2536;
+SE;AMECO;SWE.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-1.41872;
+SE;AMECO;SWE.3.1.99.0.PVGD;2027;ECU/EUR: 2020 = 100;118.02625;
+SE;AMECO;SWE.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;108.66915;
+SE;AMECO;SWE.3.1.99.0.PVGD;2025;ECU/EUR: 2020 = 100;114.17391;
+SE;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2023;MIO_EUR;1341.78;
+SE;unemployment23;age=Y15-74,unit=THS_PER;2023;THS_PER;440;
+SE;AMECO;SWE.3.1.99.0.PVGD;2024;ECU/EUR: 2020 = 100;108.66915;
+SE;AMECO;SWE.3.1.99.0.PVGD;2023;ECU/EUR: 2020 = 100;105.27559;
+EU27_2020;lfsa_egised;isco08=TOTAL,isced11=TOTAL,age=Y_GE15;2025;THS_PER;208623.6;
+EU27_2020;lfsa_ugpis;isco08=TOTAL;2025;THS_PER;13328.6;
+EU27_2020;lfsa_egised;isco08=OC2,isced11=TOTAL,age=Y_GE15;2025;THS_PER;48651.0;
+EU27_2020;lfsa_ugpis;isco08=OC2;2025;THS_PER;1162.4;
+EU27_2020;lfsa_egised;isco08=OC3,isced11=TOTAL,age=Y_GE15;2025;THS_PER;33297.5;
+EU27_2020;lfsa_ugpis;isco08=OC3;2025;THS_PER;1048.8;
+EU27_2020;lfsa_egised;isco08=OC4,isced11=TOTAL,age=Y_GE15;2025;THS_PER;19565.5;
+EU27_2020;lfsa_ugpis;isco08=OC4;2025;THS_PER;936.4;
+EU27_2020;lfsa_egised;isco08=OC5,isced11=TOTAL,age=Y_GE15;2025;THS_PER;33340.5;
+EU27_2020;lfsa_ugpis;isco08=OC5;2025;THS_PER;2464.9;
+EU27_2020;spr_exp_fun;spdep=CASH_P_UNE_FULL,spdepm=TOTAL,unit=MIO_EUR;2024;MIO_EUR;131986;p
+EU27_2020;unemployment;age=Y15-74,unit=THS_PER;2024;THS_PER;13108;
+EU27_2020;lfsa_ugadra;age=Y15-74,duration=M_LT12,regis_es=UNE_BEN;2025;PC;38.0;
+EU27_2020;AMECO;EU27.1.0.99.0.UVGD;2027;Mrd ECU/EUR, Standard aggregation;20453.23302;
+EU27_2020;AMECO;EU27.1.0.99.0.UBLG;2027;(Mrd EUR);-757.03992;
+EU27_2020;AMECO;EU27.1.0.319.0.UBLG;2027;(Percentage of GDP at current prices (excessive deficit procedure));-3.70132;

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatCount, formatPercent, placeName } from '../../lib/format';
+import { SITE_NAME, buildPageTitle } from '../../lib/site';
+import { getMemberStatesByName } from '../../lib/territories';
+import '../../styles/game.css';
+
+const states = getMemberStatesByName();
+---
+
+<BaseLayout
+  title={buildPageTitle('Walk Europe', 'The Game')}
+  description="Walk through a 3D miniature of the 27 countries of the EU and find out how exposed their jobs are to AI. Every figure comes from the report."
+  surface="ink"
+  skipLabel="Skip to content"
+>
+  <div id="intro" class="game-door">
+    <header class="game-mast">
+      <a href="/">{SITE_NAME}</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <h1>Walk Europe</h1>
+      <p class="game-status" data-game-status role="status"></p>
+      <button type="button" data-game-retry hidden>Try again</button>
+      <noscript>
+        <p>The game needs JavaScript. These are its figures, and each country links to its report.</p>
+        <table>
+          <caption>Employees in highly exposed jobs, estimate for 2027</caption>
+          <thead>
+            <tr><th scope="col">Country</th><th scope="col">Share</th><th scope="col">People</th></tr>
+          </thead>
+          <tbody>
+            {
+              states.map((state) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`/report/${state.slug}/`}>{placeName(state.name, true)}</a>
+                  </th>
+                  <td>{formatPercent(state.exposure.exposureSharePct, 2)}</td>
+                  <td>{formatCount(state.exposure.exposedEmployees)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </noscript>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initGameStart } from '../../islands/game-start';
+  initGameStart();
+</script>

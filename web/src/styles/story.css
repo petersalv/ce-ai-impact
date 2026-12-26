@@ -1,0 +1,1177 @@
+/* Chapters 01–06 share the same reading measure and baseline. */
+.story {
+  --ink: var(--surface-accent);
+  --rule: var(--surface-border);
+  padding-block: clamp(44px, 7vw, 100px);
+}
+.story.night {
+  --ink: var(--color-warm);
+}
+.story .container {
+  max-width: 1280px;
+}
+.story :is(figure, dl, ol, dd) {
+  margin: 0;
+  padding: 0;
+}
+.story :is(figure, article, div, section, select) {
+  min-width: 0;
+}
+.story p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.story .story-meta,
+.mix-dial span,
+.score-stamp small {
+  font: 500 0.75rem/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.folio .story-meta {
+  border-top: 2px solid;
+  padding-block: 12px;
+  color: var(--surface-accent);
+}
+.story .folio h2 {
+  max-width: 22ch;
+  font-size: clamp(2.05rem, 5.6vw, 4.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.049em;
+  margin: 20px 0 clamp(32px, 5vw, 68px);
+}
+.story h3 {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  letter-spacing: -0.035em;
+}
+.story-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  max-width: 49ch;
+}
+.story .giant,
+.score-stamp {
+  color: var(--ink);
+  font: 600 clamp(3rem, 12vw, 6.35rem)/1.07 var(--font-display);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.story .giant small {
+  font-size: 0.46em;
+  letter-spacing: -0.04em;
+}
+.story .story-note {
+  color: var(--surface-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.story-pair,
+.score-call {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.story-rule {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(32px, 5vw, 72px);
+  margin-top: clamp(40px, 6vw, 82px);
+}
+.story-switch {
+  display: none;
+  background: var(--surface-grid);
+  padding: 4px;
+  border-radius: 28px;
+  grid-template-columns: 1fr 1fr;
+}
+.story-live .story-switch {
+  display: grid;
+}
+.story-switch button {
+  font: 500 clamp(0.8125rem, 2.4vw, 0.95rem) var(--font-body);
+  color: var(--surface-text);
+  padding: 4px;
+  border: none;
+  min-height: 44px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 24px;
+}
+.story-switch button[aria-pressed='true'] {
+  background: var(--surface-accent);
+  color: var(--surface-bg);
+}
+.sector-shares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 12px;
+}
+.sector-shares p {
+  border-top: 1px solid var(--rule);
+  padding-block: 10px;
+  font-size: 0.94rem;
+}
+.sector-shares strong {
+  display: block;
+  color: var(--ink);
+  font: 600 clamp(1.95rem, 9.4vw, 3.2rem)/1.2 var(--font-display);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.story .coverage-note {
+  color: var(--surface-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.mean-size {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.95rem;
+}
+.mean-size b {
+  color: var(--ink);
+  font: 600 2.3rem var(--font-display);
+}
+.story-table {
+  margin-top: 24px;
+  border-block: 1px solid var(--rule);
+}
+.story summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 12px;
+  font-weight: 550;
+  color: var(--surface-accent);
+}
+.story-table details {
+  border-top: 1px solid var(--surface-grid);
+}
+.story-table > details:first-child {
+  border-top: 0;
+}
+.story-table details summary {
+  font-size: 0.92rem;
+  color: var(--surface-text);
+}
+.story-table .story-note,
+.story-table .table-scroll {
+  margin-bottom: 20px;
+}
+.story-table .data-table caption {
+  text-align: left;
+  padding: 10px;
+}
+.story-table .data-table th {
+  min-width: 116px;
+}
+.story-table .data-table td {
+  text-align: right;
+  white-space: nowrap;
+}
+.mix-plate {
+  display: grid;
+  gap: 20px;
+}
+.mix-dial {
+  position: relative;
+  max-width: 286px;
+  width: 74%;
+  margin: auto;
+}
+.mix-dial svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mix-dial div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  justify-items: center;
+}
+.mix-dial b {
+  font: 600 clamp(1.65rem, 6vw, 2.4rem) var(--font-display);
+  letter-spacing: -0.04em;
+}
+.mix-plate table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+.mix-plate :is(td, th) {
+  border-block: 1px solid var(--surface-grid);
+  padding-block: 10px;
+}
+.mix-plate th {
+  font-weight: 450;
+  text-align: left;
+  padding-left: 23px;
+  position: relative;
+}
+.mix-plate i {
+  width: 10px;
+  height: 10px;
+  display: block;
+  position: absolute;
+  left: 2px;
+  top: 16px;
+  background: var(--tone);
+}
+.mix-plate td {
+  text-align: right;
+  font-family: var(--font-mono);
+  padding-left: 6px;
+}
+.notebook {
+  background: linear-gradient(to right, transparent 26px, #b6664c66 26px 27px, transparent 27px);
+  padding: 12px 0 0;
+}
+.notebook > .story-meta,
+.notebook > .story-note {
+  margin: 0 0 12px 36px;
+}
+.task {
+  border-top: 1px solid var(--surface-border);
+}
+.task:last-child {
+  border-bottom: 1px solid var(--surface-border);
+}
+.task summary {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: baseline;
+  gap: 6px 8px;
+  list-style: none;
+  color: var(--color-muted-paper);
+  font-size: 0.94rem;
+}
+.task summary::-webkit-details-marker {
+  display: none;
+}
+.task summary strong,
+.task-num {
+  font: 500 0.8125rem var(--font-mono);
+}
+.task summary strong:after {
+  content: ' +';
+}
+.task[open] summary strong:after {
+  content: ' −';
+}
+.task.reached summary {
+  color: var(--color-signal);
+}
+.task p {
+  margin: 0 0 14px 36px;
+  font-size: 0.95rem;
+}
+.rail {
+  grid-column: 2/-1;
+  position: relative;
+  height: 5px;
+  background: var(--surface-grid);
+}
+.rail i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+}
+.rail:after {
+  position: absolute;
+  content: '';
+  inset-block: -4px;
+  left: 50%;
+  border-left: 1.5px solid var(--color-ink);
+}
+.score-stamp {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block: 22px;
+  border-block: 1px solid var(--rule);
+}
+.night .story-meta {
+  color: var(--color-ice);
+}
+.swarm {
+  background: linear-gradient(180deg, #0d2b3d66, transparent);
+  border-top: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.swarm svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  margin: 14px 0;
+}
+.swarm circle {
+  fill: var(--color-ice);
+}
+.swarm circle.high,
+.swarm .gold {
+  fill: var(--color-warm);
+}
+.swarm circle.inherited {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-width: 1;
+}
+.swarm circle.locator {
+  fill: none;
+  stroke: white;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+.swarm text {
+  font: 11px var(--font-mono);
+  fill: var(--color-muted-ink);
+}
+.swarm :is(label, output) {
+  display: block;
+  font-size: 0.94rem;
+}
+.swarm select {
+  appearance: auto;
+  width: 100%;
+  max-width: 100%;
+  background: var(--color-ink);
+  color: inherit;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  font: 1rem var(--font-body);
+  margin: 8px 0;
+}
+.swarm output {
+  font-family: var(--font-mono);
+  color: var(--color-warm);
+}
+.field {
+  display: grid;
+  gap: 15px;
+  container-type: inline-size;
+}
+.field canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 490px;
+  margin: auto;
+}
+.field canvas:not([data-ready]) {
+  display: none;
+}
+.field-limit {
+  font-weight: 550;
+}
+/* The marks show the share themselves; the band stands in only when they cannot be drawn. */
+.field canvas[data-ready] ~ .field-band {
+  display: none;
+}
+.field-band {
+  height: 16px;
+  background: linear-gradient(to right, var(--color-warm) var(--share), #36576b var(--share));
+  position: relative;
+}
+.field-band i {
+  position: absolute;
+  inset-block: -7px;
+  left: var(--eu);
+  border-left: 2px dashed white;
+}
+.field-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.field-key span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #5d97ac;
+}
+.field-key .lit::before {
+  background: var(--color-warm);
+}
+.field-key .eu::before {
+  width: 0;
+  height: 0.9em;
+  border-left: 2px dashed white;
+  border-radius: 0;
+  background: none;
+  vertical-align: -0.1em;
+}
+@container (max-width:259px) {
+  .field canvas[data-ready] {
+    display: none;
+  }
+  .field canvas[data-ready] ~ .field-band {
+    display: block;
+  }
+}
+[data-group] > .story-meta {
+  margin: 22px 0 12px;
+}
+[data-group] .evidence-links {
+  margin-top: 16px;
+}
+@media (min-width: 900px) {
+  .story-pair,
+  .score-call {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 8%;
+  }
+  .score-stamp {
+    padding: 55px 0;
+  }
+  /* Beside the copy, the step's rule opens the column: no second rule under it. */
+  .score-call .formula thead :is(th, td) {
+    border-top: 0;
+  }
+}
+
+[data-story-step] {
+  scroll-margin-top: 65px;
+}
+.formula table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.82rem, 1.3vw, 1rem);
+  text-align: left;
+}
+.formula :is(th, td) {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 500;
+}
+.formula :is(th:not(:first-child), td) {
+  padding-left: 8px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.formula-band {
+  display: flex;
+  gap: 0;
+  height: 18px;
+  background: var(--surface-grid);
+  margin-top: 14px;
+}
+.formula .score-stamp {
+  border-block: 0;
+  padding-block: 22px;
+}
+.field-stage .field {
+  width: 100%;
+  max-width: 490px;
+  justify-self: center;
+}
+.story:not(.night) .folio {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 1000px) {
+  .story .folio {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+html:not(.story-live) .swarm :is(label, select, output) {
+  display: none;
+}
+
+/* Scenes: head, stage, body. Static flow by default. */
+.scene {
+  position: relative;
+  align-items: start;
+}
+.scene > .scene-head,
+.scene > .scene-body {
+  align-content: start;
+}
+@media (min-width: 900px) {
+  .scene {
+    grid-template-areas: 'head stage' 'body stage';
+    grid-template-rows: auto 1fr;
+    row-gap: 16px;
+  }
+  .scene > .scene-head {
+    grid-area: head;
+    align-self: end;
+  }
+  .scene > .scene-body {
+    grid-area: body;
+  }
+  .scene > .scene-stage {
+    grid-area: stage;
+    align-self: center;
+  }
+}
+/* A stacked scene keeps its stage under the copy at every
+   width, so the stage can leave the page grid (Europe folds, the
+   constellation). */
+@media (min-width: 900px) {
+  .story-pair.scene--stacked {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'stage' 'body';
+    grid-template-rows: auto;
+  }
+  .scene--stacked > .scene-head {
+    align-self: start;
+  }
+}
+.scene--stacked > .scene-head,
+.scene--stacked > .scene-body {
+  max-width: 46rem;
+}
+/* A full-bleed plate leaves the column for the whole width of the window.
+   body clips horizontal overflow, so where a classic scrollbar makes 100vw a
+   few pixels wider than the page, the side padding keeps every mark in view. */
+.bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(var(--space-4), env(safe-area-inset-left))
+    max(var(--space-4), env(safe-area-inset-right));
+  background: var(--surface-bg);
+}
+@media (pointer: coarse) and (max-width: 767px) {
+  .bleed {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+}
+
+/* Live scene: the stage is held while the copy keeps scrolling. */
+.scene[data-scene-live] > .scene-stage {
+  position: sticky;
+  top: var(--scene-top, 66px);
+  z-index: 2;
+  background: var(--surface-bg);
+}
+.scene[data-scene-live='narrow'] > .scene-stage {
+  padding-bottom: 12px;
+  box-shadow: 0 14px 14px -12px rgba(9, 29, 43, 0.35);
+}
+.scene[data-scene-live='narrow'] > .scene-body {
+  min-height: 46svh;
+  padding-top: 8px;
+}
+.scene[data-scene-live='wide'] > .scene-stage {
+  align-self: start;
+}
+.scene[data-scene-live='wide'] > .scene-body {
+  min-height: 62svh;
+}
+.scene[data-scene-live='wide'] > .scene-head {
+  align-self: start;
+  padding-top: 12vh;
+}
+/* Scene states driven by scroll (removed again when the scene is not live). */
+.swarm svg circle.high.dim {
+  fill: var(--color-ice);
+}
+.swarm svg circle.high.dim.inherited {
+  fill: none;
+}
+.swarm svg circle {
+  transition: fill 160ms linear;
+}
+.swarm svg[data-locator='off'] .locator {
+  opacity: 0;
+}
+.swarm svg .locator {
+  transition: opacity 160ms linear;
+}
+.task.reached.pending summary {
+  color: var(--color-muted-paper);
+}
+.task summary {
+  transition: color 160ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swarm svg circle,
+  .swarm svg .locator,
+  .task summary {
+    transition: none;
+  }
+}
+/* A held graphic fits the room left: stacked at most
+   42 svh (340 px on phones) with 220 px left to read, beside the copy at most
+   68 svh. islands/scenes.ts sets --scene-fit on the scene. */
+.scene[data-scene-live] .field canvas {
+  max-width: min(100%, 490px, var(--scene-fit, 32svh));
+}
+.scene[data-scene-live='narrow'] .field {
+  gap: 8px;
+}
+.scene[data-scene-live='narrow'] .ch04-slope-svg--compact {
+  max-height: var(--scene-fit, 42svh);
+}
+.scene[data-scene-live] .ch04-slope-svg[data-scene-fit] {
+  max-height: var(--scene-fit, none);
+}
+.scene[data-scene-live] .swarm svg {
+  max-height: var(--scene-fit, none);
+}
+.scene[data-scene-live='narrow'] .swarm svg {
+  margin: 6px 0;
+}
+
+/* 03A · Where do you fit in? The families of work, the search and the result
+   follow the chart, which stays in view above them. While a phone keyboard is
+   open the chart scrolls away (data-typing), so it never hides the field. */
+.line-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-warm);
+}
+.story .line-count .giant {
+  color: inherit;
+  line-height: 1;
+}
+.line-count span {
+  max-width: 11em;
+  font: 600 clamp(1.2rem, 2vw, 1.5rem) / 1.2 var(--font-display);
+}
+.scene.constellation-scene {
+  row-gap: 24px;
+}
+.scene.constellation-scene > .finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding-top: 0;
+}
+/* A link to the finder lands under the held chart. */
+.report-layout main #occupation-finder {
+  scroll-margin-top: calc(var(--stage-height, 0px) + var(--scene-top, 66px) + 16px);
+}
+.scene.constellation-scene[data-typing] > .scene-stage {
+  position: relative;
+  top: 0;
+}
+.finder-controls,
+.finder-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+}
+.finder-families {
+  /* Holds its screen-reader text, which would otherwise widen the page. */
+  position: relative;
+  display: flex;
+  gap: 8px;
+  /* A sideways row on phones: the result stays in view under the chart. */
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding: 4px max(var(--space-4), calc(50vw - 50%));
+}
+.finder-families button,
+.finder-more {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: none;
+  color: var(--surface-text);
+  font: 0.94rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+.finder-families b {
+  margin-left: 4px;
+  font: 500 0.88rem var(--font-mono);
+  color: var(--color-warm);
+}
+.finder-families [aria-pressed='true'] {
+  background: var(--surface-text);
+  border-color: var(--surface-text);
+  color: var(--color-ink);
+}
+.finder-families [aria-pressed='true'] b {
+  color: #8d451a;
+}
+.finder-more {
+  justify-self: start;
+}
+.finder-more[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .scene.constellation-scene > .finder {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+  }
+  .finder-families {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+  }
+}
+.finder-box {
+  position: relative;
+}
+.finder input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #0d2433;
+  color: var(--surface-text);
+  font: 1rem var(--font-body);
+}
+.finder input::placeholder {
+  color: var(--surface-muted);
+}
+.finder [role='listbox'] {
+  position: absolute;
+  z-index: 5;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: min(296px, 46svh);
+  overflow-y: auto;
+  background: #0f2b3c;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px #02101a99;
+}
+.finder [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.finder [role='option'] small {
+  font: 0.75rem var(--font-mono);
+  color: var(--surface-muted);
+}
+.finder [role='option'][aria-selected='true'] {
+  background: #7ddeff24;
+  outline: 1px solid #7ddeff66;
+}
+@media (hover: hover) {
+  .finder [role='option']:hover {
+    background: #7ddeff24;
+    outline: 1px solid #7ddeff66;
+  }
+}
+.finder-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  scroll-margin-top: calc(var(--stage-height, 0px) + var(--scene-top, 66px) + 20px);
+  font: 600 1.25rem/1.2 var(--font-display);
+}
+.finder-readout strong {
+  font-size: 2.3rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ice);
+}
+.finder-readout[data-high] strong {
+  color: var(--color-warm);
+}
+.finder-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finder-rows button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  color: var(--surface-text);
+  font: 1rem/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.finder-rows small {
+  display: block;
+  color: var(--color-ice);
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+.finder-rows b {
+  font: 0.94rem var(--font-mono);
+  color: var(--color-ice);
+}
+.finder-rows [data-high] b {
+  color: var(--color-warm);
+}
+.finder-rows [aria-pressed='true'] {
+  padding-left: 12px;
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--surface-text);
+}
+.finder-card {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.finder-card :is([hidden]),
+.finder-card[hidden] {
+  display: none;
+}
+.finder-card summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+/* Held, the chart already shows the star. */
+.scene[data-scene-live] .finder-locate {
+  display: none;
+}
+.finder-range {
+  color: var(--surface-muted);
+  font-size: 0.9rem;
+}
+.finder-limit {
+  border-left: 3px solid var(--color-warm);
+  padding-left: 12px;
+  font-weight: 550;
+  margin-top: 4px;
+}
+@media (scripting: none) {
+  .finder {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .finder [role='option'][aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
+  .finder-families [aria-pressed='true'],
+  .finder-rows [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* The constellation of occupations (03A). With JavaScript the
+   canvas replaces the SVG swarm across the whole window; the SVG, the select
+   and its output stay for every other case. */
+.swarm[data-constellation] > svg,
+.swarm[data-constellation] > :is(label, select, output) {
+  display: none;
+}
+.constellation-bleed[hidden] {
+  display: none;
+}
+.constellation-bleed {
+  border-block: 1px solid var(--rule);
+}
+.constellation {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 40svh, 380px);
+  cursor: crosshair;
+}
+.scene[data-scene-live] .constellation {
+  height: var(--scene-fit, 300px);
+}
+.constellation-scene .swarm {
+  background: none;
+  border-top: 0;
+  padding: 0;
+}
+/* 03C draws its marks as the field rises (work-story.ts): stacked, nothing is held. */
+.scene#employee-share[data-scene-live='narrow'] > .scene-body {
+  min-height: 0;
+  padding-top: 0;
+}
+.scene#employee-share[data-scene-live='narrow'] > .scene-stage {
+  position: static;
+  padding-bottom: 0;
+  box-shadow: none;
+}
+.scene#employee-share[data-scene-live='narrow'] .field canvas {
+  max-width: min(100%, 490px);
+}
+.finder-card details .story-meta {
+  color: var(--color-ice);
+}
+.finder-card ol {
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.finder-card li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.finder-card li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--color-muted-ink);
+}
+.finder-card li.reached::before {
+  background: var(--color-warm);
+  border-color: var(--color-warm);
+}
+.finder-card .finder-tasks-note {
+  color: var(--surface-muted);
+  font-size: 0.9rem;
+}
+
+/* The X-ray of an occupation (02B). Static by default: the
+   cut line and the weighted band only exist while the scene is live; without
+   it the notebook reads exactly as before. */
+.xray-list {
+  position: relative;
+}
+.xray-cut,
+.xray-sum {
+  display: none;
+}
+.xray-scene[data-scene-live] .xray-plate {
+  padding-block: 8px 4px;
+}
+/* Held, the margin rule would run on past the list, into the room kept for the band. */
+.xray-scene[data-scene-live] .xray-sheet {
+  padding-top: 0;
+  background: none;
+}
+/* The cut at 50 on the rails' own axis (28 px number column + 8 px gap). */
+.xray-scene[data-scene-live] .xray-cut {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(36px + (100% - 36px) / 2);
+  width: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--cut-on, 0);
+}
+.xray-cut:before {
+  position: absolute;
+  inset: 0 auto auto -1px;
+  width: 2px;
+  height: 100%;
+  content: '';
+  background: var(--color-signal);
+  box-shadow: 0 0 8px 1px #124ad166;
+  transform: scaleY(var(--cut, 0));
+  transform-origin: top;
+}
+.xray-cut b {
+  position: absolute;
+  top: calc(var(--cut, 0) * 100%);
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #124ad1cc 30%, #124ad100 72%);
+}
+.xray-scene[data-scene-live] .xray-sum {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+}
+.xray-band,
+.xray-weights {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+}
+.xray-band {
+  height: 14px;
+  background: var(--surface-grid);
+}
+.xray-band i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+.xray-mark {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  border-left: 1.5px solid var(--color-ink);
+}
+.xray-weights {
+  grid-row: 3;
+}
+.xray-weights span {
+  padding-top: 4px;
+  font: 500 0.6875rem var(--font-mono);
+  color: var(--color-muted-paper);
+  overflow: hidden;
+}
+/* Under the track, from the mark: the number never covers the bar. */
+.xray-stamp {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: start;
+  align-self: start;
+  margin: 6px 0 0 62.008%;
+  padding-left: 8px;
+  font: 600 clamp(1.5rem, 4vw, 2.1rem) / 0.8 var(--font-display);
+  color: var(--color-ink);
+}
+/* Held, the rows tighten so the eight tasks and the band share one phone
+   screen (about 660 px with Safari's bars): 30 px rows stay above the 24 px
+   target size (WCAG 2.2 · 2.5.8), and the meta line hands the cut to the
+   light line's own label. The static list keeps both. */
+.xray-scene[data-scene-live] .task summary {
+  min-height: 30px;
+  padding-block: 3px;
+  row-gap: 3px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.xray-scene[data-scene-live] .xray-sheet > .story-meta,
+.xray-scene[data-scene-live] .xray-sheet > .story-note {
+  display: none;
+}
+.xray-scene[data-scene-live] .xray-list {
+  margin-top: 18px;
+}
+.xray-cut i {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  transform: translateX(-50%);
+  font: 500 0.6875rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--color-signal);
+  white-space: nowrap;
+}
+.xray-scene[data-scene-live] > .scene-stage {
+  box-shadow: none;
+}
+/* Three lines set the pace of the held list, one for each step: the scores,
+   the cut and the combined score. Below 900 px they scroll under the list,
+   each no taller than it, so a finished line stays hidden behind it. From
+   900 px they scroll beside it, like the copy of the other scenes. */
+.xray-steps {
+  display: none;
+}
+.xray-scene[data-scene-live] .xray-steps {
+  --xray-line: min(34svh, var(--stage-height, 34svh));
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--xray-line) / 3) 0 0;
+}
+.xray-steps li {
+  min-height: var(--xray-line);
+  padding-top: 20px;
+  transition: opacity 0.2s ease-out;
+}
+/* The last line hands over to the copy without a full step of air. */
+.xray-steps li:last-child {
+  min-height: calc(var(--xray-line) * 0.6);
+}
+.xray-steps li,
+.xray-call p:last-child {
+  text-wrap: balance;
+  font: 600 clamp(1.2rem, 5.2vw, 1.5rem) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.xray-steps .giant {
+  display: block;
+  margin-bottom: 8px;
+}
+.xray-call {
+  display: grid;
+  gap: 8px;
+}
+/* The second line already gives the answer; screen readers keep this one. */
+.xray-scene[data-scene-live] .xray-call {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.xray-steps b {
+  color: var(--color-signal);
+  font-weight: inherit;
+}
+.xray-steps li[data-state='next'] {
+  opacity: 0.35;
+}
+.xray-steps li[data-state='past'] {
+  opacity: 0;
+}
+/* Each task's own bar already separates the rows. */
+.xray-scene[data-scene-live] .task {
+  border: 0;
+}
+.xray-scene[data-scene-live='narrow'] > .scene-stage::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(var(--surface-bg), transparent);
+}
+@media (min-width: 900px) {
+  .scene.xray-scene[data-scene-live] > .scene-head {
+    padding-top: 0;
+  }
+  .xray-scene[data-scene-live] .xray-steps {
+    --xray-line: 44svh;
+    padding-top: 12svh;
+  }
+  .xray-steps li {
+    padding-top: 0;
+  }
+  .xray-steps li[data-state='past'] {
+    opacity: 0.35;
+  }
+}

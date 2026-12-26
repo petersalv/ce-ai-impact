@@ -1,0 +1,124 @@
+---
+import type { TerritoryBundle } from '../lib/types';
+import { formatPercent as pct, formatCompactCount, formatCount, formatOrdinal } from '../lib/format';
+import { compareSectors, sectorLabel } from '../lib/story';
+interface Props {
+  territory: TerritoryBundle;
+  kind: 'business' | 'sector';
+}
+const { territory: t, kind } = Astro.props;
+const first = kind === 'business';
+const names: Record<string, string> = {
+  G: 'Trade & repair',
+  H: 'Transport & storage',
+  I: 'Accommodation & food',
+  K: 'Finance & insurance',
+  J: 'Information & communication',
+  Q: 'Health & social work',
+};
+const fields = first
+  ? ['Enterprises', 'People employed']
+  : ['Rate within sector', 'Exposed employees'];
+const business = compareSectors(t);
+const labelled = (code: string, a: number, b: number) => ({
+  code,
+  label: names[code] ?? sectorLabel(code),
+  a,
+  b,
+});
+const industries = ['K', 'G', 'J', 'C'].flatMap((code) => {
+  const sector = t.exposure.bySector.find((r) => r.nace === code);
+  const a = sector?.sectorExposureRatePct;
+  const b = sector?.exposedEmployees;
+  return a == null || b == null || sector?.missing ? [] : [labelled(code, a, b)];
+});
+// Each view ranks its sectors by its own measure. In 01 each one holds the
+// largest sectors by that measure, so the two views can name different sectors.
+const views = first
+  ? [business.firms, business.people].map((list) =>
+      list.map((r) => labelled(r.nace, r.firm, r.people)),
+    )
+  : [[...industries].sort((x, y) => y.a - x.a), [...industries].sort((x, y) => y.b - x.b)];
+const rows = views.flat();
+const fmt = (n: number) => (n >= 1e6 ? formatCompactCount(n) : formatCount(n));
+const values = (row: (typeof rows)[number], i: number) =>
+  i === 0 ? pct(row.a) : first ? pct(row.b) : fmt(row.b);
+const max = Math.max(...rows.map((r) => Math.max(r.a, first ? r.b : 0)));
+const limit = Math.max(first ? 25 : 60, Math.ceil(max / 5) * 5);
+const largest = Math.max(...rows.map((r) => r.b));
+const unit = Math.pow(10, Math.floor(Math.log10(largest))) / 2;
+const cap = Math.ceil(largest / unit) * unit;
+const scales = first ? [limit, limit] : [limit, cap];
+const { highlight } = business;
+const [lead, other] = first
+  ? [labelled(highlight.nace, highlight.firm, highlight.people)]
+  : [industries[0]!, industries[1]!];
+const total = t.businesses.sections.length;
+const notes = first
+  ? [
+      `${lead!.label}: ${formatOrdinal(business.firmRank)} of ${total} sectors by number of firms, with ${pct(lead!.a)}.`,
+      `${lead!.label}: ${formatOrdinal(business.peopleRank)} by people employed, with ${pct(lead!.b)}.`,
+    ]
+  : [
+      `In finance, ${pct(lead!.a)} of employees are exposed. In trade, the rate is ${pct(other!.a)}.`,
+      other!.b > lead!.b
+        ? `Finance has the higher rate. Trade has more exposed people: ${fmt(other!.b)} against ${fmt(lead!.b)}.`
+        : `Finance leads on both counts: a higher rate and more exposed people, ${fmt(lead!.b)} against ${fmt(other!.b)}.`,
+    ];
+const base = first
+  ? [
+      'Share of ' + formatCompactCount(t.opening.enterprises2024) + ' enterprises',
+      'Share of ' + formatCompactCount(t.opening.peopleEmployed2024) + ' people employed',
+    ]
+  : ['Within each industry', 'Exposed employees'];
+---
+
+<div class="comparison" id={kind + '-comparison'} data-comparison={kind}>
+  <div class="comparison-plate">
+    <div
+      class="pair-tabs"
+      role="group"
+      aria-label={first ? 'Count firms or people' : 'Compare industry measures'}
+    >
+      {
+        fields.map((s, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+            {s}
+          </button>
+        ))
+      }
+    </div>
+    {
+      fields.map((label, i) => (
+        <div class="pair-view" data-view={i}>
+          <table>
+            <caption>{label}</caption>
+            <tbody>
+              {views[i]!.map((r) => (
+                <tr
+                  class:list={['pair-line', { emphasis: r.code === lead!.code || r.code === other?.code }]}
+                  data-sector={r.code}
+                >
+                  <th scope="row">{r.label}</th>
+                  <td>
+                    <span class="pair-value">{values(r, i)}</span>
+                    <span class="pair-track" aria-hidden="true">
+                      <i style={`width:${(100 * (i ? r.b : r.a)) / scales[i]!}%`} />
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="pair-scale">
+            <span>{i + 1}/2</span> {base[i]} · 0–
+            {first || i === 0 ? formatCount(limit) + '%' : fmt(cap)}
+          </p>
+        </div>
+      ))
+    }
+    <div class="pair-insight" aria-live="polite">
+      {notes.map((n, i) => <p data-insight={i}>{n}</p>)}
+    </div>
+  </div>
+</div>

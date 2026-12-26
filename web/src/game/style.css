@@ -1,0 +1,2334 @@
+/* Walk Europe. Everything is scoped to .walk-europe, the box the game adds to the page when it starts. */
+.walk-europe {
+  color-scheme: light;
+  --ink: #091d2b;
+  --deep: #113d53;
+  --paper: #f8f7f2;
+  --text: #11212d;
+  --muted: #526572;
+  --pale: #c3dbe5;
+  --blue: #124ad1;
+  --ice: #7ddeff;
+  --warm: #ffbd7a;
+  --rule: #c0cbce;
+  --line: rgba(195, 219, 229, 0.24);
+  --glass: rgba(9, 29, 43, 0.88);
+  --out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.walk-europe * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.walk-europe {
+  color: var(--text);
+  font: 400 16px/1.5 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.walk-europe h1,
+.walk-europe h2,
+.walk-europe .lede {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+.walk-europe .meta {
+  font: 400 13px/1.4 var(--font-mono);
+  margin: 0;
+}
+.walk-europe svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.walk-europe button {
+  font: 600 16px/1.15 var(--font-body);
+  color: var(--text);
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 0 17px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  .walk-europe button:hover {
+    border-color: var(--blue);
+  }
+}
+.walk-europe :focus-visible {
+  outline: 3px solid #df7400;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.walk-europe #map :focus-visible,
+.walk-europe #dock :focus-visible,
+.walk-europe .tag:focus-visible {
+  outline-color: #fff;
+}
+.walk-europe h2:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.walk-europe [hidden] {
+  display: none !important;
+}
+.walk-europe #stage {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  outline-offset: -4px;
+}
+.walk-europe #stage:focus-visible {
+  box-shadow: none;
+}
+.walk-europe canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.walk-europe #over {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(9, 29, 43, 0.5),
+    rgba(9, 29, 43, 0) 22%,
+    rgba(9, 29, 43, 0) 78%,
+    rgba(9, 29, 43, 0.55)
+  );
+}
+.walk-europe .tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.walk-europe .tag::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  bottom: -6px;
+  left: -2px;
+}
+.walk-europe .tag.c {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 0 11px;
+  min-height: 34px;
+  font: 600 17px/1.1 var(--font-display);
+  color: var(--paper);
+}
+.walk-europe .tag.s {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 0;
+  box-shadow: 0 2px 10px rgba(9, 29, 43, 0.4);
+}
+.walk-europe .tag.s.near {
+  background: var(--warm);
+}
+.walk-europe #joy {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  margin: -52px;
+  border-radius: 50%;
+  border: 2px solid rgba(195, 219, 229, 0.7);
+  background: rgba(9, 29, 43, 0.3);
+}
+.walk-europe #joy i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: var(--warm);
+}
+.walk-europe .home {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px 0 13px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--paper);
+  font-size: 15px;
+  text-decoration: none;
+}
+.walk-europe .home svg {
+  width: 22px;
+  height: 22px;
+}
+.walk-europe #home {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+}
+.walk-europe.scene #home {
+  display: none;
+}
+.walk-europe #map .home {
+  margin: -5px 0 0 auto;
+}
+@media (hover: hover) {
+  .walk-europe .home:hover {
+    border-color: var(--warm);
+  }
+}
+.walk-europe #plate {
+  position: fixed;
+  left: 128px;
+  top: 16px;
+  max-width: min(400px, calc(100vw - 144px));
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 12px 16px 13px;
+}
+.walk-europe #plate h1 {
+  font-size: 28px;
+  line-height: 1.08;
+}
+.walk-europe #plate p {
+  margin: 6px 0 0;
+  text-wrap: balance;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.walk-europe #plate .own {
+  color: var(--pale);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.walk-europe #plate b {
+  color: var(--ice);
+  font-weight: 600;
+}
+.walk-europe #hint {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 32px));
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+.walk-europe #hint:empty {
+  opacity: 0;
+}
+.walk-europe #dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(9, 29, 43, 0.28);
+}
+.walk-europe #dock button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  color: var(--paper);
+  font-size: 15px;
+  padding: 0 15px;
+}
+.walk-europe #dock svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.walk-europe #dock i {
+  font-style: normal;
+}
+.walk-europe #dock #bi {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .walk-europe #dock button:hover {
+    background: rgba(195, 219, 229, 0.16);
+  }
+  .walk-europe #dock #bi:hover {
+    background: #fff;
+  }
+}
+.walk-europe #dock [aria-pressed='true'] {
+  background: rgba(195, 219, 229, 0.2);
+}
+.walk-europe .on,
+.walk-europe :is([aria-pressed='true'], .is-on) .off {
+  display: none;
+}
+.walk-europe :is([aria-pressed='true'], .is-on) .on {
+  display: inline;
+}
+.walk-europe .panel {
+  position: fixed;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.walk-europe .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.walk-europe h2 {
+  font-size: 29px;
+  line-height: 1.12;
+}
+.walk-europe .x {
+  flex: none;
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  margin: -5px -6px 0 0;
+  display: grid;
+  place-items: center;
+}
+.walk-europe .x svg {
+  width: 20px;
+  height: 20px;
+}
+.walk-europe #sheet {
+  z-index: 8;
+  background: var(--paper);
+  right: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: min(430px, 56vw);
+  border-radius: 20px;
+  padding: 22px 24px 26px;
+  box-shadow: 0 12px 32px rgba(9, 29, 43, 0.4);
+  animation: walk-in 0.32s var(--out);
+}
+.walk-europe .walk {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.walk-europe .tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 14px -24px 16px;
+  padding: 5px 24px;
+  scrollbar-width: none;
+}
+.walk-europe .tabs::-webkit-scrollbar {
+  display: none;
+}
+.walk-europe .tabs button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 12px;
+}
+.walk-europe .tabs [aria-selected='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.walk-europe #body:focus-visible {
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.walk-europe .lede {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.walk-europe h3 {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 24px 0 9px;
+}
+.walk-europe .full {
+  margin: 14px 0 0;
+}
+.walk-europe .panel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+}
+.walk-europe #map a {
+  color: var(--pale);
+}
+.walk-europe .why {
+  border-top: 1px solid var(--rule);
+  padding: 13px 0 14px;
+}
+.walk-europe .why h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.walk-europe .why b,
+.walk-europe .fig b {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+}
+.walk-europe .why b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.25;
+}
+.walk-europe .why p {
+  margin: 2px 0 0;
+}
+.walk-europe .fig {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: center;
+}
+.walk-europe .fig b {
+  font-size: 42px;
+  line-height: 1.05;
+}
+.walk-europe .fig span {
+  line-height: 1.4;
+}
+.walk-europe .sheet-p {
+  margin: 12px 0 0;
+}
+.walk-europe .bars {
+  display: grid;
+  gap: 12px;
+}
+.walk-europe .bar span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.walk-europe .bar b {
+  flex: none;
+}
+.walk-europe .bar i {
+  display: block;
+  height: 9px;
+  border-radius: 0 4px 4px 0;
+  background: var(--blue);
+  margin-top: 4px;
+}
+.walk-europe .bar i.eu {
+  background: #8fa1aa;
+  height: 5px;
+  margin-top: 2px;
+}
+.walk-europe .bar .e {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+.walk-europe .key {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 18px;
+  margin: 12px 0;
+}
+.walk-europe .key i {
+  display: inline-block;
+  width: 18px;
+  height: 9px;
+  background: var(--blue);
+  margin-right: 7px;
+}
+.walk-europe .key i.eu {
+  background: #8fa1aa;
+  height: 5px;
+  vertical-align: 2px;
+}
+.walk-europe .strip {
+  position: relative;
+  height: 92px;
+  margin: 12px 8px 4px;
+}
+.walk-europe .strip i {
+  position: absolute;
+  bottom: 30px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #8fa1aa;
+}
+.walk-europe .strip i.me {
+  width: 17px;
+  height: 17px;
+  margin: 0 0 -4px -8.5px;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.walk-europe .strip u {
+  position: absolute;
+  bottom: 25px;
+  left: -8px;
+  right: -8px;
+  border-bottom: 1px solid var(--rule);
+}
+.walk-europe .strip span {
+  position: absolute;
+  font-size: 13px;
+  bottom: 0;
+  color: var(--muted);
+}
+.walk-europe .strip span:last-child {
+  right: 0;
+}
+.walk-europe .strip em {
+  position: absolute;
+  bottom: 55px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.walk-europe .gos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.walk-europe .gos button {
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 13px;
+}
+.walk-europe .gos span {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.walk-europe .limit {
+  margin: 22px 0 0;
+  padding: 13px 15px;
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.walk-europe .limit b {
+  font-weight: 600;
+}
+.walk-europe .limit p {
+  margin: 0;
+}
+.walk-europe .limit p + p {
+  margin-top: 8px;
+}
+.walk-europe .src {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.walk-europe .src h3 {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+.walk-europe .src ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.walk-europe .src li {
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+}
+.walk-europe .src li span {
+  display: block;
+  font: 400 13px/1.45 var(--font-mono);
+}
+.walk-europe #map {
+  z-index: 7;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: var(--paper);
+  background: radial-gradient(90% 90% at 32% 46%, #003547, var(--ink) 92%);
+  padding: 24px max(28px, calc(50vw - 620px)) 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: 12px 40px;
+  overflow: hidden;
+}
+.walk-europe #map .top {
+  grid-column: 1/-1;
+}
+.walk-europe #map h2 {
+  font-size: clamp(30px, 1.4rem + 1.6vw, 46px);
+}
+.walk-europe #map .top p {
+  margin: 7px 0 0;
+  color: var(--pale);
+}
+.walk-europe #map button {
+  background: rgba(9, 29, 43, 0.5);
+  color: var(--paper);
+  border-color: var(--line);
+}
+@media (hover: hover) {
+  .walk-europe #map button:hover {
+    border-color: var(--warm);
+  }
+}
+.walk-europe #atlas {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+.walk-europe #atlas svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  stroke-linecap: butt;
+}
+.walk-europe #atlas .meta {
+  color: var(--pale);
+  text-align: center;
+  padding-top: 8px;
+}
+.walk-europe #ms g {
+  cursor: pointer;
+}
+.walk-europe #ms g path {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 0.16;
+}
+.walk-europe #ms .hit {
+  fill: transparent;
+  stroke: none;
+}
+@media (hover: hover) {
+  .walk-europe #ms g:hover path,
+  .walk-europe #ms g.hot path {
+    stroke: var(--warm);
+    stroke-width: 0.42;
+  }
+}
+.walk-europe #ms g.here path {
+  stroke: var(--warm);
+  stroke-width: 0.42;
+}
+.walk-europe #ms text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+  fill: #fff;
+  stroke: rgba(9, 29, 43, 0.82);
+  stroke-width: 0.62;
+  paint-order: stroke;
+}
+.walk-europe #side {
+  overflow: auto;
+  padding: 4px 6px 24px 4px;
+  scrollbar-color: rgba(195, 219, 229, 0.4) transparent;
+}
+.walk-europe .sort {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.walk-europe .sort button {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 14px;
+}
+.walk-europe #map .sort [aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.walk-europe #list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.walk-europe #list li {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 3px 0;
+}
+.walk-europe #map #list button {
+  background: none;
+  border-color: transparent;
+  min-height: 46px;
+}
+.walk-europe #list .to {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 0 8px;
+  font: 600 18px/1.15 var(--font-display);
+}
+.walk-europe #list .to b {
+  margin-left: auto;
+  font: 600 15px/1 var(--font-body);
+  color: var(--ice);
+}
+.walk-europe #list .to small {
+  font: 400 13px/1 var(--font-body);
+  color: var(--pale);
+}
+.walk-europe #map #list .fg {
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0 12px;
+  border-color: var(--line);
+}
+@media (hover: hover) {
+  .walk-europe #map #list .to:hover {
+    background: rgba(195, 219, 229, 0.1);
+    border-color: transparent;
+  }
+  .walk-europe #map #list .fg:hover {
+    border-color: var(--pale);
+  }
+}
+.walk-europe .fine {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--pale);
+  margin: 14px 0;
+}
+.walk-europe #map .plain {
+  font-weight: 400;
+  font-size: 14px;
+  min-height: 44px;
+}
+.walk-europe #map .plain[aria-pressed='true'] {
+  background: rgba(195, 219, 229, 0.2);
+}
+.walk-europe #map.list {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+.walk-europe #map.list #atlas {
+  display: none;
+}
+.walk-europe #wait {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  justify-items: center;
+  background: radial-gradient(circle, var(--deep), var(--ink) 75%);
+  color: var(--paper);
+  text-align: center;
+  padding: 20px;
+}
+.walk-europe #wait p {
+  font: 600 27px/1.2 var(--font-display);
+  margin: 0;
+}
+.walk-europe #wait i {
+  width: 200px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.walk-europe #wait b {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--warm);
+}
+@media (min-width: 761px), (orientation: landscape) {
+  .walk-europe.open #dock,
+  .walk-europe.open #hint {
+    left: calc((100vw - min(430px, 56vw) - 16px) / 2);
+  }
+}
+@media (max-width: 940px), (max-height: 480px) {
+  .walk-europe #dock {
+    padding: 4px;
+    gap: 2px;
+  }
+  .walk-europe #dock button {
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    font-size: 13px;
+    min-height: 54px;
+    width: 68px;
+    padding: 0;
+  }
+  .walk-europe #dock i {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .walk-europe #sheet {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 72%;
+    border-radius: 20px 20px 0 0;
+    padding: 0 18px calc(24px + env(safe-area-inset-bottom));
+    animation-name: walk-up;
+  }
+  .walk-europe #grab {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    margin: 0 -18px;
+    padding: 22px 18px 6px;
+    touch-action: none;
+  }
+  .walk-europe #grab::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--rule);
+  }
+  .walk-europe .tabs {
+    margin: 8px -18px 14px;
+    padding: 5px 18px;
+    gap: 5px;
+  }
+  .walk-europe .tabs button {
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .walk-europe h2 {
+    font-size: 26px;
+  }
+  .walk-europe .lede {
+    font-size: 23px;
+  }
+  .walk-europe .fig b {
+    font-size: 38px;
+  }
+  .walk-europe #home {
+    left: 12px;
+    top: 12px;
+    width: 48px;
+    padding: 0;
+  }
+  .walk-europe #home span {
+    display: none;
+  }
+  .walk-europe #plate {
+    left: 68px;
+    top: 12px;
+    max-width: calc(100vw - 80px);
+    padding: 10px 14px 11px;
+  }
+  .walk-europe #plate h1 {
+    font-size: 24px;
+  }
+  .walk-europe #plate p {
+    margin-top: 4px;
+  }
+  .walk-europe #hint {
+    bottom: 92px;
+  }
+  .walk-europe #dock {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .walk-europe #map,
+  .walk-europe #map.list {
+    display: block;
+    overflow: auto;
+    padding: 18px 16px 0;
+    background: linear-gradient(#0b3950, #003547 150px, #003547 440px, var(--ink) 760px);
+  }
+  .walk-europe #map .top {
+    position: relative;
+  }
+  .walk-europe #atlas {
+    margin: 8px -10px 0;
+    padding: 0 0 18px;
+  }
+  .walk-europe #side {
+    overflow: visible;
+    padding: 0 0 28px;
+  }
+}
+@media (orientation: landscape) and (max-width: 900px) {
+  .walk-europe.open #plate {
+    display: none;
+  }
+  .walk-europe.open #dock button {
+    width: 66px;
+  }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  .walk-europe.open #dock {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .walk-europe #dock button {
+    width: 58px;
+  }
+  .walk-europe #list .to {
+    font-size: 17px;
+  }
+  .walk-europe .tabs {
+    gap: 4px;
+  }
+  .walk-europe .tabs button {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .walk-europe .tabs {
+    gap: 5px;
+  }
+  .walk-europe .tabs button {
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .walk-europe #map {
+    padding-top: 14px;
+    gap: 6px 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+  }
+  .walk-europe #map h2 {
+    font-size: 26px;
+  }
+  .walk-europe #map .top p {
+    margin: 2px 0 0;
+    font-size: 14px;
+  }
+  .walk-europe #atlas {
+    padding-bottom: 8px;
+  }
+  .walk-europe #plate h1 {
+    font-size: 22px;
+  }
+  .walk-europe #plate {
+    padding: 8px 12px 9px;
+    max-width: 300px;
+  }
+  .walk-europe #plate .own {
+    display: none;
+  }
+  .walk-europe #dock {
+    bottom: 10px;
+  }
+  .walk-europe #hint {
+    bottom: 78px;
+  }
+}
+.walk-europe #opening {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  color: var(--paper);
+  background: radial-gradient(90% 90% at 32% 46%, var(--deep), var(--ink) 78%);
+  cursor: pointer;
+}
+.walk-europe #opening div {
+  position: absolute;
+  right: max(28px, calc(50vw - 620px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(400px, 32vw);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.walk-europe #opening p {
+  margin: 0;
+  font: 600 25px/1.28 var(--font-display);
+}
+.walk-europe #opening b {
+  color: var(--ice);
+  font-weight: 600;
+}
+.walk-europe #opening button {
+  background: rgba(9, 29, 43, 0.6);
+  color: var(--paper);
+  border-color: rgba(195, 219, 229, 0.5);
+  padding: 0 26px;
+}
+.walk-europe #walks h3 {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--pale);
+}
+.walk-europe #walks h3 + button ~ h3 {
+  margin-top: 18px;
+}
+.walk-europe #walks button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  margin-bottom: 6px;
+  font: 600 18px/1.2 var(--font-display);
+}
+.walk-europe #walks small {
+  display: block;
+  font: 400 13px/1.4 var(--font-body);
+  color: var(--pale);
+  margin-top: 2px;
+}
+.walk-europe #map #pc {
+  width: 100%;
+  margin-bottom: 14px;
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+}
+.walk-europe #map .plain {
+  margin-bottom: 6px;
+}
+.walk-europe .card {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 24px));
+  background: rgba(9, 29, 43, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--paper);
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(9, 29, 43, 0.28);
+  animation: walk-rise 0.3s var(--out);
+}
+.walk-europe .card header {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: start;
+}
+.walk-europe .card h2 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.walk-europe .card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pale);
+}
+.walk-europe .card .meta {
+  font-size: 13px;
+  margin: 0;
+}
+.walk-europe .card button {
+  background: rgba(195, 219, 229, 0.12);
+  color: var(--paper);
+  border-color: var(--line);
+  font-size: 15px;
+  min-height: 46px;
+  padding: 0 14px;
+}
+.walk-europe .card .x {
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  margin: -6px -8px -8px 0;
+  background: none;
+  border-color: transparent;
+}
+.walk-europe .card .main {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .walk-europe .card button:hover {
+    border-color: var(--pale);
+  }
+}
+.walk-europe .card .row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.walk-europe .card .row:empty {
+  display: none;
+}
+.walk-europe .card .row button {
+  flex: 1 1 auto;
+}
+.walk-europe .card .row .quiet {
+  flex: 0 1 auto;
+  background: none;
+  border-color: transparent;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--pale);
+}
+.walk-europe .card .lim {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.walk-europe #ask .two {
+  display: flex;
+  gap: 28px;
+  margin-top: 8px;
+}
+.walk-europe #ask .two b {
+  display: block;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--ice);
+  letter-spacing: -0.02em;
+}
+.walk-europe #tour h2 {
+  font-size: 25px;
+  margin-top: 2px;
+}
+.walk-europe #tour .two b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--ice);
+  letter-spacing: -0.02em;
+}
+.walk-europe #tour .line {
+  font: 600 17px/1.3 var(--font-display);
+  color: var(--paper);
+  margin-top: 8px;
+}
+.walk-europe.scene .card,
+.walk-europe.tour #plate {
+  display: none;
+}
+.walk-europe #post {
+  z-index: 9;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--paper);
+  padding: 24px max(20px, calc(50vw - 470px)) 32px;
+}
+.walk-europe #post .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 32px;
+  margin-top: 14px;
+  align-items: start;
+}
+.walk-europe #post img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 120px);
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  object-position: 0 0;
+  -webkit-touch-callout: default;
+}
+.walk-europe #post label {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.walk-europe #post select,
+.walk-europe .link {
+  width: 100%;
+  min-height: 48px;
+  font: 400 16px/1.2 var(--font-body);
+  color: var(--text);
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.walk-europe #post p {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.walk-europe #post #ps:empty {
+  display: none;
+}
+.walk-europe #post .fineprint {
+  font-size: 14px;
+  color: var(--muted);
+}
+.walk-europe .copy {
+  width: 100%;
+  margin-top: 14px;
+}
+.walk-europe .link {
+  margin-top: 14px;
+}
+@media (min-width: 761px), (orientation: landscape) {
+  .walk-europe.open .card {
+    left: calc((100vw - min(430px, 56vw) - 16px) / 2);
+    max-width: calc(100vw - min(430px, 56vw) - 40px);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .walk-europe #opening div {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: none;
+    width: auto;
+    gap: 12px;
+  }
+  .walk-europe #opening p {
+    font-size: 20px;
+  }
+  .walk-europe #opening button {
+    position: fixed;
+    right: 16px;
+    top: 18px;
+  }
+  .walk-europe .card {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px);
+    padding: 11px 14px 12px;
+  }
+  .walk-europe .card h2 {
+    font-size: 20px;
+  }
+  .walk-europe #tour h2 {
+    font-size: 22px;
+  }
+  .walk-europe #post {
+    padding: 18px 16px 28px;
+  }
+  .walk-europe #post .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .walk-europe #post img {
+    max-height: none;
+  }
+  .walk-europe #walks button {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 350px) {
+  .walk-europe #opening p {
+    font-size: 16px;
+  }
+  .walk-europe .card button {
+    font-size: 14px;
+    padding: 0 9px;
+  }
+  .walk-europe #tour .line {
+    font-size: 16px;
+  }
+  .walk-europe #ask .two b,
+  .walk-europe #tour .two b {
+    font-size: 23px;
+  }
+  .walk-europe .card .row {
+    gap: 5px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .walk-europe .card {
+    padding: 9px 12px 0;
+  }
+  .walk-europe .card h2 {
+    font-size: 18px;
+  }
+  .walk-europe #home {
+    left: 8px;
+    top: 8px;
+    width: 48px;
+    padding: 0;
+  }
+  .walk-europe #home span {
+    display: none;
+  }
+  .walk-europe #plate {
+    left: 64px;
+    top: 8px;
+  }
+  .walk-europe #ask,
+  .walk-europe #tour {
+    left: 64px;
+    top: 8px;
+    bottom: auto;
+    transform: none;
+    width: min(300px, 46vw);
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+  }
+  .walk-europe #ask .two {
+    gap: 16px;
+  }
+  .walk-europe #ask .two b {
+    font-size: 21px;
+  }
+  .walk-europe .card .row {
+    position: sticky;
+    bottom: 0;
+    background: var(--ink);
+    margin: 6px -12px 0;
+    padding: 4px 12px 9px;
+  }
+  .walk-europe .card .row button {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 6px;
+    flex: 1 1 0;
+  }
+  .walk-europe #tour .two span {
+    font-size: 13px;
+  }
+  .walk-europe #tour h2,
+  .walk-europe #tour .two b {
+    font-size: 21px;
+  }
+  .walk-europe #tour .line {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .walk-europe #opening p {
+    font-size: 18px;
+  }
+  .walk-europe.open .card,
+  .walk-europe:has(#ask:not([hidden])) #plate {
+    display: none;
+  }
+  :is(.walk-europe.tour, .walk-europe:has(#ask:not([hidden]))) #dock {
+    left: auto;
+    right: 8px;
+    transform: none;
+  }
+  .walk-europe #post img {
+    max-height: none;
+  }
+}
+@media (max-height: 480px) and (max-width: 700px) and (orientation: landscape) {
+  :is(.walk-europe.tour, .walk-europe:has(#ask:not([hidden]))) #dock {
+    display: none;
+  }
+}
+.walk-europe .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.walk-europe .pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-height: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: auto;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--paper);
+}
+.walk-europe .pin::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -3px;
+  bottom: -10px;
+  left: -3px;
+}
+.walk-europe .pin.me {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--ink);
+  z-index: 1;
+}
+.walk-europe #scene {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(390px, 44vw);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: rgba(9, 29, 43, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--paper);
+  padding: 18px 20px 16px;
+  display: grid;
+  gap: 14px;
+}
+.walk-europe #scene button,
+.walk-europe #cw {
+  background: rgba(9, 29, 43, 0.5);
+  color: var(--paper);
+  border-color: var(--line);
+}
+@media (hover: hover) {
+  .walk-europe #scene button:hover:enabled,
+  .walk-europe #cw:hover {
+    border-color: var(--pale);
+  }
+}
+.walk-europe #scene header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.walk-europe #scene header .seg,
+.walk-europe #scene h2 {
+  flex: 1;
+}
+.walk-europe #scene h2:not(.sr) {
+  font-size: 24px;
+}
+.walk-europe #scene [hidden] {
+  display: none;
+}
+.walk-europe #scene #cg {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.walk-europe #scene .x {
+  margin: 0;
+}
+.walk-europe .seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: rgba(195, 219, 229, 0.12);
+}
+.walk-europe #cm[hidden] {
+  display: none;
+}
+.walk-europe #scene .seg button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 15px;
+  background: none;
+  border-color: transparent;
+}
+.walk-europe #scene .seg [aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.walk-europe #scene p {
+  margin: 0;
+}
+.walk-europe #cs {
+  font: 600 20px/1.25 var(--font-display);
+  text-wrap: pretty;
+}
+.walk-europe .key2 {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pale);
+}
+.walk-europe .key2.night {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.walk-europe .key2.night span {
+  flex: 1 0 100%;
+}
+.walk-europe .key2.night p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.walk-europe .key2.lift {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.walk-europe .lamp {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 9px 2px rgba(125, 222, 255, 0.6);
+}
+.walk-europe .lamp.off {
+  width: 7px;
+  height: 7px;
+  margin: 0 2.5px;
+  background: #8fa5b4;
+  box-shadow: none;
+}
+.walk-europe .col {
+  flex: none;
+  width: 26px;
+  height: 40px;
+  stroke-width: 1;
+}
+.walk-europe .col path {
+  fill: #58b4d8;
+  stroke: none;
+}
+.walk-europe .col .ln {
+  stroke: #07202f;
+  stroke-width: 1.8;
+}
+.walk-europe .col .sea {
+  stroke: var(--pale);
+  stroke-width: 2;
+}
+.walk-europe #cr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.walk-europe #cr button {
+  flex: none;
+  width: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.walk-europe #cr button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.walk-europe #cr svg {
+  width: 22px;
+  height: 22px;
+}
+.walk-europe #cv {
+  flex: 1;
+  text-align: center;
+  min-height: 88px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--pale);
+}
+.walk-europe #cv span {
+  display: block;
+  text-wrap: balance;
+}
+.walk-europe #cv .nm {
+  font: 600 18px/1.2 var(--font-display);
+  color: var(--paper);
+}
+.walk-europe #cv b {
+  display: block;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ice);
+}
+.walk-europe #cj:empty {
+  display: none;
+}
+.walk-europe .yr {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.walk-europe .yr th,
+.walk-europe .yr td {
+  border-top: 1px solid var(--line);
+  padding: 8px 0 8px 8px;
+  text-align: right;
+  font-weight: 400;
+}
+.walk-europe .yr tbody th {
+  text-align: left;
+  padding-left: 0;
+}
+.walk-europe .yr thead th,
+.walk-europe .yr thead td {
+  border: 0;
+  font-size: 13px;
+  color: var(--pale);
+  padding-top: 0;
+}
+.walk-europe .yr td,
+.walk-europe .yr th {
+  white-space: nowrap;
+}
+.walk-europe .yr tbody td:last-child {
+  font-weight: 600;
+  font-size: 17px;
+}
+.walk-europe #scene.plain #cv b {
+  color: var(--paper);
+}
+.walk-europe #cj .sm {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--pale);
+  margin-top: 6px;
+}
+.walk-europe .tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.walk-europe .tasks li {
+  position: relative;
+  padding: 8px 0 9px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--pale);
+  animation: walk-unfold 0.3s var(--out) backwards;
+}
+.walk-europe .tasks li:first-child {
+  border: 0;
+}
+.walk-europe .tasks b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.walk-europe .tasks li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #8fa5b4;
+}
+.walk-europe .tasks .ex {
+  color: var(--paper);
+}
+.walk-europe .tasks .ex b {
+  color: var(--ice);
+}
+.walk-europe .tasks .ex::before {
+  background: var(--ice);
+  border-color: var(--ice);
+}
+.walk-europe #ca {
+  display: flex;
+  gap: 6px;
+}
+.walk-europe #ca button {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+.walk-europe #ca svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.walk-europe .lim {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pale);
+}
+.walk-europe #cw {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 4;
+  background: var(--glass);
+  min-height: 46px;
+}
+.walk-europe.scene #hint {
+  bottom: auto;
+  top: 12px;
+  left: calc((100vw - min(390px, 44vw) - 16px) / 2);
+}
+.walk-europe #table {
+  z-index: 9;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--paper);
+  padding: 24px max(20px, calc(50vw - 380px)) 32px;
+}
+.walk-europe #table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.walk-europe #table th,
+.walk-europe #table td {
+  text-align: right;
+  padding: 9px 0 9px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+}
+.walk-europe #table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.walk-europe #table thead th {
+  font-weight: 600;
+  font-size: 14px;
+  vertical-align: bottom;
+}
+.walk-europe #table .top {
+  margin-bottom: 12px;
+}
+.walk-europe #table tbody td:nth-child(2) {
+  font-weight: 600;
+}
+.walk-europe #table .me {
+  background: #fff0df;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .walk-europe #scene {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: auto;
+    max-height: 62%;
+    border-radius: 20px 20px 0 0;
+    border-width: 1px 0 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    gap: 9px;
+  }
+  .walk-europe #scene .seg button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .walk-europe #cs {
+    font-size: 17px;
+  }
+  .walk-europe .key2,
+  .walk-europe #cv {
+    font-size: 13px;
+  }
+  .walk-europe .key2.night {
+    gap: 0 14px;
+  }
+  .walk-europe .key2.night p {
+    gap: 6px;
+  }
+  .walk-europe .col {
+    width: 17px;
+    height: 26px;
+  }
+  .walk-europe #cr {
+    padding: 5px 0;
+    gap: 10px;
+  }
+  .walk-europe #cr button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .walk-europe #cv {
+    min-height: 56px;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-content: center;
+    gap: 0 10px;
+    text-align: left;
+  }
+  .walk-europe #cv .nm {
+    font-size: 17px;
+    align-self: center;
+  }
+  .walk-europe #cv b {
+    font-size: 23px;
+  }
+  .walk-europe #cv span:last-child {
+    grid-column: 1/-1;
+    line-height: 1.25;
+  }
+  .walk-europe #ca button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    font-size: 14px;
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .walk-europe .yr {
+    font-size: 14px;
+  }
+  .walk-europe .yr th,
+  .walk-europe .yr td {
+    padding-block: 6px;
+  }
+  .walk-europe.scene #hint {
+    left: 50%;
+  }
+  .walk-europe #cw {
+    left: 10px;
+    top: 10px;
+  }
+  .walk-europe #table {
+    padding: 18px 16px 28px;
+  }
+  .walk-europe #table table {
+    font-size: 14px;
+  }
+  .walk-europe #table th,
+  .walk-europe #table td {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .walk-europe #cv .nm {
+    font-size: 15px;
+  }
+  .walk-europe #cv b {
+    font-size: 20px;
+  }
+  .walk-europe .yr th,
+  .walk-europe .yr td {
+    padding-block: 4px;
+  }
+  .walk-europe #scene {
+    gap: 7px;
+    padding-top: 8px;
+  }
+  .walk-europe #cs {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .walk-europe #scene #cm button {
+    font-size: 13px;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+  .walk-europe #ca svg {
+    display: none;
+  }
+  .walk-europe #table table {
+    font-size: 13px;
+  }
+  .walk-europe #table thead th {
+    font-size: 13px;
+  }
+  .walk-europe #table th,
+  .walk-europe #table td {
+    padding-left: 4px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .walk-europe #scene {
+    top: 8px;
+    transform: none;
+    max-height: calc(100vh - 16px);
+    right: 8px;
+    width: min(390px, 52vw);
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .walk-europe #cs {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .walk-europe #scene #cm button {
+    font-size: 14px;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+  .walk-europe #ck {
+    font-size: 13px;
+  }
+  .walk-europe .key2.night {
+    gap: 0 14px;
+  }
+  .walk-europe .col {
+    width: 17px;
+    height: 26px;
+  }
+  .walk-europe #cr {
+    padding: 4px 0;
+  }
+  .walk-europe #cr button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .walk-europe #cv {
+    min-height: 46px;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-content: center;
+    gap: 0 10px;
+    text-align: left;
+  }
+  .walk-europe #cv .nm {
+    font-size: 17px;
+  }
+  .walk-europe #cv b {
+    font-size: 22px;
+  }
+  .walk-europe #cv span:last-child {
+    grid-column: 1/-1;
+    line-height: 1.25;
+  }
+  .walk-europe #ca button {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 4px;
+    gap: 5px;
+  }
+  .walk-europe .yr {
+    font-size: 14px;
+  }
+  .walk-europe .yr th,
+  .walk-europe .yr td {
+    padding-block: 3px;
+  }
+  .walk-europe.scene #hint {
+    left: 24vw;
+  }
+}
+.walk-europe.calm *,
+.walk-europe.calm {
+  animation: none !important;
+  transition: none !important;
+}
+@media (forced-colors: active) {
+  .walk-europe #list .to b {
+    color: CanvasText;
+  }
+}
+@keyframes walk-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes walk-up {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+@keyframes walk-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes walk-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- The story card, the two corner buttons and the end of the journey ---------- */
+.walk-europe #dock {
+  left: auto;
+  right: 16px;
+  top: max(16px, env(safe-area-inset-top));
+  bottom: auto;
+  transform: none;
+  gap: 2px;
+  padding: 3px;
+}
+.walk-europe #dock > button {
+  min-height: 42px;
+  padding: 0 12px;
+}
+.walk-europe #bo svg {
+  stroke-width: 3.4;
+}
+.walk-europe #more {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 214px;
+  padding: 6px;
+  background: rgba(9, 29, 43, 0.97);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(9, 29, 43, 0.4);
+}
+.walk-europe #more button,
+.walk-europe #more #bi {
+  width: 100%;
+  background: none;
+  color: var(--paper);
+}
+.walk-europe #plate {
+  left: 76px;
+  max-width: calc(100vw - 260px);
+  padding: 7px 14px 8px;
+}
+.walk-europe #plate h1 {
+  font-size: 19px;
+}
+.walk-europe #plate .own {
+  font-size: 13px;
+  line-height: 1.25;
+  margin: 1px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.walk-europe #on {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 8px));
+  transform: translateX(-50%);
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--ink);
+  border-radius: 26px;
+  min-height: 52px;
+  padding: 0 24px;
+  max-width: calc(100vw - 24px);
+  box-shadow: 0 10px 30px rgba(9, 29, 43, 0.45);
+}
+.walk-europe #hint {
+  bottom: 86px;
+}
+.walk-europe #tour,
+.walk-europe #end {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 16px 18px 18px;
+  background: linear-gradient(rgba(9, 29, 43, 0.9), rgba(9, 29, 43, 0.97));
+}
+.walk-europe .card .kick {
+  margin: 0;
+  flex: 1;
+  font-size: 14px;
+  color: var(--pale);
+}
+.walk-europe .card .steps {
+  display: flex;
+  gap: 5px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.walk-europe .steps li {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(195, 219, 229, 0.25);
+}
+.walk-europe .steps .was {
+  background: rgba(248, 247, 242, 0.6);
+}
+.walk-europe .steps .now {
+  background: var(--warm);
+}
+.walk-europe #tour h2,
+.walk-europe #end h2 {
+  font-size: 26px;
+  line-height: 1.14;
+  margin: 4px 0 0;
+}
+.walk-europe #tour .num {
+  font-size: 42px;
+  line-height: 1;
+  color: var(--ice);
+  letter-spacing: -0.03em;
+}
+.walk-europe .card .say {
+  font-size: 16px;
+  line-height: 1.45;
+  margin-top: 8px;
+  color: #dbe7ec;
+}
+.walk-europe .card .say b {
+  color: var(--ice);
+  font-weight: 600;
+}
+.walk-europe .card .say .plain {
+  color: var(--paper);
+}
+.walk-europe .say .lamp {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 10px var(--ice);
+}
+.walk-europe .scale {
+  margin-top: 10px;
+}
+.walk-europe .card .scale p {
+  display: grid;
+  grid-template-columns: 92px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 0;
+  color: var(--paper);
+}
+.walk-europe .card .jobs p {
+  grid-template-columns: 1fr 54px;
+  gap: 1px 10px;
+  margin-top: 8px;
+}
+.walk-europe .jobs i {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.walk-europe .scale i {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(rgba(195, 219, 229, 0.7), rgba(195, 219, 229, 0.7)) 0 0 / var(--w)
+    100% no-repeat;
+  animation: walk-grow 0.9s 0.3s var(--out) backwards;
+}
+.walk-europe .scale .me i {
+  background-image: linear-gradient(var(--ice), var(--ice));
+}
+.walk-europe .scale b {
+  text-align: right;
+  font-weight: 600;
+}
+@keyframes walk-grow {
+  from {
+    background-size: 0 100%;
+  }
+}
+.walk-europe.calm .scale i {
+  animation: none;
+}
+.walk-europe .card .row {
+  margin-top: 14px;
+}
+.walk-europe .card .row .main {
+  flex: 1 1 auto;
+  min-height: 50px;
+  font-size: 16px;
+}
+.walk-europe .card .row .quiet {
+  order: -1;
+}
+.walk-europe #map #walks .lead {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--ink);
+}
+.walk-europe #walks .lead small {
+  color: rgba(9, 29, 43, 0.82);
+}
+.walk-europe.finale #scene {
+  display: none;
+}
+.walk-europe.finale #end {
+  display: block;
+}
+.walk-europe.finale #end[hidden] {
+  display: none !important;
+}
+@media (min-width: 761px), (orientation: landscape) {
+  .walk-europe #tour,
+  .walk-europe #end {
+    left: 28px;
+    bottom: 28px;
+    transform: none;
+    width: 420px;
+    padding: 20px 22px 22px;
+    animation-name: walk-in;
+  }
+  .walk-europe #tour .num {
+    font-size: 58px;
+  }
+}
+@keyframes walk-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .walk-europe #dock > button span {
+    display: none;
+  }
+  .walk-europe #dock > button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .walk-europe #plate {
+    max-width: calc(100vw - 192px);
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .walk-europe #tour {
+    left: 12px;
+    bottom: 12px;
+    width: min(360px, 48vw);
+    top: auto;
+    padding: 12px 14px;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
+  .walk-europe #tour .num {
+    font-size: 34px;
+  }
+}
+@media (max-width: 350px) {
+  .walk-europe .card .say {
+    font-size: 15px;
+  }
+  .walk-europe #tour h2,
+  .walk-europe #end h2 {
+    font-size: 23px;
+  }
+  .walk-europe #tour .num {
+    font-size: 40px;
+  }
+}
+
+.walk-europe #ms g.here path {
+  fill: rgba(255, 189, 122, 0.16);
+}
+@media (hover: hover) {
+  .walk-europe #ms g:hover path,
+  .walk-europe #ms g.hot path {
+    fill: rgba(255, 246, 226, 0.2);
+  }
+}
+/* ---------- Phones: the name of the country alone, clear of the two buttons ---------- */
+.walk-europe #more button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  .walk-europe #plate .own {
+    display: none;
+  }
+  .walk-europe #plate {
+    max-width: calc(100vw - 206px);
+    min-height: 48px;
+    display: grid;
+    align-content: center;
+  }
+}
+.walk-europe.scene #on,
+.walk-europe.finale #on,
+.walk-europe.open #on {
+  display: none;
+}
+@media (min-width: 521px) {
+  .walk-europe #plate {
+    left: 132px;
+  }
+}
+@media (max-width: 360px) {
+  .walk-europe .steps li {
+    width: 11px;
+  }
+  .walk-europe .card .kick {
+    white-space: nowrap;
+  }
+}

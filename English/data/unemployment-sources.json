@@ -1,0 +1,25 @@
+{
+  "source_manifest_sha256": "ab0e567d3f72ba04d03133646fa4eb1ce5b5f07823a0a17a533e9b299b9575f7",
+  "key_convention": "Original paths retained as source identifiers.",
+  "urls": {
+    "/url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco1.zip"
+  },
+  "sha256": {
+    "/sha256/Paro2027/fuentes/ameco1.zip": "d5b31ca3b68951aaa066bbf550d3f6de62ce8febcd02293b12d4597472a204c2",
+    "/sha256/Fiscal/datos.json": "965ae5f8bb591f0b941d3177d87a32a1968bb9227e53092ffc943823c9a17ad2",
+    "/sha256/Fiscal/procedencia.json": "85a3f0cc71fa679a28b8eb61818fdae349477170feda0ed4eb262f3b826a961c",
+    "/sha256/Fiscal/Detalle.csv": "47f5c6dbf4a2399dbedad02c2b8d68b5f8081112374a258122e2a0abcb056440",
+    "/sha256/Fiscal/Perfiles.csv": "801d156cb5667b48323df92ca0bd4cdb9f2a0768ee353a4965d5846b7e77beba",
+    "/sha256/Fiscal/Paises.csv": "eca3650f1dd68fb0de18fb6b8f20a0130daf24172415f29d61b0b0acdf20c9db",
+    "/sha256/Fiscal/Sectores.csv": "49ad283d8624ae39bf30c60ce1081432cf081dc045275e15f64462f4e63f7ea5",
+    "/sha256/Paro2027/datos.json": "a12307d593a245f4e51192d3203205d43b9c10d4060e9796c68399b304becb41",
+    "/sha256/Paro2027/AMECO.csv": "eba62c62b5cd9fb744a72083b3ef9dcdb93c572a63918a97da75389037d7cc4f",
+    "/sha256/Paro2027/Paises.csv": "5749db2f5bdd80a3e43777610c86fa1dcb123c09c808ff1cdc45084957ef159c",
+    "/sha256/Paro2027/Perfiles.csv": "3866e0ea2038a4f43c9ad40c8eb7a801eb7af062df6dccd5d7f6b8390cfe01d8",
+    "/sha256/Paro2027/Sectores.csv": "7fe5913ca64020c4e7173c2665f3206b61213900b7a385eef30794818ca56a50"
+  },
+  "dates": {
+    "/edicion": "2026-11-24",
+    "/consulta": "2026-12-18"
+  }
+}

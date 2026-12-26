@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Greece (EL) — Redirecting from /report/gr/"
+  description="Eurostat uses code EL for Greece. Redirecting to /report/el/."
+  surface="ink"
+  noindex
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0;url=/report/el/" />
+  </Fragment>
+  <main id="main-content" class="chapter-frame" data-surface="ink">
+    <div class="container stack-md">
+      <h1>Greece (Eurostat code EL)</h1>
+      <p>
+        Eurostat uses <code>EL</code> as the official code for Greece. Redirecting to
+        <a class="touch-target touch-target--primary ui-control" href="/report/el/">/report/el/</a>.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

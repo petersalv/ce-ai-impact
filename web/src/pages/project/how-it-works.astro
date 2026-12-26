@@ -1,0 +1,21 @@
+---
+// Kept so that earlier links still work: this content now lives on the main page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="How It Works — Redirecting to The Project"
+  description="This page is now part of The Project. Redirecting to how each section is calculated."
+  surface="paper"
+  noindex
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0;url=/project/#models" />
+  </Fragment>
+  <main id="main-content" class="chapter-frame">
+    <div class="container stack-md">
+      <h1>This page has moved</h1>
+      <p><a href="/project/#models">Go to The Project</a></p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,32 @@
+{
+  "source_manifest_sha256": "120b3c1ee9382b16ab70b135f880d245e5b48f001973481ac35c255f6a22ede2",
+  "key_convention": "Original paths retained as source identifiers.",
+  "urls": {
+    "/series/sup.csv": "https://data-api.ecb.europa.eu/service/data/SUP/Q....I7006.......?format=csvdata",
+    "/series/bsi_202606.csv": "https://data-api.ecb.europa.eu/service/data/BSI/M..N.A.A22.A.1.U6.2250.Z01.E?startPeriod=2026-06&endPeriod=2026-06&format=csvdata",
+    "/series/trimestral.json": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_q?sex=T&age=Y15-74&unit=PC_ACT&s_adj=SA&sinceTimePeriod=2020-Q1",
+    "/series/retrasos.json": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes06?sinceTimePeriod=2010",
+    "/series/tenencia.json": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?sinceTimePeriod=2024",
+    "/series/paro.json": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?sex=T&age=Y15-74&unit=PC_ACT&sinceTimePeriod=2010",
+    "/anexos_eba/0": "https://eba.europa.eu/sites/default/files/2026-09/26394108-1837-4b5b-bce2-fba1d3c574b1/EBA%20Dashboard%20-%20Q2%202026.pdf",
+    "/anexos_eba/1": "https://www.eba.europa.eu/sites/default/files/2026-06/67e6b7ed-66da-4c0d-953d-4e6842933598/EBA%20Dashboard%20-%20Q1%202026.pdf"
+  },
+  "sha256": {
+    "/sha256/Paro2027/datos.json": "a12307d593a245f4e51192d3203205d43b9c10d4060e9796c68399b304becb41",
+    "/sha256/Hipotecas/fuentes/eba.csv": "d236a37efe44111368d222df2e793b7fdb24672dd7a78a6503c0a838205f0c5d",
+    "/sha256/Hipotecas/fuentes/sup.csv": "9cfbe0aee25607666f06d9b5a7bbac217f01736d60e162f210032441aee6e26d",
+    "/sha256/Hipotecas/fuentes/bsi_202606.csv": "9d60758571afb95b63c1c1caefc9015588645f3fee6e61209e4a7b25fd879cc1",
+    "/sha256/Hipotecas/fuentes/trimestral.json": "3ff3786a700bb5b7d67a03bfc08e8fd351b82bbd342442857e798c51ad56d782",
+    "/sha256/Hipotecas/fuentes/retrasos.json": "1de86bc21a574b6c862514704bd26b01719205e5263f3d479911f3b24a0431f8",
+    "/sha256/Hipotecas/fuentes/tenencia.json": "77bbc468e5d22bb3b6b0f01fe8736eea089969f81aecc3861203f48034a74ec7",
+    "/sha256/Hipotecas/fuentes/paro.json": "02cb61cbf1ccffb5afa7d239ccbaf732fc928a87eacd183363bb02538686306a",
+    "/sha256/Hipotecas/Banca.csv": "9323aa682eeee843b6fbc606c87fae7712e2a673dafbba4515443044914a7bca",
+    "/sha256/Hipotecas/Vivienda.csv": "6692f572cf7ab3a9da7e82966491a860c22d0755ca9871ffd4f568c4f00b40cd",
+    "/sha256/Hipotecas/Resumen.csv": "303bf9acda4ad4573bfff49d756977a54fcc9653504f8c8d8d3ec89007a0a698",
+    "/sha256/Hipotecas/Paises.csv": "80e1b99140e4b55ec462499412ff566303e76e4d56267e6f159fea8c735c3002",
+    "/sha256/Hipotecas/datos.json": "a7e975ac47d78f63757324904527b1a155cf02d88349254f075520a4fc7c9789"
+  },
+  "dates": {
+    "/consulta": "2026-12-18"
+  }
+}

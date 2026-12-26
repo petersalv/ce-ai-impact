@@ -1,0 +1,15 @@
+{
+  "fuente": "Comisión Europea, ECFIN Technical Paper 087, abril de 2026. Gráficos 3.5 y 3.7, páginas 20–21. Ahorro mensual en páginas 21–22.",
+  "url": "https://economy-finance.ec.europa.eu/publications/european-business-cycle-indicators-1st-quarter-2026_en",
+  "sha256": "3339d759f18ea6c0b344611b40d58de41fae509272280a9b676144d9596ab01f",
+  "total": {"uso":34.5,"sinAhorro":9.2,"mes":7.4,"horasMes":160},
+  "grupos": [
+    {"cod":"12","nombre":"Dirección y profesionales","uso":55.6,"sinAhorro":7.7,"mes":8.5,"mediaOIT":0.39037834734941407},
+    {"cod":"3","nombre":"Técnicos y profesionales de apoyo","uso":40.7,"sinAhorro":9.5,"mediaOIT":0.36618020040038785},
+    {"cod":"45","nombre":"Administración, servicios y ventas","uso":26.1,"sinAhorro":9.8,"mediaOIT":0.3800808545757443},
+    {"cod":"67","nombre":"Agricultura y oficios","uso":18.3,"sinAhorro":13.5,"mediaOIT":0.16298973410258377},
+    {"cod":"89","nombre":"Operadores y ocupaciones elementales","uso":13.0,"sinAhorro":11.5,"mediaOIT":0.1700630176905891}
+  ],
+  "porFamilia":{"9":8.3},
+  "nota":"La media OIT es un cálculo propio sobre los pesos en horas europeos y tareas disponibles en la versión 2.1. El texto de la página 22 atribuye las 8,3 horas solo a ocupaciones elementales. En ausencia de cifra se toma la media general."
+}

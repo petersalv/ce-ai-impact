@@ -1,0 +1,217 @@
+/* The dial is decorative. Only the land is a geography control. */
+.atlas-stage {
+  min-width: 0;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 46%, #14425a 0%, transparent 70%);
+}
+.atlas-canvas {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 640px;
+}
+.atlas-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 524;
+  max-height: min(45svh, 380px);
+}
+.atlas-stage--home .atlas-svg { max-height: min(37svh, 420px); }
+.atlas-arc, .atlas-dial {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-width: 1;
+  opacity: .16;
+  pointer-events: none;
+}
+.atlas-dial, .atlas-bezel { opacity: .55; }
+/* The tick ring sits in the same box as the map, behind it. Offscreen,
+   content-visibility skips it, and its animation stops with it. */
+.atlas-bezel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  content-visibility: auto;
+  pointer-events: none;
+}
+.atlas-bezel svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--color-ice); }
+.atlas-canvas > .atlas-svg { position: relative; }
+.atlas-dial text { fill: var(--color-ice); stroke: none; font: 16px var(--font-mono); }
+.atlas-meridian { stroke-dasharray: 2 6; opacity: .6; }
+.atlas-bearing { stroke: var(--color-warm); stroke-width: 2; }
+.atlas-area, .atlas-area--decorative {
+  stroke: #092133;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.atlas-land a { cursor: pointer; }
+.atlas-area--active {
+  fill: var(--color-warm);
+  stroke-width: 2;
+  stroke: var(--color-text-ink);
+}
+.atlas-land a:is(:focus-visible, .preview) use {
+  fill: var(--color-warm) !important;
+  stroke: white;
+  stroke-width: 3;
+}
+@media (hover: hover) {
+  .atlas-land a:hover:not(.preview) use { fill: var(--color-ice) !important; }
+}
+.atlas-choice:not([hidden]) {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  padding: 6px;
+  background: var(--color-ink);
+  border-radius: 12px;
+}
+@media (max-width: 520px) {
+  .atlas-arc--compact-hide { display: none; }
+}
+
+/* The opening figures remain part of the text column on wide screens. */
+#opening { padding-block: clamp(24px, 5svh, 64px); }
+.opening-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.opening-grid .spread-figure, .opening-grid .atlas-stage { display: contents; }
+.opening-grid .spread-narrative { min-width: 0; gap: 10px; }
+.opening-grid .type-meta { color: var(--color-ice); }
+.opening-grid h1 { font-size: clamp(2.15rem, 8.7vw, 4.7rem); letter-spacing: -.05em; }
+.opening-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.opening-actions .touch-target { padding-inline: clamp(10px, 3vw, 22px); border-radius: 99px; }
+.opening-grid .atlas-canvas {
+  background: radial-gradient(ellipse at 50% 46%, #113d53 0%, transparent 68%);
+}
+.atlas-kpis {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  border-top: 1px solid var(--surface-border);
+  padding-top: 18px;
+}
+.atlas-kpi { display: flex; flex-direction: column-reverse; justify-content: end; gap: 7px; min-width: 0; container-type: inline-size; }
+.atlas-kpi .type-meta {
+  color: var(--color-muted-ink);
+  font-size: .8125rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: normal;
+  min-height: 2.6em;
+}
+.atlas-kpi .atlas-kpi-value {
+  font-size: clamp(1.125rem, 22cqi, 2.875rem);
+  letter-spacing: -.05em;
+  white-space: nowrap;
+}
+.atlas-kpi--lead .atlas-kpi-value { color: var(--color-warm); }
+@media (max-width: 1023px) {
+  .atlas-kpis { grid-row: 2; }
+}
+@media (max-width: 359px) {
+  .atlas-svg { max-height: 200px; }
+  .opening-actions .touch-target { padding-inline: 8px; }
+  .atlas-kpi .type-meta { font-size: .75rem; }
+}
+@media (min-width: 900px) {
+  .atlas-stage--home .atlas-svg { max-height: min(69svh, 640px); }
+}
+@media (min-width: 1024px) {
+  .opening-grid { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-content: center; gap: 24px 4%; }
+  .opening-grid .spread-narrative { grid-area: 1 / 1; align-self: end; gap: 18px; }
+  .opening-grid .atlas-canvas { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+  .opening-grid .atlas-svg { max-height: min(66svh, 555px); }
+  .opening-grid h1 { font-size: clamp(3rem, 5vw, 4.7rem); }
+  .atlas-kpis { grid-area: 2 / 1; align-self: start; padding-top: 26px; }
+  .atlas-kpi .type-meta { min-height: 0; }
+  .atlas-evidence { grid-area: 3 / 1; align-self: start; }
+}
+/* Entry score. At 0 ms the title, figures, map and
+   next link are painted. 0–420 ms: the outer dial settles from 96 % scale.
+   60–520 ms: one fine stroke draws Europe's contour once, then leaves the map
+   exactly as it was. A page reached through the shared atlas transition skips
+   the entry (data-atlas-arrived), so the map never replays on a country switch. */
+.atlas-trace {
+  fill: none;
+  stroke: var(--color-text-ink);
+  /* Drawn under the land: only the outer ~1 unit beyond each coast shows. */
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  /* Longer than the longest border ring (France, about 552 units). */
+  stroke-dasharray: 560 560;
+  stroke-dashoffset: 560;
+  opacity: 0;
+  pointer-events: none;
+}
+.atlas-backdrop { transform-origin: 50% 50%; }
+.atlas-canvas.is-choosing .atlas-backdrop { opacity: .72; }
+.atlas-canvas.is-choosing .atlas-bezel { opacity: .4; }
+/* One ring around the country a reader picks: white line on an ink halo, so
+   it reads on the warm preview fill and on the dark sea alike. */
+.atlas-ring { display: none; pointer-events: none; fill: none; }
+.atlas-ring.is-on { display: inline; }
+.atlas-ring-halo { stroke: var(--color-ink); stroke-width: 5; opacity: .9; }
+.atlas-ring-line { stroke: #fff; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']):not([data-atlas-arrived]) .atlas-dial:not(.still-dial) {
+    transform-origin: 50% 50%;
+    animation: settle-dial 420ms var(--ease-reveal) both;
+  }
+  html:not([data-motion='paused']):not([data-atlas-arrived]) .atlas-bezel {
+    animation: settle-dial 420ms var(--ease-reveal) backwards;
+  }
+  /* The one perpetual motion on the site. */
+  html:not([data-motion='paused']) .atlas-bezel svg {
+    animation: bezel-turn 180s linear infinite;
+  }
+  html [inert] .atlas-bezel svg { animation-play-state: paused !important; }
+  html:not([data-motion='paused']):not([data-atlas-arrived]) .atlas-trace {
+    animation:
+      trace-draw 400ms linear 60ms both,
+      trace-fade 160ms ease-out 360ms both;
+  }
+  /* Picking a country: the background recedes 8 px (dial radius 251 → 243). */
+  html:not([data-motion='paused']) :is(.atlas-backdrop, .atlas-bezel) {
+    transition: transform 320ms var(--ease-reveal), opacity 320ms var(--ease-reveal);
+  }
+  html:not([data-motion='paused']) .atlas-canvas.is-choosing :is(.atlas-backdrop, .atlas-bezel) {
+    transform: scale(.968);
+  }
+  html:not([data-motion='paused']) .atlas-ring.is-on {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: ring-pulse 480ms var(--ease-reveal) both;
+  }
+}
+@keyframes settle-dial {
+  from { opacity: .2; transform: scale(.96); }
+  to { opacity: .55; transform: none; }
+}
+@keyframes bezel-turn {
+  to { transform: rotate(1turn); }
+}
+@keyframes trace-draw {
+  from { stroke-dashoffset: 560; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes trace-fade {
+  from { opacity: .85; }
+  to { opacity: 0; }
+}
+@keyframes ring-pulse {
+  from { opacity: .2; transform: scale(.91); }
+  to { opacity: 1; transform: none; }
+}
+@media (forced-colors: active) {
+  .atlas-area, .atlas-area--decorative { fill: CanvasText !important; stroke: Canvas; }
+  .atlas-area--active { fill: Highlight !important; }
+  .atlas-ring-halo { stroke: Canvas; }
+  .atlas-ring-line { stroke: Highlight; }
+}

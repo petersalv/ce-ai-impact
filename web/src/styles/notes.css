@@ -1,0 +1,148 @@
+/* 9.6 · Notes and sources: a quiet appendix on paper, one numbered entry per
+   figure, set like the endnotes of a printed report. */
+.report-notes {
+  background: var(--color-paper);
+  color: var(--color-text-paper);
+  border-top: 1px solid var(--color-plate-border);
+  padding-block: clamp(48px, 8vw, 96px);
+  scroll-margin-top: 60px;
+}
+
+.report-notes .report-notes__inner {
+  max-width: 760px;
+}
+
+.report-notes__head h2 {
+  font: 600 clamp(1.75rem, 1.3rem + 2vw, 2.5rem) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.report-notes__lede {
+  color: var(--color-muted-paper);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.report-notes a {
+  color: var(--color-signal);
+  text-underline-offset: 3px;
+}
+
+.report-notes h3 {
+  font: 500 0.78rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-paper);
+  margin: clamp(32px, 5vw, 48px) 0 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-text-paper);
+}
+
+.report-notes h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.report-notes__shared dl {
+  margin: 0;
+}
+
+.report-notes__shared dl > div,
+.report-notes__item {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0 var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-plate-border);
+  scroll-margin-top: 72px;
+}
+
+.report-notes__shared dt,
+.report-notes__num {
+  font: 600 0.95rem/1.5 var(--font-mono);
+  color: var(--color-signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-notes__shared dd {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.report-notes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.report-notes__body h4 {
+  font: 600 1rem/1.4 var(--font-body);
+  margin: 0;
+}
+
+.report-notes__body p {
+  margin: var(--space-1) 0 0;
+}
+
+.report-notes__kpi {
+  font: 500 0.8rem/1.5 var(--font-mono);
+  color: var(--color-muted-paper);
+}
+
+.report-notes__caveat {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.report-notes__sources {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-muted-paper);
+}
+
+.report-notes__sources li + li {
+  margin-top: 2px;
+}
+
+.report-notes__sources a {
+  color: var(--color-text-paper);
+  text-decoration-color: var(--color-plate-border);
+}
+
+.report-notes__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6, 28px);
+  min-height: var(--touch-target-min);
+  margin-top: var(--space-2) !important;
+  font: 500 0.8rem/1.35 var(--font-mono);
+}
+
+.report-notes__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  color: var(--color-muted-paper) !important;
+}
+
+/* The note a reader jumped to is marked for a moment, then settles. */
+.report-notes__item:target,
+.report-notes__shared dl > div:target {
+  background: linear-gradient(to right, var(--color-plate), transparent);
+}
+
+@media print {
+  .report-notes {
+    border: 0;
+    padding-block: 24px;
+  }
+  .report-notes__actions {
+    display: none;
+  }
+}

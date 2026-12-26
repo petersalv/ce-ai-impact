@@ -1,0 +1,477 @@
+﻿geo;country;code;name;additional_unemployed;contribution_pp;countries_with_data
+BE;Belgium;B;Mining and quarrying;1.782733603260465;3.198390400550103e-05;1
+BE;Belgium;C;Manufacturing;37511.629579726934;0.6729936303290782;1
+BE;Belgium;D;Electricity, gas, steam and air conditioning supply;4268.613305956703;0.07658290501992428;1
+BE;Belgium;E;"Water supply; sewerage, waste management and remediation activities";2244.3890565231336;0.0402664335285685;1
+BE;Belgium;F;Construction;16032.092670893102;0.28763069931218643;1
+BE;Belgium;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";54032.69957764997;0.969397039069072;1
+BE;Belgium;H;Transportation and storage;20599.31780839609;0.3695709791735428;1
+BE;Belgium;I;Accommodation and food service activities;4794.84308168075;0.08602395813117548;1
+BE;Belgium;J;Information and communication;45044.903435050706;0.8081475912995573;1
+BE;Belgium;K;Financial and insurance activities;57538.837136814815;1.0323004178561863;1
+BE;Belgium;L;Real estate activities;5043.059156435952;0.09047718608013715;1
+BE;Belgium;M;Professional, scientific and technical activities;40139.213891444066;0.7201349442296064;1
+BE;Belgium;N;Administrative and support service activities;45048.990756213716;0.8082209216544;1
+BE;Belgium;P;Education;567.8654631507051;0.010188036186805362;1
+BE;Belgium;Q;Human health and social work activities;28568.071724922476;0.5125378587137623;1
+BE;Belgium;R;Arts, entertainment and recreation;3880.4869302413376;0.06961955574542836;1
+BE;Belgium;S;Other services (95 and 96);2060.0673184367483;0.036959529588293856;1
+BG;Bulgaria;B;Mining and quarrying;84.46689042103627;0.002823630529834068;1
+BG;Bulgaria;C;Manufacturing;12117.472499989424;0.4050731017188442;1
+BG;Bulgaria;D;Electricity, gas, steam and air conditioning supply;3633.1183116267835;0.12145094642496412;1
+BG;Bulgaria;E;"Water supply; sewerage, waste management and remediation activities";2964.550647997812;0.0991015020820663;1
+BG;Bulgaria;F;Construction;4687.960977452489;0.15671311767988264;1
+BG;Bulgaria;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";24551.398558874258;0.8207248801915941;1
+BG;Bulgaria;H;Transportation and storage;5535.15929687977;0.185033978405723;1
+BG;Bulgaria;I;Accommodation and food service activities;3623.885993544878;0.12114232070111819;1
+BG;Bulgaria;J;Information and communication;42790.88720293197;1.4304499064972482;1
+BG;Bulgaria;K;Financial and insurance activities;32896.333648663196;1.099686416144424;1
+BG;Bulgaria;L;Real estate activities;2324.2473709269007;0.07769690351713614;1
+BG;Bulgaria;M;Professional, scientific and technical activities;12784.92834487858;0.42738537924617986;1
+BG;Bulgaria;N;Administrative and support service activities;9865.07780071434;0.3297781499761241;1
+BG;Bulgaria;P;Education;367.4209097797658;0.012282456391873737;1
+BG;Bulgaria;Q;Human health and social work activities;849.5202376193105;0.02839847976759873;1
+BG;Bulgaria;R;Arts, entertainment and recreation;6632.285909600343;0.22170965313850238;1
+BG;Bulgaria;S;Other services (95 and 96);783.4304123474928;0.026189173287643027;1
+CZ;Czechia;B;Mining and quarrying;127.40168231927366;0.0023511267786717168;1
+CZ;Czechia;C;Manufacturing;48950.72082309472;0.9033581697456927;1
+CZ;Czechia;D;Electricity, gas, steam and air conditioning supply;3990.382471602689;0.0736402762925525;1
+CZ;Czechia;E;"Water supply; sewerage, waste management and remediation activities";2148.2641499155625;0.03964501314723068;1
+CZ;Czechia;F;Construction;9483.764287941316;0.1750175647140266;1
+CZ;Czechia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";34528.03751658715;0.6371956173764642;1
+CZ;Czechia;H;Transportation and storage;19992.167185182316;0.36894426177960443;1
+CZ;Czechia;I;Accommodation and food service activities;3203.200576725491;0.0591132747723274;1
+CZ;Czechia;J;Information and communication;51977.49831722862;0.9592156552199054;1
+CZ;Czechia;K;Financial and insurance activities;35245.7389604092;0.6504403960398468;1
+CZ;Czechia;L;Real estate activities;6715.7519827540145;0.123935446048517;1
+CZ;Czechia;M;Professional, scientific and technical activities;25421.05458143236;0.46913134175653726;1
+CZ;Czechia;N;Administrative and support service activities;24148.990692174684;0.4456561142731199;1
+CZ;Czechia;P;Education;500.1236340493984;0.009229501897105391;1
+CZ;Czechia;Q;Human health and social work activities;1826.5571851839445;0.03370809107605895;1
+CZ;Czechia;R;Arts, entertainment and recreation;3732.4383099146826;0.0688800610826239;1
+CZ;Czechia;S;Other services (95 and 96);1111.2524599023584;0.02050754251261561;1
+DK;Denmark;B;Mining and quarrying;141.8553966801598;0.004252624311610786;1
+DK;Denmark;C;Manufacturing;23805.593824894484;0.7136580589904128;1
+DK;Denmark;D;Electricity, gas, steam and air conditioning supply;2788.7365554524567;0.08360238067737558;1
+DK;Denmark;E;"Water supply; sewerage, waste management and remediation activities";515.8386666742068;0.015464114204365942;1
+DK;Denmark;F;Construction;7255.755727906469;0.2175173023355258;1
+DK;Denmark;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";36683.81050091978;1.099728794460122;1
+DK;Denmark;H;Transportation and storage;9105.974883890101;0.27298425776115937;1
+DK;Denmark;I;Accommodation and food service activities;3767.077292449677;0.11293165330684256;1
+DK;Denmark;J;Information and communication;42492.41374851773;1.2738625106622015;1
+DK;Denmark;K;Financial and insurance activities;49053.19069121863;1.470545331214263;1
+DK;Denmark;L;Real estate activities;5807.284900000335;0.17409419400429268;1
+DK;Denmark;M;Professional, scientific and technical activities;31074.372382066435;0.9315657673424627;1
+DK;Denmark;N;Administrative and support service activities;15918.879551870004;0.4772255111909637;1
+DK;Denmark;P;Education;691.9465126500726;0.02074357853768954;1
+DK;Denmark;Q;Human health and social work activities;2156.3820429142993;0.06464528608308391;1
+DK;Denmark;R;Arts, entertainment and recreation;5039.83922095763;0.15108725715932936;1
+DK;Denmark;S;Other services (95 and 96);1366.1782410700953;0.04095609288004568;1
+DE;Germany;B;Mining and quarrying;149.79330330373548;0.0003404973650138898;1
+DE;Germany;C;Manufacturing;710491.9629653363;1.6150297504468631;1
+DE;Germany;D;Electricity, gas, steam and air conditioning supply;63126.401690467595;0.14349355387956492;1
+DE;Germany;E;"Water supply; sewerage, waste management and remediation activities";14028.190092912679;0.03188768561212179;1
+DE;Germany;F;Construction;216760.78271124043;0.4927221292521235;1
+DE;Germany;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";679835.7025420752;1.545344553144457;1
+DE;Germany;H;Transportation and storage;280045.7055752479;0.6365760199471453;1
+DE;Germany;I;Accommodation and food service activities;46889.84433372403;0.10658599609870781;1
+DE;Germany;J;Information and communication;482456.04976759944;1.0966779559415796;1
+DE;Germany;K;Financial and insurance activities;648349.0869743589;1.4737718633275192;1
+DE;Germany;L;Real estate activities;116311.3617342425;0.2643890702602546;1
+DE;Germany;M;Professional, scientific and technical activities;530226.9898356245;1.2052667837372835;1
+DE;Germany;N;Administrative and support service activities;357941.6963100332;0.8136425443201301;1
+DE;Germany;P;Education;20602.265542339796;0.04683131338828163;1
+DE;Germany;Q;Human health and social work activities;241366.42143606942;0.5486535692130918;1
+DE;Germany;R;Arts, entertainment and recreation;51517.025862840725;0.11710411061622031;1
+DE;Germany;S;Other services (95 and 96);50176.08362332198;0.11405599505216112;1
+EE;Estonia;B;Mining and quarrying;6.123902745456422;0.000815732218989369;1
+EE;Estonia;C;Manufacturing;3975.3473233142663;0.5295346820630973;1
+EE;Estonia;D;Electricity, gas, steam and air conditioning supply;908.3088947891613;0.120990953166896;1
+EE;Estonia;E;"Water supply; sewerage, waste management and remediation activities";234.4796339446052;0.0312337736335478;1
+EE;Estonia;F;Construction;738.0001963748493;0.09830504546305908;1
+EE;Estonia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";7797.113671940599;1.0386116667256782;1
+EE;Estonia;H;Transportation and storage;2868.452076758036;0.3820911067496226;1
+EE;Estonia;I;Accommodation and food service activities;475.28148190115536;0.0633096954655979;1
+EE;Estonia;J;Information and communication;13208.711969610968;1.759461633017677;1
+EE;Estonia;K;Financial and insurance activities;7201.082276855369;0.9592175233649043;1
+EE;Estonia;L;Real estate activities;871.3974126292991;0.11607417272475219;1
+EE;Estonia;M;Professional, scientific and technical activities;5141.202834669283;0.6848320378227424;1
+EE;Estonia;N;Administrative and support service activities;2472.0588694725047;0.3292896949683452;1
+EE;Estonia;P;Education;77.00860829415049;0.01025790342142159;1
+EE;Estonia;Q;Human health and social work activities;164.2360082789842;0.02187699724179519;1
+EE;Estonia;R;Arts, entertainment and recreation;693.135206336408;0.09232882092125898;1
+EE;Estonia;S;Other services (95 and 96);403.2882586029319;0.053719864562938806;1
+IE;Ireland;B;Mining and quarrying;;;0
+IE;Ireland;C;Manufacturing;10518.614720090727;0.3448726137734665;1
+IE;Ireland;D;Electricity, gas, steam and air conditioning supply;;;0
+IE;Ireland;E;"Water supply; sewerage, waste management and remediation activities";482.1423212868189;0.01580794496022357;1
+IE;Ireland;F;Construction;5369.467060872142;0.17604810035646368;1
+IE;Ireland;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";23298.88394537618;0.7638978342746289;1
+IE;Ireland;H;Transportation and storage;2618.0257789438833;0.08583691078504535;1
+IE;Ireland;I;Accommodation and food service activities;2582.397195816049;0.08466876051855898;1
+IE;Ireland;J;Information and communication;46772.158571422246;1.533513395784336;1
+IE;Ireland;K;Financial and insurance activities;65719.61353011713;2.154741427216955;1
+IE;Ireland;L;Real estate activities;3735.8869752314336;0.1224880975485716;1
+IE;Ireland;M;Professional, scientific and technical activities;35390.60705961339;1.1603477724463405;1
+IE;Ireland;N;Administrative and support service activities;26434.473379370636;0.8667040452252668;1
+IE;Ireland;P;Education;2148.3359591469;0.07043724456219345;1
+IE;Ireland;Q;Human health and social work activities;8492.822816338385;0.27845320709306176;1
+IE;Ireland;R;Arts, entertainment and recreation;4856.2849100815265;0.15922245606824678;1
+IE;Ireland;S;Other services (95 and 96);1767.90583873881;0.05796412586028885;1
+EL;Greece;B;Mining and quarrying;11.027485940539817;0.0002316698727004163;1
+EL;Greece;C;Manufacturing;25025.438275682962;0.5257445015899782;1
+EL;Greece;D;Electricity, gas, steam and air conditioning supply;6819.612526252945;0.1432691707195997;1
+EL;Greece;E;"Water supply; sewerage, waste management and remediation activities";1673.0418345649462;0.035147937700944244;1
+EL;Greece;F;Construction;4414.474096748024;0.09274105245268957;1
+EL;Greece;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";77932.67327893048;1.6372410352716489;1
+EL;Greece;H;Transportation and storage;19791.988507012007;0.4157980778784035;1
+EL;Greece;I;Accommodation and food service activities;32512.061134850588;0.6830264944296341;1
+EL;Greece;J;Information and communication;33766.788388814944;0.7093863106893896;1
+EL;Greece;K;Financial and insurance activities;27897.524674186407;0.5860824511383699;1
+EL;Greece;L;Real estate activities;6104.487577447142;0.12824553734132652;1
+EL;Greece;M;Professional, scientific and technical activities;35038.55320240634;0.7361040588740829;1
+EL;Greece;N;Administrative and support service activities;39619.10189505866;0.8323340734256021;1
+EL;Greece;P;Education;3723.696168021279;0.07822891109288402;1
+EL;Greece;Q;Human health and social work activities;8143.454888445849;0.1710809850513834;1
+EL;Greece;R;Arts, entertainment and recreation;11141.848374076972;0.23407244483354983;1
+EL;Greece;S;Other services (95 and 96);3926.710940877694;0.08249392732936332;1
+ES;Spain;B;Mining and quarrying;149.86082861018266;0.0005862287415581083;1
+ES;Spain;C;Manufacturing;124198.72732819949;0.4858431939817917;1
+ES;Spain;D;Electricity, gas, steam and air conditioning supply;6423.827859904619;0.025128864942375755;1
+ES;Spain;E;"Water supply; sewerage, waste management and remediation activities";11061.45605717528;0.04327043647320105;1
+ES;Spain;F;Construction;68276.52389275192;0.26708554230488507;1
+ES;Spain;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";227137.5291166747;0.888521364052026;1
+ES;Spain;H;Transportation and storage;96548.24425570207;0.37767945269334574;1
+ES;Spain;I;Accommodation and food service activities;23627.091604988876;0.09242495391707478;1
+ES;Spain;J;Information and communication;157708.27159161493;0.6169265340774636;1
+ES;Spain;K;Financial and insurance activities;238811.64346594276;0.9341884101190051;1
+ES;Spain;L;Real estate activities;40781.34155251296;0.1595293096875125;1
+ES;Spain;M;Professional, scientific and technical activities;199347.06390844454;0.7798100377006102;1
+ES;Spain;N;Administrative and support service activities;190030.73244105483;0.7433662163050105;1
+ES;Spain;P;Education;17850.964501370956;0.0698297784170006;1
+ES;Spain;Q;Human health and social work activities;22231.624577674072;0.08696613664710937;1
+ES;Spain;R;Arts, entertainment and recreation;43885.54871989635;0.17167241257935903;1
+ES;Spain;S;Other services (95 and 96);9455.29861471503;0.03698743600556794;1
+FR;France;B;Mining and quarrying;40.56680790849801;0.00012517260288374756;1
+FR;France;C;Manufacturing;172132.45314769543;0.531130456452508;1
+FR;France;D;Electricity, gas, steam and air conditioning supply;27146.82764125648;0.08376402411442166;1
+FR;France;E;"Water supply; sewerage, waste management and remediation activities";10097.734416794774;0.031157484784851062;1
+FR;France;F;Construction;102631.73518230327;0.3166796229129293;1
+FR;France;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";310876.8767478033;0.959239088435669;1
+FR;France;H;Transportation and storage;124444.25851824098;0.383984162318157;1
+FR;France;I;Accommodation and food service activities;47885.49591297531;0.14775508532310602;1
+FR;France;J;Information and communication;311477.7546799711;0.9610931523530097;1
+FR;France;K;Financial and insurance activities;304795.8904032537;0.9404756478769568;1
+FR;France;L;Real estate activities;26767.78532795726;0.08259445432559927;1
+FR;France;M;Professional, scientific and technical activities;169883.61886650507;0.524191472220233;1
+FR;France;N;Administrative and support service activities;196405.53354198084;0.6060272701188032;1
+FR;France;P;Education;8584.133165880623;0.026487129435907475;1
+FR;France;Q;Human health and social work activities;24713.979137216582;0.07625724713656847;1
+FR;France;R;Arts, entertainment and recreation;20201.316254475267;0.062333012322636314;1
+FR;France;S;Other services (95 and 96);19847.73204117495;0.06124199583405203;1
+HR;Croatia;B;Mining and quarrying;3.726250197297446;0.00020552459121784476;1
+HR;Croatia;C;Manufacturing;11901.256559722266;0.6564242227184942;1
+HR;Croatia;D;Electricity, gas, steam and air conditioning supply;3374.6664809234394;0.18613268360009377;1
+HR;Croatia;E;"Water supply; sewerage, waste management and remediation activities";1368.9252439383824;0.07550427004935922;1
+HR;Croatia;F;Construction;7920.72861739517;0.4368747199042899;1
+HR;Croatia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";21679.781868591792;1.1957673452700508;1
+HR;Croatia;H;Transportation and storage;6882.951780238025;0.3796352300850709;1
+HR;Croatia;I;Accommodation and food service activities;3078.071877791985;0.16977374865519343;1
+HR;Croatia;J;Information and communication;18318.84595003888;1.0103919828558616;1
+HR;Croatia;K;Financial and insurance activities;19182.732004217138;1.0580403743333193;1
+HR;Croatia;L;Real estate activities;1396.6056936795912;0.07703100948352662;1
+HR;Croatia;M;Professional, scientific and technical activities;21817.22336166585;1.2033480511230563;1
+HR;Croatia;N;Administrative and support service activities;5223.615663790408;0.28811309416589775;1
+HR;Croatia;P;Education;236.2232106277511;0.013029097948293227;1
+HR;Croatia;Q;Human health and social work activities;415.61451518391937;0.022923582372254545;1
+HR;Croatia;R;Arts, entertainment and recreation;3515.8892754560484;0.193921950444818;1
+HR;Croatia;S;Other services (95 and 96);800.3369512375078;0.04414328508024624;1
+IT;Italy;B;Mining and quarrying;269.80709924356523;0.001037513210642895;1
+IT;Italy;C;Manufacturing;254580.777444254;0.9789620825940948;1
+IT;Italy;D;Electricity, gas, steam and air conditioning supply;25389.48317486522;0.09763243546656386;1
+IT;Italy;E;"Water supply; sewerage, waste management and remediation activities";16071.771115238624;0.06180220942013128;1
+IT;Italy;F;Construction;80440.01425273244;0.30932313377036935;1
+IT;Italy;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";280748.90627474606;1.0795887133816395;1
+IT;Italy;H;Transportation and storage;143187.68406214615;0.5506123235168385;1
+IT;Italy;I;Accommodation and food service activities;55909.78231037746;0.21499485341125055;1
+IT;Italy;J;Information and communication;170569.4091491133;0.6559057038154592;1
+IT;Italy;K;Financial and insurance activities;219309.92054393596;0.8433319227970751;1
+IT;Italy;L;Real estate activities;20954.02930650587;0.08057639062370485;1
+IT;Italy;M;Professional, scientific and technical activities;222411.12763978445;0.8552572699799441;1
+IT;Italy;N;Administrative and support service activities;255830.11762986786;0.9837662814116778;1
+IT;Italy;P;Education;5084.051685853459;0.019550155657329482;1
+IT;Italy;Q;Human health and social work activities;62311.364221294825;0.2396114251034343;1
+IT;Italy;R;Arts, entertainment and recreation;26615.672807656047;0.10234761140648747;1
+IT;Italy;S;Other services (95 and 96);23251.132760798024;0.08940964663039748;1
+CY;Cyprus;B;Mining and quarrying;7.6521238621174055;0.0014324172746820755;1
+CY;Cyprus;C;Manufacturing;2511.3673163045846;0.4701081675841094;1
+CY;Cyprus;D;Electricity, gas, steam and air conditioning supply;610.9163978606664;0.11435873457490306;1
+CY;Cyprus;E;"Water supply; sewerage, waste management and remediation activities";91.629368614353;0.017152295602686767;1
+CY;Cyprus;F;Construction;2149.3850851779985;0.4023479469791326;1
+CY;Cyprus;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";7437.269333022497;1.3921982002702211;1
+CY;Cyprus;H;Transportation and storage;2972.3538971302037;0.5564012221228951;1
+CY;Cyprus;I;Accommodation and food service activities;1600.9627908256573;0.29968761601662547;1
+CY;Cyprus;J;Information and communication;11287.25719870456;2.1128855839939567;1
+CY;Cyprus;K;Financial and insurance activities;10185.079318646089;1.906566571963307;1
+CY;Cyprus;L;Real estate activities;468.60298797011046;0.08771878592543939;1
+CY;Cyprus;M;Professional, scientific and technical activities;7593.123853865906;1.4213729381620905;1
+CY;Cyprus;N;Administrative and support service activities;4064.5076892738325;0.760843803903476;1
+CY;Cyprus;P;Education;623.3332123795708;0.11668306438632357;1
+CY;Cyprus;Q;Human health and social work activities;505.91300377524936;0.0947029268150713;1
+CY;Cyprus;R;Arts, entertainment and recreation;1974.946773983322;0.36969447000673017;1
+CY;Cyprus;S;Other services (95 and 96);420.98147308991446;0.0788044136818559;1
+LV;Latvia;B;Mining and quarrying;1.3764048660674677;0.00014624301701966845;1
+LV;Latvia;C;Manufacturing;3723.906713292304;0.39566508828730734;1
+LV;Latvia;D;Electricity, gas, steam and air conditioning supply;1165.3486111752152;0.12381828993736661;1
+LV;Latvia;E;"Water supply; sewerage, waste management and remediation activities";213.28697837058945;0.02266174145187513;1
+LV;Latvia;F;Construction;1607.452378743145;0.17079181524145914;1
+LV;Latvia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";9289.817911436618;0.9870431530901406;1
+LV;Latvia;H;Transportation and storage;3289.7899255429716;0.34954017958894074;1
+LV;Latvia;I;Accommodation and food service activities;675.4620486881615;0.07176784267311717;1
+LV;Latvia;J;Information and communication;16732.99568602571;1.777880791640232;1
+LV;Latvia;K;Financial and insurance activities;7146.965284746701;0.759365061504337;1
+LV;Latvia;L;Real estate activities;2302.863746249387;0.24467927303899736;1
+LV;Latvia;M;Professional, scientific and technical activities;6150.980866375888;0.6535417170524381;1
+LV;Latvia;N;Administrative and support service activities;3453.0523407858977;0.36688681120850164;1
+LV;Latvia;P;Education;156.1586494888808;0.016591856508193586;1
+LV;Latvia;Q;Human health and social work activities;227.64697215757673;0.024187490791742525;1
+LV;Latvia;R;Arts, entertainment and recreation;1702.2916732290305;0.1808684902805845;1
+LV;Latvia;S;Other services (95 and 96);404.6034215007994;0.042989113534459944;1
+LT;Lithuania;B;Mining and quarrying;0.0;0.0;1
+LT;Lithuania;C;Manufacturing;5629.134621806998;0.3612567238132844;1
+LT;Lithuania;D;Electricity, gas, steam and air conditioning supply;1579.0769603946408;0.10133923021689745;1
+LT;Lithuania;E;"Water supply; sewerage, waste management and remediation activities";716.6582038598682;0.04599243262319078;1
+LT;Lithuania;F;Construction;2183.988418735151;0.14016017629813707;1
+LT;Lithuania;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";12098.25854666085;0.7764208071132922;1
+LT;Lithuania;H;Transportation and storage;6477.70998142274;0.415715104171766;1
+LT;Lithuania;I;Accommodation and food service activities;699.2916080681358;0.04487790971318496;1
+LT;Lithuania;J;Information and communication;19496.889768072622;1.251237178602362;1
+LT;Lithuania;K;Financial and insurance activities;8190.975465335351;0.5256660499784181;1
+LT;Lithuania;L;Real estate activities;1701.4713101809896;0.10919404002119379;1
+LT;Lithuania;M;Professional, scientific and technical activities;7495.0905703508215;0.48100677031944933;1
+LT;Lithuania;N;Administrative and support service activities;4866.041508741676;0.3122842730705865;1
+LT;Lithuania;P;Education;288.5668514992688;0.0185191370215048;1
+LT;Lithuania;Q;Human health and social work activities;281.32839409794434;0.01805460000436999;1
+LT;Lithuania;R;Arts, entertainment and recreation;673.8083416368607;0.04324248935792114;1
+LT;Lithuania;S;Other services (95 and 96);260.0276410927209;0.016687597656333625;1
+LU;Luxembourg;B;Mining and quarrying;0.0;0.0;1
+LU;Luxembourg;C;Manufacturing;1796.8443217433608;0.4954262121679225;1
+LU;Luxembourg;D;Electricity, gas, steam and air conditioning supply;313.4237148807528;0.08641723825930221;1
+LU;Luxembourg;E;"Water supply; sewerage, waste management and remediation activities";67.89592823408547;0.01872027650898653;1
+LU;Luxembourg;F;Construction;2885.5992184363927;0.7956178915030383;1
+LU;Luxembourg;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";5267.337652576188;1.4523112046197717;1
+LU;Luxembourg;H;Transportation and storage;2007.6981369087055;0.5535628607937583;1
+LU;Luxembourg;I;Accommodation and food service activities;603.8198505371395;0.16648530858431418;1
+LU;Luxembourg;J;Information and communication;7048.289267810802;1.9433554771330195;1
+LU;Luxembourg;K;Financial and insurance activities;25569.0217649881;7.049894889934992;1
+LU;Luxembourg;L;Real estate activities;577.4192362536362;0.15920612686828653;1
+LU;Luxembourg;M;Professional, scientific and technical activities;6901.9819939196195;1.9030156114922405;1
+LU;Luxembourg;N;Administrative and support service activities;3626.275224455918;0.9998372018047181;1
+LU;Luxembourg;P;Education;44.80410850808514;0.01235339617301113;1
+LU;Luxembourg;Q;Human health and social work activities;941.4520598664575;0.25957731691791214;1
+LU;Luxembourg;R;Arts, entertainment and recreation;170.75181390133864;0.04707971823617156;1
+LU;Luxembourg;S;Other services (95 and 96);224.62063616306767;0.06193243877747134;1
+HU;Hungary;B;Mining and quarrying;56.07360044827529;0.0011514636195204572;1
+HU;Hungary;C;Manufacturing;39564.047585730594;0.8124422379113732;1
+HU;Hungary;D;Electricity, gas, steam and air conditioning supply;8064.592033369269;0.16560528053241574;1
+HU;Hungary;E;"Water supply; sewerage, waste management and remediation activities";1770.4487869745628;0.0363559206494299;1
+HU;Hungary;F;Construction;10589.120094940738;0.21744611465255573;1
+HU;Hungary;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";36319.20060384085;0.745809754520132;1
+HU;Hungary;H;Transportation and storage;14926.845667252664;0.30652070854434793;1
+HU;Hungary;I;Accommodation and food service activities;5796.779540497251;0.11903606506274202;1
+HU;Hungary;J;Information and communication;49351.69298426162;1.013430180670129;1
+HU;Hungary;K;Financial and insurance activities;29462.82634499491;0.605015058660354;1
+HU;Hungary;L;Real estate activities;8147.925196798737;0.16731651550255286;1
+HU;Hungary;M;Professional, scientific and technical activities;37039.47882073969;0.7606005679521521;1
+HU;Hungary;N;Administrative and support service activities;23393.350380390333;0.4803792102945484;1
+HU;Hungary;P;Education;428.74269808964897;0.008804171928297471;1
+HU;Hungary;Q;Human health and social work activities;825.5304969374745;0.0169521544261277;1
+HU;Hungary;R;Arts, entertainment and recreation;1094.5258394761843;0.022475936531745906;1
+HU;Hungary;S;Other services (95 and 96);1234.8305091688214;0.025357073492960517;1
+MT;Malta;B;Mining and quarrying;1.3891841296951846;0.00038110361080133376;1
+MT;Malta;C;Manufacturing;1173.9115416548698;0.3220465291265572;1
+MT;Malta;D;Electricity, gas, steam and air conditioning supply;250.42530957470834;0.068700748644389;1
+MT;Malta;E;"Water supply; sewerage, waste management and remediation activities";170.4700984019571;0.04676613318991744;1
+MT;Malta;F;Construction;660.3351777423815;0.18115389831870643;1
+MT;Malta;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";3732.5410919054857;1.0239714499917705;1
+MT;Malta;H;Transportation and storage;1468.1230388558224;0.4027594177392079;1
+MT;Malta;I;Accommodation and food service activities;509.0355474193745;0.13964692008850096;1
+MT;Malta;J;Information and communication;5176.83808728762;1.4201945195213823;1
+MT;Malta;K;Financial and insurance activities;5047.3092182254495;1.3846600510176013;1
+MT;Malta;L;Real estate activities;657.4925570006186;0.18037406430990421;1
+MT;Malta;M;Professional, scientific and technical activities;3986.607697476286;1.0936711382457067;1
+MT;Malta;N;Administrative and support service activities;4059.2341165592316;1.1135952001180194;1
+MT;Malta;P;Education;198.81219519886292;0.0545413986828739;1
+MT;Malta;Q;Human health and social work activities;343.35142314243296;0.09419375325146391;1
+MT;Malta;R;Arts, entertainment and recreation;3513.623723423988;0.9639144727977312;1
+MT;Malta;S;Other services (95 and 96);113.5849863623677;0.031160482984366362;1
+NL;Netherlands;B;Mining and quarrying;413.59195029766545;0.003974981238210099;1
+NL;Netherlands;C;Manufacturing;62973.74478625277;0.6052328964454673;1
+NL;Netherlands;D;Electricity, gas, steam and air conditioning supply;5291.129333250691;0.05085239162289694;1
+NL;Netherlands;E;"Water supply; sewerage, waste management and remediation activities";1922.1808076426414;0.018473842736368564;1
+NL;Netherlands;F;Construction;44486.3470295076;0.42755279611106695;1
+NL;Netherlands;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";122485.76971160926;1.1771956301397046;1
+NL;Netherlands;H;Transportation and storage;33882.257370461164;0.3256381978876952;1
+NL;Netherlands;I;Accommodation and food service activities;6452.599476049757;0.06201513795547117;1
+NL;Netherlands;J;Information and communication;144168.02594885012;1.3855811214024507;1
+NL;Netherlands;K;Financial and insurance activities;114945.9873735994;1.1047317117481426;1
+NL;Netherlands;L;Real estate activities;13358.871753252086;0.12839046926472938;1
+NL;Netherlands;M;Professional, scientific and technical activities;110139.4802879115;1.0585369647923983;1
+NL;Netherlands;N;Administrative and support service activities;110993.9073389761;1.0667487578288841;1
+NL;Netherlands;P;Education;2796.1266034795326;0.0268732280221896;1
+NL;Netherlands;Q;Human health and social work activities;43310.70004635469;0.41625379791386363;1
+NL;Netherlands;R;Arts, entertainment and recreation;10632.091650634722;0.10218372191186677;1
+NL;Netherlands;S;Other services (95 and 96);4010.108905517086;0.03854066224242863;1
+AT;Austria;B;Mining and quarrying;41.77396975463175;0.0008687308159801511;1
+AT;Austria;C;Manufacturing;56318.78729632529;1.17120461211433;1
+AT;Austria;D;Electricity, gas, steam and air conditioning supply;4095.8073078306943;0.08517634415711017;1
+AT;Austria;E;"Water supply; sewerage, waste management and remediation activities";584.5537841148218;0.012156371272377077;1
+AT;Austria;F;Construction;23218.99996607009;0.48286195698532275;1
+AT;Austria;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";60352.49324798924;1.255089497448324;1
+AT;Austria;H;Transportation and storage;25508.187167853626;0.5304678579187917;1
+AT;Austria;I;Accommodation and food service activities;8706.377259408382;0.1810576841325515;1
+AT;Austria;J;Information and communication;40675.69345644879;0.845891079409835;1
+AT;Austria;K;Financial and insurance activities;65785.28028676531;1.3680696509976291;1
+AT;Austria;L;Real estate activities;8789.128124057745;0.18277856980830018;1
+AT;Austria;M;Professional, scientific and technical activities;33012.92726575854;0.6865363145980621;1
+AT;Austria;N;Administrative and support service activities;27332.000027970174;0.5683958413848225;1
+AT;Austria;P;Education;789.2827532558541;0.01641391168477574;1
+AT;Austria;Q;Human health and social work activities;8326.935576090535;0.17316682087244567;1
+AT;Austria;R;Arts, entertainment and recreation;3655.9920718195017;0.07602995344766263;1
+AT;Austria;S;Other services (95 and 96);2769.8759604783877;0.05760229677581444;1
+PL;Poland;B;Mining and quarrying;1050.8715520099381;0.00598952346245782;1
+PL;Poland;C;Manufacturing;158147.0259817543;0.9013711721703224;1
+PL;Poland;D;Electricity, gas, steam and air conditioning supply;17002.92378305944;0.09690947550557871;1
+PL;Poland;E;"Water supply; sewerage, waste management and remediation activities";6036.260890136357;0.034404134508958836;1
+PL;Poland;F;Construction;30562.8375610951;0.17419524993453728;1
+PL;Poland;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";181579.97181986587;1.034929054314367;1
+PL;Poland;H;Transportation and storage;75571.93673700892;0.4307280821561457;1
+PL;Poland;I;Accommodation and food service activities;9436.1864359428;0.053782272387245235;1
+PL;Poland;J;Information and communication;128590.8278718803;0.732913341428257;1
+PL;Poland;K;Financial and insurance activities;137919.8900016475;0.7860850505701549;1
+PL;Poland;L;Real estate activities;21740.94926345166;0.12391421716620732;1
+PL;Poland;M;Professional, scientific and technical activities;73590.08993946608;0.4194323934773761;1
+PL;Poland;N;Administrative and support service activities;41015.55225868649;0.2337713035519914;1
+PL;Poland;P;Education;4062.0532778127294;0.02315198595554231;1
+PL;Poland;Q;Human health and social work activities;9327.409080728092;0.053162287461402995;1
+PL;Poland;R;Arts, entertainment and recreation;4122.060147089731;0.023493999735205308;1
+PL;Poland;S;Other services (95 and 96);5619.5907327718405;0.03202929081006197;1
+PT;Portugal;B;Mining and quarrying;;;0
+PT;Portugal;C;Manufacturing;;;0
+PT;Portugal;D;Electricity, gas, steam and air conditioning supply;1847.8893144426052;0.03251920065551976;1
+PT;Portugal;E;"Water supply; sewerage, waste management and remediation activities";3456.266436618179;0.060823459983709846;1
+PT;Portugal;F;Construction;24899.409906809444;0.4381804151553375;1
+PT;Portugal;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";86667.5448062039;1.5251775405846317;1
+PT;Portugal;H;Transportation and storage;26436.465108143882;0.46522954960302604;1
+PT;Portugal;I;Accommodation and food service activities;19689.86729337645;0.3465027587905087;1
+PT;Portugal;J;Information and communication;66227.12041555747;1.16546645992182;1
+PT;Portugal;K;Financial and insurance activities;41822.800639312925;0.73599865280668;1
+PT;Portugal;L;Real estate activities;9624.132654002837;0.1693657182087563;1
+PT;Portugal;M;Professional, scientific and technical activities;42434.29298710072;0.7467597098687068;1
+PT;Portugal;N;Administrative and support service activities;63330.20376036503;1.1144864508616261;1
+PT;Portugal;P;Education;2732.0085399799827;0.048077952077449526;1
+PT;Portugal;Q;Human health and social work activities;7604.754806953042;0.133828658226713;1
+PT;Portugal;R;Arts, entertainment and recreation;5041.165647197819;0.08871455445825122;1
+PT;Portugal;S;Other services (95 and 96);3414.716006867121;0.06009225452035378;1
+RO;Romania;B;Mining and quarrying;459.75607994573437;0.005654186993952153;1
+RO;Romania;C;Manufacturing;25846.352735609744;0.31786444563393995;1
+RO;Romania;D;Electricity, gas, steam and air conditioning supply;6554.732897201082;0.08061162671423314;1
+RO;Romania;E;"Water supply; sewerage, waste management and remediation activities";5559.552077930196;0.06837266198838059;1
+RO;Romania;F;Construction;10833.561204009677;0.13323365047206367;1
+RO;Romania;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";42540.51256925549;0.5231730984689376;1
+RO;Romania;H;Transportation and storage;17100.06289717054;0.21030054293215114;1
+RO;Romania;I;Accommodation and food service activities;7854.238568629097;0.09659324911457767;1
+RO;Romania;J;Information and communication;87275.74342654129;1.073337351902122;1
+RO;Romania;K;Financial and insurance activities;45143.47403159109;0.5551849227559242;1
+RO;Romania;L;Real estate activities;6176.746280419712;0.0759630595593508;1
+RO;Romania;M;Professional, scientific and technical activities;31900.586560897475;0.39232081858136786;1
+RO;Romania;N;Administrative and support service activities;21358.93638855717;0.2626771577378284;1
+RO;Romania;P;Education;419.00642991112124;0.005153038338645611;1
+RO;Romania;Q;Human health and social work activities;802.9426009531328;0.009874774492890181;1
+RO;Romania;R;Arts, entertainment and recreation;9957.06292664278;0.12245427119622175;1
+RO;Romania;S;Other services (95 and 96);1790.118268937163;0.02201529000998817;1
+SI;Slovenia;B;Mining and quarrying;13.592916392705716;0.0013109919363523278;1
+SI;Slovenia;C;Manufacturing;10662.28751312376;1.028342450504322;1
+SI;Slovenia;D;Electricity, gas, steam and air conditioning supply;937.9129553882316;0.0904586099105401;1
+SI;Slovenia;E;"Water supply; sewerage, waste management and remediation activities";802.6219860935302;0.0774102423135892;1
+SI;Slovenia;F;Construction;2508.889373025163;0.24197410196689387;1
+SI;Slovenia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";11200.396240004739;1.0802412617263453;1
+SI;Slovenia;H;Transportation and storage;4705.160818294494;0.45379723628221;1
+SI;Slovenia;I;Accommodation and food service activities;836.9355659715347;0.08071967387542721;1
+SI;Slovenia;J;Information and communication;9002.607847724947;0.8682718228770253;1
+SI;Slovenia;K;Financial and insurance activities;8628.79164663195;0.8322184836853148;1
+SI;Slovenia;L;Real estate activities;749.2554606864693;0.07226321702052241;1
+SI;Slovenia;M;Professional, scientific and technical activities;7904.840670480111;0.7623958007062035;1
+SI;Slovenia;N;Administrative and support service activities;2619.8954884540894;0.2526802755361812;1
+SI;Slovenia;P;Education;52.8560501670663;0.005097791640478475;1
+SI;Slovenia;Q;Human health and social work activities;667.4828349539478;0.06437651707677668;1
+SI;Slovenia;R;Arts, entertainment and recreation;621.5854642956649;0.05994986711481032;1
+SI;Slovenia;S;Other services (95 and 96);265.7642908981392;0.025632088969871295;1
+SK;Slovakia;B;Mining and quarrying;15.288127865938222;0.0005596809816046748;1
+SK;Slovakia;C;Manufacturing;22710.40820934149;0.8314022273169331;1
+SK;Slovakia;D;Electricity, gas, steam and air conditioning supply;2305.0285607440023;0.08438447524881704;1
+SK;Slovakia;E;"Water supply; sewerage, waste management and remediation activities";1444.8283710379837;0.05289352418058129;1
+SK;Slovakia;F;Construction;4776.5283838223595;0.1748632741669072;1
+SK;Slovakia;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";23490.343360630417;0.8599547665741386;1
+SK;Slovakia;H;Transportation and storage;7384.679791231776;0.2703447322416257;1
+SK;Slovakia;I;Accommodation and food service activities;1912.6822917205116;0.07002112435971045;1
+SK;Slovakia;J;Information and communication;20521.152190086395;0.7512560532016214;1
+SK;Slovakia;K;Financial and insurance activities;15768.946702936542;0.5772832126315882;1
+SK;Slovakia;L;Real estate activities;4139.865428813158;0.15155576714344896;1
+SK;Slovakia;M;Professional, scientific and technical activities;20364.863048381994;0.7455344853935605;1
+SK;Slovakia;N;Administrative and support service activities;8849.118089868394;0.32395615357899704;1
+SK;Slovakia;P;Education;185.50377521125688;0.006791082329506514;1
+SK;Slovakia;Q;Human health and social work activities;1102.2139596611191;0.040350800064665245;1
+SK;Slovakia;R;Arts, entertainment and recreation;2566.569536777057;0.09395919306120246;1
+SK;Slovakia;S;Other services (95 and 96);514.0593410885963;0.018819128093802175;1
+FI;Finland;B;Mining and quarrying;19.069570757354718;0.000661597352806184;1
+FI;Finland;C;Manufacturing;15836.97164378496;0.5494459549884578;1
+FI;Finland;D;Electricity, gas, steam and air conditioning supply;1955.8279665436605;0.067855255982127;1
+FI;Finland;E;"Water supply; sewerage, waste management and remediation activities";787.5964195014628;0.02732477373780585;1
+FI;Finland;F;Construction;3144.7878178910596;0.10910488347785308;1
+FI;Finland;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";12000.471837360976;0.41634290047987055;1
+FI;Finland;H;Transportation and storage;6741.721184183054;0.23389644924716715;1
+FI;Finland;I;Accommodation and food service activities;1040.98691196015;0.03611587245576031;1
+FI;Finland;J;Information and communication;43642.25370844332;1.5141190062112988;1
+FI;Finland;K;Financial and insurance activities;25378.31740674371;0.880472236560496;1
+FI;Finland;L;Real estate activities;2793.842717165056;0.09692923712613458;1
+FI;Finland;M;Professional, scientific and technical activities;15064.745422387348;0.5226544330216019;1
+FI;Finland;N;Administrative and support service activities;12007.674585834742;0.4165927917534502;1
+FI;Finland;P;Education;177.50052022919337;0.0061581813140740545;1
+FI;Finland;Q;Human health and social work activities;1495.231989879383;0.05187539556724389;1
+FI;Finland;R;Arts, entertainment and recreation;2479.1025901148632;0.08600968169786259;1
+FI;Finland;S;Other services (95 and 96);377.7580900728049;0.01310589292089323;1
+SE;Sweden;B;Mining and quarrying;17.766714806492907;0.000305744095305859;1
+SE;Sweden;C;Manufacturing;35410.77972011257;0.6093775313849382;1
+SE;Sweden;D;Electricity, gas, steam and air conditioning supply;4553.239727975771;0.07835585680881703;1
+SE;Sweden;E;"Water supply; sewerage, waste management and remediation activities";1097.612618624209;0.01888861169510706;1
+SE;Sweden;F;Construction;14531.024355608764;0.25006169929903854;1
+SE;Sweden;G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";46000.986814552336;0.7916224383616561;1
+SE;Sweden;H;Transportation and storage;21512.570418600426;0.3702058288195666;1
+SE;Sweden;I;Accommodation and food service activities;6832.662943798717;0.1175820275742906;1
+SE;Sweden;J;Information and communication;102207.99730980654;1.7588784426871218;1
+SE;Sweden;K;Financial and insurance activities;43938.77031955305;0.7561341377131898;1
+SE;Sweden;L;Real estate activities;7863.3795527239245;0.135319438263035;1
+SE;Sweden;M;Professional, scientific and technical activities;54671.8293792542;0.940837357628299;1
+SE;Sweden;N;Administrative and support service activities;32156.926673930535;0.5533825786489619;1
+SE;Sweden;P;Education;2326.965593367228;0.04004431871062176;1
+SE;Sweden;Q;Human health and social work activities;2336.2542938034235;0.040204166231244634;1
+SE;Sweden;R;Arts, entertainment and recreation;5584.275897551795;0.09609876675744958;1
+SE;Sweden;S;Other services (95 and 96);1163.8285119088953;0.020028108704413308;1
+EU27_2020;European Union (EU-27);B;Mining and quarrying;3084.614576109622;0.0013812030791268796;25
+EU27_2020;European Union (EU-27);C;Manufacturing;1877515.5644788386;0.8406983157154914;26
+EU27_2020;European Union (EU-27);D;Electricity, gas, steam and air conditioning supply;204398.25378678952;0.09152375135778977;26
+EU27_2020;European Union (EU-27);E;"Water supply; sewerage, waste management and remediation activities";87612.64599312162;0.03923046248739906;27
+EU27_2020;European Union (EU-27);F;Construction;703049.5656462266;0.31480569156685273;27
+EU27_2020;European Union (EU-27);G;"Wholesale and retail trade; repair of motor vehicles and motorcycles";2439566.329147084;1.0923687360000545;27
+EU27_2020;European Union (EU-27);H;Transportation and storage;981605.4918686983;0.439535149174734;27
+EU27_2020;European Union (EU-27);I;Accommodation and food service activities;300996.92092971934;0.1347778997141923;27
+EU27_2020;European Union (EU-27);J;Information and communication;2167989.0779394167;0.9707641314915937;27
+EU27_2020;European Union (EU-27);K;Financial and insurance activities;2290936.0301156915;1.0258162959436303;27
+EU27_2020;European Union (EU-27);L;Real estate activities;325905.18525934935;0.14593111530691033;27
+EU27_2020;European Union (EU-27);M;Professional, scientific and technical activities;1786926.875272901;0.8001352653317011;27
+EU27_2020;European Union (EU-27);N;Administrative and support service activities;1532065.9444044514;0.6860157558179344;27
+EU27_2020;European Union (EU-27);P;Education;75715.75661974314;0.03390337223702924;27
+EU27_2020;European Union (EU-27);Q;Human health and social work activities;479339.1963304966;0.21463452161757446;27
+EU27_2020;European Union (EU-27);R;Arts, entertainment and recreation;235501.625879308;0.10545096081797385;27
+EU27_2020;European Union (EU-27);S;Other services (95 and 96);137533.88623714136;0.06158378055601677;27

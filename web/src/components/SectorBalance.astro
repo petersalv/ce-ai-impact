@@ -1,0 +1,90 @@
+---
+import type { SectorBalance, SectorBalanceSide } from '../lib/ch04';
+import { formatSignedPp } from '../lib/format';
+
+interface Props {
+  balance: SectorBalance;
+}
+
+const { balance } = Astro.props;
+const { above, below, netPp, axisMax, ticks } = balance;
+const pct = (pp: number) => `${((Math.abs(pp) / axisMax) * 100).toFixed(2)}%`;
+const tones = ['balance-tone', 'balance-tone--2'];
+const tone = (part: SectorBalanceSide['parts'][number], i: number) =>
+  part.isOther ? 'balance-tone--other' : tones[i];
+const sides = [
+  { side: above, total: 'Sectors above the EU', list: 'Above the EU' },
+  { side: below, total: 'Sectors below the EU', list: 'Below the EU' },
+];
+// The gap bar spans the distance between the ends of the two bars above it.
+const gapFrom = Math.min(above.totalPp, -below.totalPp);
+const shorter = netPp > 0 ? below : above;
+---
+
+<figure class="sector-balance">
+  <div class="balance-chart">
+    {
+      sides.map(({ side, total }) => (
+        <div class={`balance-row balance-row--${side.id}`} data-side={side.id}>
+          <div class="balance-head">
+            <span>{total}</span>
+            <strong>{formatSignedPp(side.totalPp)}</strong>
+          </div>
+          <div class="balance-track" style={`--steps:${ticks.length - 1}`} aria-hidden="true">
+            <div class="balance-fill" style={`--size:${pct(side.totalPp)}`}>
+              {side.parts.map((part, i) => (
+                <i
+                  class={tone(part, i)}
+                  style={`--part:${((part.valuePp / side.totalPp) * 100).toFixed(2)}`}
+                />
+              ))}
+            </div>
+            {side === shorter && <div class="balance-short" style={`--size:${pct(netPp)}`} />}
+          </div>
+        </div>
+      ))
+    }
+    <div class="balance-row balance-row--gap">
+      <div class="balance-head">
+        <span>Gap with the EU</span>
+        <strong>{formatSignedPp(netPp)}</strong>
+      </div>
+      <div class="balance-track" style={`--steps:${ticks.length - 1}`} aria-hidden="true">
+        <div class="balance-fill" style={`--from:${pct(gapFrom)};--size:${pct(netPp)}`}></div>
+      </div>
+      <div class="balance-ticks" aria-hidden="true">
+        {
+          ticks.map((tick, i) => (
+            <span style={`--at:${pct(tick)}`}>
+              {tick}
+              {i === ticks.length - 1 && ' pp'}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="balance-lists">
+    {
+      sides.map(({ side, list }) => (
+        <div data-side={side.id}>
+          <h4>{list}</h4>
+          <ul class="balance-parts">
+            {side.parts.map((part, i) => (
+              <li>
+                <i class={tone(part, i)} aria-hidden="true" />
+                <span>{part.label}</span>
+                <b>{formatSignedPp(part.valuePp)}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    For each sector, we take exposed employees as a share of all covered employees and subtract the
+    same share in the EU. The gap is the difference between the two bars. Figures are rounded.
+  </figcaption>
+</figure>

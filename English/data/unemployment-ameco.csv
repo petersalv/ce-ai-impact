@@ -1,0 +1,197 @@
+﻿geo;code;country;series;unit;year;original
+BE;BEL.1.0.0.0.NUTN;Belgium;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;362.3
+BE;BEL.1.0.0.0.ZUTN;Belgium;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.5
+BE;BEL.1.0.0.0.NLLN;Belgium;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+BE;BEL.1.0.0.0.NELN;Belgium;Employment (national) from LFS, persons: total economy;1000 persons;2027;5189.81
+BE;BEL.1.0.0.0.NLTN;Belgium;Total labour force (Labour force statistics);1000 persons;2027;5615.31
+BE;BEL.1.0.0.0.NWTN;Belgium;Employees, persons: total economy (National accounts);1000 persons;2024;4290.6
+BE;BEL.1.0.0.0.NWTD;Belgium;Employees, persons: all domestic industries (National accounts);1000 persons;2024;4210.2
+BG;BGR.1.0.0.0.NUTN;Bulgaria;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;104.7
+BG;BGR.1.0.0.0.ZUTN;Bulgaria;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.5
+BG;BGR.1.0.0.0.NLLN;Bulgaria;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+BG;BGR.1.0.0.0.NELN;Bulgaria;Employment (national) from LFS, persons: total economy;1000 persons;2027;2926.322
+BG;BGR.1.0.0.0.NLTN;Bulgaria;Total labour force (Labour force statistics);1000 persons;2027;3697.175
+BG;BGR.1.0.0.0.NWTN;Bulgaria;Employees, persons: total economy (National accounts);1000 persons;2024;2671.96
+BG;BGR.1.0.0.0.NWTD;Bulgaria;Employees, persons: all domestic industries (National accounts);1000 persons;2024;2671.96
+CZ;CZE.1.0.0.0.NUTN;Czech Republic;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;173.4
+CZ;CZE.1.0.0.0.ZUTN;Czech Republic;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.2
+CZ;CZE.1.0.0.0.NLLN;Czech Republic;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+CZ;CZE.1.0.0.0.NELN;Czech Republic;Employment (national) from LFS, persons: total economy;1000 persons;2027;5339.2
+CZ;CZE.1.0.0.0.NLTN;Czech Republic;Total labour force (Labour force statistics);1000 persons;2027;5734.538
+CZ;CZE.1.0.0.0.NWTN;Czech Republic;Employees, persons: total economy (National accounts);1000 persons;2024;4621.19
+CZ;CZE.1.0.0.0.NWTD;Czech Republic;Employees, persons: all domestic industries (National accounts);1000 persons;2024;4666.08
+DK;DNK.1.0.0.0.NUTN;Denmark;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;233.5
+DK;DNK.1.0.0.0.ZUTN;Denmark;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;7
+DK;DNK.1.0.0.0.NLLN;Denmark;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+DK;DNK.1.0.0.0.NELN;Denmark;Employment (national) from LFS, persons: total economy;1000 persons;2027;3130.112
+DK;DNK.1.0.0.0.NLTN;Denmark;Total labour force (Labour force statistics);1000 persons;2027;3473.399
+DK;DNK.1.0.0.0.NWTN;Denmark;Employees, persons: total economy (National accounts);1000 persons;2024;2992.81
+DK;DNK.1.0.0.0.NWTD;Denmark;Employees, persons: all domestic industries (National accounts);1000 persons;2024;3043.15
+DE;DEU.1.0.0.0.NUTN;Germany;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;1759.7
+DE;DEU.1.0.0.0.ZUTN;Germany;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;4
+DE;DEU.1.0.0.0.NLLN;Germany;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+DE;DEU.1.0.0.0.NELN;Germany;Employment (national) from LFS, persons: total economy;1000 persons;2027;42268.762
+DE;DEU.1.0.0.0.NLTN;Germany;Total labour force (Labour force statistics);1000 persons;2027;47181.676
+DE;DEU.1.0.0.0.NWTN;Germany;Employees, persons: total economy (National accounts);1000 persons;2024;42061
+DE;DEU.1.0.0.0.NWTD;Germany;Employees, persons: all domestic industries (National accounts);1000 persons;2024;42220
+EE;EST.1.0.0.0.NUTN;Estonia;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;51.8
+EE;EST.1.0.0.0.ZUTN;Estonia;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.9
+EE;EST.1.0.0.0.NLLN;Estonia;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+EE;EST.1.0.0.0.NELN;Estonia;Employment (national) from LFS, persons: total economy;1000 persons;2027;699.64
+EE;EST.1.0.0.0.NLTN;Estonia;Total labour force (Labour force statistics);1000 persons;2027;755.134
+EE;EST.1.0.0.0.NWTN;Estonia;Employees, persons: total economy (National accounts);1000 persons;2024;622.69
+EE;EST.1.0.0.0.NWTD;Estonia;Employees, persons: all domestic industries (National accounts);1000 persons;2024;608.63
+IE;IRL.1.0.0.0.NUTN;Ireland;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;152.5
+IE;IRL.1.0.0.0.ZUTN;Ireland;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;5
+IE;IRL.1.0.0.0.NLLN;Ireland;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+IE;IRL.1.0.0.0.NELN;Ireland;Employment (national) from LFS, persons: total economy;1000 persons;2027;2892.935
+IE;IRL.1.0.0.0.NLTN;Ireland;Total labour force (Labour force statistics);1000 persons;2027;3038.981
+IE;IRL.1.0.0.0.NWTN;Ireland;Employees, persons: total economy (National accounts);1000 persons;2024;2385.81
+IE;IRL.1.0.0.0.NWTD;Ireland;Employees, persons: all domestic industries (National accounts);1000 persons;2024;2389.65
+EL;GRC.1.0.0.0.NUTN;Greece;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;380.8
+EL;GRC.1.0.0.0.ZUTN;Greece;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;8
+EL;GRC.1.0.0.0.NLLN;Greece;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+EL;GRC.1.0.0.0.NELN;Greece;Employment (national) from LFS, persons: total economy;1000 persons;2027;4380.885
+EL;GRC.1.0.0.0.NLTN;Greece;Total labour force (Labour force statistics);1000 persons;2027;5680.196
+EL;GRC.1.0.0.0.NWTN;Greece;Employees, persons: total economy (National accounts);1000 persons;2024;3798.12
+EL;GRC.1.0.0.0.NWTD;Greece;Employees, persons: all domestic industries (National accounts);1000 persons;2024;3832.61
+ES;ESP.1.0.0.0.NUTN;Spain;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;2454.1
+ES;ESP.1.0.0.0.ZUTN;Spain;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;9.6
+ES;ESP.1.0.0.0.NLLN;Spain;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+ES;ESP.1.0.0.0.NELN;Spain;Employment (national) from LFS, persons: total economy;1000 persons;2027;23161.115
+ES;ESP.1.0.0.0.NLTN;Spain;Total labour force (Labour force statistics);1000 persons;2027;26210.939
+ES;ESP.1.0.0.0.NWTN;Spain;Employees, persons: total economy (National accounts);1000 persons;2024;19042.8
+ES;ESP.1.0.0.0.NWTD;Spain;Employees, persons: all domestic industries (National accounts);1000 persons;2024;18956.6
+FR;FRA.1.0.0.0.NUTN;France;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;2981.6
+FR;FRA.1.0.0.0.ZUTN;France;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;9.2
+FR;FRA.1.0.0.0.NLLN;France;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+FR;FRA.1.0.0.0.NELN;France;Employment (national) from LFS, persons: total economy;1000 persons;2027;29394.95
+FR;FRA.1.0.0.0.NLTN;France;Total labour force (Labour force statistics);1000 persons;2027;34180.48
+FR;FRA.1.0.0.0.NWTN;France;Employees, persons: total economy (National accounts);1000 persons;2024;27709
+FR;FRA.1.0.0.0.NWTD;France;Employees, persons: all domestic industries (National accounts);1000 persons;2024;27182
+HR;HRV.1.0.0.0.NUTN;Croatia;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;83.4
+HR;HRV.1.0.0.0.ZUTN;Croatia;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;4.6
+HR;HRV.1.0.0.0.NLLN;Croatia;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+HR;HRV.1.0.0.0.NELN;Croatia;Employment (national) from LFS, persons: total economy;1000 persons;2027;1722.858
+HR;HRV.1.0.0.0.NLTN;Croatia;Total labour force (Labour force statistics);1000 persons;2027;1882.4
+HR;HRV.1.0.0.0.NWTN;Croatia;Employees, persons: total economy (National accounts);1000 persons;2024;1524.69
+HR;HRV.1.0.0.0.NWTD;Croatia;Employees, persons: all domestic industries (National accounts);1000 persons;2024;1489.47
+IT;ITA.1.0.0.0.NUTN;Italy;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;1508.3
+IT;ITA.1.0.0.0.ZUTN;Italy;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;5.8
+IT;ITA.1.0.0.0.NLLN;Italy;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+IT;ITA.1.0.0.0.NELN;Italy;Employment (national) from LFS, persons: total economy;1000 persons;2027;24429.68
+IT;ITA.1.0.0.0.NLTN;Italy;Total labour force (Labour force statistics);1000 persons;2027;28082.091
+IT;ITA.1.0.0.0.NWTN;Italy;Employees, persons: total economy (National accounts);1000 persons;2024;20008.9
+IT;ITA.1.0.0.0.NWTD;Italy;Employees, persons: all domestic industries (National accounts);1000 persons;2024;20475.4
+CY;CYP.1.0.0.0.NUTN;Cyprus;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;20.3
+CY;CYP.1.0.0.0.ZUTN;Cyprus;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.8
+CY;CYP.1.0.0.0.NLLN;Cyprus;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+CY;CYP.1.0.0.0.NELN;Cyprus;Employment (national) from LFS, persons: total economy;1000 persons;2027;517.403
+CY;CYP.1.0.0.0.NLTN;Cyprus;Total labour force (Labour force statistics);1000 persons;2027;548.087
+CY;CYP.1.0.0.0.NWTN;Cyprus;Employees, persons: total economy (National accounts);1000 persons;2024;454.15
+CY;CYP.1.0.0.0.NWTD;Cyprus;Employees, persons: all domestic industries (National accounts);1000 persons;2024;455.5
+LV;LVA.1.0.0.0.NUTN;Latvia;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;64
+LV;LVA.1.0.0.0.ZUTN;Latvia;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.8
+LV;LVA.1.0.0.0.NLLN;Latvia;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+LV;LVA.1.0.0.0.NELN;Latvia;Employment (national) from LFS, persons: total economy;1000 persons;2027;886.94
+LV;LVA.1.0.0.0.NLTN;Latvia;Total labour force (Labour force statistics);1000 persons;2027;1006.122
+LV;LVA.1.0.0.0.NWTN;Latvia;Employees, persons: total economy (National accounts);1000 persons;2024;844.09
+LV;LVA.1.0.0.0.NWTD;Latvia;Employees, persons: all domestic industries (National accounts);1000 persons;2024;820.07
+LT;LTU.1.0.0.0.NUTN;Lithuania;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;104.4
+LT;LTU.1.0.0.0.ZUTN;Lithuania;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.7
+LT;LTU.1.0.0.0.NLLN;Lithuania;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+LT;LTU.1.0.0.0.NELN;Lithuania;Employment (national) from LFS, persons: total economy;1000 persons;2027;1459.678
+LT;LTU.1.0.0.0.NLTN;Lithuania;Total labour force (Labour force statistics);1000 persons;2027;1586.439
+LT;LTU.1.0.0.0.NWTN;Lithuania;Employees, persons: total economy (National accounts);1000 persons;2024;1320.97
+LT;LTU.1.0.0.0.NWTD;Lithuania;Employees, persons: all domestic industries (National accounts);1000 persons;2024;1325.1
+LU;LUX.1.0.0.0.NUTN;Luxembourg;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;24.3
+LU;LUX.1.0.0.0.ZUTN;Luxembourg;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.7
+LU;LUX.1.0.0.0.NLLN;Luxembourg;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+LU;LUX.1.0.0.0.NELN;Luxembourg;Employment (national) from LFS, persons: total economy;1000 persons;2027;337.35
+LU;LUX.1.0.0.0.NLTN;Luxembourg;Total labour force (Labour force statistics);1000 persons;2027;331.524
+LU;LUX.1.0.0.0.NWTN;Luxembourg;Employees, persons: total economy (National accounts);1000 persons;2024;272.31
+LU;LUX.1.0.0.0.NWTD;Luxembourg;Employees, persons: all domestic industries (National accounts);1000 persons;2024;485.79
+HU;HUN.1.0.0.0.NUTN;Hungary;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;209.4
+HU;HUN.1.0.0.0.ZUTN;Hungary;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;4.3
+HU;HUN.1.0.0.0.NLLN;Hungary;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+HU;HUN.1.0.0.0.NELN;Hungary;Employment (national) from LFS, persons: total economy;1000 persons;2027;4673.212
+HU;HUN.1.0.0.0.NLTN;Hungary;Total labour force (Labour force statistics);1000 persons;2027;5000.08
+HU;HUN.1.0.0.0.NWTN;Hungary;Employees, persons: total economy (National accounts);1000 persons;2024;4416.01
+HU;HUN.1.0.0.0.NWTD;Hungary;Employees, persons: all domestic industries (National accounts);1000 persons;2024;4391.28
+MT;MLT.1.0.0.0.NUTN;Malta;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;11.3
+MT;MLT.1.0.0.0.ZUTN;Malta;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.1
+MT;MLT.1.0.0.0.NLLN;Malta;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+MT;MLT.1.0.0.0.NELN;Malta;Employment (national) from LFS, persons: total economy;1000 persons;2027;354.32
+MT;MLT.1.0.0.0.NLTN;Malta;Total labour force (Labour force statistics);1000 persons;2027;374.722
+MT;MLT.1.0.0.0.NWTN;Malta;Employees, persons: total economy (National accounts);1000 persons;2024;280.73
+MT;MLT.1.0.0.0.NWTD;Malta;Employees, persons: all domestic industries (National accounts);1000 persons;2024;280.73
+NL;NLD.1.0.0.0.NUTN;Netherlands;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;426.6
+NL;NLD.1.0.0.0.ZUTN;Netherlands;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;4.1
+NL;NLD.1.0.0.0.NLLN;Netherlands;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+NL;NLD.1.0.0.0.NELN;Netherlands;Employment (national) from LFS, persons: total economy;1000 persons;2027;9941.147
+NL;NLD.1.0.0.0.NLTN;Netherlands;Total labour force (Labour force statistics);1000 persons;2027;10619.781
+NL;NLD.1.0.0.0.NWTN;Netherlands;Employees, persons: total economy (National accounts);1000 persons;2024;8330
+NL;NLD.1.0.0.0.NWTD;Netherlands;Employees, persons: all domestic industries (National accounts);1000 persons;2024;8538
+AT;AUT.1.0.0.0.NUTN;Austria;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;278.9
+AT;AUT.1.0.0.0.ZUTN;Austria;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;5.8
+AT;AUT.1.0.0.0.NLLN;Austria;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+AT;AUT.1.0.0.0.NELN;Austria;Employment (national) from LFS, persons: total economy;1000 persons;2027;4513.027
+AT;AUT.1.0.0.0.NLTN;Austria;Total labour force (Labour force statistics);1000 persons;2027;4861.746
+AT;AUT.1.0.0.0.NWTN;Austria;Employees, persons: total economy (National accounts);1000 persons;2024;4016.25
+AT;AUT.1.0.0.0.NWTD;Austria;Employees, persons: all domestic industries (National accounts);1000 persons;2024;4175.61
+PL;POL.1.0.0.0.NUTN;Poland;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;543.9
+PL;POL.1.0.0.0.ZUTN;Poland;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.1
+PL;POL.1.0.0.0.NLLN;Poland;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+PL;POL.1.0.0.0.NELN;Poland;Employment (national) from LFS, persons: total economy;1000 persons;2027;17198.115
+PL;POL.1.0.0.0.NLTN;Poland;Total labour force (Labour force statistics);1000 persons;2027;17833.452
+PL;POL.1.0.0.0.NWTN;Poland;Employees, persons: total economy (National accounts);1000 persons;2024;13962
+PL;POL.1.0.0.0.NWTD;Poland;Employees, persons: all domestic industries (National accounts);1000 persons;2024;14064.3
+PT;PRT.1.0.0.0.NUTN;Portugal;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;323.9
+PT;PRT.1.0.0.0.ZUTN;Portugal;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;5.7
+PT;PRT.1.0.0.0.NLLN;Portugal;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+PT;PRT.1.0.0.0.NELN;Portugal;Employment (national) from LFS, persons: total economy;1000 persons;2027;5412.628
+PT;PRT.1.0.0.0.NLTN;Portugal;Total labour force (Labour force statistics);1000 persons;2027;5891.865
+PT;PRT.1.0.0.0.NWTN;Portugal;Employees, persons: total economy (National accounts);1000 persons;2024;4497.86
+PT;PRT.1.0.0.0.NWTD;Portugal;Employees, persons: all domestic industries (National accounts);1000 persons;2024;4466.5
+RO;ROM.1.0.0.0.NUTN;Romania;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;520.4
+RO;ROM.1.0.0.0.ZUTN;Romania;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.4
+RO;ROM.1.0.0.0.NLLN;Romania;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+RO;ROM.1.0.0.0.NELN;Romania;Employment (national) from LFS, persons: total economy;1000 persons;2027;7665.719
+RO;ROM.1.0.0.0.NLTN;Romania;Total labour force (Labour force statistics);1000 persons;2027;9117.805
+RO;ROM.1.0.0.0.NWTN;Romania;Employees, persons: total economy (National accounts);1000 persons;2024;6853.66
+RO;ROM.1.0.0.0.NWTD;Romania;Employees, persons: all domestic industries (National accounts);1000 persons;2024;6742.5
+SI;SVN.1.0.0.0.NUTN;Slovenia;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;39.4
+SI;SVN.1.0.0.0.ZUTN;Slovenia;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;3.8
+SI;SVN.1.0.0.0.NLLN;Slovenia;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+SI;SVN.1.0.0.0.NELN;Slovenia;Employment (national) from LFS, persons: total economy;1000 persons;2027;996.784
+SI;SVN.1.0.0.0.NLTN;Slovenia;Total labour force (Labour force statistics);1000 persons;2027;1147.434
+SI;SVN.1.0.0.0.NWTN;Slovenia;Employees, persons: total economy (National accounts);1000 persons;2024;886.08
+SI;SVN.1.0.0.0.NWTD;Slovenia;Employees, persons: all domestic industries (National accounts);1000 persons;2024;881.36
+SK;SVK.1.0.0.0.NUTN;Slovakia;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;155.7
+SK;SVK.1.0.0.0.ZUTN;Slovakia;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;5.7
+SK;SVK.1.0.0.0.NLLN;Slovakia;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+SK;SVK.1.0.0.0.NELN;Slovakia;Employment (national) from LFS, persons: total economy;1000 persons;2027;2592.553
+SK;SVK.1.0.0.0.NLTN;Slovakia;Total labour force (Labour force statistics);1000 persons;2027;2690.555
+SK;SVK.1.0.0.0.NWTN;Slovakia;Employees, persons: total economy (National accounts);1000 persons;2024;2171.31
+SK;SVK.1.0.0.0.NWTD;Slovakia;Employees, persons: all domestic industries (National accounts);1000 persons;2024;2080.27
+FI;FIN.1.0.0.0.NUTN;Finland;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;294
+FI;FIN.1.0.0.0.ZUTN;Finland;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;10.2
+FI;FIN.1.0.0.0.NLLN;Finland;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+FI;FIN.1.0.0.0.NELN;Finland;Employment (national) from LFS, persons: total economy;1000 persons;2027;2618.72
+FI;FIN.1.0.0.0.NLTN;Finland;Total labour force (Labour force statistics);1000 persons;2027;3027.822
+FI;FIN.1.0.0.0.NWTN;Finland;Employees, persons: total economy (National accounts);1000 persons;2024;2470.9
+FI;FIN.1.0.0.0.NWTD;Finland;Employees, persons: all domestic industries (National accounts);1000 persons;2024;2474.7
+SE;SWE.1.0.0.0.NUTN;Sweden;Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;476.5
+SE;SWE.1.0.0.0.ZUTN;Sweden;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;8.2
+SE;SWE.1.0.0.0.NLLN;Sweden;Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+SE;SWE.1.0.0.0.NELN;Sweden;Employment (national) from LFS, persons: total economy;1000 persons;2027;5382.104
+SE;SWE.1.0.0.0.NLTN;Sweden;Total labour force (Labour force statistics);1000 persons;2027;5793.228
+SE;SWE.1.0.0.0.NWTN;Sweden;Employees, persons: total economy (National accounts);1000 persons;2024;4735.1
+SE;SWE.1.0.0.0.NWTD;Sweden;Employees, persons: all domestic industries (National accounts);1000 persons;2024;5166
+EU27_2020;EU27.1.0.0.0.NUTN;European Union (27 countries);Total unemployment :- Member States: definition EUROSTAT;1000 persons;2027;13739.1
+EU27_2020;EU27.1.0.0.0.ZUTN;European Union;Unemployment rate: total :- Member States: definition EUROSTAT;(Percentage of active population);2027;6.2
+EU27_2020;EU27.1.0.0.0.NLLN;European Union (27 countries);Labour force (national) from LFS, persons: total economy;1000 persons;2027;NA
+EU27_2020;EU27.1.0.0.0.NELN;European Union (27 countries);Employment (national) from LFS, persons: total economy;1000 persons;2027;210085.966
+EU27_2020;EU27.1.0.0.0.NLTN;European Union (27 countries);Total labour force (Labour force statistics);1000 persons;2027;235362.98
+EU27_2020;EU27.1.0.0.0.NWTN;European Union (27 countries);Employees, persons: total economy (National accounts);1000 persons;2024;187240.99
+EU27_2020;EU27.1.0.0.0.NWTD;European Union (27 countries);Employees, persons: all domestic industries (National accounts);1000 persons;2024;188093.46

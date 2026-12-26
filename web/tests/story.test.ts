@@ -1,0 +1,159 @@
+import { describe, expect, it } from 'vitest';
+import {
+  compareSectors,
+  fieldCount,
+  occupationMix,
+  scoreLayout,
+} from '../src/lib/story';
+import {
+  getAllTerritories,
+  getOccupationsCatalog,
+  getTerritoryBySlug,
+  getEuSummary,
+  getSourcesCatalog,
+} from '../src/lib/territories';
+import { buildReportScript } from '../src/content/report-script';
+import { activitiesDataset } from '../src/lib/activities';
+import { buildEvidenceCatalog } from '../src/lib/evidence';
+
+const territories = getAllTerritories();
+const spain = getTerritoryBySlug('es')!;
+const catalogue = getOccupationsCatalog();
+
+describe('From businesses to high-exposure employees', () => {
+  it('shows the five largest sectors by each measure in every report, checked against the raw counts', () => {
+    expect(territories).toHaveLength(28);
+    for (const t of territories) {
+      const { firms, people } = compareSectors(t);
+      const largest = (key: 'enterprises' | 'peopleEmployed') =>
+        t.businesses.sections
+          .filter((r) => r[key] !== null)
+          .sort((a, b) => b[key]! - a[key]!)
+          .slice(0, 5)
+          .map((r) => r.nace);
+      expect(firms.map((r) => r.nace), t.name).toEqual(largest('enterprises'));
+      expect(people.map((r) => r.nace), t.name).toEqual(largest('peopleEmployed'));
+      // Sectors without a count of people are too small, all together, to be among the five.
+      const known = t.businesses.sections.reduce((sum, r) => sum + (r.peopleEmployed ?? 0), 0);
+      expect(t.opening.peopleEmployed2024 - known, t.name).toBeLessThan(people[4]!.peopleEmployed!);
+    }
+  });
+  it('opens 01 with a claim that holds in every report', () => {
+    const leads: Record<string, string> = { CY: 'I', EL: 'I', LU: 'K', MT: 'N', NL: 'Q' };
+    for (const t of territories) {
+      const { highlight, firmRank, peopleRank, people } = compareSectors(t);
+      expect(highlight.nace, t.name).toBe(leads[t.geo] ?? 'C');
+      const firm = (100 * highlight.enterprises!) / t.opening.enterprises2024;
+      const share = (100 * highlight.peopleEmployed!) / t.opening.peopleEmployed2024;
+      // The claim needs a gap that whole per cents still show, and a place on the chart.
+      expect(share / firm, t.name).toBeGreaterThan(1.5);
+      expect(peopleRank, t.name).toBeLessThan(firmRank);
+      expect(people, t.name).toContain(highlight);
+      const { claim, claimBody } = buildReportScript(t, getEuSummary(), getSourcesCatalog(), catalogue).segments
+        .businesses;
+      expect(claim).toEqual([
+        `${Math.round(firm)}% of firms.`,
+        `${Math.round(share)}% of people employed.`,
+      ]);
+      const missing = t.exposure.bySector.some((r) => r.missing && r.nace === highlight.nace);
+      expect(missing, t.name).toBe(t.geo === 'PT');
+      expect(claimBody.includes('follows the people'), t.name).toBe(!missing);
+      expect(claimBody.includes('leave this sector out'), t.name).toBe(missing);
+    }
+    const body = (slug: string) =>
+      buildReportScript(getTerritoryBySlug(slug)!, getEuSummary(), getSourcesCatalog(), catalogue).segments.businesses
+        .claimBody;
+    expect(body('eu-27')).toMatch(/^That is manufacturing in the EU\./);
+    expect(body('nl')).toMatch(/^That is health and social work in the Netherlands\./);
+  });
+  it('offers every NACE level as a file, with verified counts for J62 in Spain', () => {
+    const { rows, columns } = activitiesDataset(spain, getSourcesCatalog());
+    expect(rows).toHaveLength(spain.businesses.detail.length);
+    expect(columns.every((c) => c.key in rows[0]!)).toBe(true);
+    for (const r of spain.businesses.sections)
+      expect(rows.some((row) => row.nace === r.nace)).toBe(true);
+    expect(rows.find((r) => r.nace === 'J62')).toMatchObject({
+      enterprises: 46951,
+      people_employed: 460833,
+    });
+  });
+  it('uses the full sector before filtering on exposure and keeps unclassified shares separate', () => {
+    for (const t of territories) {
+      const mix = occupationMix(t);
+      expect(mix.reduce((sum, r) => sum + r.share, 0)).toBeCloseTo(100, 3);
+      expect(mix[4]!.share).toEqual(t.peopleAndTasks.sectorUnclassified);
+    }
+    expect(occupationMix(spain)[0]).toMatchObject({ code: '3512', share: 15.9481309 });
+    expect(occupationMix(spain)[1]!.code).toBe('2512');
+  });
+  it('reconstructs the occupation score independently of the 6/8 task ratio', () => {
+    const d = catalogue.illustrativeOccupation;
+    expect(d.components.reduce((s, c) => s + c.weight, 0)).toBe(100);
+    expect(d.components.reduce((s, c) => s + (c.score * c.weight) / 100, 0)).toBeCloseTo(
+      62.007890625,
+      7,
+    );
+    expect(d.tasks.filter((r) => r.centralScore100 >= 50)).toHaveLength(6);
+  });
+  it('orders the X-ray so the cut line passes the six reached tasks first', () => {
+    const d = catalogue.illustrativeOccupation;
+    const scores = d.tasks.map((t) => t.centralScore100);
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+    expect(d.tasks.map((t) => t.passesThreshold)).toEqual([...Array(6).fill(true), false, false]);
+    expect(d.tasks.every((t) => t.passesThreshold === t.centralScore100 >= 50)).toBe(true);
+    expect(Number(d.exposureScore2027.toFixed(2))).toBe(62.01);
+  });
+  it('places each scored group once and keeps inherited and unscored occupations distinct', () => {
+    const { dots } = scoreLayout(catalogue.unitGroups);
+    expect(new Set(dots.map((g) => g.code)).size).toBe(433);
+    expect(dots.filter((g) => g.iscoType === 'inherited')).toHaveLength(6);
+    expect(dots.filter((g) => g.score > 60)).toHaveLength(32);
+    expect(dots.every((g) => g.isHighExposure === g.score > 60)).toBe(true);
+    expect(dots.every((g) => Math.abs(g.x / 3.4 - g.score) < 1e-8)).toBe(true);
+  });
+  it('backs the reason given for the line at 60: the high band and seven in ten tasks', () => {
+    const scored = catalogue.unitGroups.filter((g) => g.exposureScore2027 !== null);
+    const above = scored.filter((g) => g.isHighExposure);
+    expect(catalogue.thresholdStrictAbove).toBe(60);
+    expect(above).toHaveLength(32);
+    expect(above.every((g) => g.band === 'High')).toBe(true);
+    expect(scored.filter((g) => g.band === 'High')).toHaveLength(32);
+    for (const g of above) {
+      expect(g.exposedTasks! / g.totalTasks!, `${g.code} ${g.name}`).toBeGreaterThanOrEqual(0.7);
+      expect(g.taskCoveragePct!, g.code).toBeCloseTo((100 * g.exposedTasks!) / g.totalTasks!, 6);
+    }
+  });
+  it('paints rounded shares without changing the source denominator', () => {
+    expect(fieldCount(spain.exposure.exposureSharePct)).toBe(1065);
+    expect(fieldCount(getEuSummary().headline.exposureSharePct)).toBe(1131);
+    for (const t of territories) {
+      const e = t.exposure;
+      expect(fieldCount(e.exposureSharePct)).toBe(
+        Math.round((10000 * e.exposedEmployees) / e.includedEmployees),
+      );
+      expect(e.officialEmployees2024 - e.coverageGapEmployees).toBe(e.includedEmployees);
+    }
+  });
+  it('exports complete source rows and leaves missing counts blank', () => {
+    const figures = buildEvidenceCatalog(
+      spain,
+      getEuSummary(),
+      getSourcesCatalog(),
+      catalogue,
+    ).figures;
+    expect(figures['task-scores'].sources.csvDataset.rows).toHaveLength(8);
+    expect(figures['occupation-scores'].sources.csvDataset.rows).toHaveLength(436);
+    expect(figures['industry-mix'].sources.csvDataset.rows).toHaveLength(
+      spain.peopleAndTasks.sectorMix.length + 1,
+    );
+    const pt = buildEvidenceCatalog(
+      getTerritoryBySlug('pt')!,
+      getEuSummary(),
+      getSourcesCatalog(),
+      catalogue,
+    );
+    expect(
+      pt.figures['sectoral-gap'].sources.csvDataset.rows.find((r) => r.nace === 'C')?.exposed_share,
+    ).toBeNull();
+  });
+});

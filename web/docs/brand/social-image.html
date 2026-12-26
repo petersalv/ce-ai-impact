@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Source for public/social/ai-work-europe.png (1200 × 630).
+  Render it from a local server that serves web/dist at its root, so the
+  fonts and the shared map resolve, then capture the page at 1200 × 630.
+  See docs/brand/README.md.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Source Serif 4'; font-weight: 600; src: url('/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background: radial-gradient(ellipse at 78% 50%, #14425a 0%, transparent 58%), #091d2b;
+    color: #f8f7f2; font-family: 'Inter', sans-serif;
+  }
+  .copy { position: absolute; left: 72px; top: 64px; width: 600px; }
+  .mark { display: flex; align-items: center; gap: 14px; font: 600 28px 'Source Serif 4', serif; letter-spacing: -.03em; }
+  .mark svg { color: #7ddeff; }
+  .tag { margin-top: 64px; display: flex; align-items: center; gap: 14px; font: 500 17px 'IBM Plex Mono', monospace; letter-spacing: .14em; color: #7ddeff; text-transform: uppercase; }
+  .tag::before { content: ''; width: 40px; border-top: 1.5px solid; }
+  h1 { margin: 22px 0 0; font: 600 74px/1.02 'Source Serif 4', serif; letter-spacing: -.045em; }
+  h1 span { color: #7ddeff; white-space: nowrap; }
+  p { margin: 26px 0 0; font-size: 25px; line-height: 1.45; color: #d3e2ea; max-width: 30ch; }
+  .map { position: absolute; right: 24px; top: 34px; width: 600px; height: 562px; }
+  .arc { fill: none; stroke: #7ddeff; stroke-width: 1; opacity: .2; }
+  .dial { fill: none; stroke: #7ddeff; opacity: .5; }
+  .land { stroke: #092133; stroke-width: 1.4; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="mark">
+      <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" />
+        <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(32 16 16)" />
+        <path d="M1 16h30M16 1v30" />
+        <circle cx="25" cy="5.5" r="2.5" fill="#ffbd7a" stroke="none" />
+      </svg>
+      AI &amp; Work in Europe
+    </div>
+    <div class="tag">The Report · EU-27</div>
+    <h1>How exposed is Europe’s workforce <span>to AI?</span></h1>
+    <p>A study of businesses, occupations and tasks across 27 countries.</p>
+  </div>
+  <svg class="map" viewBox="0 0 560 524" aria-hidden="true">
+    <defs>
+      <pattern id="engrave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <rect width="4" height="4" fill="#4898b8" />
+        <path d="M1 0V4" stroke="#acf0ff" stroke-width="1.25" />
+      </pattern>
+    </defs>
+    <circle class="arc" cx="280" cy="262" r="120" />
+    <circle class="arc" cx="280" cy="262" r="196" />
+    <circle class="arc" cx="280" cy="262" r="246" />
+    <circle class="dial" cx="280" cy="262" r="251" pathLength="360" stroke-dasharray=".32 1.68" stroke-width="5" />
+    <circle class="dial" cx="280" cy="262" r="251" pathLength="360" stroke-dasharray=".46 14.54" stroke-width="12" />
+    <use class="land" href="/assets/atlas-europe.svg#atlas-eu-all" style="fill:url(#engrave)" />
+  </svg>
+</body>
+</html>

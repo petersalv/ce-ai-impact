@@ -1,0 +1,57 @@
+---
+/**
+ * The licence line under the reports and the Project pages, whose structured
+ * data names the same licence. Renders nothing while
+ * `content/licence.ts` is null.
+ */
+import { SITE_LICENCE } from '../content/licence';
+import { SITE_NAME } from '../lib/site';
+
+const licence = SITE_LICENCE;
+---
+
+{
+  licence && (
+    <p class="licence-note type-meta">
+      Reuse the text and figures freely, citing {SITE_NAME} with a link to the page. Licence:{' '}
+      <a href={licence.url} rel="license external">
+        {licence.name}&nbsp;<span aria-hidden="true">↗</span>
+      </a>
+    </p>
+  )
+}
+
+<style>
+  .licence-note {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    color: var(--surface-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    /* A whole sentence: sentence case, like the Source lines, not a capitals label. */
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  /* In the Project pages the note ends the page, so it takes the footer's bottom space. */
+  :global(.project-shell) .licence-note {
+    margin-top: 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  /* The Overview essay has no side padding: line up with its footer's gutter. */
+  :global(.essay) > .licence-note {
+    margin-inline: max(var(--gutter), calc((100% - 1176px) / 2));
+  }
+  .licence-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .licence-note a:focus-visible {
+    color: var(--color-signal);
+  }
+  @media (hover: hover) {
+    .licence-note a:hover {
+      color: var(--color-signal);
+    }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+/**
+ * The close of a report (9.6): the country lit on the atlas grows until it is
+ * the page, one sentence says what the figures add up to, three figures say
+ * why, and the conclusions of other editions are the way on.
+ */
+import '../styles/conclusion.css';
+import { HEADLINES, type Conclusion } from '../content/conclusions';
+import { arrival } from '../lib/arrival';
+import { placeName } from '../lib/format';
+import { getAtlasGeometry, getTerritoryBySlug } from '../lib/territories';
+import type { TerritoryBundle } from '../lib/types';
+import EvidenceLinks from './EvidenceLinks.astro';
+import LicenceNote from './LicenceNote.astro';
+
+interface Props {
+  territory: TerritoryBundle;
+  conclusion: Conclusion;
+}
+const { territory: t, conclusion } = Astro.props;
+const place = t.isEu ? 'Europe' : placeName(t.name);
+const land = getAtlasGeometry().memberStates;
+const shape = t.isEu
+  ? arrival(Object.values(land), land.DE!)
+  : arrival([land[t.geo]!], land[t.geo]!);
+const figures = [
+  ...new Set(['national-share', 'one-year', ...conclusion.reasons.map((r) => r.figure)] as const),
+];
+const outline = t.isEu ? 'atlas-eu-all' : `geo-${t.geo}`;
+const elsewhere = conclusion.elsewhere.map((slug) => {
+  const other = getTerritoryBySlug(slug)!;
+  return {
+    href: `/report/${slug}/`,
+    name: other.isEu ? 'Europe' : placeName(other.name, true),
+    headline: HEADLINES[slug]!,
+  };
+});
+---
+
+<section id="conclusion" class="conclusion" aria-labelledby="conclusion-title">
+  <div class="arrival" data-arrival={JSON.stringify(shape)} data-surface="ink">
+    <div class="arrival-stage">
+      <svg
+        class:list={['arrival-map', t.isEu && 'arrival-map--union']}
+        viewBox={shape.box.join(' ')}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <use href={`/assets/atlas-europe.svg#${outline}`}></use>
+      </svg>
+      <p class="arrival-question">What does it add up to for {place}?</p>
+      <div class="arrival-answer">
+        <p class="arrival-label">Conclusion · {t.isEu ? place : placeName(t.name, true)}</p>
+        <h2 id="conclusion-title">
+          {conclusion.headline.split(/(?<=\.) /).map((line) => <span>{line} </span>)}
+        </h2>
+      </div>
+    </div>
+  </div>
+  <div class="reasons">
+    <div class="conclusion-inner">
+      <ul class="reasons-list">
+        {
+          conclusion.reasons.map((reason) => (
+            <li>
+              <h3>{reason.label}</h3>
+              <strong>{reason.value}</strong>
+              <p>{reason.text}</p>
+              <a href={reason.href}>Back to {reason.chapter}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="reasons-limit">
+        Technical exposure is an estimate. It does not predict job losses. The 2027 figures come
+        from a hypothetical year without work.{
+          t.opening.missingSections &&
+            ` The estimate leaves out ${t.opening.excludedSectors}, where employee counts are missing.`
+        }
+      </p>
+      <EvidenceLinks figure={figures} />
+    </div>
+  </div>
+  <div class="elsewhere" data-surface="ink">
+    <div class="conclusion-inner">
+      <h3 class="elsewhere-title">The same shock ends differently elsewhere.</h3>
+      <ul>
+        {
+          elsewhere.map((other) => (
+            <li>
+              <a href={other.href}>
+                <b>{other.name}</b>
+                <span>{other.headline}</span>
+                <i aria-hidden="true">→</i>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="elsewhere-actions">
+        <button
+          type="button"
+          class="touch-target touch-target--primary ui-control"
+          data-picker-open
+          aria-haspopup="dialog"
+          aria-controls="territory-picker-modal"
+          aria-expanded="false">Choose another country</button
+        >
+        <a href="#opening">Back to top ↑</a>
+      </div>
+      <LicenceNote />
+    </div>
+  </div>
+</section>

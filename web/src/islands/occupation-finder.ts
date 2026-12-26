@@ -1,0 +1,329 @@
+import { FAMILY_ROWS, byListOrder, familyOf, windowStart } from '../lib/occupation-families';
+import { searchOccupations } from '../lib/occupation-search';
+
+/**
+ * "Where do you fit in?" in 03A.
+ * The reader picks a family of work or searches the scored ISCO-08 unit groups
+ * by job name. The chart above lights the family and names the occupation; a
+ * readout, a short list by score and a small card with the tasks and the
+ * non-prediction notice follow. A star clicked on the chart comes through the
+ * same select, so the chart, the list and the card never disagree. Nothing is
+ * stored.
+ */
+/** ILO/NASK task lists, one file per ISCO major group, fetched on demand. */
+type TaskShard = { groups: Record<string, Array<[string, 0 | 1]>> };
+const shards = new Map<string, Promise<TaskShard>>();
+function loadTasks(code: string): Promise<Array<[string, 0 | 1]> | null> {
+  const major = code.charAt(0);
+  let shard = shards.get(major);
+  if (!shard) {
+    shard = fetch(`/data/tasks/${major}.json`).then((res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json() as Promise<TaskShard>;
+    });
+    // A failed request can be tried again with the next choice.
+    shard.catch(() => shards.delete(major));
+    shards.set(major, shard);
+  }
+  return shard.then((s) => s.groups[code] ?? null);
+}
+
+interface Entry {
+  code: string;
+  name: string;
+  score: string;
+  value: number;
+  kind: string;
+  tasks: [number, number] | null;
+  range: [string, string];
+  high: boolean;
+  noEmployees: boolean;
+}
+
+export function initOccupationFinder(): void {
+  const root = document.querySelector<HTMLElement>('[data-occupation-finder]');
+  const select = document.querySelector<HTMLSelectElement>('#occupation-choice');
+  if (!root || !select) return;
+  const input = root.querySelector<HTMLInputElement>('[data-finder-input]')!;
+  const list = root.querySelector<HTMLUListElement>('[data-finder-list]')!;
+  const status = root.querySelector<HTMLElement>('[data-finder-status]')!;
+  const card = root.querySelector<HTMLElement>('[data-finder-card]')!;
+  const field = (name: string) => root.querySelector<HTMLElement>(`[data-finder-${name}]`)!;
+  const readout = field('readout');
+  const rows = field('rows');
+  const more = field('more');
+  const families = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-family]'));
+  const scene = root.closest<HTMLElement>('[data-scene]');
+  const chart = scene?.querySelector<HTMLElement>('[data-swarm]');
+  const touch = window.matchMedia('(pointer: coarse)');
+  const threshold = root.dataset.threshold ?? '60';
+  const taskCut = root.dataset.taskCut ?? '50';
+
+  const entries: Entry[] = Array.from(select.options, (o) => {
+    const tasks = o.dataset.tasks?.split(' ').map(Number);
+    const [min = o.dataset.score ?? '', max = min] = (o.dataset.range ?? '').split(' ');
+    return {
+      code: o.value,
+      name: o.dataset.name ?? o.text,
+      score: o.dataset.score ?? '',
+      value: Number(o.dataset.score),
+      kind: o.dataset.kind ?? 'direct',
+      tasks: tasks && tasks.length === 2 ? [tasks[0]!, tasks[1]!] : null,
+      range: [min, max],
+      high: 'high' in o.dataset,
+      noEmployees: 'noEmployees' in o.dataset,
+    };
+  });
+  const byCode = new Map(entries.map((e) => [e.code, e]));
+  let matches: Entry[] = [];
+  let active = -1;
+
+  const close = (): void => {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
+  };
+  const mark = (index: number): void => {
+    active = index;
+    list.querySelectorAll('[role="option"]').forEach((li, i) => {
+      li.setAttribute('aria-selected', String(i === index));
+      if (i === index) (li as HTMLElement).scrollIntoView({ block: 'nearest' });
+    });
+    if (index >= 0) input.setAttribute('aria-activedescendant', `occupation-option-${index}`);
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const render = (): void => {
+    matches = searchOccupations(entries, input.value);
+    list.replaceChildren(
+      ...matches.map((entry, i) => {
+        const li = document.createElement('li');
+        li.id = `occupation-option-${i}`;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.dataset.code = entry.code;
+        const name = document.createElement('span');
+        name.textContent = entry.name;
+        const code = document.createElement('small');
+        code.textContent = entry.code;
+        li.append(name, ' ', code);
+        return li;
+      }),
+    );
+    const open = matches.length > 0;
+    list.hidden = !open;
+    input.setAttribute('aria-expanded', String(open));
+    active = -1;
+    input.removeAttribute('aria-activedescendant');
+    status.textContent = input.value.trim()
+      ? open
+        ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`
+        : 'No scored occupation matches. Try a broader word, or pick a dot on the chart.'
+      : '';
+  };
+
+  // The list under the chart: the family's occupations by score, or all those above the line.
+  const ranked = [...entries].sort(byListOrder);
+  let family = '';
+  let chosen: Entry | null = null;
+  let start = 0;
+  let expanded = false;
+  const draw = (): void => {
+    const all = ranked.filter((e) => (family ? familyOf(e.code) === family : e.high));
+    const above = all.filter((e) => e.high).length;
+    for (const b of families) b.setAttribute('aria-pressed', String(b.dataset.family === family));
+    const [figure, text] = chosen
+      ? [chosen.score, `${chosen.high ? '' : 'not '}above ${threshold}`]
+      : family
+        ? [String(above), `of ${all.length} above ${threshold}`]
+        : [String(above), `above ${threshold}, in ${root.dataset.families} types of work`];
+    readout.querySelector('strong')!.textContent = figure;
+    readout.querySelector('span')!.textContent = text;
+    readout.toggleAttribute('data-high', chosen ? chosen.high : above > 0);
+    start = windowStart(all.length, chosen ? all.indexOf(chosen) : -1, start);
+    rows.replaceChildren(
+      ...(expanded ? all : all.slice(start, start + FAMILY_ROWS)).map((entry) => {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.code = entry.code;
+        button.toggleAttribute('data-high', entry.high);
+        button.setAttribute('aria-pressed', String(entry === chosen));
+        const name = document.createElement('span');
+        name.textContent = entry.name;
+        if (entry.noEmployees) {
+          const note = document.createElement('small');
+          note.textContent = 'No employees in the EU estimate';
+          name.append(' ', note);
+        }
+        const score = document.createElement('b');
+        score.textContent = entry.score;
+        button.append(name, ' ', score);
+        li.append(button);
+        return li;
+      }),
+    );
+    more.hidden = all.length <= FAMILY_ROWS;
+    more.textContent = expanded ? 'Show fewer' : `Show all ${all.length}`;
+  };
+  /** On phones the families run sideways: bring the pressed one into the row. */
+  const reveal = (): void => {
+    const row = root.querySelector<HTMLElement>('.finder-families');
+    const pressed = families.find((b) => b.dataset.family === family);
+    if (!row || !pressed) return;
+    row.scrollLeft += pressed.getBoundingClientRect().left - row.getBoundingClientRect().left - 24;
+  };
+
+  const show = (entry: Entry): void => {
+    if (familyOf(entry.code) !== family) {
+      family = familyOf(entry.code);
+      expanded = false;
+      start = 0;
+    }
+    chosen = entry;
+    draw();
+    reveal();
+    const inherited = field('inherited');
+    inherited.hidden = Boolean(entry.tasks);
+    if (entry.tasks)
+      field('tasks').textContent =
+        `${entry.tasks[0]} of its ${entry.tasks[1]} tasks ${entry.tasks[0] === 1 ? 'scores' : 'score'} at least ${taskCut}`;
+    else
+      inherited.textContent = `Inherited score: the mean of directly scored occupations in ISCO group ${entry.code.slice(0, 3)}.`;
+    field('range').textContent =
+      entry.range[0] === entry.range[1]
+        ? 'The same score in every sensitivity case.'
+        : `Sensitivity range ${entry.range[0]} to ${entry.range[1]}.`;
+    card.hidden = false;
+    showTasks(entry);
+  };
+
+  // The task texts of the chosen occupation. The latest choice wins.
+  const taskBox = root.querySelector<HTMLDetailsElement>('[data-finder-tasklist]');
+  const taskList = taskBox?.querySelector('ol');
+  let taskRequest = 0;
+  const showTasks = (entry: Entry): void => {
+    if (!taskBox || !taskList) return;
+    const request = ++taskRequest;
+    if (entry.kind === 'inherited' || !entry.tasks) {
+      taskBox.hidden = true;
+      return;
+    }
+    taskBox.hidden = false;
+    // The texts load once the reader opens the list.
+    if (!taskBox.open) return;
+    taskBox.setAttribute('aria-busy', 'true');
+    const note = document.createElement('li');
+    note.className = 'finder-tasks-note';
+    note.textContent = 'Loading the tasks…';
+    taskList.replaceChildren(note);
+    loadTasks(entry.code)
+      .then((tasks) => {
+        if (request !== taskRequest) return;
+        if (!tasks) {
+          taskBox.hidden = true;
+          return;
+        }
+        taskList.replaceChildren(
+          ...tasks.map(([text, reached]) => {
+            const li = document.createElement('li');
+            li.classList.toggle('reached', reached === 1);
+            const flag = document.createElement('span');
+            flag.className = 'sr-only';
+            flag.textContent = reached ? `Reaches ${taskCut}. ` : `Below ${taskCut}. `;
+            li.append(flag, text);
+            return li;
+          }),
+        );
+      })
+      .catch(() => {
+        if (request !== taskRequest) return;
+        note.textContent = 'The tasks could not be loaded. Choose the occupation again to retry.';
+      })
+      .finally(() => {
+        if (request === taskRequest) taskBox.removeAttribute('aria-busy');
+      });
+  };
+
+  taskBox?.addEventListener('toggle', () => {
+    if (taskBox.open && chosen) showTasks(chosen);
+  });
+
+  const choose = (entry: Entry): void => {
+    input.value = entry.name;
+    close();
+    select.value = entry.code;
+    select.dispatchEvent(new Event('change'));
+    status.textContent = `${entry.name}: ${entry.score} out of 100, ${entry.high ? '' : 'not '}above ${threshold}.`;
+    // Put the keyboard away, so the chart comes back into view.
+    if (touch.matches) input.blur();
+  };
+
+  for (const button of families)
+    button.addEventListener('click', () => {
+      family = button.dataset.family ?? '';
+      chosen = null;
+      start = 0;
+      expanded = false;
+      input.value = '';
+      close();
+      card.hidden = true;
+      draw();
+      reveal();
+      status.textContent = readout.textContent!.trim().replace(/\s+/g, ' ');
+      chart?.dispatchEvent(new CustomEvent('family', { detail: family }));
+    });
+  rows.addEventListener('click', (event) => {
+    const code = (event.target as Element).closest<HTMLElement>('[data-code]')?.dataset.code;
+    const entry = code ? byCode.get(code) : undefined;
+    if (!entry) return;
+    choose(entry);
+    rows.querySelector<HTMLElement>(`[data-code="${code}"]`)?.focus({ preventScroll: true });
+  });
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    draw();
+    if (!expanded) readout.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+  // A phone keyboard and a held chart leave no room for the field: let the chart go meanwhile.
+  input.addEventListener('focus', () => scene?.toggleAttribute('data-typing', touch.matches));
+  input.addEventListener('blur', () => scene?.removeAttribute('data-typing'));
+
+  // A dot on the chart, the list or this search: one card for the current choice.
+  select.addEventListener('change', () => {
+    const entry = byCode.get(select.value);
+    if (entry) show(entry);
+  });
+
+  const restored = byCode.get(new URLSearchParams(location.search).get('occupation') ?? '');
+  if (restored) choose(restored);
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (list.hidden) render();
+      if (!matches.length) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      mark((active + step + matches.length) % matches.length);
+    } else if (event.key === 'Enter') {
+      if (list.hidden || !matches.length) return;
+      event.preventDefault();
+      choose(matches[Math.max(0, active)]!);
+    } else if (event.key === 'Escape') {
+      if (!list.hidden) {
+        event.preventDefault();
+        close();
+      }
+    }
+  });
+  // Keep focus in the field while a pointer picks an option.
+  list.addEventListener('pointerdown', (event) => event.preventDefault());
+  list.addEventListener('click', (event) => {
+    const li = (event.target as Element).closest<HTMLElement>('[role="option"]');
+    const entry = li?.dataset.code ? byCode.get(li.dataset.code) : undefined;
+    if (entry) choose(entry);
+  });
+  root.addEventListener('focusout', (event) => {
+    if (!root.contains(event.relatedTarget as Node | null)) close();
+  });
+}

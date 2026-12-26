@@ -1,0 +1,20 @@
+---
+/**
+ * The question that hands the story to the next section. Its thread runs
+ * through the section edge and lands on the label of the section it opens,
+ * which carries `data-threaded` (reader.css, lib/motion.ts).
+ */
+interface Props {
+  href: `#${string}`;
+  question: string;
+  /** Label of the chapter that answers. Left out for a step inside a chapter. */
+  next?: string;
+}
+const { href, question, next } = Astro.props;
+---
+
+<a class:list={['bridge', !next && 'bridge--step']} {href} data-bridge>
+  {next && <span class="bridge-next">Next: {next}</span>}
+  <span class="bridge-question" data-bridge-question>{question}</span>
+  <span class="bridge-thread" data-bridge-thread aria-hidden="true"></span>
+</a>

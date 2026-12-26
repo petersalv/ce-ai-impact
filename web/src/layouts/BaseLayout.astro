@@ -1,0 +1,129 @@
+---
+import process from 'node:process';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/layout.css';
+import '../styles/motion.css';
+import '../styles/a11y.css';
+import { SITE_NAME, SOCIAL_IMAGE, THEME_COLOURS, resolveSiteUrl } from '../lib/site';
+import { serialiseJsonLd, type JsonLd } from '../lib/structured-data';
+import { PAGE_TRANSITION_SCRIPT } from '../lib/page-transitions';
+import { MOTION_STATE_SCRIPT } from '../lib/motion-state';
+import { ANALYTICS_LOADER_SCRIPT, analyticsEnabled } from '../lib/analytics';
+import type { SurfacePolarity } from '../lib/types';
+
+interface Props {
+  title: string;
+  description: string;
+  surface?: SurfacePolarity;
+  skipTarget?: string;
+  skipLabel?: string;
+  /** Defaults to this route. Redirect pages point it at their destination. */
+  canonicalPath?: string;
+  /** Error and redirect pages stay out of search results. */
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  /** schema.org nodes that repeat what the page says. */
+  structuredData?: JsonLd[];
+  /** Share preview, 1200 × 630. Defaults to the site image. */
+  socialImage?: { path: string; alt: string };
+  /**
+   * Element that must be parsed before the first paint, so a page transition
+   * can find the shared atlas (Chrome 124+; ignored elsewhere).
+   */
+  renderExpect?: string;
+}
+
+const {
+  title,
+  description,
+  surface = 'paper',
+  skipTarget = '#main-content',
+  skipLabel = 'Skip to the report',
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogType = 'website',
+  structuredData = [],
+  socialImage = SOCIAL_IMAGE,
+  renderExpect,
+} = Astro.props;
+
+const canonicalUrl = resolveSiteUrl(canonicalPath, Astro.site);
+const socialImageUrl = resolveSiteUrl(socialImage.path, Astro.site);
+const socialImageType = socialImage.path.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
+const countVisits = analyticsEnabled(process.env);
+---
+
+<!doctype html>
+<html lang="en-GB" data-surface={surface}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
+    <meta name="theme-color" content={THEME_COLOURS[surface]} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && Astro.site && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:type" content={socialImageType} />
+    <meta property="og:image:width" content={String(SOCIAL_IMAGE.width)} />
+    <meta property="og:image:height" content={String(SOCIAL_IMAGE.height)} />
+    <meta property="og:image:alt" content={socialImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={socialImage.alt} />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/source-serif-4-latin-600-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-400-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/ibm-plex-mono-latin-400-normal.woff2"
+      crossorigin
+    />
+    {structuredData.length > 0 && (
+      <script is:inline type="application/ld+json" set:html={serialiseJsonLd(structuredData)} />
+    )}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    {renderExpect && <link rel="expect" href={renderExpect} blocking="render" />}
+    <script is:inline set:html={MOTION_STATE_SCRIPT} />
+    <script is:inline set:html={PAGE_TRANSITION_SCRIPT} />
+    {countVisits && <script is:inline set:html={ANALYTICS_LOADER_SCRIPT} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href={skipTarget}>{skipLabel}</a>
+    <slot />
+    <script>
+      import { initMotionToggle } from '../islands/motion-toggle';
+      initMotionToggle();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,467 @@
+---
+import AnchorHeading from '../../components/project/AnchorHeading.astro';
+import FigureLinks from '../../components/project/FigureLinks.astro';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { METHOD_ENTRIES, getMethodUsage } from '../../content/project';
+import { buildEvidenceUrl } from '../../lib/evidence';
+import { formatCount, formatExact, formatOrdinal, formatPercent, formatSignedPp } from '../../lib/format';
+import {
+  getDataManifest,
+  getEuSummary,
+  getOccupationsCatalog,
+  getSourcesCatalog,
+  getTerritoryBySlug,
+} from '../../lib/territories';
+
+const summary = getEuSummary();
+const manifest = getDataManifest();
+const sources = getSourcesCatalog();
+const occupation = getOccupationsCatalog().illustrativeOccupation;
+const spain = getTerritoryBySlug('es');
+if (!spain) throw new Error('Spain report missing');
+
+const { centralCase, headline } = summary;
+const countedTables = manifest.verifiedFiles.filter((file) => file.expectedRows !== null).length;
+const usage = getMethodUsage();
+const methodDocs = new Map(sources.methods.map((m) => [m.id, m]));
+const entries = METHOD_ENTRIES.map((entry) => ({ ...entry, doc: methodDocs.get(entry.id) }));
+
+const numerator = spain.exposure.exposedEmployees;
+const denominator = spain.exposure.includedEmployees;
+const spainShare = (100 * numerator) / denominator;
+const gapPp = spainShare - headline.exposureSharePct;
+const contribution = (100 * numerator) / headline.exposedEmployees;
+
+const scoreRows = occupation.components.map((c) => ({
+  label: c.label,
+  score: c.score,
+  weight: c.weight,
+  points: (c.score * c.weight) / 100,
+}));
+const scoreTotal = scoreRows.reduce((sum, row) => sum + row.points, 0);
+
+const versions = [
+  { label: 'Workforce composition', version: '2.2', id: 'workforce' },
+  { label: 'Occupational exposure', version: '4.1', id: 'occupations' },
+  { label: 'Exposure ranking', version: 'Edition of 22 December 2026', id: 'vulnerability' },
+  { label: 'Business counts', version: 'Edition of 22 December 2026', id: 'employment' },
+].map((row) => ({ ...row, doc: methodDocs.get(row.id) }));
+---
+
+<ProjectLayout
+  section="under-the-hood"
+  heading="How the estimate is built"
+  lede="Every figure in the report comes from files archived on 22 December 2026. This page follows them from business employment to a single exposure rate, shows the formulas with real numbers and lists the checks that run before any page is built."
+>
+  <section class="project-section" aria-labelledby="pipeline">
+    <AnchorHeading id="pipeline" text="From archived files to the report" />
+    <ol class="scope-flow scope-flow--plain">
+      <li class="scope-flow__node">
+        <div>
+          <span class="type-meta scope-flow__step"><span class="type-tabular">01</span> Archive</span>
+          <strong>The English edition of the study</strong>
+          <span class="scope-flow__note">Tables, methods and source lists, each with a SHA-256 fingerprint.</span>
+        </div>
+      </li>
+      <li class="scope-flow__node">
+        <div>
+          <span class="type-meta scope-flow__step"><span class="type-tabular">02</span> Checks</span>
+          <strong>{manifest.verifiedFiles.length} files verified</strong>
+          <span class="scope-flow__note">Fingerprints, row counts and the EU totals must all match.</span>
+        </div>
+      </li>
+      <li class="scope-flow__node">
+        <div>
+          <span class="type-meta scope-flow__step"><span class="type-tabular">03</span> Territories</span>
+          <strong>28 data files</strong>
+          <span class="scope-flow__note">One per country and one for the EU, with no stress-test columns.</span>
+        </div>
+      </li>
+      <li class="scope-flow__node">
+        <div>
+          <span class="type-meta scope-flow__step"><span class="type-tabular">04</span> Pages</span>
+          <strong>Static reports</strong>
+          <span class="scope-flow__note">Headlines, figures and tables are written into each page in advance.</span>
+        </div>
+      </li>
+      <li class="scope-flow__node">
+        <div>
+          <span class="type-meta scope-flow__step"><span class="type-tabular">05</span> Evidence</span>
+          <strong>A panel for every figure</strong>
+          <span class="scope-flow__note">Exact inputs, rows, sources and a CSV, built from the same files.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="project-section" aria-labelledby="exposure-score">
+    <AnchorHeading id="exposure-score" text="The exposure score" />
+    <p>
+      With all four inputs available, the score on a scale of 0 to 100 is 0.30 × mean task score + 0.15 × rescaled
+      applicability + 0.35 × task coverage + 0.20 × autonomy. Task coverage is the share of an occupation’s listed
+      tasks that reach {centralCase.taskCut} after the {centralCase.advancePct}% capability increase.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Exposure score components">
+      <table class="data-table">
+        <caption>Exposure score of {occupation.name.toLowerCase()} (ISCO {occupation.code})</caption>
+        <thead>
+          <tr>
+            <th scope="col">Input</th>
+            <th scope="col" class="num">Score out of 100</th>
+            <th scope="col" class="num">Weight</th>
+            <th scope="col" class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {scoreRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td class="num">{formatExact(row.score, 8)}</td>
+              <td class="num">{row.weight}%</td>
+              <td class="num">{formatExact(row.points, 9)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Exposure score</th>
+            <td></td>
+            <td class="num">100%</td>
+            <td class="num">{formatExact(scoreTotal, 9)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p>
+      {occupation.exposedTasks} of {occupation.totalTasks} listed tasks reach the threshold, so task coverage is
+      {occupation.taskCoveragePct}. The score of {formatExact(occupation.exposureScore2027, 2)} is above
+      {centralCase.thresholdStrictAbove}, so the occupation counts as highly exposed. Where a measure is missing, its
+      weight moves to the mean task score. A missing value is never treated as zero.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="rebuild-spain">
+    <AnchorHeading id="rebuild-spain" text={`Rebuild Spain’s ${formatPercent(spain.exposure.exposureSharePct, 2)}`} />
+    <ol class="worked-steps">
+      <li>
+        <h3>Count the exposed employees</h3>
+        <p>
+          Take the {centralCase.highExposureOccupationCount} occupations scoring above
+          {centralCase.thresholdStrictAbove} in the central case from <code>scenario-groups.csv</code>, with
+          <code>advance_pct = {centralCase.advancePct}</code> and <code>task_cut = {centralCase.taskCut}</code>.
+          Join them to Spain’s occupational weights in <code>scenario-weights.csv</code> and add the estimated
+          employees once for each occupation.
+        </p>
+        <p class="worked-value"><span class="type-meta">Numerator</span> {formatExact(numerator, 6)} employees</p>
+      </li>
+      <li>
+        <h3>Count the covered employees</h3>
+        <p>
+          Add Spain’s 2024 employees in every business section with an observation, from
+          <code>revenue-sections.csv</code>. They match Eurostat’s <code>SAL_NR</code> series.
+        </p>
+        <p class="worked-value"><span class="type-meta">Denominator</span> {formatCount(denominator)} employees</p>
+      </li>
+      <li>
+        <h3>Divide and compare</h3>
+        <p>
+          100 × {formatExact(numerator, 6)} ÷ {formatCount(denominator)} = {formatExact(spainShare, 6)}%. The EU
+          share is {formatExact(headline.exposureSharePct, 6)}%, so the gap is {formatSignedPp(gapPp, 3)}.
+        </p>
+        <p class="worked-value">
+          <span class="type-meta">Shown as</span> <strong class="kpi-ink">{formatPercent(spainShare, 2)}</strong> · {formatSignedPp(gapPp, 2)}
+        </p>
+      </li>
+      <li>
+        <h3>Rank the countries</h3>
+        <p>
+          Rank the 27 member states before rounding. Spain is {formatOrdinal(spain.acrossEurope.shareRank)} by rate
+          and {formatOrdinal(spain.acrossEurope.countRank)} by number of exposed employees. Divided by the
+          {formatExact(headline.exposedEmployees, 2)} exposed employees across the EU, Spain’s count gives
+          {formatPercent(contribution, 2)} of the EU total.
+        </p>
+      </li>
+    </ol>
+    <p>
+      The files are in the archived edition under <code>English/data/</code>. The same rows, with their sources, are
+      in the <a href={buildEvidenceUrl('/report/es/', 'national-share', 'sources', '#exposure')}>Data &amp; sources
+      tab for Spain</a>.
+    </p>
+  </section>
+
+  <section class="project-section" aria-labelledby="methods">
+    <AnchorHeading id="methods" text="Methods" />
+    <nav class="methods-index" aria-label="Methods on this page">
+      {entries.map((entry) => <a href={`#method-${entry.id}`}>{entry.title}</a>)}
+    </nav>
+
+    <article id="method-employment" class="method-article stack-sm">
+      <h3>{entries[0]!.title}</h3>
+      <p>
+        Eurostat classifies a business by its main activity. People employed include working owners. The exposure
+        rate uses employees on the payroll. A business can therefore count as one enterprise with people working in
+        it but no employees.
+      </p>
+      <p>
+        We use official totals for 2024 and compare activities at the same level of NACE Rev. 2. Published section
+        counts may sum to less than the official total when data are withheld.
+      </p>
+      <FigureLinks figures={usage.employment ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[0]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-workforce" class="method-article stack-sm">
+      <h3>{entries[1]!.title}</h3>
+      <p>
+        Workforce model 2.2 combines national labour force surveys with industry patterns from ILOSTAT and
+        occupational detail from UK surveys. It adjusts the distribution to match employment in each business
+        section. These are averages across businesses.
+      </p>
+      <p>
+        The result also has to agree with the employees Eurostat reports in each country for 40 two-digit occupation
+        groups. Eurostat counts everyone in work, so we first convert its totals to employees with ILO data. The split
+        of each group into detailed occupations still follows UK surveys.
+      </p>
+      <p>
+        To estimate employees in an occupation, we multiply each section’s employee count by its estimated
+        occupational share. Employees without an identified occupation stay in the denominator. Lower classification
+        coverage can reduce the measured share.
+      </p>
+      <FigureLinks figures={usage.workforce ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[1]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-occupations" class="method-article stack-sm">
+      <h3>{entries[2]!.title}</h3>
+      <p>
+        Model 4.1 assumes a {centralCase.advancePct}% technical advance for 2027. A task counts towards coverage when
+        its adjusted score reaches {centralCase.taskCut} out of 100. Tasks carry equal weight regardless of time
+        spent on them.
+      </p>
+      <p>
+        With all inputs available, the score combines the mean ILO task score (30%), rescaled Microsoft
+        applicability (15%), task coverage (35%) and autonomy based on Anthropic usage (20%). Where a lab measure is
+        missing, its weight goes to the ILO mean. Weights and thresholds are choices of the study. They have not been
+        calibrated against real job changes.
+      </p>
+      <FigureLinks figures={usage.occupations ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[2]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-vulnerability" class="method-article stack-sm">
+      <h3>{entries[3]!.title}</h3>
+      <p>
+        Count employees in occupations scoring strictly above {centralCase.thresholdStrictAbove}. Divide this
+        estimate by all employees in the covered business sections, then multiply by 100. Ireland lacks sections B
+        and D, and Portugal lacks B and C. The EU total inherits these gaps.
+      </p>
+      <p>
+        For a country’s contribution to EU exposure, divide the same numerator by the estimated number of exposed
+        employees across the EU. Ranking by contribution gives the same order as ranking by count. We rank countries
+        before rounding.
+      </p>
+      <FigureLinks figures={usage.vulnerability ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[3]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-revenue" class="method-article stack-sm">
+      <h3>{entries[4]!.title}</h3>
+      <p>
+        We divide business wages by employees in 2024 and update the result using the change in national reference
+        earnings to 2025. The 2022 earnings survey tells us how each broad occupation’s pay compares with the
+        national mean at firms with ten or more employees. We apply the same ratios to smaller employers.
+      </p>
+      <p>
+        We interpolate tax and contributions between six Eurostat earnings examples for a single person without
+        children. We weight each amount by the same estimated number of employees. Pay below the available tax range
+        is excluded throughout. Employer contributions sit outside gross pay.
+      </p>
+      <FigureLinks figures={usage.revenue ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[4]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-budget" class="method-article stack-sm">
+      <h3>{entries[5]!.title}</h3>
+      <p>
+        The 2025 survey asks people aged 15–&NoBreak;74 unemployed for under a year whether they receive benefits or
+        assistance. The separate education table covers employed residents aged 15–&NoBreak;74. For each level we divide the
+        number employed by total employment, combining national counts first for the EU.
+      </p>
+      <p>
+        For 2024 we divide periodic cash spending on full unemployment by average unemployment. Only ten countries
+        also report comparable average numbers of recipients. Spending excludes training, lump sums and benefits in
+        kind.
+      </p>
+      <FigureLinks figures={usage.budget ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[5]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-mortgages" class="method-article stack-sm">
+      <h3>{entries[6]!.title}</h3>
+      <p>
+        EU-SILC counts people in households reporting late rent or mortgage payments for financial reasons over
+        twelve months. The ECB counts loans for house purchase. The EBA reports the non-performing share of mortgage
+        balances in its bank sample. These populations cannot be matched.
+      </p>
+      <p>
+        The Q2 2026 EBA figures were transcribed to one decimal place. The archive lacks the original PDF and a
+        comparable EU ratio.
+      </p>
+      <FigureLinks figures={usage.mortgages ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[6]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-incomedebt" class="method-article stack-sm">
+      <h3>{entries[7]!.title}</h3>
+      <p>
+        We use the European Commission’s autumn 2026 forecast for 2027. We divide year-end gross government debt and
+        annual net lending or borrowing separately by nominal GDP. We sum national euro amounts before calculating the
+        EU ratios. A deficit carries a minus sign.
+      </p>
+      <FigureLinks figures={usage.incomedebt ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[7]!.doc?.relativePath}</code></p>
+    </article>
+
+    <article id="method-unemployment" class="method-article stack-sm">
+      <h3>{entries[8]!.title}</h3>
+      <p>
+        AMECO publishes a forecast rate rounded to one decimal place. We divide the forecast number unemployed by that
+        rate expressed as a fraction to estimate each labour force. Subtracting unemployment gives implied employment.
+        Dividing the EU total unemployed by the combined labour force can give a slightly different rate from the
+        official forecast.
+      </p>
+      <FigureLinks figures={usage.unemployment ?? []} />
+      <p class="type-meta method-file">Archived method · <code>{entries[8]!.doc?.relativePath}</code></p>
+    </article>
+  </section>
+
+  <section class="project-section" aria-labelledby="stress-test">
+    <AnchorHeading id="stress-test" text="The 2027 stress test" />
+    <p>
+      Section 07 of the report asks what would follow if every employee in a highly exposed occupation lost their job
+      on 1 January 2027 and stayed out of work for twelve months. It is a fixed hypothesis with no assigned
+      probability. The labour force, GDP and housing loans do not change.
+    </p>
+    <ol class="worked-steps">
+      <li>
+        <h3>Unemployment</h3>
+        <p>
+          Add those employees to the unemployed people in the European Commission’s forecast. Divide the total by the
+          labour force that the forecast implies. The split by education follows the 2025 mix of each broad occupation.
+        </p>
+      </li>
+      <li>
+        <h3>Household income</h3>
+        <p>
+          Take the take-home pay they lose and subtract unemployment benefits after tax. Benefits use the 2024 cash
+          spending per unemployed person, in 2027 prices. That average covers everyone out of work, including people who
+          receive nothing, so it is not what one person would be paid.
+        </p>
+      </li>
+      <li>
+        <h3>Public finances</h3>
+        <p>
+          Add three amounts: the income tax no longer paid, the employee and employer contributions no longer paid, and
+          the benefits before tax. This total overlaps with the household loss, so the two are never added together.
+        </p>
+      </li>
+      <li>
+        <h3>Debt</h3>
+        <p>
+          Assume that the government borrows the whole shortfall. Add it to the forecast debt and divide by GDP.
+        </p>
+        <p>
+          GDP stays fixed. If AI did the same work, the pay behind these jobs would go mostly to company profits, and
+          we do not count any extra tax on them. To show the size of that pay, the report adds gross wages and employer
+          contributions and divides by GDP. This is not an estimate of a change in GDP.
+        </p>
+      </li>
+      <li>
+        <h3>Late payments and bank loans</h3>
+        <p>
+          Two regressions relate past yearly changes to unemployment, with country and period fixed effects. The
+          household one uses 405 changes in 27 countries from 2010 to 2025. The bank one uses 420 changes in 21
+          countries from Q2 2020 to Q2 2026. For the EU, the range for bank loans includes zero. Neither shows cause.
+        </p>
+      </li>
+    </ol>
+    <p><a href="/report/eu-27/#impact">See the stress test in the report</a></p>
+  </section>
+
+  <section class="project-section" aria-labelledby="checks">
+    <AnchorHeading id="checks" text="Checks on every build" />
+    <ul class="feature-list">
+      <li>
+        The SHA-256 fingerprints of {manifest.verifiedFiles.length} archived files must match the edition’s checksum
+        list. The row counts of {countedTables} tables must match its audit file.
+      </li>
+      <li>Codes are read as text, so that leading zeroes survive. Blank cells stay blank and never become zero.</li>
+      <li>
+        The 27 member states must add up to the EU: {formatCount(manifest.reconciliation.sumIncludedEmployees)}
+        covered employees and {formatExact(manifest.reconciliation.sumExposedEmployees, 2)} exposed employees, within
+        0.01 of a person. Their contributions must add up to 100%.
+      </li>
+      <li>
+        The country files must not contain any of the 47 stress-test or simulation columns of the archived edition.
+        The build stops if one appears. The fixed 2027 exercise in section 07 has its own file and its own checks.
+      </li>
+      <li>Every internal link and every evidence panel’s fallback is checked after the pages are built.</li>
+    </ul>
+  </section>
+
+  <section class="project-section" aria-labelledby="limits">
+    <AnchorHeading id="limits" text="Limits of the method" />
+    <ul class="feature-list">
+      <li>The score measures what AI could technically do. It says nothing about adoption, cost or demand.</li>
+      <li>Tasks carry equal weight. The study has no data on how long each task takes.</li>
+      <li>Occupational shares are modelled averages for comparable businesses, not counts for any one employer.</li>
+      <li>The Anthropic usage data are global and may differ from European usage.</li>
+      <li>
+        Sections are missing for Ireland and Portugal. Agriculture and public administration are outside the scope.
+      </li>
+      <li>Pay, support, housing and public finance figures describe different populations from the study.</li>
+    </ul>
+  </section>
+
+  <section class="project-section" aria-labelledby="versions">
+    <AnchorHeading id="versions" text="Versions and files" />
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Versions and files">
+      <table class="data-table">
+        <caption class="sr-only">Method versions and archived files</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Version</th>
+            <th scope="col">Archived file</th>
+            <th scope="col">SHA-256 (first 12)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {versions.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>{row.version}</td>
+              <td><code>{row.doc?.relativePath}</code></td>
+              <td><code>{row.doc?.sha256.slice(0, 12)}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="project-section" aria-labelledby="the-site">
+    <AnchorHeading id="the-site" text="How the site is built" />
+    <p>
+      The pages are generated in advance with Astro and TypeScript, so every headline, figure and table is in the
+      page before any script runs. D3 computes the chart scales and the map projection, and GSAP runs the scroll
+      scenes of the report. The fonts are hosted with the site.
+    </p>
+    <p>
+      The site sets no cookies and loads no third-party scripts. It counts visits with Vercel Web Analytics, which
+      runs from the site’s own address, uses no cookies and does not identify you. Your browser remembers whether
+      you paused motion or changed the sound of The Game, and remembers your place in a report until you close the tab. The
+      <a href="/privacy/">privacy note</a> has the details.
+    </p>
+  </section>
+</ProjectLayout>

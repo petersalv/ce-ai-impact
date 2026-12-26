@@ -1,0 +1,6 @@
+{
+  "source": "English/data/workforce-2024.zip",
+  "sourceSha256": "e845a5586aceb15565baa6856d58ec9eb6efa2ee9d39c9f21d51d33958a99a0c",
+  "sha256": "1acf05f828b81d79b9a311f025b56c8653492f7b898ceb41061de7c7043a3bd5",
+  "rule": "Each 2024_<geo>.csv keeps its header and its \"All sizes\" rows. The section J row is kept verbatim; other rows keep nace, activity, enterprises, persons_employed, size and geo, with every other field left blank. README.md and columns.csv are left out."
+}

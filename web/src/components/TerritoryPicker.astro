@@ -1,0 +1,121 @@
+---
+import { formatNetworkErrorFallback, formatPercent } from '../lib/format';
+import { getEuSummary } from '../lib/territories';
+import { getSearchTokensForTerritory } from '../lib/territory-search';
+import type { TerritoryBundle } from '../lib/types';
+
+interface Props {
+  activeTerritory: TerritoryBundle;
+}
+
+const { activeTerritory } = Astro.props;
+const summary = getEuSummary();
+
+const euOption = {
+  geo: 'EU27_2020',
+  slug: 'eu-27',
+  name: 'European Union (EU-27)',
+  isEu: true,
+  exposureSharePct: summary.headline.exposureSharePct,
+};
+
+const memberOptions = [...summary.memberStateRankings]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'))
+  .map((m) => ({
+    geo: m.geo,
+    slug: m.slug,
+    name: m.name,
+    isEu: false,
+    exposureSharePct: m.exposureSharePct,
+  }));
+
+const allOptions = [euOption, ...memberOptions];
+---
+
+<dialog
+  id="territory-picker-modal"
+  class="picker-backdrop"
+  data-picker-backdrop
+  aria-labelledby="territory-picker-title"
+>
+  <div
+    class="picker-panel"
+    data-picker-dialog
+    data-surface="paper"
+  >
+    <div class="picker-panel__header">
+      <div>
+        <p class="type-meta">Technical exposure · % of employees</p>
+        <h2 id="territory-picker-title" class="picker-panel__title">Choose a country or EU-27</h2>
+      </div>
+      <button
+        type="button"
+        class="touch-target ui-control"
+        data-picker-close
+        aria-label="Close territory picker"
+      >
+        Close
+      </button>
+    </div>
+
+    <div class="picker-panel__search">
+      <label for="territory-search-input" class="sr-only">
+        Search territory by English name, local name, or ISO code (GR maps to EL)
+      </label>
+      <input
+        id="territory-search-input"
+        type="search"
+        class="picker-input"
+        placeholder="Country or code"
+        autocomplete="off"
+        data-picker-input
+      />
+      {!activeTerritory.isEu && (
+        <a
+          class="touch-target ui-control picker-reset"
+          href="/report/eu-27/"
+          data-error-message={formatNetworkErrorFallback('the EU report')}
+        >
+          Reset to EU-27
+        </a>
+      )}
+    </div>
+
+    <div class="picker-error" role="alert" data-picker-error hidden>
+      <p class="type-note" data-picker-error-text></p>
+      <button type="button" class="touch-target ui-control" data-picker-retry>Retry</button>
+    </div>
+    <p class="type-meta picker-count" aria-live="polite" data-picker-count>
+      Showing {allOptions.length} territories
+    </p>
+
+    <ul class="picker-list" data-picker-list>
+      {allOptions.map((item) => {
+        const isCurrent = item.geo === activeTerritory.geo;
+        const searchTokens = getSearchTokensForTerritory(item).join('|');
+        return (
+          <li data-picker-item data-geo={item.geo} data-search={searchTokens}>
+            <a
+              class={`picker-row ui-control ${isCurrent ? 'picker-row--active' : ''}`}
+              href={`/report/${item.slug}/`}
+              aria-current={isCurrent ? 'page' : undefined}
+              data-error-message={formatNetworkErrorFallback(item.isEu ? 'the EU report' : item.name)}
+            >
+              <span class="picker-row__name">
+                <span class="picker-row__code">{item.isEu ? 'EU-27' : item.geo}</span>
+                <span>{item.name}</span>
+              </span>
+              <span class="picker-row__share type-tabular">
+                {formatPercent(item.exposureSharePct)}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <p class="type-note picker-empty" data-picker-empty hidden>
+      No territory matches that search. Try an English name, local name, or ISO-2 code (Greece uses EL).
+    </p>
+  </div>
+</dialog>

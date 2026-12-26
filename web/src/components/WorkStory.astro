@@ -1,0 +1,355 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import type { ReportScript } from '../content/report-script';
+import type { TerritoryBundle, OccupationsCatalog, EuSummary } from '../lib/types';
+import { activitiesPath } from '../lib/activities';
+import { SECTORS_SHOWN, compareSectors, occupationMix } from '../lib/story';
+import {
+  formatCompactCount as compact,
+  formatCount as count,
+  formatPercent as pct,
+} from '../lib/format';
+import ReadingPair from './ReadingPair.astro';
+import EvidenceLinks from './EvidenceLinks.astro';
+import ExposureStory from './ExposureStory.astro';
+import '../styles/story.css';
+
+interface Props {
+  territory: TerritoryBundle;
+  script: ReportScript;
+  occupations: OccupationsCatalog;
+  summary: EuSummary;
+}
+const { territory: t, script, occupations, summary } = Astro.props;
+const { highlight: h } = compareSectors(t);
+const { sections } = t.businesses;
+const { businesses, peopleAndTasks, exposure } = script.segments;
+const d = occupations.illustrativeOccupation;
+const mix = occupationMix(t);
+const j = t.businesses.sections.find((r) => r.nace === 'J')!;
+const base = t.peopleAndTasks.spotlightSectorEmployees;
+const tones = ['#124ad1', '#00807c', '#8d451a', '#738999', '#c4d1d6'];
+// 02B on a phone: small counts read as words in the lines under the list.
+const place = t.isEu ? 'EU-27' : t.name;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const word = (n: number) => words[n] ?? String(n);
+// Covered employees get a figure of their own only where sector counts are missing.
+const partial = Boolean(t.opening.excludedSectors);
+const totals: [string, number][] = [
+  ['Enterprises', t.opening.enterprises2024],
+  ['People employed', t.opening.peopleEmployed2024],
+  ['Paid employees', t.opening.officialEmployees2024],
+];
+if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
+---
+
+<section id="businesses" data-threaded data-surface="paper" class="chapter-frame story" data-chapter-frame>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">01 · Businesses<span class="folio-place"> · {place}</span></div>
+      <h2 class="sr-only">Businesses</h2>
+    </header>
+    <h3 class="opener">Count firms first. Then count people.</h3>
+    <!-- Macro to micro: the territory's totals first, then the split by sector. -->
+    <div class:list={['v7-totals', { 'v7-totals--three': !partial }]}>
+      {totals.map(([label, value]) => <div><span>{label}</span><strong>{compact(value)}</strong></div>)}
+    </div>
+    <p class="totals-note">
+      {
+        partial
+          ? 'Employees covered are the paid employees in our AI estimate. The others work in sectors whose employee counts are missing.'
+          : 'Our AI estimate covers these paid employees. The report calls them covered employees.'
+      }
+    </p>
+    <EvidenceLinks figure="opening-economy"/>
+    <div class="story-pair compare-spread">
+      <div class="story-copy">
+        <h3>{businesses.claim[0]}{' '}<br />{businesses.claim[1]}</h3>
+        <p>{businesses.claimBody}</p>
+      </div>
+      <ReadingPair territory={t} kind="business"/>
+    </div>
+    <p class="story-note chart-note">
+      Each view shows the {word(SECTORS_SHOWN)} largest of {sections.length} sectors. People employed include
+      working owners. The AI estimate leaves out public administration and agriculture.
+    </p>
+    <details class="story-table"><summary>How does firm size change the picture?</summary>
+    <div class="story-pair story-rule" id="business-size" data-story-step>
+      <div class="story-copy">
+        <p class="story-meta">Average employment per firm</p>
+        <h3>{h.label}</h3>
+        <div class="sector-shares">
+          <p><strong>{pct(h.firm)}</strong> of enterprises</p>
+          <p><strong>{pct(h.people)}</strong> of people employed</p>
+        </div>
+        <p>
+          The employment share is <strong
+            >{count(h.change, 2)} percentage points higher</strong
+          >.
+        </p>
+      </div>
+      <div class="story-copy">
+        <h3>Average firm size</h3>
+        <div class="mean-size">
+          <b>{count(h.impliedMeanSize, 2)}</b><span
+            >people per enterprise<br />compared with {
+              count(t.opening.peopleEmployed2024 / t.opening.enterprises2024, 2)
+            } across all sectors</span
+          >
+        </div>
+        <p class="story-note">
+          We divide people by enterprises. Large firms can pull the mean above the median.
+        </p>
+
+      </div>
+    </div>
+    </details>
+    <details class="story-table">
+      <summary>All {sections.length} sectors</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="All sectors">
+        <table class="data-table">
+          <caption>Enterprises and people employed by sector · {t.name} · 2024</caption>
+          <thead>
+            <tr><th>Sector</th><th>Enterprises</th><th>People employed</th><th>Mean size</th></tr>
+          </thead>
+          <tbody>
+            {
+              sections.map((r) => (
+                <tr>
+                  <th scope="row">
+                    {r.nace} · {r.activity}
+                  </th>
+                  <td>{count(r.enterprises)}</td>
+                  <td>{count(r.peopleEmployed)}</td>
+                  <td>
+                    {r.enterprises && r.peopleEmployed !== null
+                      ? count(r.peopleEmployed / r.enterprises, 2)
+                      : '—'}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <a class="activities-link" href={activitiesPath(t)} download={`activities-${t.slug}-2024.csv`}
+          >Download all {count(t.businesses.detail.length)} activities (CSV)</a
+        >
+      </p>
+    </details>
+    <ChapterBridge href="#people-tasks" question={businesses.transition} next="02 · People & tasks" />
+  </div>
+</section>
+<section id="people-tasks" data-threaded data-surface="paper" class="chapter-frame story" data-chapter-frame>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">02 · People &amp; tasks<span class="folio-place"> · {place}</span></div>
+      <h2 class="sr-only">People and tasks</h2>
+    </header>
+    <div
+      class="story-pair scene xray-scene"
+      id="occupation-tasks"
+      data-story-step
+      data-scene="tasks"
+    >
+      <div class="story-copy notebook-note scene-head">
+        <h3 class="opener">A job is a collection of tasks.</h3>
+        <p>
+          Take software developers. Their job comes down to {word(d.totalTasks)} listed tasks. How many
+          could AI technically help with or carry out?
+        </p>
+      </div>
+      <div class="scene-stage xray" data-xray>
+        <div class="xray-plate">
+          <div class="notebook xray-sheet">
+            <div class="story-meta">
+              Task scores <span>Cut ≥ {occupations.centralTaskCut} / 100</span>
+            </div>
+            <p class="story-note">ILO/NASK scores for ISCO 2512. Select a task for details.</p>
+            <div class="xray-list">
+              <span class="xray-cut" aria-hidden="true"
+                ><i>Cut {occupations.centralTaskCut}</i><b></b></span
+              >
+              {
+                d.tasks.map((task) => (
+                  <details class:list={['task', { reached: task.passesThreshold }]}>
+                    <summary>
+                      <>
+                        <span class="task-num">0{task.index}</span>
+                        <span>{task.shortLabel}</span>
+                        <strong>{count(task.centralScore100, 2)}</strong>
+                      </>
+                      <span class="rail" aria-hidden="true">
+                        <i style={`width:${task.centralScore100}%`} />
+                      </span>
+                    </summary>
+                    <p>{task.description}</p>
+                    <p class="story-note">
+                      {task.sourceTag.charAt(0).toUpperCase() + task.sourceTag.slice(1)} · Base{' '}
+                      {count(task.baseScore100, 2)} ·{' '}
+                      {task.passesThreshold ? 'Reaches' : 'Below'} the cut after the{' '}
+                      {occupations.centralAdvancePct}% adjustment.
+                    </p>
+                  </details>
+                ))
+              }
+            </div>
+            <div class="xray-sum" aria-hidden="true">
+              <div class="xray-band">
+                {
+                  d.components.map((c, i) => (
+                    <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
+                  ))
+                }
+                <span class="xray-mark" style={`left:${d.exposureScore2027}%`}></span>
+              </div>
+              <div class="xray-weights">
+                {
+                  d.components.map((c) => (
+                    <span style={`width:${(c.score * c.weight) / 100}%`}>{c.weight}%</span>
+                  ))
+                }
+              </div>
+              <strong class="xray-stamp">{count(d.exposureScore2027, 2)}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="story-copy notebook-note scene-body">
+        <!-- While the list is held, one line for each step scrolls under it or beside it. -->
+        <ol class="xray-steps" aria-hidden="true">
+          <li data-xray-caption="1">
+            Each task gets a technical exposure score out of 100.
+          </li>
+          <li data-xray-caption="2">
+            <span class="giant">{d.exposedTasks} <small>of</small> {d.totalTasks}</span>
+            score <b>{occupations.centralTaskCut}</b> or more. We count those tasks as exposed.
+          </li>
+          <li data-xray-caption="3">
+            Those tasks, plus two other measures, give the whole job a score: <b
+              >{count(d.exposureScore2027, 2)}</b
+            >.
+          </li>
+        </ol>
+        <!-- The answer comes after the chart. While the list is held, the second line above shows it. -->
+        <div class="xray-call">
+          <p class="giant">{d.exposedTasks} <small>of</small> {d.totalTasks}</p>
+          <p>score {occupations.centralTaskCut} or more. We count those tasks as exposed.</p>
+        </div>
+        <p>{peopleAndTasks.taskVsHoursDisclaimer}</p>
+        <p class="story-note">Tasks vary by speciality.</p>
+      </div>
+    </div>
+    <div class="story-rule score-call" id="occupation-formula" data-story-step>
+      <div class="story-copy">
+        <p class="story-meta">From tasks to occupations</p>
+        <h3>How do tasks become a score?</h3>
+        <p>
+          The model combines task coverage, average exposure, applicability and autonomy. Software
+          developers score <strong>{count(d.exposureScore2027, 2)} out of 100</strong>.
+        </p>
+        <EvidenceLinks figure="task-scores" />
+      </div>
+      <div class="formula">
+        <table>
+          <caption class="sr-only">Software developers · weighted score</caption>
+          <thead><tr><th>Measure</th><th>Score</th><th>Weight</th></tr></thead>
+          <tbody
+            >{
+              d.components.map((c) => (
+                <tr>
+                  <>
+                    <th scope="row">{c.label}</th>
+                    <td>{count(c.score, 2)}</td>
+                    <td>{c.weight}%</td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+        <div class="formula-band" aria-hidden="true">
+          {
+            d.components.map((c, i) => (
+              <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
+            ))
+          }
+        </div>
+        <div class="score-stamp">
+          {count(d.exposureScore2027, 2)}<small>Occupation score · ISCO 2512</small>
+        </div>
+      </div>
+    </div>
+    <details class="story-table"><summary>Inside information and communication</summary>
+    <div class="story-pair">
+      <div class="story-copy">
+        <p class="story-meta">Inside one industry</p>
+        <h3>Information and communication</h3>
+        <p>
+          Software developers are one of many occupations in this sector. Of its
+          {count(j.peopleEmployed)} people, {count(base)} are paid employees.
+        </p>
+        <EvidenceLinks figure="industry-mix" />
+      </div>
+      <figure class="mix-plate">
+        <div class="mix-dial">
+          <svg viewBox="0 0 220 220" aria-hidden="true" data-ring>
+            <circle
+              cx="110"
+              cy="110"
+              r="104"
+              fill="none"
+              stroke="#718691"
+              stroke-width="4"
+              pathLength="100"
+              stroke-dasharray=".1 .9"></circle>
+            {
+              mix.map((r, i) => (
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="84"
+                  fill="none"
+                  stroke={tones[i]}
+                  stroke-width="26"
+                  pathLength="100"
+                  transform="rotate(-90 110 110)"
+                  stroke-dasharray={`${r.share} 100`}
+                  stroke-dashoffset={-mix.slice(0, i).reduce((sum, g) => sum + g.share, 0)}
+                />
+              ))
+            }
+          </svg>
+          <div><b>{compact(base)}</b><span>employees</span></div>
+        </div>
+        <table>
+          <caption class="sr-only">Estimated share of employees in NACE J</caption>
+          <tbody
+            >{
+              mix.map((r, i) => (
+                <tr>
+                  <>
+                    <th scope="row">
+                      <i style={`--tone:${tones[i]}`} />
+                      {r.name}
+                    </th>
+                    <td>{pct(r.share)}</td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+        <figcaption class="story-note">Shares of paid employees.</figcaption>
+      </figure>
+    </div>
+    </details>
+    <ChapterBridge href="#exposure" question={peopleAndTasks.transition} next="03 · Exposure" />
+  </div>
+</section>
+<ExposureStory {exposure} territory={t} {summary} {occupations} />
+<script>
+  import { initWorkStory } from '../islands/work-story';
+  initWorkStory();
+</script>

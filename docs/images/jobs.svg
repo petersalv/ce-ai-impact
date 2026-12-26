@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="Exposure scores from 0 to 100: Data entry clerks 75, Accounting clerks 71, Translators 65, Software developers 62, Shop assistants 41, Lawyers 29, Lorry drivers 26, Primary teachers 23, Nurses 19, Carpenters 16, Office cleaners 11." font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" fill="#F4F1EA">
+<rect width="720" height="560" rx="14" fill="#0B1D2B"/>
+<path d="M494 50V540" stroke="#F4F1EA" stroke-opacity=".55" stroke-dasharray="3 5"/>
+<text x="494" y="38" text-anchor="middle">Highly exposed: above 60</text>
+<text x="222" y="94" text-anchor="end">Data entry clerks</text>
+<path d="M236 78H554.1a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#7ADFFF"/>
+<text x="568.1" y="94" font-weight="600">75</text>
+<text x="222" y="136" text-anchor="end">Accounting clerks</text>
+<path d="M236 120H535.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#7ADFFF"/>
+<text x="549.9" y="136" font-weight="600">71</text>
+<text x="222" y="178" text-anchor="end">Translators</text>
+<path d="M236 162H511.70000000000005a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#7ADFFF"/>
+<text x="525.7" y="178" font-weight="600">65</text>
+<text x="222" y="220" text-anchor="end">Software developers</text>
+<path d="M236 204H498.6a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#7ADFFF"/>
+<text x="512.6" y="220" font-weight="600">62</text>
+<text x="222" y="262" text-anchor="end">Shop assistants</text>
+<path d="M236 246H408.1a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="422.1" y="262" font-weight="600">41</text>
+<text x="222" y="304" text-anchor="end">Lawyers</text>
+<path d="M236 288H357.7a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="371.7" y="304" font-weight="600">29</text>
+<text x="222" y="346" text-anchor="end">Lorry drivers</text>
+<path d="M236 330H342.4a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="356.4" y="346" font-weight="600">26</text>
+<text x="222" y="388" text-anchor="end">Primary teachers</text>
+<path d="M236 372H328.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="342.9" y="388" font-weight="600">23</text>
+<text x="222" y="430" text-anchor="end">Nurses</text>
+<path d="M236 414H314a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="328" y="430" font-weight="600">19</text>
+<text x="222" y="472" text-anchor="end">Carpenters</text>
+<path d="M236 456H301.2a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="315.2" y="472" font-weight="600">16</text>
+<text x="222" y="514" text-anchor="end">Office cleaners</text>
+<path d="M236 498H280.2a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H236z" fill="#4A7C95"/>
+<text x="294.2" y="514" font-weight="600">11</text>
+</svg>

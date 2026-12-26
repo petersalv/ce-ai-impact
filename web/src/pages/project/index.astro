@@ -1,0 +1,480 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import EssayAtlas from '../../components/project/EssayAtlas.astro';
+import Kinetic from '../../components/project/Kinetic.astro';
+import ModelGlyph from '../../components/project/ModelGlyph.astro';
+import ContactIcon from '../../components/ContactIcon.astro';
+import { AUTHOR_PROFILE } from '../../content/author';
+import { getMethodTitles, getSourceRegistry } from '../../content/project';
+import {
+  WORKFORCE_2024,
+  exposureRange,
+  projectVolumes,
+  reportModels,
+} from '../../content/project-overview';
+import { SOURCE_TOPICS } from '../../content/project-sources';
+import { formatCompactCount as compact, formatCount as count } from '../../lib/format';
+import '../../styles/project-essay.css';
+
+const v = projectVolumes();
+const w = WORKFORCE_2024;
+const models = reportModels();
+const range = exposureRange();
+const methodTitles = getMethodTitles();
+const records = getSourceRegistry();
+const organisations = [...new Set(records.map((record) => record.organisation))].sort((a, b) =>
+  a.localeCompare(b, 'en-GB'),
+);
+const topics = SOURCE_TOPICS.map((topic) => {
+  const own = records.filter((record) => record.topic === topic.id);
+  return { ...topic, records: own, publishers: [...new Set(own.map((r) => r.organisation))] };
+}).filter((topic) => topic.records.length > 0);
+
+const volumes = [
+  [v.shares, 'Occupational shares estimated'],
+  [v.profiles, 'Workforce profiles'],
+  [v.tasks, 'Tasks scored'],
+  [v.occupations, 'Civilian occupations'],
+  [v.activities, 'Business activities'],
+  [v.countries, 'EU member states'],
+  [v.enterprises, 'Enterprises'],
+  [v.employees, 'Employees covered'],
+] as const;
+// The step the debate skips, then the one this study leaves out.
+const chain = [
+  ['AI', 'What it can do', ''],
+  ['Tasks', 'Which ones could it help with?', 'study'],
+  ['Occupations', 'Who does those tasks?', 'study'],
+  ['People', 'How many, in each country?', 'study'],
+  ['Jobs lost', 'Not predicted here', 'open'],
+] as const;
+// Literature to read beside the results, not source records: the count in 04 covers data only.
+const studies = [
+  {
+    name: 'ILO, 2025',
+    url: 'https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure',
+    finding: 'In high-income countries, 34% of employment has some exposure to generative AI.',
+    note: 'That index has four levels of exposure, from low to high, and covers all employment. This study counts only the occupations it rates as highly exposed, among employees in EU businesses. It also uses the ILO’s own task scores, so the two results are not independent.',
+  },
+  {
+    name: 'IMF, 2023',
+    url: 'https://www.imf.org/en/publications/wp/issues/2023/10/04/labor-market-exposure-to-ai-cross-country-differences-and-distributional-implications-539656',
+    finding: 'Some exposed jobs are more likely to be supported by AI, others to be replaced.',
+    note: 'The paper separates the two in six countries, none of them in the EU. This study does not: a highly exposed job here could be either.',
+  },
+  {
+    name: 'Dorn and others, 2026',
+    url: 'https://jklaeui.github.io/download/DEKMS_genai_unemployment.pdf',
+    finding:
+      'In Switzerland, unemployment grew 44% more in highly exposed occupations than in those with little exposure.',
+    note: 'The authors compare the 90th and 10th percentiles of a different exposure score, from November 2022 to October 2026. This study does not measure effects that have already happened.',
+  },
+] as const;
+const short = (value: number) => (value < 1_000_000 ? count(value) : compact(value));
+---
+
+<ProjectLayout section="overview">
+  <article>
+    <header class="ink-band ink-band--opening" data-surface="ink">
+      <div class="folio essay-opening">
+        <div>
+          <p class="type-meta essay-label">The Project</p>
+          <h1>How this study <em>was built.</em></h1>
+          <p>
+            The report shows the results. This page covers the work behind them: the reason for the
+            study, its data, its models, its sources and its author.
+          </p>
+        </div>
+        <EssayAtlas id="front" />
+      </div>
+    </header>
+
+    <section class="folio" id="why" data-project-block>
+      <div class="essay-spread">
+        <div>
+          <p class="type-meta essay-label">01 <span>Why it matters</span></p>
+          <Kinetic text="The missing step between AI and jobs." />
+        </div>
+        <div class="essay-copy">
+          <p>
+            How many jobs will AI take? Studies by the ILO, Microsoft and Anthropic show which tasks
+            AI could do and how people already use it. Everyday use still trails what is technically
+            possible.
+          </p>
+          <p>
+            Less is known about what would happen in Europe if that gap closed: to its businesses,
+            its workers and its public finances.
+          </p>
+          <p>
+            This study works on that missing step. It applies one method to all {v.countries} EU member
+            states and estimates how many employees work in the occupations most exposed to AI.
+          </p>
+        </div>
+      </div>
+      <ol class="chain" aria-label="From AI to jobs, and the part this study covers">
+        {
+          chain.map(([name, text, kind], i) => (
+            <li class:list={[kind && `chain__${kind}`]} style={`--i:${i}`}>
+              <strong>{name}</strong>
+              <span>{text}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="what-if">
+        <h3>What if AI exposure <em>became reality in Europe?</em></h3>
+        <div>
+          <p>
+            Closing the gap would not mean losing every exposed job, because AI can also help people
+            do their work. To show what is at stake, the report tests an extreme case: every
+            employee in a highly exposed occupation spends 2027 out of work.
+          </p>
+          <p><strong>It is a hypothesis, not a forecast for 2027.</strong></p>
+          <p>
+            <strong>This is one side of the story.</strong> AI may also create work that does not exist
+            yet. <strong>And a job does not have to disappear to change.</strong> If the same work takes
+            far fewer hours, staffing, pay, profits and the way wealth is shared can all shift, even when
+            every occupation still exists. This study does not measure that. It asks a narrower question:
+            what is at stake in the jobs people hold today.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ink-band" id="data" data-surface="ink" data-project-block>
+      <div class="folio">
+        <p class="type-meta essay-label">02 <span>Data in numbers</span></p>
+        <Kinetic text="What went into it." />
+        <figure class="field">
+          <div class="field__stage" data-field aria-hidden="true"><canvas></canvas></div>
+          <figcaption>One dot stands for 10,000 estimated shares.</figcaption>
+        </figure>
+        <dl class="volume-grid">
+          {
+            volumes.map(([value, label]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd title={count(value)}>{short(value)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="essay-spread">
+          <p>
+            A workforce profile is the estimated mix of occupations for one activity, one business
+            size and one territory. The {count(v.shares)} shares are model estimates, not survey records.
+          </p>
+          <div>
+            <details>
+              <summary>How we count them</summary>
+              <p>
+                The 2024 workforce archive covers {w.territories} territories (the {v.countries} countries
+                and the EU), {w.activities} activities at four levels of detail and {w.sizeViews} views
+                by business size. That makes {count(v.profiles)} profiles. Each has up to {
+                  w.categories
+                } occupational categories, and we count only those with an estimate. Activity levels and
+                size views overlap, so the profiles do not describe separate groups of people.
+              </p>
+            </details>
+            <details>
+              <summary>How we check them</summary>
+              <p>
+                Before any page is built, {v.verifiedFiles} archived files must match their fingerprints.
+                The {v.countries} countries must also add up to the EU total.
+              </p>
+              <a href="/project/under-the-hood/#checks">All the checks →</a>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="folio" id="models" data-project-block>
+      <p class="type-meta essay-label">03 <span>Models</span></p>
+      <Kinetic text="How each section is calculated." />
+      <p>The numbers match the sections of the report. Open one to see its formulas.</p>
+      <div class="project-rows">
+        {
+          models.map((m) => (
+            <details>
+              <summary>
+                <span class="row-mark">
+                  <span class="row-number type-tabular">{m.number}</span>
+                  <ModelGlyph number={m.number} />
+                </span>
+                <span class="row-main">
+                  <span class="row-title">{m.title}</span>
+                  <span class="row-note">{m.idea}</span>
+                </span>
+                <span class="row-tag type-meta">{m.nature}</span>
+              </summary>
+              <div class="row-body">
+                <ul class="row-formulas">
+                  {m.formulas.map((formula) => (
+                    <li>{formula}</li>
+                  ))}
+                </ul>
+                {m.note && <p>{m.note}</p>}
+                <ul class="row-links">
+                  {m.walkthrough && (
+                    <li>
+                      <a href={`/project/under-the-hood/#${m.walkthrough.anchor}`}>
+                        {m.walkthrough.label} →
+                      </a>
+                    </li>
+                  )}
+                  {m.methods.map((id) => (
+                    <li>
+                      <a href={`/project/under-the-hood/#method-${id}`}>{methodTitles[id]} →</a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href={`/report/eu-27/#${m.anchor}`}>See it in the report →</a>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <aside class="assumption assumption--range" aria-labelledby="exposure-range">
+        <div>
+          <h3 id="exposure-range">How the study reaches {range.central}</h3>
+          <p>
+            The report estimates that {range.central} of the EU employees it covers work in highly exposed
+            occupations. Two choices about AI shape that central estimate:
+          </p>
+          <ul>
+            <li>
+              <strong>How much AI improves by 2027.</strong> The study raises every task score by
+              {range.advance}%.
+            </li>
+            <li>
+              <strong>When a task counts as one AI could help with.</strong> The study asks for a score
+              of at least {range.cut} out of 100.
+            </li>
+          </ul>
+          <p>
+            To show how much these choices matter, the study also tests a lower and a higher value
+            for each. The {range.cases} combinations give results from {range.min} to {range.max},
+            and the report uses the one in the middle of both choices: {range.central}. The study
+            does not say how likely each result is. Technical exposure is an estimate. It does not
+            predict job losses.
+          </p>
+          <p>
+            One more choice stays the same in every combination: an occupation is highly exposed
+            when its own score is above {range.threshold}. Moving that line would also change the
+            result.
+          </p>
+        </div>
+        <table class="range">
+          <caption>Share of EU employees in highly exposed occupations</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="colgroup" colspan={range.cuts.length}>Score needed for a task to count</th>
+            </tr>
+            <tr>
+              <th scope="col">AI progress by 2027</th>
+              {range.cuts.map((cut) => <th scope="col">{cut}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              range.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  {row.cells.map((cell) => (
+                    <td>{cell.central ? <strong>{cell.rate}</strong> : cell.rate}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <div>
+          <h4>Why {range.advance}%?</h4>
+          <p>
+            It is an assumption, not a measurement. The ILO task scores date from 2025 and the
+            scenario is for 2027, so the study allows for modest progress: the midpoint between none
+            and {range.highestAdvance}%. With no progress at all, the EU figure would be {
+              range.noProgress
+            }
+            instead of {range.central}. With {range.highestAdvance}%, it would be {
+              range.mostProgress
+            }.
+          </p>
+          <p>
+            The scale comes from
+            <a
+              href="https://www.anthropic.com/research/economic-index-december-2026-report"
+              rel="external">a survey of Claude users by Anthropic</a
+            >. In October 2026, about 650 people estimated that AI could do 44.2% of their work
+            tasks on its own. In April, they had expected 50.8% by April 2027. That is about
+            {range.highestAdvance}% more, the highest case tested here, and the study takes half of
+            it. These are people’s estimates, and applying them to task scores is a choice of the
+            study.
+          </p>
+        </div>
+      </aside>
+      <aside class="assumption" aria-labelledby="a-full-year">
+        <div class="assumption__year" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, i) => <i style={`--i:${i}`} />)}
+        </div>
+        <div>
+          <h3 id="a-full-year">Why a full year without work?</h3>
+          <p>
+            The 2027 stress test gives everyone the same twelve months. That is an assumption: some
+            people would find work sooner and others later. Long spells do happen. In 2024, around
+            one in three unemployed people in the EU had been out of work for a year or more,
+            <a
+              href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20251111-2"
+              rel="external">according to Eurostat</a
+            >.
+          </p>
+          <p>
+            Changing career can take longer when skills belong to one occupation. Software
+            developers could be an example. This study does not measure how long it would take them.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="folio" id="sources" data-project-block>
+      <p class="type-meta essay-label">04 <span>Sources</span></p>
+      <Kinetic text="Where the data come from." />
+      <p>
+        The study uses {records.length} sources, all official statistics, published research or open reference
+        data. Each one opens a record with its dates, codes and original links.
+      </p>
+      <div class="project-rows">
+        {
+          topics.map((topic) => (
+            <details>
+              <summary>
+                <span class="row-mark row-dots" aria-hidden="true">
+                  {topic.records.map((_, i) => (
+                    <i style={`--i:${i}`} />
+                  ))}
+                </span>
+                <span class="row-main">
+                  <span class="row-title">{topic.title}</span>
+                  <span class="row-note">{topic.publishers.join(', ')}</span>
+                </span>
+                <span class="row-tag type-meta">
+                  {topic.records.length} {topic.records.length === 1 ? 'source' : 'sources'}
+                </span>
+              </summary>
+              <ul class="row-body row-sources">
+                {topic.records.map((record) => (
+                  <li>
+                    <a href={`/project/data-and-sources/#source-${record.id}`}>{record.title}</a>
+                    <span>
+                      {record.organisation} · {record.years}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </div>
+      <aside class="compare" aria-labelledby="how-this-compares">
+        <h3 id="how-this-compares">How this compares</h3>
+        <p>
+          Here is what three other studies found. Their findings are not used in this one and do not
+          validate it.
+        </p>
+        <ul>
+          {
+            studies.map((study) => (
+              <li>
+                <a href={study.url} rel="external">
+                  {study.name}
+                </a>
+                <strong>{study.finding}</strong>
+                <p>{study.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </section>
+
+    <section class="folio essay-spread" id="about-me" data-project-block>
+      <div>
+        <p class="type-meta essay-label">05 <span>About me</span></p>
+        <Kinetic text="Why I made this." />
+      </div>
+      <div class="essay-copy">
+        {AUTHOR_PROFILE?.bio.map((paragraph) => <p>{paragraph}</p>)}
+        {
+          AUTHOR_PROFILE?.name && (
+            <p class="author-signature">
+              <strong>{AUTHOR_PROFILE.name}</strong>
+              {AUTHOR_PROFILE.role && <span>{AUTHOR_PROFILE.role}</span>}
+            </p>
+          )
+        }
+        {
+          AUTHOR_PROFILE && AUTHOR_PROFILE.contact.length > 0 && (
+            <ul class="author-contact" aria-label="Contact and code">
+              {AUTHOR_PROFILE.contact.map((link) => (
+                <li>
+                  <a
+                    class="touch-target"
+                    href={link.url}
+                    rel={link.url.startsWith('mailto:') ? undefined : 'external'}
+                    aria-label={link.label}
+                  >
+                    <ContactIcon icon={link.icon} />
+                    <span>{link.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        <details>
+          <summary>Credits</summary>
+          <p>
+            Data: {organisations.join(', ')}. Using their data does not mean that they reviewed or
+            endorse this study.
+          </p>
+          <p>Map: country boundaries from Natural Earth, in the public domain.</p>
+          <p>
+            Typefaces: Source Serif 4, Inter and IBM Plex Mono, under the SIL Open Font License 1.1.
+          </p>
+          <p>
+            Software: Astro (MIT licence), D3 (ISC licence) and GSAP (GreenSock standard no-charge
+            licence).
+          </p>
+        </details>
+      </div>
+    </section>
+  </article>
+</ProjectLayout>
+
+<script>
+  // The opening map rests while it is off the screen.
+  const map = document.querySelector('[data-atlas]');
+  if (map) {
+    new IntersectionObserver(([entry]) => {
+      map.classList.toggle('is-away', !entry!.isIntersecting);
+    }).observe(map);
+  }
+
+  // Fetched one screen ahead of the data section, never at start-up.
+  const data = document.getElementById('data');
+  if (data) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        void import('../../islands/project-scenes').then((scenes) => scenes.initProjectScenes());
+      },
+      { rootMargin: '100% 0px' },
+    );
+    observer.observe(data);
+  }
+</script>

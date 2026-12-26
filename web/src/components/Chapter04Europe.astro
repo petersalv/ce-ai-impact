@@ -1,0 +1,1038 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import '../styles/chapter04.css';
+import EvidenceLinks from './EvidenceLinks.astro';
+import SectorBalance from './SectorBalance.astro';
+import { partialCoverageLine } from '../lib/notes';
+import { sectorLabel } from '../lib/story';
+import type { AcrossEuropeSegment } from '../content/report-script';
+import {
+  CH04_DIVERGING_LEGEND,
+  COMPACT_SLOPE,
+  atlasAnchor,
+  buildCompactSlopeWires,
+  buildFoldModel,
+  buildEuSectorShares,
+  buildSectorBalance,
+  buildSlopegraphModel,
+  spreadLabels,
+  fitAtlas,
+  formatDualRankSummary,
+} from '../lib/ch04';
+import { getAtlasGeometry, getMemberStates } from '../lib/territories';
+import {
+  formatCompactCount,
+  formatOrdinal,
+  formatPercent,
+  formatSignedPp,
+  placeName,
+} from '../lib/format';
+import type { EuSummary, TerritoryBundle } from '../lib/types';
+
+interface Props {
+  territory: TerritoryBundle;
+  euSummary: EuSummary;
+  segment: AcrossEuropeSegment;
+}
+
+const { territory, euSummary, segment } = Astro.props;
+const slope = buildSlopegraphModel(euSummary, territory.geo);
+const balance = buildSectorBalance(territory);
+// The column header carries the unit, so the table fits a 320 px phone.
+const signed = (pp: number | null) => formatSignedPp(pp, 2).replace(' pp', '');
+// Same order as the chart: from the sector furthest above the EU to the one furthest below.
+const sectorRows = territory.acrossEurope.sectoralGapDecomposition.allSections
+  .map((row) => ({
+    ...row,
+    share: territory.isEu
+      ? territory.exposure.bySector.find((r) => r.nace === row.nace)?.shareOfExposedPct
+      : row.territoryComponentPct,
+  }))
+  .sort((a, b) =>
+    territory.isEu
+      ? (b.share ?? 0) - (a.share ?? 0)
+      : (b.contributionPp ?? 0) - (a.contributionPp ?? 0),
+  );
+const fold = buildFoldModel(euSummary, territory.geo);
+const foldLabel = `Shares of the EU’s exposed employees by member state, clockwise from the top: ${fold.ribbons
+  .slice(0, 3)
+  .map((r) => `${r.name} ${formatPercent(r.pct, 2)}`)
+  .join(', ')}, together ${formatPercent(fold.topThreeContributionPct, 2)}, more than half.${
+  fold.focus && !fold.focus.isTopThree
+    ? ` ${fold.focus.name}: ${formatPercent(fold.focus.pct, 2)}, ${formatOrdinal(fold.focus.countRank)}.`
+    : ''
+}`;
+
+const stepTitles = ['Germany', 'Top two', 'Top three'];
+// 04C on a phone: one line for each step of the ring.
+const foldLines = fold.steps.map(({ country, share }, i) => ({
+  lead:
+    i === 0
+      ? `Of the EU’s exposed employees, ${country.name} alone accounts for`
+      : `${country.name} takes the top ${i === 1 ? 'two' : 'three'} to`,
+  value: formatPercent(share),
+}));
+const countOrder = [...slope.allRankedByShare].sort((a, b) => a.countRank - b.countRank);
+
+// Map → dots → ranking. Each country starts at a point inside
+// its own land mass and travels to its rate rank. Without JavaScript or with
+// reduced motion the final ranking is the only state.
+const atlas = getAtlasGeometry().memberStates;
+const anchors: Record<string, [number, number]> = Object.fromEntries(
+  slope.wires.map((w) => [w.geo, atlasAnchor(atlas[w.geo]!)]),
+);
+// Portugal and Ireland name their partial coverage beside the rate and both ranks.
+const coverageNotes = new Map(
+  getMemberStates().map((m) => [m.geo, partialCoverageLine(m) ?? undefined]),
+);
+const mapHint = 'Select a country to see its key figures here.';
+const mapFacts = (row: (typeof slope.allRankedByShare)[number]) => ({
+  name: row.name,
+  share: formatPercent(row.exposureSharePct, 2),
+  shareRank: `${formatOrdinal(row.shareRank)} of 27`,
+  gap: `${formatSignedPp(row.euGapPp, 2)} vs EU-27`,
+  count: formatCompactCount(row.exposedEmployees),
+  countRank: `${formatOrdinal(row.countRank)} of 27`,
+  weight: `${formatPercent(row.euContributionPct, 2)} of EU total`,
+  note: coverageNotes.get(row.geo),
+});
+const homeFacts = slope.activeEntry
+  ? mapFacts(slope.activeEntry)
+  : {
+      name: territory.name,
+      share: formatPercent(euSummary.headline.exposureSharePct, 2),
+      shareRank: '27 member states',
+      gap: 'Reference for the map',
+      count: formatCompactCount(euSummary.headline.exposedEmployees),
+      countRank: '27 member states',
+      weight: '100% of EU total',
+      note: undefined,
+    };
+// Too small to tap on a phone: a wider invisible area selects them. The sea around
+// Malta and Cyprus is free; Luxembourg takes a little from its neighbours.
+const tapAreas = [
+  { geo: 'MT', r: 40 },
+  { geo: 'CY', r: 40 },
+  { geo: 'LU', r: 10 },
+];
+const wideFit = fitAtlas({ x: -40, y: 0, width: 560, height: 460 });
+const compactFit = fitAtlas({ x: 0, y: 18, width: 360, height: 198 });
+const compactWires = buildCompactSlopeWires(slope);
+const compactFocusWires = compactWires.filter((w) => w.isFocus);
+// Neighbouring ranks sit closer than a line of text: spread the labels, join each to its dot.
+const compactLabelY = {
+  left: spreadLabels(
+    compactFocusWires.map((w) => w.yLeft),
+    15,
+    27,
+  ),
+  right: spreadLabels(
+    compactFocusWires.map((w) => w.yRight),
+    15,
+    27,
+  ),
+};
+const compactFocus = slope.wires
+  .filter((w) => w.isFocus)
+  .map((w) => {
+    const at = compactFocusWires.findIndex((cw) => cw.geo === w.geo);
+    const c = compactFocusWires[at]!;
+    return {
+      labelLeft: compactLabelY.left[at]!,
+      labelRight: compactLabelY.right[at]!,
+      single: !territory.isEu,
+      name: w.name,
+      yLeft: c.yLeft,
+      yRight: c.yRight,
+      leftRank: formatOrdinal(w.shareRank),
+      rightRank: formatOrdinal(w.countRank),
+      leftValue: `${formatOrdinal(w.shareRank)} · ${formatPercent(w.exposureSharePct, 2)}`,
+      rightCount: formatCompactCount(w.exposedEmployees),
+      rightShare: `${formatPercent(w.euContributionPct, 2)} of EU`,
+    };
+  });
+// Rank ends (1st, 27th) unless a focus label already sits there.
+const compactTicks = (() => {
+  const yTop = compactWires.find((w) => w.shareRank === 1)!.yLeft;
+  const yEnd = compactWires.find((w) => w.shareRank === 27)!.yLeft;
+  const near = (rank: number, side: 'shareRank' | 'countRank') =>
+    slope.wires.some((w) => w.isFocus && Math.abs(w[side] - rank) <= (territory.isEu ? 0 : 3));
+  const ticks = (side: 'shareRank' | 'countRank') =>
+    [
+      { rank: 1, y: yTop, label: '1st' },
+      { rank: 27, y: yEnd, label: '27th' },
+    ].filter((t) => !near(t.rank, side));
+  return { left: ticks('shareRank'), right: ticks('countRank') };
+})();
+const compactLabel = slope.activeEntry
+  ? `Ranks of the 27 member states by exposure rate and by exposed employees. ${slope.activeEntry.name}: ${formatDualRankSummary(slope.activeEntry)}.`
+  : 'Ranks of the 27 member states by exposure rate and by exposed employees. Germany, France and Italy have the most exposed employees.';
+---
+
+<section
+  id="across-europe"
+  data-threaded
+  class="chapter-frame story night"
+  data-surface="ink"
+  data-chapter-frame
+  data-ch04-root
+>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">
+        {segment.indexLabel}<span class="folio-place">
+          · {territory.isEu ? 'EU-27' : territory.name}</span
+        >
+      </div>
+      <h2 class="sr-only">Across Europe</h2>
+    </header>
+
+    <div class="story-pair" data-story-step id="across-europe-map">
+      <div class="story-copy">
+        <h3 class="opener">One map. Two rankings.</h3>
+        <p>{territory.isEu ? segment.headline : segment.body}</p>
+        <p class="story-note">Differences from the EU share in percentage points (pp).</p>
+        {
+          territory.opening.excludedSectors && (
+            <p class="story-note">{partialCoverageLine(territory)}</p>
+          )
+        }
+        {segment.caveatNotes.map((note) => <p class="story-note">{note}</p>)}
+        <EvidenceLinks figure="national-share" />
+      </div>
+      <div class="ch04-map-shell">
+        <svg
+          class="ch04-map-svg"
+          viewBox="0 0 560 524"
+          role="group"
+          aria-label={`Diverging choropleth map of EU-27 technical AI exposure relative to the ${formatPercent(euSummary.headline.exposureSharePct)} EU-27 benchmark`}
+        >
+          <defs>
+            <pattern
+              id="ch04-band-far-below"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect width="6" height="6" fill="#102A3B"></rect>
+              <path d="M0 0V6" stroke="#295975" stroke-width="1.5"></path>
+            </pattern>
+            <pattern
+              id="ch04-band-below"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-45)"
+            >
+              <rect width="6" height="6" fill="#1D4157"></rect>
+              <path d="M0 0V6" stroke="#356C8A" stroke-width="1.2"></path>
+            </pattern>
+          </defs>
+
+          {
+            tapAreas
+              .filter(({ geo }) => geo !== 'LU')
+              .map(({ geo, r }) => (
+                <circle
+                  class="ch04-tap"
+                  cx={anchors[geo]![0]}
+                  cy={anchors[geo]![1]}
+                  r={r}
+                  aria-hidden="true"
+                  data-ch04-tap={geo}
+                />
+              ))
+          }
+          <g>
+            {
+              slope.allRankedByShare.map((row) => {
+                const isActive = !territory.isEu && row.geo === territory.geo;
+                const cls = isActive
+                  ? `ch04-geo ch04-geo--${row.divergenceBand} ch04-geo--active`
+                  : `ch04-geo ch04-geo--${row.divergenceBand}`;
+                const facts = mapFacts(row);
+                return (
+                  <use
+                    href={`/assets/atlas-europe.svg#geo-${row.geo}`}
+                    class={cls}
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-ch04-map-geo={row.geo}
+                    data-name={facts.name}
+                    data-share={facts.share}
+                    data-share-rank={facts.shareRank}
+                    data-gap={facts.gap}
+                    data-count={facts.count}
+                    data-count-rank={facts.countRank}
+                    data-weight={facts.weight}
+                    data-note={facts.note}
+                    aria-label={`${row.name}: ${formatPercent(row.exposureSharePct, 2)} (${formatSignedPp(row.euGapPp, 2)} vs EU-27), ${formatOrdinal(row.shareRank)} by share, ${formatOrdinal(row.countRank)} by count`}
+                  />
+                );
+              })
+            }
+          </g>
+          {
+            tapAreas
+              .filter(({ geo }) => geo === 'LU')
+              .map(({ geo, r }) => (
+                <circle
+                  class="ch04-tap"
+                  cx={anchors[geo]![0]}
+                  cy={anchors[geo]![1]}
+                  r={r}
+                  aria-hidden="true"
+                  data-ch04-tap={geo}
+                />
+              ))
+          }
+          <use class="ch04-geo-selected" aria-hidden="true" data-ch04-selected></use>
+        </svg>
+
+        <div class="ch04-map-facts" aria-live="polite">
+          <strong class="ch04-map-facts__name" data-map-field="name">{homeFacts.name}</strong>
+          <dl>
+            <div>
+              <dt>Exposure rate</dt>
+              <dd>
+                <strong data-map-field="share">{homeFacts.share}</strong>
+                <span data-map-field="shareRank">{homeFacts.shareRank}</span>
+                <span data-map-field="gap">{homeFacts.gap}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Exposed employees</dt>
+              <dd>
+                <strong data-map-field="count">{homeFacts.count}</strong>
+                <span data-map-field="countRank">{homeFacts.countRank}</span>
+                <span data-map-field="weight">{homeFacts.weight}</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="type-note" data-map-hint data-map-field="note">{mapHint}</p>
+          <noscript><a href="#country-rankings">See all countries and ranks</a></noscript>
+        </div>
+
+        <div
+          class="ch04-legend"
+          role="group"
+          aria-label="Diverging band legend (upper-inclusive cuts vs EU-27)"
+        >
+          {
+            CH04_DIVERGING_LEGEND.map((band) => (
+              <span class="ch04-legend__item">
+                <span
+                  class={`ch04-legend__swatch ch04-legend__swatch--${band.id}`}
+                  aria-hidden="true"
+                />
+                <span>{band.shortLabel}</span>
+              </span>
+            ))
+          }
+          {
+            !territory.isEu && (
+              <span class="ch04-legend__item">
+                <span class="ch04-legend__swatch ch04-legend__swatch--active" aria-hidden="true" />
+                <span>{territory.name}</span>
+              </span>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 04B & 04C · 27-Country Dual-Rank Slopegraph & EU Contribution Cross-Fade -->
+    <div
+      class="story-pair story-rule scene"
+      data-story-step
+      id="across-europe-ranks"
+      data-scene="rank"
+    >
+      <div class="story-copy scene-head">
+        <p class="story-meta">Rate and count</p>
+        <h3>What changes when we count employees?</h3>
+        <p>{territory.isEu ? segment.body : segment.headline}</p>
+        {segment.rankCoverageNote && <p class="story-note">{segment.rankCoverageNote}</p>}
+      </div>
+      <div class="ch04-rank stack-md scene-stage" data-ch04-slope-box>
+        <div class="story-switch" role="group" aria-label="Show exposed employees by">
+          <button type="button" class="ui-control" data-ch04-metric="count" aria-pressed="true">
+            Employee count
+          </button>
+          <button
+            type="button"
+            class="ui-control"
+            data-ch04-metric="contribution"
+            aria-pressed="false"
+          >
+            Share of EU total
+          </button>
+        </div>
+
+        <figure class="ch04-rank-figure">
+          <!-- 768 px and wider: every country labelled on both rankings -->
+          <svg
+            class="ch04-slope-svg ch04-slope-svg--wide"
+            data-scene-fit
+            viewBox={slope.viewBox}
+            role="group"
+            aria-label="27-country slopegraph connecting national exposure share rank on the left to exposed employee count rank and EU contribution share on the right"
+            data-ch04-slope-svg
+            data-ch04-morph
+          >
+            <g
+              class="ch04-morph-map"
+              transform={wideFit.transform}
+              aria-hidden="true"
+              data-ch04-morph-map
+            >
+              {
+                slope.wires.map((w) => (
+                  <use href={`/assets/atlas-europe.svg#geo-${w.geo}`} class="ch04-morph-geo" />
+                ))
+              }
+            </g>
+            <g data-ch04-axis="left">
+              <text class="ch04-axis-title" x={slope.xLeft} y="12" text-anchor="end">
+                Exposure rate
+              </text>
+              <path class="ch04-axis-line" d={`M${slope.xLeft} 20V444`}></path>
+            </g>
+            <g data-ch04-axis="right">
+              <text
+                class="ch04-axis-title"
+                x={slope.xRight}
+                y="12"
+                text-anchor="start"
+                data-ch04-right-axis-title
+              >
+                Exposed employees
+              </text>
+              <path class="ch04-axis-line" d={`M${slope.xRight} 20V444`}></path>
+            </g>
+
+            {
+              slope.wires.map((w) => {
+                const [ox, oy] = wideFit.point(anchors[w.geo]!);
+                return (
+                  <g
+                    class={`ch04-wire-group ${w.isFocus ? 'ch04-wire-group--active' : ''}`}
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    data-ch04-wire={w.geo}
+                    aria-label={`${w.name}: ${formatDualRankSummary(w)}, ${formatPercent(w.euContributionPct, 2)} of EU total`}
+                  >
+                    <path
+                      class="ch04-wire"
+                      d={w.pathD}
+                      pathLength="1"
+                      data-focus={w.isFocus ? 'true' : undefined}
+                    />
+                    <circle
+                      class="ch04-wire-dot"
+                      cx={slope.xLeft}
+                      cy={w.yLeft}
+                      r={w.isFocus ? 3.5 : 2}
+                      data-ch04-dot="left"
+                      data-ox={ox}
+                      data-oy={oy}
+                    />
+                    <circle
+                      class="ch04-wire-dot"
+                      cx={slope.xRight}
+                      cy={w.yRight}
+                      r={w.isFocus ? 3.5 : 2}
+                      data-ch04-dot="right"
+                    />
+                    <text
+                      class="ch04-wire-label"
+                      x={slope.xLeft - 8}
+                      y={w.yLeft + 3}
+                      text-anchor="end"
+                      data-ch04-label="left"
+                    >
+                      {w.leftLabel}
+                    </text>
+                    <text
+                      class="ch04-wire-label ch04-wire-label--right"
+                      x={slope.xRight + 8}
+                      y={w.yRight + 3}
+                      text-anchor="start"
+                      data-ch04-label="right"
+                      data-count-label={w.rightCountLabel}
+                      data-contrib-label={w.rightShareLabel}
+                    >
+                      {w.rightCountLabel}
+                    </text>
+                  </g>
+                );
+              })
+            }
+          </svg>
+
+          <!-- Below 768 px: the same two rankings, with labels for the focus only -->
+          <svg
+            class="ch04-slope-svg ch04-slope-svg--compact"
+            data-scene-fit
+            viewBox={COMPACT_SLOPE.viewBox}
+            role="img"
+            aria-label={compactLabel}
+            data-ch04-morph
+          >
+            <g
+              class="ch04-morph-map"
+              transform={compactFit.transform}
+              aria-hidden="true"
+              data-ch04-morph-map
+            >
+              {
+                slope.wires.map((w) => (
+                  <use href={`/assets/atlas-europe.svg#geo-${w.geo}`} class="ch04-morph-geo" />
+                ))
+              }
+            </g>
+            <g data-ch04-axis="left">
+              <text class="ch04-axis-title" x={COMPACT_SLOPE.xLeft} y="10" text-anchor="end">
+                Rate rank
+              </text>
+              <path
+                class="ch04-axis-line"
+                d={`M${COMPACT_SLOPE.xLeft} 20V${COMPACT_SLOPE.yBottom + 10}`}></path>
+              {
+                compactTicks.left.map((t) => (
+                  <text
+                    class="ch04-rank-tick"
+                    x={COMPACT_SLOPE.xLeft - 8}
+                    y={t.y + 3}
+                    text-anchor="end"
+                  >
+                    {t.label}
+                  </text>
+                ))
+              }
+            </g>
+            <g data-ch04-axis="right">
+              <text
+                class="ch04-axis-title"
+                data-ch04-compact-title
+                x={COMPACT_SLOPE.xRight}
+                y="10"
+                text-anchor="start"
+              >
+                Count rank
+              </text>
+              <path
+                class="ch04-axis-line"
+                d={`M${COMPACT_SLOPE.xRight} 20V${COMPACT_SLOPE.yBottom + 10}`}></path>
+              {
+                compactTicks.right.map((t) => (
+                  <text class="ch04-rank-tick" x={COMPACT_SLOPE.xRight + 8} y={t.y + 3}>
+                    {t.label}
+                  </text>
+                ))
+              }
+            </g>
+            {
+              compactWires.map((w) => {
+                const [ox, oy] = compactFit.point(anchors[w.geo]!);
+                return (
+                  <g
+                    class={`ch04-wire-group ch04-wire-group--static ${w.isFocus ? 'ch04-wire-group--active' : ''}`}
+                  >
+                    <path
+                      class="ch04-wire"
+                      d={w.pathD}
+                      pathLength="1"
+                      data-focus={w.isFocus ? 'true' : undefined}
+                    />
+                    <circle
+                      class="ch04-wire-dot"
+                      cx={COMPACT_SLOPE.xLeft}
+                      cy={w.yLeft}
+                      r={w.isFocus ? 3.4 : 2}
+                      data-ch04-dot="left"
+                      data-ox={ox}
+                      data-oy={oy}
+                    />
+                    <circle
+                      class="ch04-wire-dot"
+                      cx={COMPACT_SLOPE.xRight}
+                      cy={w.yRight}
+                      r={w.isFocus ? 3.4 : 2}
+                      data-ch04-dot="right"
+                    />
+                  </g>
+                );
+              })
+            }
+            <g class="ch04-compact-labels">
+              {
+                compactFocus.map((f) =>
+                  f.single ? (
+                    <>
+                      <g data-ch04-label="left">
+                        <text
+                          class="ch04-compact-name"
+                          x={COMPACT_SLOPE.xLeft - 10}
+                          y={f.yLeft - 3}
+                          text-anchor="end"
+                        >
+                          {f.name}
+                        </text>
+                        <text
+                          class="ch04-compact-value"
+                          x={COMPACT_SLOPE.xLeft - 10}
+                          y={f.yLeft + 12}
+                          text-anchor="end"
+                        >
+                          {f.leftValue}
+                        </text>
+                      </g>
+                      <g data-ch04-label="right">
+                        <text
+                          class="ch04-compact-name"
+                          x={COMPACT_SLOPE.xRight + 10}
+                          y={f.yRight - 3}
+                        >
+                          {f.rightRank}
+                        </text>
+                        <text
+                          class="ch04-compact-value ch04-wire-label--right"
+                          x={COMPACT_SLOPE.xRight + 10}
+                          y={f.yRight + 12}
+                          data-count-label={f.rightCount}
+                          data-contrib-label={f.rightShare}
+                        >
+                          {f.rightCount}
+                        </text>
+                      </g>
+                    </>
+                  ) : (
+                    <>
+                      <g data-ch04-label="left">
+                        <path
+                          class="ch04-compact-leader"
+                          d={`M${COMPACT_SLOPE.xLeft - 4} ${f.yLeft}L${COMPACT_SLOPE.xLeft - 10} ${f.labelLeft}`}
+                        />
+                        <text
+                          class="ch04-compact-value"
+                          x={COMPACT_SLOPE.xLeft - 13}
+                          y={f.labelLeft + 4}
+                          text-anchor="end"
+                        >
+                          <tspan class="ch04-compact-name">{f.name}</tspan> {f.leftRank}
+                        </text>
+                      </g>
+                      {/* The amounts sit in the caption, at reading size. */}
+                      <g data-ch04-label="right">
+                        <path
+                          class="ch04-compact-leader"
+                          d={`M${COMPACT_SLOPE.xRight + 4} ${f.yRight}L${COMPACT_SLOPE.xRight + 10} ${f.labelRight}`}
+                        />
+                        <text
+                          class="ch04-compact-value"
+                          x={COMPACT_SLOPE.xRight + 13}
+                          y={f.labelRight + 4}
+                        >
+                          {f.rightRank} <tspan class="ch04-compact-name">{f.name}</tspan>
+                        </text>
+                      </g>
+                    </>
+                  ),
+                )
+              }
+            </g>
+          </svg>
+
+          <figcaption
+            class="type-note ch04-caption ch04-caption--wide"
+            aria-live="polite"
+            data-ch04-slope-caption
+          >
+            {
+              slope.activeEntry
+                ? `${slope.activeEntry.name}: ${formatDualRankSummary(slope.activeEntry)} · ${formatPercent(slope.activeEntry.euContributionPct, 2)} of EU-27 exposed employees.`
+                : `Each line connects one country’s two ranks. Germany, France and Italy lead by count.`
+            }
+          </figcaption>
+          <figcaption class="type-note ch04-caption ch04-caption--compact">
+            <span class="sr-only">
+              {slope.activeEntry?.isSameShareAndCountRank ? 'Same rank under both measures. ' : ''}
+              Each line joins one country’s two ranks.
+            </span>
+            <span class="rank-values">
+              {
+                [...compactFocus]
+                  .sort((a, b) => a.yRight - b.yRight)
+                  .map((f) => (
+                    <span>
+                      <span>
+                        {f.name}{' '}
+                        {f.single && (
+                          <span>
+                            {f.leftRank} → {f.rightRank}
+                          </span>
+                        )}
+                      </span>
+                      <strong
+                        data-rank-value
+                        data-count-label={f.rightCount}
+                        data-contrib-label={f.rightShare}
+                      >
+                        {f.rightCount}
+                      </strong>
+                    </span>
+                  ))
+              }
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="story-copy scene-body">
+        {
+          segment.tieNote && (
+            <details>
+              <>
+                <summary>Why do two countries show the same rate?</summary>
+                <p>{segment.tieNote}</p>
+              </>
+            </details>
+          )
+        }
+        <EvidenceLinks figure="dual-rank" />
+      </div>
+    </div>
+
+    <!-- 04C · All 27 segments share one denominator. The static view shows the result. -->
+    <div
+      class="story-pair story-rule scene fold-scene"
+      data-story-step
+      id="eu-concentration"
+      data-scene="fold"
+    >
+      <div class="story-copy scene-head">
+        <p class="story-meta">Share of the EU total</p>
+        <h3>Where are exposed employees concentrated?</h3>
+        <p class:list={[{ 'fold-national': fold.focus }]}>{segment.contribution}</p>
+      </div>
+      <div class="fold-track" data-scene-track>
+        <div class="scene-stage fold-stage">
+          <figure class="fold" data-fold data-step="3">
+            <div class="fold-plot" data-scene-fit role="img" aria-label={foldLabel}>
+              <svg viewBox="-180 -180 360 360" aria-hidden="true">
+                <g fill="none" transform="rotate(-90)">
+                  <circle
+                    r="163"
+                    pathLength="100"
+                    stroke="currentColor"
+                    stroke-width="5"
+                    stroke-dasharray=".1 .9"></circle>
+                  <circle
+                    r="165"
+                    pathLength="100"
+                    stroke="currentColor"
+                    stroke-width="10"
+                    stroke-dasharray=".14 4.86"></circle>
+                  <circle r="104" stroke="currentColor" opacity=".45"></circle>
+                  {
+                    fold.ribbons.map((r) => (
+                      <circle
+                        class="fold-sector"
+                        data-fold-ribbon={r.geo}
+                        r="132"
+                        pathLength="100"
+                        stroke-width="42"
+                        stroke-dasharray={`${r.pct} 100`}
+                        stroke-dashoffset={-r.startPct}
+                      />
+                    ))
+                  }
+                  {
+                    fold.steps.map(({ country: r }, i) => (
+                      <circle
+                        class="fold-gold"
+                        data-fold-arc={i + 1}
+                        r="132"
+                        pathLength="100"
+                        stroke-width="42"
+                        stroke-dasharray={`${r.pct} 100`}
+                        stroke-dashoffset={-r.startPct}
+                      />
+                    ))
+                  }
+                  <circle
+                    class="fold-engraving"
+                    r="132"
+                    pathLength="100"
+                    stroke-width="42"
+                    stroke-dasharray=".10 .40"></circle>
+                  {
+                    fold.ribbons.map((r) => (
+                      <path
+                        d="M110 0H154"
+                        transform={`rotate(${r.startPct * 3.6})`}
+                        stroke="var(--color-ink)"
+                        stroke-width={Math.min(2.4, r.pct * 2)}
+                      />
+                    ))
+                  }
+                  <circle
+                    class="fold-trace"
+                    r="157"
+                    pathLength="100"
+                    stroke-width="2"
+                    stroke-dasharray={`${fold.topThreeContributionPct} 100`}></circle>
+                  <path d="M-104 0H-173" stroke="var(--color-text-ink)" stroke-width="1.5"></path>
+                  {
+                    fold.focus && (
+                      <g transform={`rotate(${(fold.focus.startPct + fold.focus.pct / 2) * 3.6})`}>
+                        <path d="M145 0H165" stroke="var(--color-ink)" stroke-width="5" />
+                        <path d="M145 0H165" stroke="var(--color-ice)" stroke-width="2" />
+                        <circle
+                          cx="165"
+                          r="6"
+                          fill="var(--color-ice)"
+                          stroke="var(--color-ink)"
+                          stroke-width="2"
+                        />
+                      </g>
+                    )
+                  }
+                </g>
+                <text class="fold-half" y="91" text-anchor="middle">50%</text>
+              </svg>
+              {
+                fold.steps.map((step, i) => (
+                  <div
+                    class="fold-value"
+                    aria-hidden="true"
+                    data-fold-value={i + 1}
+                    hidden={i !== 2}
+                  >
+                    <span>{stepTitles[i]}</span>
+                    <strong>{formatPercent(step.share)}</strong>
+                    <small>{formatCompactCount(step.employees)} employees</small>
+                  </div>
+                ))
+              }
+            </div>
+            <figcaption class="fold-key">
+              {
+                fold.steps.map(({ country, share, employees }, i) => (
+                  <button
+                    type="button"
+                    disabled
+                    data-fold-step={i + 1}
+                    aria-pressed={i === 2 ? 'true' : 'false'}
+                    data-total={share}
+                    aria-label={`${country.name} ${formatPercent(country.pct)}. Show ${fold.topThreeNames.slice(0, i + 1).join(' + ')} · ${formatPercent(share)} of the EU total, ${formatCompactCount(employees)} employees`}
+                  >
+                    <span>
+                      {i > 0 && <span aria-hidden="true">+ </span>}
+                      {country.name}
+                    </span>
+                    <b>{formatPercent(country.pct)}</b>
+                  </button>
+                ))
+              }
+            </figcaption>
+          </figure>
+        </div>
+        <!-- Held on a phone, one line for each step scrolls under the ring. -->
+        <ol class="fold-steps" aria-hidden="true">
+          {
+            foldLines.map((line, i) => (
+              <li data-fold-caption={i + 1}>
+                {line.lead} <b>{line.value}</b>.
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="story-copy scene-body fold-body">
+        <p class="fold-call">
+          Germany, France and Italy account for more than half of the EU’s exposed employees.
+        </p>
+        <p class="story-note">
+          The other 24 countries account for {formatPercent(fold.otherContributionPct)}.
+        </p>
+        <EvidenceLinks figure="eu-contribution" />
+      </div>
+    </div>
+
+    <div class="story-table">
+      <!-- Semantic Accessible 27-Row Ranking Table (readable without JS) -->
+      <details class="ch04-details" id="country-rankings">
+        <summary>View 27-country ranking table</summary>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption class="sr-only">
+              All 27 European Union member states ranked by technical AI exposure share and exposed
+              employee count
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Member state</th>
+                <th scope="col" class="num">EU %</th>
+                <th scope="col" class="num">Exposed</th>
+                <th scope="col" class="num">Share rank</th>
+                <th scope="col" class="num">Share (3dp)</th>
+                <th scope="col" class="num">Gap vs EU</th>
+                <th scope="col" class="num">Count rank</th>
+                <th scope="col">Coverage note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                countOrder.map((row) => (
+                  <tr class={row.geo === territory.geo ? 'ch04-row-active' : undefined}>
+                    <td>
+                      <a href={`/report/${row.slug}/#across-europe`} style="color:inherit;">
+                        {row.name} ({row.geo})
+                      </a>
+                    </td>
+                    <td class="num fold-share">
+                      {formatPercent(row.euContributionPct, 2)}
+                      <i
+                        aria-hidden="true"
+                        style={`--share:${(row.euContributionPct / countOrder[0]!.euContributionPct) * 100}%`}
+                      />
+                    </td>
+                    <td class="num">{formatCompactCount(row.exposedEmployees)}</td>
+                    <td class="num">{formatOrdinal(row.shareRank)}</td>
+                    <td class="num">{formatPercent(row.exposureSharePct, 3)}</td>
+                    <td class="num">{formatSignedPp(row.euGapPp, 2)}</td>
+                    <td class="num">{formatOrdinal(row.countRank)}</td>
+                    <td>{row.missingSections ?? 'Complete (17/17)'}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <!-- 04D · Sectors behind the gap: above the EU, below the EU, then the gap -->
+    <div class="story-pair story-rule" data-story-step id="across-europe-gap">
+      <div class="story-copy">
+        <p class="story-meta">Exposure by industry</p>
+        <h3>
+          {
+            territory.isEu
+              ? 'Which industries do they work in?'
+              : balance
+                ? `Which sectors set ${placeName(territory.name)} apart from the EU?`
+                : 'Which industries are missing?'
+          }
+        </h3>
+        <p>{segment.sectoralGapNote}</p>
+        <EvidenceLinks figure="sectoral-gap" />
+      </div>
+
+      {
+        (territory.isEu || balance) && (
+          <div>
+            {balance ? (
+              <SectorBalance balance={balance} />
+            ) : (
+              <div class="ch04-gap-list" role="list" aria-label="Largest sector shares">
+                {buildEuSectorShares(territory).map((row) => (
+                  <div
+                    class:list={['ch04-gap-row', { 'ch04-gap-row--other': row.isOther }]}
+                    role="listitem"
+                  >
+                    <span class="type-label-wrap">{row.label}</span>
+                    <div class="ch04-bar-track" aria-hidden="true">
+                      <div class="ch04-bar-fill" style={`width:${row.barWidthPct}%`} />
+                    </div>
+                    <span class="ch04-gap-val">{row.formattedValue}</span>
+                  </div>
+                ))}
+                <div class="ch04-gap-row" style="border-color:var(--color-warm);" role="listitem">
+                  <strong>All exposed employees</strong>
+                  <span class="type-note">All 17 sectors</span>
+                  <span class="ch04-gap-val" style="color:var(--color-warm);">
+                    {formatPercent(100, 2)}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <details class="ch04-details">
+              <summary>All 17 sectors</summary>
+              <div class="table-scroll">
+                <table class="data-table sector-table">
+                  <caption class="sr-only">
+                    {territory.isEu
+                      ? 'Share of all exposed EU employees in each of the 17 sectors'
+                      : `Exposed employees in each of the 17 sectors as a share of all covered employees, ${placeName(territory.name)} and the EU`}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Sector</th>
+                      <th scope="col" class="num">
+                        {territory.isEu ? 'Share of exposed' : territory.name}
+                      </th>
+                      {!territory.isEu && (
+                        <>
+                          <th scope="col" class="num">
+                            EU
+                          </th>
+                          <th scope="col" class="num">
+                            Gap, pp
+                          </th>
+                        </>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sectorRows.map((row) => (
+                      <tr>
+                        <td class="type-label-wrap">{sectorLabel(row.nace)}</td>
+                        <td class="num">{formatPercent(row.share, 2)}</td>
+                        {!territory.isEu && (
+                          <>
+                            <td class="num">{formatPercent(row.euComponentPct, 2)}</td>
+                            <td class="num">{signed(row.contributionPp)}</td>
+                          </>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">All sectors</th>
+                      <td class="num">
+                        {formatPercent(
+                          territory.isEu ? 100 : territory.acrossEurope.exposureSharePct,
+                          2,
+                        )}
+                      </td>
+                      {!territory.isEu && (
+                        <>
+                          <td class="num">
+                            {formatPercent(euSummary.headline.exposureSharePct, 2)}
+                          </td>
+                          <td class="num">{signed(territory.acrossEurope.euGapPp)}</td>
+                        </>
+                      )}
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </details>
+          </div>
+        )
+      }
+    </div>
+    <ChapterBridge
+      href="#pay-protection"
+      question={segment.transition}
+      next="05 · Pay & protection"
+    />
+  </div>
+</section>

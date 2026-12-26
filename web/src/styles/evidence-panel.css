@@ -1,0 +1,746 @@
+/* EvidencePanel — Mobile bottom-sheet (<1024px), 320px full-screen reflow, Desktop right modal (>=1024px) */
+/* Strict Paper Surface Polarity: #F8F7F2 / #FFFEFA / #11212D / #124AD1 / #92430B — NEVER warm amber text */
+
+html.evidence-scroll-lock,
+html.evidence-scroll-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* 9.6 · One quiet reference per figure, set like a chart footer in print data
+   journalism: a small capitals label, the publishers in the body face, and the
+   note as a compact tag. The row wraps as a unit (the notes never split from
+   one another) and keeps 44 px targets without adding visible height. */
+.evidence-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: var(--space-3) 0 0;
+  font: 400 0.8125rem/1.45 var(--font-body);
+  letter-spacing: 0;
+  color: var(--surface-muted);
+  text-wrap: pretty;
+}
+
+.evidence-links__label {
+  margin-right: 0.55em;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.evidence-links__notes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+/* Small to the eye, 44 px to the finger: the hit area is a pseudo-element. */
+.evidence-trigger {
+  position: relative;
+  display: inline;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--surface-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.evidence-links .evidence-trigger {
+  display: inline-block;
+  padding: 3px 8px 2px;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 999px;
+  font: 500 0.6875rem/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.evidence-trigger::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  transform: translateY(-50%);
+}
+
+.evidence-links .evidence-trigger::after {
+  left: -5px;
+  right: -5px;
+}
+
+@media (hover: hover) {
+  .evidence-trigger:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (hover: hover) {
+  .evidence-links .evidence-trigger:hover {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+}
+
+
+/* Dimmed non-blurred backdrop (sharp underlying chart, zero blur, never resizes behind modal) */
+.evidence-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgba(9, 29, 43, 0.56);
+  opacity: 0;
+  transition: opacity var(--dur-panel-close) var(--ease-panel);
+}
+
+.evidence-backdrop[data-state='open'] {
+  opacity: 1;
+  transition: opacity var(--dur-panel-open) var(--ease-panel);
+}
+
+.evidence-backdrop[hidden] {
+  display: none;
+}
+
+/* Paper Surface Dialog (Mobile bottom-sheet <= 75svh) */
+.evidence-dialog {
+  width: 100%;
+  max-height: 75svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  color: var(--color-text-paper);
+  border-top: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+  transform: translateY(20px);
+  transition:
+    transform var(--dur-panel-close) var(--ease-panel),
+    max-height var(--dur-panel-open) var(--ease-panel),
+    border-radius var(--dur-panel-open) var(--ease-panel);
+}
+
+.evidence-backdrop[data-state='open'] .evidence-dialog {
+  transform: translateY(0);
+  transition:
+    transform var(--dur-panel-open) var(--ease-panel),
+    max-height var(--dur-panel-open) var(--ease-panel),
+    border-radius var(--dur-panel-open) var(--ease-panel);
+}
+
+.evidence-dialog[hidden] {
+  display: none;
+}
+
+.evidence-dialog[data-expanded='true'] {
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+
+/* 320px reflow floor (<= 359px): automatic full-screen sheet */
+@media (max-width: 359px) {
+  .evidence-backdrop {
+    background-color: rgba(9, 29, 43, 0.64);
+  }
+
+  .evidence-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-top: 0;
+    transform: none;
+  }
+
+  .evidence-dialog__handle-bar,
+  .evidence-dialog__expand-btn {
+    display: none;
+  }
+}
+
+/* Desktop (>= 1024px): right-side modal drawer 420-520px over dimmed backdrop */
+@media (min-width: 1024px) {
+  .evidence-backdrop {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .evidence-dialog {
+    width: clamp(420px, 34vw, 520px);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-top: 0;
+    border-left: 1px solid var(--color-plate-border);
+    border-radius: 0;
+    transform: translateX(20px);
+  }
+
+  .evidence-backdrop[data-state='open'] .evidence-dialog {
+    transform: translateX(0);
+  }
+
+  .evidence-dialog__handle-bar,
+  .evidence-dialog__expand-btn {
+    display: none;
+  }
+}
+
+/* Optional mobile drag handle (swipe-to-dismiss strictly limited to handle) */
+.evidence-dialog__handle-bar {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  cursor: grab;
+  touch-action: none;
+}
+
+.evidence-dialog__handle-pill {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-plate-border);
+}
+
+/* Sticky Header */
+.evidence-dialog__header {
+  flex: 0 0 auto;
+  padding: var(--space-3) var(--space-5) var(--space-3);
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-plate-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.evidence-dialog__top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.evidence-dialog__meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.evidence-dialog__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-text-paper);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.evidence-dialog__title:focus {
+  outline: none;
+}
+
+.evidence-dialog__title:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-ink);
+  border-radius: 4px;
+}
+
+.evidence-dialog__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.evidence-dialog__kpi-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.evidence-dialog__kpi {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-signal);
+}
+
+.evidence-dialog__unit {
+  font-size: var(--text-note);
+  color: var(--color-muted-paper);
+}
+
+/* Accessible 4-Tab Bar (role="tablist") */
+.evidence-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding: 0 var(--space-4);
+  background-color: var(--color-plate);
+  border-bottom: 1px solid var(--color-plate-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.evidence-tab {
+  position: relative;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background-color: transparent;
+  color: var(--color-muted-paper);
+  font-family: var(--font-body);
+  font-size: var(--text-note);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-touch) var(--ease-touch),
+    border-color var(--dur-touch) var(--ease-touch);
+}
+
+@media (hover: hover) {
+  .evidence-tab:hover {
+    color: var(--color-text-paper);
+  }
+}
+
+.evidence-tab[aria-selected='true'] {
+  color: var(--color-signal);
+  border-bottom-color: var(--color-signal);
+}
+
+.evidence-tab[hidden] {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .evidence-tabs {
+    padding: 0 var(--space-2);
+    gap: 2px;
+  }
+
+  .evidence-tab {
+    flex: 1 1 auto;
+    padding: var(--space-2) 6px;
+    font-size: 0.78125rem;
+    text-align: center;
+  }
+}
+
+/* Scrollable Body */
+.evidence-dialog__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.evidence-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.evidence-tabpanel[hidden] {
+  display: none;
+}
+
+.evidence-card {
+  background-color: var(--color-plate);
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.evidence-lead {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text-paper);
+  max-width: var(--measure-body);
+}
+
+.evidence-formula-box {
+  background-color: var(--color-plate);
+  border: 1px solid var(--color-plate-border);
+  border-left: 3px solid var(--color-signal);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-paper);
+  overflow-wrap: anywhere;
+}
+
+.evidence-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.evidence-dl__row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-grid-paper);
+}
+
+.evidence-dl__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.evidence-dl dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-paper);
+}
+
+.evidence-dl dd {
+  margin: 0;
+  font-size: var(--text-note);
+  color: var(--color-text-paper);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.evidence-dl__sub {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-muted-paper);
+  margin-top: 2px;
+}
+
+.evidence-caveat {
+  border-left: 3px solid var(--color-attention);
+  background-color: rgba(146, 67, 11, 0.08);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-note);
+  color: var(--color-text-paper);
+}
+
+.evidence-caveat__label {
+  color: var(--color-attention);
+  font-weight: 600;
+}
+
+.evidence-limit {
+  border: 1px solid var(--color-plate-border);
+  border-left: 4px solid var(--color-attention);
+  border-radius: var(--radius-control);
+  background-color: var(--color-plate);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-note);
+  font-weight: 500;
+  color: var(--color-text-paper);
+}
+
+.evidence-links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.evidence-source-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-plate);
+  color: var(--color-signal);
+  text-decoration: none;
+  font-size: var(--text-note);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .evidence-source-link:hover {
+    border-color: var(--color-signal);
+    text-decoration: underline;
+  }
+}
+
+.evidence-source-link__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  color: var(--color-muted-paper);
+  text-decoration: none;
+}
+
+.evidence-citation-box {
+  background-color: var(--color-plate);
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+  font-size: var(--text-note);
+  font-style: italic;
+  color: var(--color-text-paper);
+  overflow-wrap: break-word;
+}
+
+.evidence-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-plate);
+}
+
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-table th,
+.evidence-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-grid-paper);
+  vertical-align: top;
+}
+
+.evidence-table th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-paper);
+  background-color: var(--color-paper);
+}
+
+.evidence-table th.num,
+.evidence-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.evidence-inline-action {
+  align-self: flex-start;
+  color: var(--color-signal);
+  border-color: var(--color-plate-border);
+}
+
+/* Sticky Safe-Area Footer */
+.evidence-dialog__footer {
+  flex: 0 0 auto;
+  padding: var(--space-3) var(--space-5);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  background-color: var(--color-plate);
+  border-top: 1px solid var(--color-plate-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.evidence-dialog__footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.evidence-btn-primary {
+  background-color: var(--color-signal);
+  border-color: var(--color-signal);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+.evidence-btn-secondary {
+  background-color: var(--color-paper);
+  border-color: var(--color-plate-border);
+  color: var(--color-text-paper);
+}
+
+.evidence-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-signal);
+  min-height: 1.25em;
+}
+
+.evidence-copy-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.evidence-copy-fallback[hidden] {
+  display: none;
+}
+
+.evidence-copy-fallback input {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-muted-paper);
+  border-radius: var(--radius-control);
+  background-color: var(--color-paper);
+  color: var(--color-text-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+/* No-JS Semantic Fallback Section */
+.evidence-noscript-section {
+  background-color: var(--color-paper);
+  color: var(--color-text-paper);
+  padding-block: var(--space-10);
+  border-top: 1px solid var(--color-plate-border);
+}
+
+.evidence-noscript-details {
+  background-color: var(--color-plate);
+  border: 1px solid var(--color-plate-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+}
+
+.evidence-noscript-details + .evidence-noscript-details {
+  margin-top: var(--space-4);
+}
+
+.evidence-noscript-summary {
+  cursor: pointer;
+  min-height: var(--touch-target-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-signal);
+}
+
+.evidence-noscript-body {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Instant direct-cut transitions under prefers-reduced-motion or manual Pause motion */
+@media (prefers-reduced-motion: reduce) {
+  .evidence-backdrop,
+  .evidence-dialog {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+html[data-motion='paused'] .evidence-backdrop,
+html[data-motion='paused'] .evidence-dialog {
+  transition-duration: 0.01ms !important;
+  transform: none !important;
+}
+
+/* Keep the data legible when browser controls reduce the available height. */
+@media (max-width: 359px), (max-height: 640px) {
+  .evidence-backdrop .evidence-dialog { height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .evidence-dialog .evidence-dialog__expand-btn, .evidence-dialog__handle-bar { display: none; }
+  .evidence-dialog__header, .evidence-dialog__footer { padding: 8px 12px; gap: 4px; }
+  .evidence-dialog__footer { padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  .evidence-dialog__footer-actions { gap: 4px; }
+  .evidence-dialog__title { font-size: 1.06rem; }
+  .evidence-status:empty { min-height: 0; }
+  .evidence-dialog__body { padding: 12px; }
+  .evidence-tabs { padding: 0 2px; gap: 0; }
+  .evidence-tab { font-size: .75rem; padding: 4px 2px; white-space: normal; }
+}
+@media (max-height: 430px) {
+  .evidence-dialog { overflow-y: auto; }
+  .evidence-dialog__body { flex: 1 0 auto; overflow: visible; }
+  .evidence-tabs { position: sticky; top: 0; z-index: 1; background: var(--color-paper); }
+}
+
+/* 9.6 · Phones and tablets: the sheet opens full screen so the evidence gets
+   the room (89 px of reading at 390 × 664 before). One header line for the
+   note and figure, one row of actions; Close is the way back. */
+@media (max-width: 1023px) {
+  .evidence-backdrop .evidence-dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-top: 0;
+  }
+  .evidence-dialog .evidence-dialog__expand-btn,
+  .evidence-dialog__handle-bar,
+  .evidence-dialog [data-evidence-back],
+  .evidence-dialog__unit {
+    display: none;
+  }
+  .evidence-dialog__header {
+    padding: max(10px, env(safe-area-inset-top, 0px)) var(--space-4) var(--space-2);
+    gap: var(--space-1);
+  }
+  .evidence-dialog__title {
+    font-size: 1.2rem;
+  }
+  .evidence-dialog__kpi {
+    font-size: 1.25rem;
+  }
+  .evidence-dialog__footer {
+    padding: var(--space-2) var(--space-4);
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px));
+    gap: 0;
+  }
+  .evidence-dialog__footer-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .evidence-dialog__footer-actions > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .evidence-status:empty {
+    min-height: 0;
+  }
+}

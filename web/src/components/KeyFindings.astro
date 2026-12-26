@@ -1,0 +1,74 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import EvidenceLinks from './EvidenceLinks.astro';
+import ChapterFrame from './ChapterFrame.astro';
+import { PERSISTENT_EXPOSURE_DISCLAIMER, type KeyFindingsSegment } from '../content/report-script';
+import { formatCompactCount, formatPercent, formatOrdinal, placeName } from '../lib/format';
+import type { TerritoryBundle } from '../lib/types';
+
+interface Props {
+  territory: TerritoryBundle;
+  findings: KeyFindingsSegment;
+}
+const { territory, findings } = Astro.props;
+const [count, share, comparison] = findings.items;
+const { includedEmployees } = territory.exposure;
+const { shareRank, countRank } = territory.acrossEurope;
+const source = territory.isEu ? 'eu-contribution' : 'dual-rank';
+// The summary keeps to the three figures. Partial coverage (Ireland and
+// Portugal) is stated beside the rate in chapter 03 and in the calculation of
+// Note 5, which the dagger flags.
+const coverageFlag = Boolean(findings.coverageGapNote);
+const clerical = territory.exposure.byOccupation
+  .filter((g) => g.isco.startsWith('4'))
+  .reduce((n, g) => n + g.shareOfExposedPct, 0);
+---
+
+<ChapterFrame
+  id="key-findings"
+  eyebrow="00 · Key findings"
+  heading="Three ways to read one estimate."
+  surface="paper"
+  kinetic
+>
+  <div class="v7-findings" data-synthesis-rule>
+    <a href="#employee-share"
+      ><span class="type-meta">01 / Scale ↘</span><strong>{share.value}</strong>
+      <span
+        >of covered employees work in highly exposed occupations. That is {count.value} out of {
+          formatCompactCount(includedEmployees)
+        }.</span
+      >
+    </a>
+    <a href="#occupational-mix"
+      ><span class="type-meta">02 / Occupation ↘</span><strong>{formatPercent(clerical)}</strong>
+      <span>of those exposed employees work in clerical support.</span>
+    </a>
+    <a href="#across-europe-ranks"
+      ><span class="type-meta">03 / Geography ↘</span>
+      {
+        territory.isEu ? (
+          <>
+            <>
+              <strong>{comparison.value}</strong>
+              <span>of exposed EU employees work in Germany, France and Italy.</span>
+            </>
+          </>
+        ) : (
+          <>
+            <>
+              <strong>{formatOrdinal(shareRank!)}</strong>
+              <span>
+                by exposure rate in the EU. {placeName(territory.name, true)} ranks{' '}
+                {formatOrdinal(countRank!)} by exposed employees.
+              </span>
+            </>
+          </>
+        )
+      }
+    </a>
+  </div>
+  <p class="v7-limit">{PERSISTENT_EXPOSURE_DISCLAIMER}</p>
+  <EvidenceLinks figure={['national-share', source]} flag={coverageFlag} />
+  <ChapterBridge href="#businesses" question={findings.transition} next="01 · Businesses" />
+</ChapterFrame>

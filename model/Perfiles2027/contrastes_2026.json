@@ -1,0 +1,45 @@
+[
+  {
+    "area": "Diseño gráfico",
+    "codes": [
+      "2166",
+      "2166.9"
+    ],
+    "source": "Graphic-Design-Bench · abril de 2026",
+    "url": "https://arxiv.org/abs/2604.04192",
+    "tested": "Maquetación, tipografía, infografías, plantillas y animación.",
+    "finding": "El estudio de 50 tareas observó mejores resultados en comprensión general que en precisión espacial, generación vectorial y tipografía fina.",
+    "limit": "Es una prepublicación. No evalúa la negociación del encargo, la aprobación del cliente ni todas las herramientas disponibles a final de año."
+  },
+  {
+    "area": "Programación y desarrollo",
+    "codes": [
+      "2512",
+      "2512.4",
+      "2514",
+      "2514.2"
+    ],
+    "source": "METR · noviembre de 2026, sección 3.A.1",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "tested": "Reconstrucción de programas a partir de especificaciones y pruebas verificables.",
+    "finding": "METR recoge un 77 % de proyectos resueltos por Opus 5.5 en el subconjunto de programas medianos y grandes de MirrorCode.",
+    "limit": "La posibilidad de comprobar el resultado con pruebas es decisiva. Ese porcentaje no mide qué parte del trabajo de un programador cubre el modelo.",
+    "extra": "https://epoch.ai/MirrorCode",
+    "extraTitle": "Diseño de MirrorCode · Epoch AI y METR"
+  },
+  {
+    "area": "Traducción escrita",
+    "codes": [
+      "2643",
+      "2643.6",
+      "2643.6.1"
+    ],
+    "source": "WMT26 · ACL, sección de resultados, p. 896",
+    "url": "https://aclanthology.org/2026.wmt-main.48.pdf#page=24",
+    "tested": "Traducción de documentos en 23 pares de lenguas con evaluación humana.",
+    "finding": "La comparación de 46 sistemas mostró diferencias por idioma y dominio. Los mejores resultados por par fueron más altos en textos de software que en redes sociales.",
+    "limit": "El estudio no permite extrapolar una sola puntuación a todos los idiomas, a la interpretación simultánea o a la lengua de signos.",
+    "extra": "https://aclanthology.org/2026.wmt-main.48/",
+    "extraTitle": "Ficha del estudio en ACL Anthology"
+  }
+]

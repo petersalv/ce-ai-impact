@@ -1,0 +1,261 @@
+/* 9.6 · The close of a report. The only full ground in the warm accent: the
+   country lit on the atlas becomes the page. Text on it is always ink. */
+.conclusion {
+  --edge: 6vw;
+  --serif: var(--font-display);
+}
+.conclusion-inner,
+.arrival-answer > * {
+  width: 100%;
+  max-width: 1132px;
+  margin-inline: auto;
+}
+.arrival {
+  background: var(--color-ink);
+}
+.arrival-map {
+  display: block;
+  width: 100%;
+  height: 52svh;
+  padding: 40px var(--edge) 0;
+  fill: var(--color-warm);
+}
+/* The outlines of the 27 meet with hairline gaps, which the growth would magnify. */
+.arrival-map--union {
+  stroke: var(--color-warm);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.report-layout main .arrival-question {
+  margin: 0;
+  max-width: none;
+  padding: 24px var(--edge) 44px;
+  color: var(--color-text-ink);
+  font: 600 clamp(34px, calc(24px + 3.9vw), 78px)/1.05 var(--serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.arrival-answer {
+  padding: 56px var(--edge) 36px;
+  background: var(--color-warm);
+  color: var(--color-ink);
+}
+.report-layout main .arrival-label {
+  margin-block: 0 14px;
+  color: inherit;
+  font: 500 13px/1.4 var(--font-mono);
+}
+.report-layout main .conclusion h2 {
+  margin-block: 0;
+  max-width: 1132px;
+  color: var(--color-ink);
+  font: 600 clamp(43px, calc(25px + 5vw), 104px)/1.01 var(--serif);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.conclusion h2 span {
+  display: block;
+  max-width: 15ch;
+}
+
+/* Held while the outline grows (islands/conclusion-scene.ts). */
+.arrival[data-live] {
+  height: 180svh;
+}
+.arrival[data-live] .arrival-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.arrival[data-live] .arrival-map {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0;
+}
+.report-layout main .arrival[data-live] .arrival-question {
+  position: absolute;
+  inset: auto var(--edge) max(6svh, 48px);
+  max-width: 12ch;
+  padding: 0;
+  transition: opacity 0.25s;
+}
+.arrival[data-live] .arrival-answer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding-block: 96px 36px;
+  background: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.arrival[data-left] .arrival-question {
+  opacity: 0;
+}
+.arrival[data-arrived] .arrival-answer {
+  opacity: 1;
+  transform: none;
+}
+
+.reasons {
+  --surface-text: var(--color-ink);
+  --surface-muted: var(--color-ink);
+  --surface-accent: var(--color-ink);
+  --surface-border: var(--color-ink);
+  padding: 0 var(--edge) clamp(28px, 4vw, 52px);
+  background: var(--color-warm);
+  color: var(--color-ink);
+}
+.reasons-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 5%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reasons-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 0 22px;
+  border-top: 2px solid var(--color-ink);
+}
+.report-layout main .reasons-list h3 {
+  margin: 0;
+  color: inherit;
+  font: 600 17px/1.35 var(--font-body);
+  letter-spacing: 0;
+}
+.reasons-list strong {
+  margin: 10px 0 6px;
+  font: 600 clamp(56px, 5.6vw, 84px)/1 var(--serif);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.reasons-list p {
+  margin: 0 0 2px;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.reasons-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 15px;
+  text-underline-offset: 0.22em;
+}
+.reasons-limit {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.reasons .evidence-links {
+  margin: 12px 0 0;
+}
+.reasons .evidence-links,
+.report-layout main .reasons .evidence-links :is(span, button, a) {
+  color: var(--color-ink);
+}
+.reasons .evidence-links .evidence-trigger::after {
+  border-color: var(--color-ink);
+}
+
+.elsewhere {
+  padding: clamp(36px, 4.5vw, 64px) var(--edge) 40px;
+  background: var(--color-ink);
+  color: var(--color-text-ink);
+}
+.report-layout main .elsewhere-title {
+  margin: 0 0 16px;
+  color: inherit;
+  font: 600 clamp(2rem, 3.7vw, 3.35rem)/1.08 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.elsewhere ul {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--surface-border);
+  list-style: none;
+}
+.elsewhere li {
+  border-top: 1px solid var(--surface-border);
+}
+.elsewhere li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  padding: 13px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.elsewhere b {
+  color: var(--color-warm);
+  font: 600 16px/1.4 var(--font-body);
+}
+.elsewhere li span {
+  grid-column: 1;
+  max-width: 30ch;
+  font: 600 clamp(20px, 2vw, 28px)/1.18 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.elsewhere i {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  color: var(--color-warm);
+  font: 400 26px var(--font-body);
+}
+.elsewhere li a:focus-visible span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+@media (hover: hover) {
+  .elsewhere li a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+}
+.elsewhere-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin: 20px 0 0;
+}
+.elsewhere-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 899px) {
+  .reasons-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reasons-list li {
+    padding-bottom: 16px;
+  }
+  .reasons-list strong {
+    font-size: clamp(52px, 16vw, 84px);
+  }
+}
+@media print {
+  .arrival-map {
+    height: 220px;
+  }
+}

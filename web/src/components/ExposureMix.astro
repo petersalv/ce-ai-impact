@@ -1,0 +1,145 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import type { TerritoryBundle } from '../lib/types';
+import { formatPercent as pct, formatCompactCount as compact, formatCount } from '../lib/format';
+import ReadingPair from './ReadingPair.astro';
+import EvidenceLinks from './EvidenceLinks.astro';
+interface Props {
+  territory: TerritoryBundle;
+}
+const { territory: t } = Astro.props;
+const { byOccupation, bySector, exposedEmployees: total } = t.exposure;
+const groups = [
+  ['4', 'Clerical support', '#00696b'],
+  ['2', 'Professionals', '#234963'],
+  ['3', 'Technicians and associates', '#9b5729'],
+  ['5', 'Service and sales', '#527782'],
+]
+  .map(([key, title, colour]) => {
+    const value = byOccupation
+      .filter((r) => r.isco.startsWith(key!))
+      .reduce((sum, r) => sum + r.exposedEmployees, 0);
+    return { title, colour, value, share: (100 * value) / total };
+  })
+  .filter((g) => g.value > 0);
+if (Math.abs(groups.reduce((sum, g) => sum + g.value, 0) - total) > 0.01)
+  throw Error('Missing occupation group in ' + t.slug);
+const finance = bySector.find((s) => s.nace === 'K')!;
+const trade = bySector.find((s) => s.nace === 'G')!;
+const fmt = (n: number) => (n >= 1e6 ? compact(n) : formatCount(n));
+const available = finance.sectorExposureRatePct != null && trade.sectorExposureRatePct != null;
+const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.sectorExposureRatePct) : 0;
+---
+
+<section class="chapter-frame story" data-surface="paper" id="occupational-mix">
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">03 · Inside the estimate<span class="folio-place"> · {t.isEu ? 'EU-27' : t.name}</span></p><h2 class="sr-only">Inside the estimate</h2>
+    </header>
+    <h3 class="opener">Who makes&nbsp;up the {compact(total)}?</h3>
+    <div class="story-pair" data-wheel>
+      <figure class="group-wheel">
+        <svg viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <circle
+            cx="150"
+            cy="150"
+            r="145"
+            stroke="#698490"
+            pathLength="180"
+            stroke-dasharray=".25 .75"
+            stroke-width="4"></circle>
+          <g stroke="#267074" stroke-width=".34" opacity=".48"
+            >{
+              Array.from({ length: 72 }, (_, i) => (
+                <ellipse
+                  cx="150"
+                  cy="150"
+                  rx="136"
+                  ry="73"
+                  transform={`rotate(${i * 2.5} 150 150)`}
+                />
+              ))
+            }</g
+          >
+          {
+            groups.map((g, i) => (
+              <circle
+                cx="150"
+                cy="150"
+                r="104"
+                data-arc
+                stroke={g.colour}
+                stroke-width="22"
+                pathLength="100"
+                stroke-dasharray={g.share + ' 100'}
+                stroke-dashoffset={-groups.slice(0, i).reduce((a, r) => a + r.share, 0)}
+                transform="rotate(-90 150 150)"
+              />
+            ))
+          }
+          <circle cx="150" cy="150" r="66" stroke="#9eb6b4"></circle>
+        </svg>
+        <figcaption aria-live="polite">
+          <strong>{pct(groups[0]!.share)}</strong><span
+            >{fmt(groups[0]!.value)} of {compact(total)}</span>
+        </figcaption>
+      </figure>
+      <div class="story-copy">
+        <p>
+          Clerical support accounts for {pct(groups[0]!.share)} of exposed employees in {
+            t.isEu ? 'the EU' : t.name
+          }. These shares refer to the exposed group alone.
+        </p>
+        <table class="mix-rows">
+          <caption class="sr-only">Share of exposed employees</caption><tbody>
+            {
+              groups.map((g, i) => (
+                <tr>
+                    <th scope="row">
+                      <button
+                        type="button"
+                        data-wheel-value={fmt(g.value) + ' of ' + compact(total)}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                      >
+                        <i style={`background:${g.colour}`} />
+                        {g.title}
+                      </button>
+                    </th>
+                    <td>{pct(g.share)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <EvidenceLinks figure="national-share" />
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>
+<section class="chapter-frame story mist" data-surface="paper" id="industry-comparison">
+  <div class="container">
+    <header class="folio">
+      <p class="story-meta">03 · Finance and trade<span class="folio-place"> · {t.isEu ? 'EU-27' : t.name}</span></p><h2 class="sr-only">Finance and trade</h2>
+    </header>
+    <div class="story-pair compare-spread">
+      <div class="story-copy">
+        <h3 class="opener">High rates. Large workforces.</h3>
+        {
+          available ? (
+            <p>
+              The exposure rate in finance is {formatCount(ratio, 1)} times the rate in trade. What
+              happens when we count people?
+            </p>
+          ) : (
+            <p>The industry comparison covers only sectors with available employee counts.</p>
+          )
+        }
+        <p class="story-note">Trade includes wholesale, retail and vehicle repair.</p>
+      </div>
+      <ReadingPair territory={t} kind="sector" />
+    </div>
+    <EvidenceLinks figure="sectoral-gap" />
+    <ChapterBridge href="#across-europe" question="Does the same pattern hold across countries?" next="04 · Across Europe" />
+  </div>
+</section>

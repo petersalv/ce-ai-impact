@@ -1,0 +1,226 @@
+---
+import ChapterBridge from './ChapterBridge.astro';
+import type { ReportScript } from '../content/report-script';
+import type { TerritoryBundle, EuSummary } from '../lib/types';
+import { payslip } from '../lib/context';
+import { getEuTerritory } from '../lib/territories';
+import { formatEur, formatPercent, formatSignedPercent } from '../lib/format';
+import EvidenceLinks from './EvidenceLinks.astro';
+import SurveyPlot from './SurveyPlot.astro';
+import '../styles/context.css';
+interface Props {
+  territory: TerritoryBundle;
+  summary: EuSummary;
+  script: ReportScript;
+}
+const { territory: t, summary, script } = Astro.props;
+const { payAndProtection: a, householdsAndFinances: z } = script.segments;
+const p = t.payAndProtection,
+  h = t.householdsAndFinances;
+const pay = payslip(t);
+const name = t.isEu ? 'EU-27' : t.name;
+// Compare shares of gross pay, not euros: price levels differ.
+const euPay = pay && !t.isEu ? payslip(getEuTerritory()) : null;
+const euMarks = euPay ? [euPay.parts[0]!.share] : [];
+// 9.6 · Exceptions about other countries (the EU-27 page) and data-quality
+// flags live in the figure's note, marked † beside the note number. A caveat
+// about the reader's own country stays in the text, set quietly.
+const payCaveats = t.isEu ? [] : a.caveatNotes;
+const payFlag = t.isEu && a.caveatNotes.length > 0;
+---
+
+<div id="context"></div>
+<section
+  class="chapter-frame story economics"
+  id="pay-protection"
+  data-threaded
+  data-surface="paper"
+  data-chapter-frame
+>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">{a.indexLabel}<span class="folio-place"> · {name}</span></div>
+      <h2 class="sr-only">Pay and protection</h2>
+    </header>
+    {
+      pay ? (
+        <div class="story-pair">
+          <div class="story-copy">
+            <h3 class="opener">Inside a payslip.</h3>
+            <p class="story-meta">Estimated annual take-home pay</p>
+            <p class="giant">{formatEur(pay.netTakeHome)}</p>
+            <p>{a.body}</p>
+            <p class="story-note">{a.payBasisNote}</p>
+            {payCaveats.map((line) => (
+              <p class="context-warning">{line}</p>
+            ))}
+          </div>
+          <div>
+            <figure class="payslip" data-payslip>
+              <figcaption class="story-meta">{a.unitChangeAnnouncement}</figcaption>
+              <div class="pay-total">
+                <span>Gross pay</span>
+                <strong>{formatEur(pay.gross)}</strong>
+              </div>
+              {a.averagePayNote && <p class="pay-average">{a.averagePayNote}</p>}
+              <div class="pay-band" aria-hidden="true">
+                {pay.parts.map((x) => (
+                  <i class={x.style} style={`width:${x.share}%`} />
+                ))}
+                {euMarks.map((left) => (
+                  <b class="eu-mark" style={`left:${left}%`} />
+                ))}
+              </div>
+              {euPay && (
+                <p class="pay-compare">
+                  Take-home share of gross <strong>{formatPercent(pay.parts[0]!.share)}</strong>
+                  <span>┆ EU-27 {formatPercent(euPay.parts[0]!.share)}</span>
+                </p>
+              )}
+              <label class="pay-toggle">
+                <input type="checkbox" /> Show shares of gross pay
+              </label>
+              <table>
+                <caption class="sr-only">
+                  Estimated annual pay per employee in highly exposed occupations
+                </caption>
+                <tbody>
+                  {pay.parts.map((x) => (
+                    <tr>
+                      <th scope="row">
+                        <i aria-hidden="true" class={x.style} />
+                        {x.label}
+                      </th>
+                      <td>
+                        <span class="money">{x.amount}</span>
+                        <span class="fraction">{formatPercent(x.share)}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div class="employer">
+                <div class="pay-total">
+                  <span>Employer contributions</span>
+                  <strong>{formatEur(pay.employerContributionsOutsideGross)}</strong>
+                </div>
+                <span class="bracket" style={`width:${pay.employerWidth}%`} aria-hidden="true" />
+                <p>Paid on top of gross pay.</p>
+              </div>
+              {pay.rounded && (
+                <p class="type-note">Rounding to whole euros leaves a €1 difference.</p>
+              )}
+            </figure>
+            <EvidenceLinks figure="annual-pay" flag={payFlag} />
+          </div>
+        </div>
+      ) : (
+        <div>
+          <h3 class="opener">{a.headline}</h3>
+          <p>{a.body}</p>
+          {a.payGateStatus === 'reference_only' && <EvidenceLinks figure="annual-pay" />}
+        </div>
+      )
+    }
+
+    <div class="story-pair story-rule" id="support" data-story-step>
+      <div class="story-copy">
+        <p class="story-meta">{a.safetyNetDivider}</p>
+        <h3>{a.question}</h3>
+        <p class="story-note">{a.supportNote}</p>
+        <p>{a.safetyNetContext}</p>
+      </div>
+      <div>
+        <SurveyPlot
+          territory={t}
+          {summary}
+          kind="benefit"
+          caption="Share receiving support among people unemployed for under a year"
+        />
+        <EvidenceLinks figure="benefit-coverage" />
+        <details class="context-note">
+          <summary>How much was spent on benefits?</summary>
+          <p>{a.spendingDetail}</p>
+          <EvidenceLinks figure="benefit-spending" flag={Boolean(p.spendingFlag)} />
+        </details>
+      </div>
+    </div>
+    <ChapterBridge href="#households-finances" question={a.transition} next="06 · Households & public finances" />
+  </div>
+</section>
+<section
+  class="chapter-frame story economics"
+  id="households-finances"
+  data-threaded
+  data-surface="paper"
+  data-chapter-frame
+>
+  <div class="container">
+    <header class="folio">
+      <div class="story-meta">{z.indexLabel}<span class="folio-place"> · {name}</span></div>
+      <h2 class="sr-only">Households and public finances</h2>
+    </header>
+    <div class="story-pair">
+      <div class="story-copy">
+        <h3 class="opener">{z.question}</h3>
+        <p>{z.headline}</p>
+        <p class="story-note">{z.surveyNote}</p>
+        {z.residenceNote && <p class="context-warning">{z.residenceNote}</p>}
+      </div>
+      <div>
+        <SurveyPlot
+          territory={t}
+          {summary}
+          kind="arrears"
+          caption="People in households with late rent or mortgage payments"
+        />
+        <EvidenceLinks figure="housing-arrears" />
+        {
+          z.homeLoanNote && (
+            <>
+              <p class="home-loan">{z.homeLoanNote}</p>
+              <EvidenceLinks figure="housing-loans" />
+            </>
+          )
+        }
+      </div>
+    </div>
+    <div class="story-pair story-rule" id="public-accounts" data-story-step>
+      <div class="story-copy">
+        <p class="story-meta">Public finances · {name}</p>
+        <h3>{z.accountsQuestion}</h3>
+        <p>{z.accountsBody}</p>
+      </div>
+      <div>
+        <table class="accounts">
+          <caption>{z.forecastHeading}</caption>
+          <tbody>
+            <tr
+              ><th scope="row">Gross public debt<small>At year end</small></th><td
+                >{formatPercent(h.forecastGrossDebtPctGdp2027)}</td
+              ></tr
+            >
+            <tr
+              ><th scope="row"
+                >Government balance<small
+                  >{
+                    h.forecastPublicBalancePctGdp2027 === null
+                      ? 'During the year'
+                      : h.forecastPublicBalancePctGdp2027 < 0
+                        ? 'Annual deficit'
+                        : h.forecastPublicBalancePctGdp2027 > 0
+                          ? 'Annual surplus'
+                          : 'Balanced budget'
+                  }</small
+                ></th
+              ><td>{formatSignedPercent(h.forecastPublicBalancePctGdp2027)}</td></tr
+            >
+          </tbody>
+        </table>
+        <p class="type-note">{z.accountsUnitNote}</p>
+        <EvidenceLinks figure={['public-finances', 'annual-pay']} />
+      </div>
+    </div>
+    <ChapterBridge href="#impact" question="What would a full year without those wages mean?" next="07 · Economic impact" />
+  </div>
+</section>

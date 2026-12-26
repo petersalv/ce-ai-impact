@@ -1,0 +1,925 @@
+/* Chapter 04 · Across Europe (Dark Ink #091D2B + #FFBD7A warm arrival + #7DDEFF ice accent) */
+
+/* 04A · Quantitative Diverging Choropleth (greyscale-legible via luminance ramp + hatch cues) */
+@media (scripting: none) {
+  [data-map-hint] {
+    display: none;
+  }
+  #country-rankings {
+    scroll-margin-top: 60px;
+  }
+}
+
+.ch04-map-shell {
+  position: relative;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--surface-border);
+  background: radial-gradient(
+    ellipse 74% 68% at 52% 48%,
+    var(--color-ink-radial) 0%,
+    var(--color-ink) 78%
+  );
+  padding: var(--space-4);
+}
+
+.ch04-map-svg {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  height: auto;
+  aspect-ratio: 560 / 524;
+}
+
+/* A click or tap leaves no box behind; the keyboard keeps its ring */
+.ch04-map-svg:focus:not(:focus-visible),
+.ch04-geo:focus:not(:focus-visible),
+.ch04-wire-group:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ch04-geo {
+  stroke: #091d2b;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity var(--dur-touch) var(--ease-touch);
+}
+
+.ch04-geo--far-below {
+  fill: url(#ch04-band-far-below);
+}
+
+.ch04-geo--below {
+  fill: url(#ch04-band-below);
+}
+
+.ch04-geo--near-eu {
+  fill: #355e73;
+}
+
+.ch04-geo--above {
+  fill: #5ca5c4;
+}
+
+.ch04-geo--far-above {
+  fill: #7ddeff;
+}
+
+.ch04-geo--active {
+  fill: var(--color-warm);
+  stroke: var(--color-text-ink);
+  stroke-width: 2.2;
+}
+
+.ch04-geo:is(:focus-visible, :active) {
+  stroke: var(--color-warm);
+  stroke-width: 2;
+  outline: none;
+}
+@media (hover: hover) {
+  .ch04-geo:hover {
+    stroke: var(--color-warm);
+    stroke-width: 2;
+    outline: none;
+  }
+}
+
+/* The country chosen on the map, outlined above its neighbours */
+.ch04-geo-selected {
+  fill: none;
+  stroke: var(--color-text-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ch04-tap {
+  display: none;
+  fill: transparent;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .ch04-tap {
+    display: block;
+  }
+}
+
+.ch04-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-grid-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-muted-ink);
+}
+
+.ch04-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch04-legend__swatch {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(248, 247, 242, 0.35);
+  display: inline-block;
+}
+
+.ch04-legend__swatch--far-below {
+  background: repeating-linear-gradient(45deg, #102a3b, #102a3b 2px, #214a63 2px, #214a63 4px);
+}
+
+.ch04-legend__swatch--below {
+  background: repeating-linear-gradient(-45deg, #1d4157, #1d4157 2px, #2f607b 2px, #2f607b 4px);
+}
+
+.ch04-legend__swatch--near-eu {
+  background-color: #355e73;
+}
+
+.ch04-legend__swatch--above {
+  background-color: #5ca5c4;
+}
+
+.ch04-legend__swatch--far-above {
+  background-color: #7ddeff;
+}
+
+.ch04-legend__swatch--active {
+  background-color: var(--color-warm);
+}
+
+/* Key figures of the country in view: the two measures side by side */
+.ch04-map-facts {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-grid-ink);
+  font-size: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+.ch04-map-facts__name {
+  font-size: 1.125rem;
+}
+.story .ch04-map-facts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-2) 0;
+}
+.ch04-map-facts dt,
+.ch04-map-facts dd span {
+  color: var(--color-muted-ink);
+}
+.ch04-map-facts dd {
+  margin: 0;
+}
+.ch04-map-facts dd span {
+  display: block;
+}
+.ch04-map-facts dd strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.story .ch04-map-facts p {
+  margin: var(--space-3) 0 0;
+}
+
+/* Leave room for full names before placing the reading column beside the chart. */
+@media (min-width: 900px) and (max-width: 1079px) {
+  #across-europe-ranks,
+  #across-europe-gap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* 04B / 04C · One figure at every width: all labels from 768 px, focus labels below */
+.ch04-rank-figure {
+  margin: 0;
+}
+
+.ch04-slope-svg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.ch04-slope-svg--compact {
+  max-width: 560px;
+}
+
+.ch04-slope-svg--wide,
+.ch04-caption--wide {
+  display: none;
+}
+
+.ch04-caption {
+  margin-top: 12px;
+}
+
+/* Keep the selected amounts at body size even when the chart is height-limited. */
+.rank-values {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font: 14px/1.35 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.rank-values > span {
+  display: grid;
+  gap: 2px;
+}
+.rank-values > span:only-child {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+.rank-values strong {
+  color: var(--color-warm);
+}
+.rank-values > span > span > span {
+  margin-left: 6px;
+}
+@media (max-width: 370px) {
+  .rank-values {
+    font-size: 13px;
+  }
+}
+@media (min-width: 768px) {
+  .ch04-slope-svg--wide {
+    display: block;
+  }
+  .ch04-caption--wide {
+    display: block;
+  }
+  .ch04-slope-svg--compact,
+  .ch04-caption--compact {
+    display: none;
+  }
+}
+
+/* Map → dots → ranking. The map layer only shows while the transition runs. */
+.ch04-morph-map {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ch04-morph-geo {
+  fill: #163a4f;
+  stroke: var(--color-ice);
+  stroke-opacity: 0.35;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.ch04-rank-tick {
+  fill: var(--color-muted-ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch04-compact-name {
+  fill: var(--color-warm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ch04-compact-value {
+  fill: var(--color-text-ink, #f8f7f2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch04-compact-leader {
+  fill: none;
+  stroke: var(--color-warm);
+  stroke-width: 1;
+}
+
+/* The drawing scales down on the narrowest phones: keep its text readable. */
+@media (max-width: 350px) {
+  .ch04-compact-name {
+    font-size: 15px;
+  }
+  .ch04-compact-value {
+    font-size: 14px;
+  }
+  .ch04-slope-svg--compact :is(.ch04-axis-title, .ch04-rank-tick) {
+    font-size: 11.5px;
+  }
+}
+
+.ch04-wire-group--static {
+  cursor: default;
+}
+
+.ch04-wire-group--static.ch04-wire-group--active .ch04-wire {
+  stroke-width: 3;
+}
+
+.ch04-axis-line {
+  stroke: var(--color-muted-ink);
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 4;
+}
+
+.ch04-axis-title {
+  fill: var(--color-muted-ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ch04-wire-group {
+  cursor: pointer;
+}
+
+.ch04-wire {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-opacity: 0.32;
+  stroke-width: 1.1;
+}
+
+.ch04-wire-dot {
+  fill: var(--color-ice);
+  fill-opacity: 0.55;
+}
+
+.ch04-wire-label {
+  fill: var(--color-muted-ink);
+  fill-opacity: 0.95;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch04-wire-group--active .ch04-wire,
+.ch04-wire-group--hover .ch04-wire {
+  stroke: var(--color-warm);
+  stroke-opacity: 1;
+  stroke-width: 3.4;
+}
+
+.ch04-wire-group--active .ch04-wire-dot,
+.ch04-wire-group--hover .ch04-wire-dot {
+  fill: var(--color-warm);
+  fill-opacity: 1;
+}
+
+.ch04-wire-group--active .ch04-wire-label,
+.ch04-wire-group--hover .ch04-wire-label {
+  fill: var(--color-warm);
+  fill-opacity: 1;
+  font-weight: 600;
+}
+
+/* The country chosen on the lines, in white as on the map */
+.ch04-wire-group[aria-pressed='true'] .ch04-wire {
+  stroke: var(--color-text-ink);
+}
+.ch04-wire-group[aria-pressed='true'] :is(.ch04-wire-dot, .ch04-wire-label) {
+  fill: var(--color-text-ink);
+}
+
+.ch04-bar-track {
+  height: 10px;
+  border-radius: 3px;
+  background-color: rgba(195, 219, 229, 0.14);
+  overflow: hidden;
+}
+
+.ch04-bar-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-ice);
+  border-radius: 3px;
+}
+
+/* 04D · Sector shares (EU-27 report) */
+.ch04-gap-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ch04-gap-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-grid-ink);
+  background-color: rgba(17, 61, 83, 0.34);
+}
+
+@media (min-width: 640px) {
+  .ch04-gap-row {
+    grid-template-columns: minmax(180px, 240px) 1fr 88px;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}
+
+.ch04-gap-val {
+  font-family: var(--font-mono);
+  font-size: var(--text-note);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch04-gap-list .ch04-bar-fill {
+  background: var(--color-warm);
+}
+
+.ch04-gap-row--other {
+  border-style: dashed;
+  color: var(--surface-muted);
+  background: transparent;
+}
+
+.ch04-gap-row--other .ch04-bar-fill {
+  background: #819ba6;
+}
+
+/* 04D · Sector balance (member states): above the EU, below the EU, the gap */
+.sector-balance {
+  --above: var(--color-warm);
+  --below: var(--color-ice);
+  margin: 0;
+}
+
+.balance-chart {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.balance-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: 6px;
+}
+
+.balance-head strong,
+.balance-parts b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.balance-row--above strong {
+  color: var(--above);
+}
+
+.balance-row--below strong {
+  color: var(--below);
+}
+
+/* Every bar and the ticks share this track, so lengths compare directly. */
+.balance-track {
+  display: flex;
+  height: 28px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-grid-ink) 0 1px,
+    transparent 1px calc(100% / var(--steps))
+  );
+}
+
+.balance-fill {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  margin-left: var(--from, 0%);
+  width: var(--size);
+  min-width: 3px;
+}
+
+/* What the shorter bar lacks: the same length as the gap bar below. */
+.balance-short {
+  width: var(--size);
+  border: 1px dashed var(--surface-muted);
+  border-left: 0;
+}
+
+/* --part is a percentage: flex-grow values that sum below 1 would not fill the bar. */
+.balance-fill > i {
+  flex: var(--part) 1 0;
+  min-width: 0;
+}
+
+.balance-row--gap .balance-fill {
+  background: var(--color-text-ink);
+}
+
+[data-side='above'] {
+  --tone: var(--above);
+}
+
+[data-side='below'] {
+  --tone: var(--below);
+}
+
+.balance-tone {
+  background: var(--tone);
+}
+
+.balance-tone--2 {
+  background: color-mix(in srgb, var(--tone) 66%, var(--color-ink));
+}
+
+.balance-tone--other {
+  border: 1px solid var(--tone);
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tone) 55%, var(--color-ink)) 0 1px,
+    var(--color-ink) 1px 5px
+  );
+}
+
+.balance-ticks {
+  position: relative;
+  height: 1.5em;
+  margin-top: 6px;
+  font: 500 0.75rem/1.5 var(--font-mono);
+  color: var(--surface-muted);
+}
+
+.balance-ticks span {
+  position: absolute;
+  left: var(--at);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.balance-ticks span:first-child {
+  transform: none;
+}
+
+.balance-ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+/* The open table must not push the copy down the column. */
+#across-europe-gap,
+#across-europe-gap .story-copy {
+  align-items: start;
+  align-content: start;
+}
+
+#across-europe-gap .table-scroll {
+  border: 0;
+  border-radius: 0;
+}
+
+#across-europe-gap .sector-table :is(th, td) {
+  padding: 10px 0 10px var(--space-3);
+}
+
+#across-europe-gap .sector-table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.sector-table .num {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  #across-europe-gap .sector-table th {
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  #across-europe-gap .sector-table :is(th, td):not(:first-child) {
+    padding-left: 6px;
+  }
+
+  #across-europe-gap .sector-table th {
+    font-size: 0.6875rem;
+  }
+}
+
+.sector-table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+.balance-lists {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.balance-lists h4 {
+  margin: 0 0 var(--space-2);
+  font: 600 1rem/1.4 var(--font-body);
+}
+
+.balance-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.balance-parts li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: 9px;
+  border-top: 1px solid var(--color-grid-ink);
+}
+
+.balance-parts i {
+  width: 14px;
+  height: 14px;
+}
+
+.sector-balance figcaption {
+  margin-block: var(--space-5) var(--space-4);
+  color: var(--surface-muted);
+  font-size: var(--text-note);
+}
+
+@media (min-width: 640px) {
+  .balance-lists {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.ch04-details {
+  min-width: 0;
+}
+
+.ch04-row-active {
+  background-color: rgba(255, 189, 122, 0.16);
+  font-weight: 600;
+}
+
+/* 04C · The circumference is the EU total. The outer rule tracks the sum. */
+.fold {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.fold-plot {
+  width: min(100%, 304px);
+  aspect-ratio: 1;
+  position: relative;
+  container-type: inline-size;
+}
+.fold-scene[data-scene-live] .fold-plot {
+  width: min(100%, var(--scene-fit, 304px), 350px);
+}
+.fold-plot svg {
+  display: block;
+  width: 100%;
+  color: var(--color-muted-ink);
+}
+.fold-sector {
+  stroke: #64889b;
+}
+.fold-gold,
+.fold-trace {
+  stroke: var(--color-warm);
+}
+.fold-engraving {
+  stroke: var(--color-ink);
+  opacity: 0.31;
+}
+.fold-half {
+  fill: currentColor;
+  font: 500 15px var(--font-mono);
+}
+.fold-national::before {
+  content: '';
+  display: inline-block;
+  vertical-align: 0.1em;
+  width: 0.56em;
+  height: 0.56em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  background: var(--color-ice);
+}
+.fold-value:not([hidden]) {
+  position: absolute;
+  inset: 0 0 4%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1cqw;
+}
+.fold-value span {
+  color: var(--color-muted-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font: 500 max(11px, 3.8cqw)/1.4 var(--font-mono);
+}
+.fold-value strong {
+  font: 600 13cqw/1.05 var(--font-display);
+  letter-spacing: -0.055em;
+  color: var(--color-warm);
+}
+.fold-value small {
+  font-size: max(12px, 4.35cqw);
+  line-height: 1.4;
+}
+.fold-key {
+  width: min(100%, 510px);
+  display: grid;
+  gap: clamp(7px, 1.2vw, 16px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fold-key button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  color: var(--color-muted-ink);
+  font: 500 clamp(0.875rem, 1.3vw, 1.06rem)/1.35 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  background: none;
+  padding: 9px 0 5px;
+  min-height: 48px;
+  border: none;
+  border-top: 2px solid #64889b;
+}
+.fold-key button:enabled {
+  cursor: pointer;
+}
+.fold-key button:enabled:focus-visible {
+  background: var(--surface-grid);
+}
+@media (hover: hover) {
+  .fold-key button:enabled:hover {
+    background: var(--surface-grid);
+  }
+}
+.fold-key button b {
+  font: 500 clamp(0.94rem, 1.45vw, 1.16rem)/1.4 var(--font-mono);
+}
+.fold-key [aria-pressed='true']::before {
+  position: absolute;
+  content: '';
+  width: 8px;
+  height: 8px;
+  left: calc(50% - 4px);
+  top: -5px;
+  transform: rotate(45deg);
+  background: var(--color-warm);
+}
+.fold-key button:first-child,
+.fold:not([data-step='1']) button:nth-child(2),
+.fold[data-step='3'] button:last-child {
+  border-color: var(--color-warm);
+  color: var(--color-warm);
+}
+.fold-key button > span {
+  color: var(--color-text-ink);
+}
+.fold-call {
+  font: 600 clamp(1.38rem, 2.2vw, 2rem)/1.18 var(--font-display);
+  letter-spacing: -0.025em;
+}
+/* Keep the conclusion outside the sticky area, including at larger text sizes. */
+.fold-track {
+  display: contents;
+}
+.scene.fold-scene[data-scene-live='narrow'] > .fold-track {
+  display: block;
+}
+.fold-scene[data-scene-live='narrow'] .fold-stage {
+  position: sticky;
+  top: var(--scene-top);
+  z-index: 1;
+  background: var(--surface-bg);
+}
+/* Phones: the three steps scroll under the held ring, so the space below the
+   key always says what the ring shows. Each line is no taller than the ring,
+   so a finished line stays hidden behind it, and half a line of space before
+   the first keeps each one in full view while it is the current step. */
+.fold-steps {
+  display: none;
+}
+.fold-scene[data-scene-live='narrow'] .fold-steps {
+  --fold-line: min(34svh, var(--stage-height, 34svh));
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--fold-line) / 2) 0 0;
+}
+.fold-scene[data-scene-live='narrow'] .fold-stage::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(var(--surface-bg), transparent);
+}
+.fold-steps li {
+  min-height: var(--fold-line);
+  padding-top: 20px;
+  font: 600 clamp(1.2rem, 5.2vw, 1.5rem) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+  transition: opacity 0.2s ease-out;
+}
+.fold-steps b {
+  color: var(--color-warm);
+  font-weight: inherit;
+}
+.fold-steps li[data-state='next'] {
+  opacity: 0.35;
+}
+.fold-steps li[data-state='past'] {
+  opacity: 0;
+}
+.scene.fold-scene[data-scene-live='narrow'] > .scene-body {
+  padding-top: 0;
+  min-height: 0;
+}
+@media (min-width: 900px) {
+  .fold-scene .fold-plot {
+    width: min(100%, 450px);
+  }
+  .fold-scene[data-scene-live] .fold-plot {
+    width: min(100%, var(--scene-fit, 450px), 470px);
+  }
+  .fold-scene .fold-stage {
+    grid-area: stage;
+    align-self: center;
+  }
+  .scene.fold-scene[data-scene-live] .fold-stage {
+    position: sticky;
+    top: var(--scene-top);
+    align-self: start;
+  }
+  .scene.fold-scene[data-scene-live] {
+    min-height: calc(var(--stage-height, 500px) + 32svh);
+  }
+  .scene.fold-scene[data-scene-live] > .scene-head {
+    padding-top: 4svh;
+  }
+  .scene.fold-scene[data-scene-live] > .scene-body {
+    min-height: 0;
+    padding-top: 9svh;
+  }
+}
+#country-rankings .data-table :is(th, td) {
+  min-width: 0;
+  padding: 8px 10px;
+}
+#country-rankings .data-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--color-ink);
+  text-align: left;
+}
+#country-rankings .data-table td:first-child {
+  padding-block: 0;
+}
+#country-rankings .data-table a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+#country-rankings .data-table td.fold-share {
+  color: var(--color-ice);
+  min-width: clamp(82px, 10vw, 148px);
+}
+#country-rankings tbody tr:nth-child(-n + 3) .fold-share {
+  color: var(--color-warm);
+}
+.fold-share i {
+  display: block;
+  background: linear-gradient(
+    to right,
+    currentColor var(--share),
+    var(--surface-grid) var(--share)
+  );
+  height: 4px;
+  margin-top: 4px;
+}

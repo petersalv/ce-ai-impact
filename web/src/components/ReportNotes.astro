@@ -1,0 +1,130 @@
+---
+/**
+ * 9.6 · Notes and sources. Every figure's note number in the report leads
+ * here: what the figure is, the exceptions that apply, the official sources
+ * and a door to the full calculation in the EvidencePanel. Exceptions shared
+ * by several figures are listed once, under a letter.
+ */
+import '../styles/notes.css';
+import { buildNotes } from '../lib/notes';
+import { placeName } from '../lib/format';
+
+const { catalog } = Astro.locals.reportEvidence!;
+const { shared, groups } = buildNotes(catalog);
+const total = groups.reduce((sum, g) => sum + g.notes.length, 0);
+---
+
+<section id="notes" class="report-notes" data-surface="paper" aria-labelledby="notes-title">
+  <div class="container report-notes__inner">
+    <details class="notes-disclosure">
+    <summary class="type-meta">Notes and sources · {total} figures</summary>
+    <header class="report-notes__head">
+      <p class="type-meta">Notes and sources · {catalog.snapshotDate}</p>
+      <h2 id="notes-title">How each figure was built</h2>
+      <p class="report-notes__lede">
+        Every figure in the report carries a note number. Tap it to open the calculation, the model
+        parameters and the full data table, with a CSV download. {total} notes for {placeName(
+          catalog.territoryName,
+        )}; the method is explained in <a href="/project/">The Project</a>.
+      </p>
+    </header>
+
+    {
+      shared.length > 0 && (
+        <div class="report-notes__shared">
+          <h3>Exceptions that apply to several figures</h3>
+          <dl>
+            {shared.map(({ key, caveat }) => (
+              <div id={`note-${key.toLowerCase()}`}>
+                <dt>{key}</dt>
+                <dd>
+                  <strong>{caveat.label}.</strong> {caveat.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
+
+    {
+      groups.map((group) => (
+        <div class="report-notes__group">
+          <h3>
+            <a href={group.anchor}>{group.label}</a>
+          </h3>
+          <ol class="report-notes__list">
+            {group.notes.map(({ number, id, fig, own, shared: refs }) => (
+              <li id={id} class="report-notes__item">
+                <span class="report-notes__num" aria-hidden="true">
+                  {number}
+                </span>
+                <div class="report-notes__body">
+                  <h4>
+                    <span class="sr-only">Note {number}: </span>
+                    {fig.title}
+                  </h4>
+                  <p class="report-notes__kpi">
+                    {fig.primaryKpi} · {fig.dataNature}
+                  </p>
+                  {own.map((caveat) => (
+                    <p class="report-notes__caveat">
+                      <span aria-hidden="true">† </span>
+                      <strong>{caveat.label}.</strong> {caveat.detail}
+                    </p>
+                  ))}
+                  {refs.length > 0 && (
+                    <p class="report-notes__caveat">
+                      <span aria-hidden="true">† </span>
+                      {refs.length > 1 ? 'Exceptions ' : 'Exception '}
+                      {refs.map((key, i) => (
+                        <>
+                          {i > 0 && (i === refs.length - 1 ? ' and ' : ', ')}
+                          <a href={`#note-${key.toLowerCase()}`}>{key}</a>
+                        </>
+                      ))}{' '}
+                      also {refs.length > 1 ? 'apply' : 'applies'}.
+                    </p>
+                  )}
+                  <ul class="report-notes__sources">
+                    {fig.sources.officialLinks.map((link) => (
+                      <li>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">
+                          {link.agency}: {link.label}
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="report-notes__actions">
+                    <button
+                      type="button"
+                      class="evidence-trigger"
+                      data-evidence-trigger
+                      data-figure={fig.id}
+                      data-detail="calculation"
+                      aria-haspopup="dialog"
+                      aria-controls="evidence-panel-dialog"
+                      aria-label={`${fig.calculation.tabLabel} and data, note ${number}`}
+                    >
+                      {fig.calculation.tabLabel} and data
+                    </button>
+                    <noscript>
+                      <a class="evidence-trigger" href={`#evidence-fallback-${fig.id}`}>
+                        {fig.calculation.tabLabel} and data
+                      </a>
+                    </noscript>
+                    <a class="report-notes__back" href={group.anchor}>
+                      Back to the chapter ↑
+                    </a>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+    </details>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import type { SurfacePolarity } from '../lib/types';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  surface: SurfacePolarity;
+  /** Chapter headline whose words rise with the scroll. */
+  kinetic?: boolean;
+}
+
+const { id, eyebrow, heading, surface, kinetic = false } = Astro.props;
+---
+
+<section id={id} class="chapter-frame" data-surface={surface} data-chapter-frame>
+  <div class="container stack-md">
+    <header class="stack-sm">
+      <p class="type-meta">{eyebrow}</p>
+      <h2 data-kinetic={kinetic ? '' : undefined}>{heading}</h2>
+    </header>
+    <slot />
+  </div>
+</section>

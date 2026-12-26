@@ -1,0 +1,20 @@
+---
+/** A section heading with a visible permanent link. */
+import { splitLastWord } from '../../lib/search-text';
+
+interface Props {
+  id: string;
+  level?: 2 | 3;
+  text: string;
+}
+
+const { id, level = 2, text } = Astro.props;
+const Tag = level === 2 ? 'h2' : 'h3';
+const [head, tail] = splitLastWord(text);
+---
+
+<Tag class="anchor-heading" id={id}>
+  {head}<span class="anchor-tail"
+    >{tail}<a class="anchor-link" href={`#${id}`} aria-label={`Link to this section: ${text}`}>#</a></span
+  >
+</Tag>

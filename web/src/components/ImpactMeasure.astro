@@ -1,0 +1,24 @@
+---
+import { formatPercent as pct, formatCount } from '../lib/format';
+interface Props {
+  label: string;
+  start: number;
+  end: number;
+  low?: number;
+  high: number;
+}
+const { label, start, end, low = 0, high } = Astro.props;
+const x = (n: number) => (100 * (n - low)) / (high - low);
+---
+
+<div class="delta-row">
+  <div><span>{label}</span><b>{pct(start)} <i aria-hidden="true">→</i> {pct(end)}</b></div>
+  <div
+    class="delta-track"
+    aria-hidden="true"
+    style={`--start:${x(start)}%;--distance:${x(end) - x(start)}%`}
+  >
+    <i></i><b></b><s></s>
+  </div>
+  <div class="delta-ends"><span>{formatCount(low)}%</span><span>{formatCount(high)}%</span></div>
+</div>

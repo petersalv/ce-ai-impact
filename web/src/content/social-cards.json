@@ -1,0 +1,173 @@
+{
+  "edition": "22 December 2026",
+  "cards": {
+    "at": {
+      "image": "/social/report/at.jpg",
+      "share": "11.77%",
+      "euShare": "11.31%",
+      "alt": "Austria: an estimated 11.77% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "be": {
+      "image": "/social/report/be.jpg",
+      "share": "11.74%",
+      "euShare": "11.31%",
+      "alt": "Belgium: an estimated 11.74% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "bg": {
+      "image": "/social/report/bg.jpg",
+      "share": "8.82%",
+      "euShare": "11.31%",
+      "alt": "Bulgaria: an estimated 8.82% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "cy": {
+      "image": "/social/report/cy.jpg",
+      "share": "14.34%",
+      "euShare": "11.31%",
+      "alt": "Cyprus: an estimated 14.34% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "cz": {
+      "image": "/social/report/cz.jpg",
+      "share": "8.86%",
+      "euShare": "11.31%",
+      "alt": "Czechia: an estimated 8.86% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "de": {
+      "image": "/social/report/de.jpg",
+      "share": "12.44%",
+      "euShare": "11.31%",
+      "alt": "Germany: an estimated 12.44% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "dk": {
+      "image": "/social/report/dk.jpg",
+      "share": "11.17%",
+      "euShare": "11.31%",
+      "alt": "Denmark: an estimated 11.17% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "ee": {
+      "image": "/social/report/ee.jpg",
+      "share": "9.97%",
+      "euShare": "11.31%",
+      "alt": "Estonia: an estimated 9.97% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "el": {
+      "image": "/social/report/el.jpg",
+      "share": "12.45%",
+      "euShare": "11.31%",
+      "alt": "Greece: an estimated 12.45% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "es": {
+      "image": "/social/report/es.jpg",
+      "share": "10.65%",
+      "euShare": "11.31%",
+      "alt": "Spain: an estimated 10.65% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "eu-27": {
+      "image": "/social/report/eu-27.jpg",
+      "share": "11.31%",
+      "euShare": "11.31%",
+      "alt": "EU-27: an estimated 11.31% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "fi": {
+      "image": "/social/report/fi.jpg",
+      "share": "9.42%",
+      "euShare": "11.31%",
+      "alt": "Finland: an estimated 9.42% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "fr": {
+      "image": "/social/report/fr.jpg",
+      "share": "10.49%",
+      "euShare": "11.31%",
+      "alt": "France: an estimated 10.49% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "hr": {
+      "image": "/social/report/hr.jpg",
+      "share": "10.54%",
+      "euShare": "11.31%",
+      "alt": "Croatia: an estimated 10.54% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "hu": {
+      "image": "/social/report/hu.jpg",
+      "share": "10.32%",
+      "euShare": "11.31%",
+      "alt": "Hungary: an estimated 10.32% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "ie": {
+      "image": "/social/report/ie.jpg",
+      "share": "10.98%",
+      "euShare": "11.31%",
+      "alt": "Ireland: an estimated 10.98% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "it": {
+      "image": "/social/report/it.jpg",
+      "share": "13.18%",
+      "euShare": "11.31%",
+      "alt": "Italy: an estimated 13.18% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "lt": {
+      "image": "/social/report/lt.jpg",
+      "share": "6.93%",
+      "euShare": "11.31%",
+      "alt": "Lithuania: an estimated 6.93% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "lu": {
+      "image": "/social/report/lu.jpg",
+      "share": "15.01%",
+      "euShare": "11.31%",
+      "alt": "Luxembourg: an estimated 15.01% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "lv": {
+      "image": "/social/report/lv.jpg",
+      "share": "9.23%",
+      "euShare": "11.31%",
+      "alt": "Latvia: an estimated 9.23% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "mt": {
+      "image": "/social/report/mt.jpg",
+      "share": "13.62%",
+      "euShare": "11.31%",
+      "alt": "Malta: an estimated 13.62% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "nl": {
+      "image": "/social/report/nl.jpg",
+      "share": "11.15%",
+      "euShare": "11.31%",
+      "alt": "Netherlands: an estimated 11.15% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "pl": {
+      "image": "/social/report/pl.jpg",
+      "share": "10.15%",
+      "euShare": "11.31%",
+      "alt": "Poland: an estimated 10.15% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "pt": {
+      "image": "/social/report/pt.jpg",
+      "share": "13.56%",
+      "euShare": "11.31%",
+      "alt": "Portugal: an estimated 13.56% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "ro": {
+      "image": "/social/report/ro.jpg",
+      "share": "7.53%",
+      "euShare": "11.31%",
+      "alt": "Romania: an estimated 7.53% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "se": {
+      "image": "/social/report/se.jpg",
+      "share": "10.31%",
+      "euShare": "11.31%",
+      "alt": "Sweden: an estimated 10.31% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "si": {
+      "image": "/social/report/si.jpg",
+      "share": "9.60%",
+      "euShare": "11.31%",
+      "alt": "Slovenia: an estimated 9.60% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    },
+    "sk": {
+      "image": "/social/report/sk.jpg",
+      "share": "10.79%",
+      "euShare": "11.31%",
+      "alt": "Slovakia: an estimated 10.79% of covered employees work in occupations highly exposed to AI. Technical exposure, not a forecast of job losses."
+    }
+  }
+}

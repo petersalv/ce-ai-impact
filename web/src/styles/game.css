@@ -1,0 +1,101 @@
+/* What shows while the game loads, and the table for browsers without JavaScript. The game brings its own styles (src/game/style.css). */
+.game-door {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: radial-gradient(90% 90% at 32% 46%, var(--color-ink-radial), var(--color-ink) 78%);
+  color: var(--color-text-ink);
+}
+.game-door[hidden] {
+  display: none;
+}
+/* While the visitor walks, nothing scrolls behind the world. */
+body:has(> .game-door[hidden]) {
+  overflow: hidden;
+}
+.game-mast,
+.game-door main {
+  position: relative;
+  padding-inline: max(32px, calc(50vw - 640px));
+}
+.game-mast a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 64px;
+  color: inherit;
+  font: 600 1.125rem var(--font-display);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.game-door main {
+  align-self: end;
+  padding-block: 32px 48px;
+  /* On a quick connection the game is there before these words are needed. */
+  animation: game-words 0.2s 0.5s backwards;
+}
+@keyframes game-words {
+  from {
+    opacity: 0;
+  }
+}
+.game-door main:focus {
+  outline: none;
+}
+.game-door h1 {
+  font-size: clamp(3rem, 2rem + 4.5vw, 6rem);
+  line-height: 0.96;
+}
+.game-door p {
+  max-width: 34em;
+  margin: 18px 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.game-door button {
+  margin-top: 18px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid rgb(195 219 229 / 0.5);
+  border-radius: var(--radius-control);
+  background: rgb(9 29 43 / 0.6);
+  color: inherit;
+  font: 600 1.0625rem var(--font-body);
+  cursor: pointer;
+}
+.game-door .game-status:empty {
+  display: none;
+}
+.game-door table {
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+.game-door caption {
+  text-align: left;
+  color: var(--color-muted-ink);
+}
+.game-door :is(th, td) {
+  padding: 4px 20px 4px 0;
+  border-bottom: 1px solid var(--surface-border);
+  text-align: right;
+  font-size: 1rem;
+}
+.game-door th:first-child {
+  text-align: left;
+}
+.game-door td {
+  font-variant-numeric: tabular-nums;
+}
+.game-door th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ice);
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .game-mast,
+  .game-door main {
+    padding-inline: 20px;
+  }
+}

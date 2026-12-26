@@ -1,0 +1,69 @@
+---
+/**
+ * 9.6 · One quiet reference per figure: a source credit and a numbered note.
+ * The note opens the EvidencePanel; without JavaScript it links to the same
+ * entry in "Notes and sources". `flag` marks a figure whose exception was
+ * moved out of the text and into its note (the first figure when several).
+ *
+ * Several figures that close one block share a single line: the publishers
+ * are merged once and each figure keeps its own note, so a block never ends
+ * on a stack of near-identical credits.
+ */
+import type { EvidenceFigureId } from '../lib/evidence';
+import { noteId, noteNumber, sourceAgencies } from '../lib/notes';
+
+interface Props {
+  figure: EvidenceFigureId | EvidenceFigureId[];
+  flag?: boolean;
+}
+
+const { figure, flag = false } = Astro.props;
+const { catalog } = Astro.locals.reportEvidence!;
+const ids = Array.isArray(figure) ? figure : [figure];
+const agencies = [...new Set(ids.flatMap((id) => sourceAgencies(catalog.figures[id])))];
+const credit = agencies.length ? agencies.join(', ') : 'AI & Work in Europe';
+const notes = ids.map((id, i) => {
+  const fig = catalog.figures[id];
+  const flagged = flag && i === 0;
+  return {
+    id,
+    // The aria-label names the exception, so the dagger can stay plain text.
+    text: `Note\u00a0${noteNumber(id)}${flagged ? '†' : ''}`,
+    label: `Note ${noteNumber(id)}, ${fig.title}${flagged ? ', with an exception' : ''}: method, data and sources`,
+  };
+});
+---
+
+<p class="evidence-links">
+  <span class="evidence-links__source"
+    ><span class="evidence-links__label">{agencies.length > 1 ? 'Sources' : 'Source'}</span><span
+      class="sr-only">:</span
+    >
+    {credit}</span
+  >
+  <span class="evidence-links__notes">
+    {
+      notes.map((note) => (
+        <>
+          <button
+            type="button"
+            class="evidence-trigger"
+            data-evidence-trigger
+            data-figure={note.id}
+            data-detail="overview"
+            aria-label={note.label}
+            aria-haspopup="dialog"
+            aria-controls="evidence-panel-dialog"
+          >
+            {note.text}
+          </button>
+          <noscript>
+            <a class="evidence-trigger" href={'#' + noteId(note.id)} aria-label={note.label}>
+              {note.text}
+            </a>
+          </noscript>
+        </>
+      ))
+    }
+  </span>
+</p>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_LICENCE } from '../content/licence';
+import { SITE_PUBLISHER } from '../content/publisher';
+import { SITE_NAME, buildPageTitle } from '../lib/site';
+import '../styles/cover.css';
+
+const UPDATED = '20 December 2026';
+const publisher = SITE_PUBLISHER;
+const licence = SITE_LICENCE;
+---
+
+<BaseLayout
+  title={buildPageTitle('Privacy')}
+  description="What this site counts, what your browser keeps and whom to ask. No cookies, no third-party scripts and an anonymous visit counter."
+  surface="ink"
+  skipLabel="Skip to content"
+  noindex
+>
+  <div class="cover">
+    <div class="container cover-shell">
+      <header class="cover-mast">
+        <a class="cover-wordmark cover-wordmark--link" href="/">{SITE_NAME}</a>
+      </header>
+      <main id="main-content" tabindex="-1" class="cover-main privacy-page">
+        <p class="cover-tag type-meta">Privacy</p>
+        <h1>What this site keeps</h1>
+        <p class="cover-lede">
+          This site sets no cookies, loads no third-party scripts and never asks who you are.
+        </p>
+
+        <section aria-labelledby="privacy-counted">
+          <h2 id="privacy-counted">Visits are counted, not people</h2>
+          <p>
+            Visits are counted with Vercel Web Analytics, which runs from this site’s own address.
+            For each page view it records the time, the page, the page you came from, your
+            approximate location (country, region and city), and your type of device, operating
+            system and browser. It uses no cookies: it tells visits apart with a code made from the
+            request, which is discarded after 24 hours, so it cannot follow you from one day to the
+            next or across other sites. The author sees totals only.
+          </p>
+        </section>
+
+        <section aria-labelledby="privacy-browser">
+          <h2 id="privacy-browser">What your browser remembers</h2>
+          <p>
+            If you pause motion or change the sound of The Game, your browser keeps that choice in
+            local storage, so the next page respects it. It also notes there that you have seen the
+            short hints under a report’s menu, so they appear only once. While the tab is open, it
+            keeps your place in a report in session storage, so Home and The Project can take you
+            back to it.
+            All of this stays on your device and is never sent anywhere. Clearing this site’s data
+            in your browser removes it.
+          </p>
+        </section>
+
+        <section aria-labelledby="privacy-hosting">
+          <h2 id="privacy-hosting">Hosting</h2>
+          <p>
+            The site is hosted by Vercel. Like any web server, it receives your IP address and
+            browser details to deliver each page and to protect the service, and it may keep them
+            briefly in its logs. Vercel explains this in its <a
+              href="https://vercel.com/legal/privacy-policy"
+              rel="external">privacy policy&nbsp;<span aria-hidden="true">↗</span></a
+            >.
+          </p>
+        </section>
+
+        <section aria-labelledby="privacy-contact">
+          <h2 id="privacy-contact">Whom to ask</h2>
+          {
+            publisher ? (
+              <p>
+                {SITE_NAME} is published by {publisher.name ?? 'its author'} from{' '}
+                {publisher.country}. For any question about your data, or to use your rights under
+                the GDPR, write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a>. You
+                can also complain to your data protection authority.
+              </p>
+            ) : (
+              <p>
+                The publisher’s name and contact address will appear here before the site goes
+                public.
+              </p>
+            )
+          }
+        </section>
+
+        {
+          licence && (
+            <p class="type-meta privacy-licence">
+              Reuse the text and figures freely, citing {SITE_NAME} with a link to the page.
+              Licence:{' '}
+              <a href={licence.url} rel="external">
+                {licence.name}&nbsp;<span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          )
+        }
+        <p class="type-meta privacy-updated">Last updated {UPDATED}.</p>
+        <ul class="status-links">
+          <li><a class="door-link" href="/">Back to Home</a></li>
+        </ul>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* One reading column at every width: the cover's desktop grid is for Home. */
+  .privacy-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    align-content: start;
+    align-items: start;
+    row-gap: var(--space-4);
+    padding-block: clamp(32px, 8svh, 96px);
+    max-width: 64ch;
+  }
+  .privacy-page h1 {
+    font-size: clamp(2.25rem, 8vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+  .privacy-page h2 {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  }
+  .privacy-page section p {
+    margin: 0;
+    color: #d3e2ea;
+    text-wrap: pretty;
+  }
+  .privacy-page a {
+    color: inherit;
+  }
+  .privacy-licence,
+  .privacy-updated {
+    color: #d3e2ea;
+  }
+</style>

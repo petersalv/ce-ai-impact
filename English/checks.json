@@ -1,0 +1,60 @@
+{
+  "reference_checks_passed": 16,
+  "archives": {
+    "2024": {
+      "rows": 348880,
+      "shares": 154204960,
+      "source_sha256": "159ec478086fabb955596895efff78331c3834df3a9d72704562a919565078f8",
+      "english_sha256": "e845a5586aceb15565baa6856d58ec9eb6efa2ee9d39c9f21d51d33958a99a0c"
+    },
+    "2025": {
+      "rows": 136416,
+      "shares": 60295872,
+      "source_sha256": "66ea93360dd10d9526812665443fe9f8a08937e9295b8b53a885d7769262da21",
+      "english_sha256": "dc0b69f399b0f03e292e72a53e3686cbcc42666e1b6c226c33ba316feefa91e4"
+    }
+  },
+  "rows": {
+    "examples-spain": 10,
+    "soc-isco": 1893,
+    "workforce-summary": 280,
+    "enterprises-2024": 32967,
+    "enterprises-2025": 11866,
+    "revenue-real-estate-example": 180,
+    "revenue-detail": 14560,
+    "revenue-countries": 27,
+    "revenue-occupations": 864,
+    "revenue-sections": 459,
+    "revenue-brackets": 162,
+    "mortgage-bank-panel": 420,
+    "mortgage-countries": 28,
+    "mortgage-summary": 28,
+    "mortgage-housing-panel": 405,
+    "unemployment-ameco": 196,
+    "unemployment-countries": 28,
+    "unemployment-occupations": 896,
+    "unemployment-sections": 476,
+    "exposure-high": 32,
+    "exposure-isco": 1308,
+    "exposure-esco": 9117,
+    "budget-crosswalk": 432,
+    "budget-education": 112,
+    "budget-occupations": 112,
+    "budget-inputs": 1190,
+    "budget-countries": 28,
+    "scenarios": 252,
+    "scenario-weights": 1701,
+    "scenario-groups": 332,
+    "vulnerability": 252,
+    "vulnerability-central": 28,
+    "income-debt": 28,
+    "income-debt-inputs": 28
+  },
+  "english_pages": 8,
+  "countries": 27,
+  "isco": 436,
+  "esco": 3039,
+  "ilo_tasks": 3265,
+  "nace_official": 1236,
+  "nace_custom": 2
+}

@@ -1,0 +1,26 @@
+{
+  "urls": {
+    "ameco18.zip": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco18.zip",
+    "spr_net_func.json": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_net_func?sinceTimePeriod=2022"
+  },
+  "source_sha256": {
+    "ameco18.zip": "14d290e5378befc7c8647f43ef8fdc99257ed53b04fe122a37cb3cae7daf4fec",
+    "spr_net_func.json": "a1e4155ae4f4747f75adc77d6fbdbc0fa96fe5d5c6b95468d487c3a2e53a3420"
+  },
+  "upstream_sha256": {
+    "Fiscal/datos.json": "965ae5f8bb591f0b941d3177d87a32a1968bb9227e53092ffc943823c9a17ad2",
+    "Paro2027/datos.json": "a12307d593a245f4e51192d3203205d43b9c10d4060e9796c68399b304becb41",
+    "Social2027/datos.json": "c6c4865989c78c4b5c33ff9a0d509ce45ed17848fc94bda470649e018ee61ec4"
+  },
+  "ameco_edition": "2026-11-24",
+  "eurostat_updated": "2026-12-17T23:00:00+0100",
+  "net_filter": "A.UNE.SPR.NSP_PC_GSP, 2023",
+  "coverage_2024": [
+    "CY"
+  ],
+  "convention": "National rates applied to matched gross spending. EU is the sum of national amounts.",
+  "output_sha256": {
+    "income-debt.csv": "48fa5d8eeae00d81a4b38f034b4bbcdf169f2a6e4eb95f1f8d52425c88c0c136",
+    "income-debt-inputs.csv": "718226de786a5f9562e7f27a30c31076333f1f9916a932c99b1447e5011a0bc8"
+  }
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Empresas y empleo en Europa · Eurostat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153247;background:#f3f6f7;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+main,header>div{max-width:1190px;padding:0 28px;margin:auto}
+header{background:#102f45;color:white;padding:28px 0 25px;border-top:5px solid #21b7a4}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.35px;line-height:1.15;margin:6px 0}
+h2{font-size:20px;letter-spacing:-.4px;margin:0}p{margin:6px 0 0}
+.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.kicker, label span{display:block;text-transform:uppercase;letter-spacing:1.35px;font-size:11px;font-weight:700;color:#446579;margin-bottom:5px}header .kicker,header label span{color:#98e3d8}
+header p{font-size:13px;color:#c5dbe6}
+select,input,button{font:inherit;color:inherit;background:white;border:1px solid #c6d4da;border-radius:6px;padding:9px 12px;min-height:40px;max-width:100%}input{width:100%}button,select{cursor:pointer}select{width:100%;text-overflow:ellipsis}button{font-weight:600;font-size:14px}button:hover,select:hover{border-color:#008775}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8ab48}
+header select{color:#113145;min-width:247px}main{padding-bottom:40px}
+nav{display:flex;gap:25px;border-bottom:1px solid #c6d4da;margin-bottom:18px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 0 12px;color:#557083}
+nav button[aria-pressed=true]{color:#05685f;border-color:#028477}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#tabs button{font-weight:400;text-align:left;color:#486374;padding:14px 16px}
+#tabs b{display:block;color:#193e55;font-size:16px;margin-bottom:2px}
+#tabs [aria-pressed=true]{border:1px solid #008473;box-shadow:inset 0 0 0 1px #008473;background:#e6f5f2;color:#17675e}
+#tabs [aria-pressed=true] b{color:#035d54}
+.panel{margin-top:18px;background:white;border-radius:10px;border:1px solid #d5e0e4;overflow:hidden}
+.stats{padding:21px 22px 18px;display:grid;grid-template-columns:minmax(210px,1fr) 2.4fr;gap:22px;align-items:center}
+#count{font-size:31px;font-weight:650;line-height:1.2;letter-spacing:-1px}
+#scope{font-size:14px;color:#456173}#desc{font-size:14px;color:#456173}
+.controls{padding:0 22px 16px;display:grid;grid-template-columns:1fr 1.55fr 1.3fr auto;align-items:end;gap:12px}
+label{min-width:0}.controls select,input{font-size:14px}
+.export{background:#066d62;color:white;border:1px solid #066d62}.export:hover{background:#005e54}
+#info{background:#ecf2f5;padding:10px 22px;font-size:13px;color:#36556a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.scroll{overflow:auto;max-height:72vh}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th{position:sticky;z-index:1;top:0;background:#f6f9fa;font-size:12px;color:#425d70;white-space:nowrap}
+td,th{padding:11px 12px;border-bottom:1px solid #e2eaed}tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{padding-left:22px;width:9%}td:first-child{font-family:Consolas,monospace;color:#4d7083;white-space:nowrap}
+th:last-child,td:last-child{padding-right:22px}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:right;width:14%;white-space:nowrap;font-weight:600}
+td:nth-child(4){color:#006e62;width:23%}td:last-child{width:12%;color:#526d7b;font-size:12px}
+.track{display:inline-block;width:55%;height:8px;vertical-align:middle;background:#ecf3f3;border-radius:2px;margin-right:10px}
+.track i{display:block;background:#0b9383;height:100%;border-radius:2px}
+td:nth-child(4) span{display:inline-block;width:66px}td small{color:#597381;display:block;font-size:12px;margin-top:3px}
+tr:hover td{background:#f5fbfb}
+a,.link{color:#056b66;text-decoration:underline;text-underline-offset:3px}
+.link{border:0;background:transparent;padding:0;min-height:0;text-align:left;font-size:inherit;font-weight:600}
+footer{padding:16px 3px;color:#455f70;font-size:13px}summary{cursor:pointer;font-weight:600}details{margin-top:13px}details p{max-width:105ch}
+#sort{font-size:13px;padding:0 4px;min-height:0;border:0;background:transparent;color:inherit;width:auto}#notice{color:#924309}
+@media(max-width:820px){.controls{grid-template-columns:1fr 1fr}.track{display:none}.stats{grid-template-columns:1fr;gap:9px}#tabs button{padding:10px;font-size:12px}#tabs b{font-size:14px}main,header>div{padding-left:14px;padding-right:14px}nav{gap:16px}td,th{padding:9px 6px}td:first-child,th:first-child{padding-left:12px}td:nth-child(2){min-width:190px}table{font-size:13px}.stats,#info{padding:14px}.controls{padding:0 14px 14px}}
+@media(max-width:560px){#tabs{grid-template-columns:1fr;gap:6px}#tabs button{padding:9px 12px}#tabs b{margin:0}nav button{font-size:13px}nav{margin-bottom:12px}.panel{margin-top:12px}.controls{gap:8px}header{padding:18px 0}.controls select,input{padding:8px}}
+#comparison{margin:0 22px 18px;background:#f6fafb;border:1px solid #d5e0e4;border-radius:8px;padding:12px}#comparison .scroll{max-height:300px}#comparison select{margin-top:5px}#comparison .scroll:has(#peers:empty){display:none}
+#tabs:has(button:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+@media(max-width:560px){#tabs:has(button:nth-child(2):last-child){grid-template-columns:1fr}nav{gap:10px}#comparison{margin:0 10px 12px}}
+</style>
+<header><div class="line"><div><div class="kicker">Eurostat &nbsp; / &nbsp; Actividad económica</div><h1>Empresas y empleo en Europa</h1><p>País, sector y subsector · Series verificadas el 17 de diciembre de 2026</p></div>
+<label><span>Territorio</span><select id="geo"></select></label></div></header>
+<main><nav><button id="ent">Empresas</button><button id="sal">Asalariados</button><button id="emp">Ocupados y autónomos</button></nav>
+<section id="tabs" aria-label="Fuente y periodo"></section>
+<div class="panel">
+<section class="stats"><div><div class="kicker" id="unit"></div><div id="count"></div><div id="scope"></div></div><div><h2 id="heading"></h2><p id="desc"></p><p id="notice"></p></div></section>
+<div class="controls"><label><span>Desglose</span><select id="level"></select></label><label><span>Sector</span><select id="sector"></select></label><label><span>Buscar actividad</span><input id="find" type="search" placeholder="Nombre o código"></label><button class="export" id="download">Descargar CSV ↓</button></div>
+<div id="comparison" hidden><label><span>Comparar países por actividad</span><select id="specific"></select></label><div class="scroll"><table><thead><tr><th>País</th><th>Territorio</th><th>Empresas</th><th>% del país</th><th>Estado</th></tr></thead><tbody id="peers"></tbody></table></div></div>
+<div id="info"><div id="summary" aria-live="polite"></div><label>Orden <select id="sort"><option value="n">Mayor cifra</option><option value="c">Código NACE</option><option value="a">Nombre</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>NACE</th><th>Actividad económica</th><th id="measure">Personas</th><th>% del total</th><th>Estado</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<footer><div id="links"></div>
+<details open><summary>Cómo interpretar los datos</summary>
+<p>El porcentaje divide cada cifra por el total oficial del territorio, la población y el periodo seleccionados. Se mantiene la misma base al filtrar. El largo de las barras se compara con el valor máximo de la vista. En la vista Empresas, ENT_NR cuenta empresas según su actividad principal. Las demás vistas cuentan personas. El porcentaje de la comparación por países usa el total empresarial de cada país.</p>
+<p>Las secciones contienen las divisiones, y estas a su vez contienen grupos y clases. Sumar niveles duplica empresas o personas. Las estadísticas empresariales cubren la economía de mercado, con exclusiones como agricultura y administración pública. Las celdas vacías carecen de cifra publicada. La confidencialidad, el redondeo y las estimaciones pueden impedir que las partidas sumen el total.</p>
+<p>Las encuestas cubren residentes en hogares privados. Las cuentas nacionales miden el empleo interior y las estadísticas empresariales clasifican a cada empresa por su actividad principal. Cada fuente tiene una cobertura propia. El cambio de NACE 2 a 2.1 también modifica códigos y actividades. Evita interpretar las diferencias entre vistas como variaciones de una misma serie.</p>
+<p>El agregado UE-27 procede directamente de Eurostat. El selector incluye también otros países con total publicado en cada serie. No hay un agregado de todo el continente. Los nombres en español se han adaptado a partir del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-8824">BOE de 2007</a> y del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-587">BOE de 2025</a>. El CSV conserva los nombres de Eurostat en inglés.</p>
+<p>La información empresarial de 2025 es provisional. Los datos de 2024 ofrecen un nivel más detallado. El nombre del archivo conserva la denominación anterior. Consulta la <a href="https://ec.europa.eu/eurostat/web/structural-business-statistics/information-data" target="_blank" rel="noopener">metodología de Eurostat</a>.</p><p id="extra"></p></details>
+<details><summary>Datos para análisis y enlaces a la API</summary><p>El botón superior descarga la tabla filtrada. Aquí puedes descargar el nivel seleccionado para todos los territorios de esta serie, sin filtros de texto ni sector. Los archivos usan punto y coma como separador y coma decimal. No sumes la UE-27 con sus miembros.</p><p><button id="all">Descargar todos los territorios ↓</button></p><p id="api"></p></details></footer></main>
+<script>
+const {names,series}=/*DATOS*/;
+const $=id=>document.getElementById(id),eu='EU27_2020',fmt=n=>n==null?'—':Number(n).toLocaleString('es-ES',{useGrouping:'always'}),pct=n=>n==null?'—':n>0&&n<0.005?'<0,01 %':n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' %',norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,'');
+const info=[
+['3T 2026 · Toda la economía','22 sectores','Encuesta de población activa','Personas asalariadas de 15 años o más, de julio a septiembre. La base incluye a quienes no declararon su actividad.','EU-LFS · Y_GE15 · sexo total · THS_PER × 1.000'],
+['2024 · Toda la economía','64 ramas de actividad','Cuentas nacionales','Asalariados de las unidades productivas residentes, incluidos los sectores públicos. Es el último desglose completo de 64 ramas para la UE-27.','SAL_DC · THS_PER × 1.000 · empleo interior'],
+['2024 · Empresas','Hasta 4 dígitos · 547 clases','Estadísticas estructurales de empresas','Asalariados de empresas de mercado. Se excluyen agricultura, Administración pública y otras actividades fuera del ámbito empresarial. La sanidad y la educación solo incluyen productores de mercado.','SAL_NR · secciones B a N, P a R y divisiones 95 y 96'],
+['3T 2026 · Toda la economía','87 divisiones de actividad','Encuesta de población activa','Personas ocupadas de 15 años o más, incluidos asalariados, autónomos y ayudas familiares, de julio a septiembre. La base incluye a quienes no declararon su actividad.','EU-LFS · Y_GE15 · sexo total · THS_PER × 1.000'],
+['2025 · Empresas','Hasta 3 dígitos · 251 grupos','Estadísticas empresariales provisionales','Asalariados y trabajadores por cuenta propia de empresas de mercado. Datos preliminares. La serie de 2025 aún no ofrece el detalle de cuatro dígitos ni una cifra separada de asalariados.','EMP_NR · secciones B a O, Q a S y divisiones 95 y 96'],
+['2024 · Empresas','Hasta 4 dígitos · 547 clases','Estadísticas estructurales de empresas','Asalariados y trabajadores por cuenta propia de empresas de mercado. Se excluyen agricultura, Administración pública y otras actividades fuera del ámbito empresarial.','EMP_NR · secciones B a N, P a R y divisiones 95 y 96'],
+['2025 · Empresas','Hasta 3 dígitos · 251 grupos','Número de empresas · provisional','Empresas de mercado por actividad principal. Elige un país o compara la misma actividad entre países. Para el detalle de cuatro dígitos utiliza 2024.','ENT_NR · secciones B a O, Q a S y divisiones 95 y 96'],
+['2024 · Empresas','Hasta 4 dígitos · 547 clases','Número de empresas · máximo detalle','Empresas de mercado por actividad principal. Las clases confidenciales se dejan sin cifra. El cambio de clasificación impide comparar directamente todas las actividades con 2025.','ENT_NR · secciones B a N, P a R y divisiones 95 y 96']
+];
+let idx=0,d,level,visible;
+const levelName=l=>['','Sectores',idx===1?'Ramas A64':'Divisiones · 2 dígitos','Grupos · 3 dígitos','Clases · 4 dígitos'][l];
+const status=(f,v)=>Object.entries({'Σ':'Suma 95 + 96',e:'Estimado',p:'Provisional',u:'Baja fiabilidad',b:'Ruptura de serie',d:'Otra definición',C:'Confidencial',n:'No significativo'}).filter(([a])=>f.includes(a)).map(x=>x[1]).join(' · ')||(v==null?'Sin dato':'');
+function options(id,arr){$(id).replaceChildren(...arr.map(([k,t])=>new Option(t,k)))}
+function choose(i){
+ const g=$('geo').value||eu;
+ idx=i;d=series[i];let company=i>=6,inc=i>=3&&!company;
+ $('ent').setAttribute('aria-pressed',company);$('comparison').hidden=!company;
+ $('sal').setAttribute('aria-pressed',!inc&&!company);$('emp').setAttribute('aria-pressed',inc);
+ $('tabs').replaceChildren(...(company?[6,7]:[0,1,2]).map(n=>{let j=n+(inc?3:0),b=document.createElement('button');b.innerHTML='<b>'+info[j][0]+'</b>'+info[j][1];b.onclick=()=>choose(j);b.setAttribute('aria-pressed',j===i);return b}));
+ options('geo',[[eu,names[eu]],...Object.keys(d.geo).filter(c=>c!==eu).sort((a,b)=>names[a].localeCompare(names[b],'es')).map(c=>[c,names[c]])]);
+ $('geo').value=d.geo[g]?g:eu;
+ $('notice').textContent=d.geo[g]?'':'No hay total para '+names[g]+'. Se muestra la UE-27.';
+ let max=Math.max(...Object.values(d.codes).map(x=>x[1]));
+ options('level',Array.from({length:max},(_,j)=>[j+1,levelName(j+1)]));$('level').value=company?1:max;
+ options('sector',[['','Todos los sectores'],...Object.entries(d.codes).filter(([c,v])=>v[1]===1).map(([c,v])=>[c,c+' · '+v[0]])]);
+ $('find').value='';
+ $('heading').textContent=info[i][2]+' · NACE '+d.rev;$('desc').textContent=info[i][3];
+ $('unit').textContent=(company?'Empresas':inc?'Ocupados':'Asalariados')+' · '+d.date.replace('2026-Q3','3T 2026');
+ $('measure').textContent=company?'Empresas':inc?'Ocupados':'Asalariados';
+ $('links').innerHTML='Eurostat · '+d.src.map(s=>'<a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/databrowser/view/'+s+'/default/table?lang=en">'+s+'</a>').join(' y ')+' · Actualización del '+d.updated.split('-').reverse().join('/')+'<br>'+info[i][4];
+ $('extra').textContent=([2,4,5,6,7].includes(i)?'La sección de otros servicios se calcula sumando las divisiones 95 y 96 cuando ambas están publicadas. ':'')+(i===1?'Los sectores B, F, I y T aparecen como ramas completas en la clasificación A64. ':'')+'Los estados reproducen las marcas de Eurostat. Una casilla de estado vacía indica que la fuente no añadió ninguna marca.';
+ $('api').innerHTML=d.src.map((s,j)=>'<a href="'+d.api[j]+'">Datos originales · '+s+'</a>').join(' &nbsp; ');
+ render();
+}
+function render(){
+ let g=$('geo').value,sector=$('sector').value,query=norm($('find').value.trim()),vals=d.geo[g],total=vals.TOTAL[0];
+ level=+$('level').value;
+ $('count').textContent=fmt(total);$('scope').textContent=names[g]+(vals.TOTAL[1]?' · '+status(vals.TOTAL[1],total):'');
+ visible=Object.keys(d.codes).filter(c=>(d.codes[c][1]===level||c==='NRP')&&(!sector||c===sector||(c!=='NRP'&&c[0]===sector))&&norm([c,d.codes[c][0],d.codes[c][2],c==='NRP'?'':d.codes[c[0]]?.[0]||''].join(' ')).includes(query));
+ let sort=$('sort').value;
+ visible.sort((a,b)=>sort==='n'?(vals[b][0]??-1)-(vals[a][0]??-1):sort==='a'?d.codes[a][0].localeCompare(d.codes[b][0],'es'):a.localeCompare(b));
+ let vv=visible.filter(c=>vals[c][0]!=null),mx=Math.max(1,...vv.map(c=>vals[c][0])),sm=vv.reduce((a,c)=>a+vals[c][0],0);
+ let nr=visible.includes('NRP'),count=vv.filter(c=>c!=='NRP').length;
+ $('summary').textContent=count+' de '+(visible.length-Number(nr))+' actividades con cifra'+(nr?' + sin declarar':'')+(vv.length?'  ·  '+pct(sm/total*100)+' del total en las filas visibles':'');
+ $('rows').innerHTML=visible.map(c=>{
+ let [v,f]=vals[c],a=d.codes[c][0],s=level>1&&c!=='NRP'?d.codes[c[0]]?.[0]:'',go=level===1&&c!=='NRP'&&$('level').options.length>1;
+ return '<tr><td>'+c.replace('*','')+'</td><td>'+(go?'<button class="link" data-code="'+c+'">'+a+' ›</button>':a)+(s?'<small>'+s+'</small>':'')+'</td><td>'+fmt(v)+'</td><td>'+(v==null?'—':'<div class="track"><i style="width:'+100*v/mx+'%"></i></div><span>'+pct(100*v/total)+'</span>')+'</td><td>'+status(f,v)+'</td></tr>'}).join('')||'<tr><td colspan="5">Sin coincidencias</td></tr>';
+ if(idx>=6){
+  const before=$('specific').value;
+  options('specific',[['','Selecciona una actividad para ver todos los países'],['TOTAL','Total empresarial'],...visible.slice().sort().map(c=>[c,c+' · '+d.codes[c][0]])]);
+  $('specific').value=before==='TOTAL'||visible.includes(before)?before:'';
+  compare();
+ }
+ $('rows').closest('.scroll').scrollTop=0;$('download').disabled=!visible.length;
+}
+function compare(){
+ const c=$('specific').value;
+ $('peers').innerHTML=!c?'':Object.keys(d.geo).filter(g=>g!==eu).sort((a,b)=>(d.geo[b][c][0]??-1)-(d.geo[a][c][0]??-1)).map(g=>{
+   const [v,f]=d.geo[g][c];
+   return '<tr><td>'+g+'</td><td><button class="link" data-geo="'+g+'">'+names[g]+' ›</button></td><td>'+fmt(v)+'</td><td>'+pct(v==null?null:v/d.geo[g].TOTAL[0]*100)+'</td><td>'+status(f,v)+'</td></tr>';
+ }).join('');
+}
+$('specific').onchange=compare;
+$('peers').onclick=e=>{if(e.target.dataset.geo){$('geo').value=e.target.dataset.geo;$('geo').onchange()}};
+function download(all){
+ const out=[['territorio','geo','periodo','poblacion','ambito','nace_rev','nivel','sector','nombre_sector','division','nombre_division','grupo','nombre_grupo','codigo','actividad','actividad_en',idx>=6?'empresas':'personas','total_oficial','porcentaje_total','estado','marca','estado_total','fuente','actualizacion']];
+ for(let g of all?Object.keys(d.geo):[$('geo').value]){
+ const vals=d.geo[g],total=vals.TOTAL[0];
+ for(let c of all?Object.keys(d.codes).filter(c=>d.codes[c][1]===level||c==='NRP'):visible){
+ let [v,f]=vals[c],p=c==='NRP'?'':c[0],div=level>=2&&idx!==1&&p?c.slice(0,3):'',group=level>=3?c.slice(0,4):'';
+ out.push([names[g],g,d.date,idx>=6?'Empresas':idx>=3?'Ocupados':'Asalariados',info[idx][0].split(' · ')[1],d.rev,c==='NRP'?'Sin declarar':levelName(level),p,d.codes[p]?.[0],div,d.codes[div]?.[0],group,d.codes[group]?.[0],c.replace('*',''),d.codes[c][0],d.codes[c][2],v,total,v==null?'':(100*v/total).toFixed(8).replace('.',','),status(f,v),f,status(vals.TOTAL[1],total),d.src.join(' + '),d.updated])
+ }}
+ let csv=out.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=['Eurostat',d.src[0],idx>=6?'empresas':idx>=3?'ocupados':'asalariados',all?'paises':$('geo').value,d.date,'nivel'+level].join('_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('ent').onclick=()=>choose(6);$('sal').onclick=()=>choose(idx>=6?0:idx%3);$('emp').onclick=()=>choose(idx>=6?3:idx%3+3);
+$('geo').onchange=()=>{$('notice').textContent='';render()};
+$('sector').onchange=$('sort').onchange=$('find').oninput=render;
+$('level').onchange=()=>{$('find').value='';if($('level').value==='1')$('sector').value='';render()};
+$('rows').onclick=e=>{let c=e.target.dataset.code;if(c){$('level').value=2;$('sector').value=c;$('find').value='';render()}};
+$('download').onclick=()=>download(false);$('all').onclick=()=>download(true);
+choose(6);
+</script></html>

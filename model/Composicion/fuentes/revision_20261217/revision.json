@@ -1,0 +1,212 @@
+{
+  "cruce24.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eisn2?time=2024&sex=T&age=Y_GE15",
+    "sha256": "e62aaa29c6e148547cc74a34476035e3b7f7c4c37c4ec039400ca1df5863d316",
+    "estado": "igual",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "n26.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsq_eisn21?time=2026-Q1&time=2026-Q2&time=2026-Q3&sex=T&age=Y_GE15",
+    "sha256": "c776bbc0a3809039c9f719fde7daacfbddd10d8aeeb344d37c7183b2639d856e",
+    "estado": "igual",
+    "actualizada": "2026-12-11T11:00:00+0100"
+  },
+  "tam24.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?time=2024&indic_sbs=ENT_NR&indic_sbs=EMP_NR",
+    "sha256": "6f5ef25ffbec8b1bff37c40cb169810e8846ebe68d59d5833ac9eaab80746338",
+    "estado": "igual",
+    "actualizada": "2026-09-30T11:00:00+0200"
+  },
+  "tam25.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovwn21?time=2025&indic_sbs=ENT_NR&indic_sbs=EMP_NR",
+    "sha256": "8125d534cbb1104b8af3de039b3c7e2005ecd54b54621d87b91430e26636533b",
+    "estado": "igual",
+    "actualizada": "2026-12-09T11:00:00+0100"
+  },
+  "ocu24.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egai2d?time=2024&sex=T&age=Y_GE15",
+    "sha256": "4f7f1cbd1d9c5efe3f372cbd44a68c0e628b2dca0fe4c772049822760d803e5c",
+    "estado": "igual",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "ocu25.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egai2d?time=2025&sex=T&age=Y_GE15",
+    "sha256": "fffa112a0152f873fc682974cfd1477d71a1661648c12a7fc7e3a2cd277155e6",
+    "estado": "igual",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "ses03.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses22_03?sex=T&time=2022&age=TOTAL",
+    "sha256": "033e272883ecda7d5b3485f2d2f41cfae9af4762e94415d947e3d55a968edfca",
+    "estado": "igual",
+    "actualizada": "2026-02-09T23:00:00+0100"
+  },
+  "ilo2.gz": {
+    "url": "https://rplumber.ilo.org/data/indicator?format=.csv.gz&id=EMP_TEMP_SEX_OCU_EC2_NB_A",
+    "sha256": "b7aa1b98215e938cd307a0bec46db6aaff840c190f0c58dcbea3572f84073dcb",
+    "estado": "datos iguales"
+  },
+  "ilosize.gz": {
+    "url": "https://rplumber.ilo.org/data/indicator?format=.csv.gz&id=EMP_TEMP_SEX_OCU_EST_NB_A",
+    "sha256": "59ffd834a488dda31bbc49cd47a04fba7377bb28612eeea7fe89437da37ae50a",
+    "estado": "datos iguales"
+  },
+  "onsisco.xlsx": {
+    "url": "https://www.ons.gov.uk/file?uri=%2Fmethodology%2Fclassificationsandstandards%2Fstandardoccupationalclassificationsoc%2Fsoc2020%2Fsoc2020volume2codingrulesandconventions%2Fsoc2020volume2thecodingindexexcel20260827v4.xlsx",
+    "sha256": "866d56eea29e14d9a4fc23f8734577c363009f1818bd91697f29b72add97a67a",
+    "estado": "igual"
+  },
+  "nace.xlsx": {
+    "url": "https://www-cloud.cso.ie/en/media/csoie/methods/cars/NACE2.1-NACE2_Table_V1.05_%282%29.xlsx",
+    "sha256": "38045ecbf64fe9d990979816cf4755d7053a662c16d45b9726209dcdccec02e3",
+    "estado": "igual"
+  },
+  "ons.xlsx": {
+    "url": "https://www.ons.gov.uk/file?uri=%2Femploymentandlabourmarket%2Fpeopleinwork%2Femploymentandemployeetypes%2Fadhocs%2F3335employmentby4digitoccupationand2digitindustrycodesuk2011to2025%2F4digitsocby2digitindustryfinal20112025.xlsx",
+    "sha256": "f429e56cd846bfc1ab6c389c15ad68c3e87e7360f9fbd98018c727b761d29f41",
+    "estado": "igual"
+  },
+  "uk24.xlsx": {
+    "url": "https://www.ons.gov.uk/file?uri=%2Femploymentandlabourmarket%2Fpeopleinwork%2Femploymentandemployeetypes%2Fadhocs%2F24574digitoccupationalcodingsocbyagehighestqualificationsex4digitindustrysicanditl3regionukjuly2023tojune2024%2F4digitoccupationbyvariousfactorsj23j24.xlsx",
+    "sha256": "7ba02225869d6643ff2d7caf0a06c8636236bc4661c23a26d4650fda8443ebf4",
+    "estado": "igual"
+  },
+  "uk26.xlsx": {
+    "url": "https://www.ons.gov.uk/file?uri=%2Femploymentandlabourmarket%2Fpeopleinwork%2Femploymentandemployeetypes%2Fadhocs%2F35014digitoccupationalcodingsocbyagehighestqualificationsex4digitindustrysicanditl3regionukapril2025tomarch2026%2F4digitoccupationbyvariousfactorsa25m26.xlsx",
+    "sha256": "a178f594858166632f62b9ae1ed43d9fee5e3dabd1e8d06a5eb511a98987864d",
+    "estado": "igual"
+  },
+  "empresas2024.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?indic_sbs=ENT_NR&time=2024",
+    "sha256": "e838e3ee3040496afe6ef77fe3d536c0c9661cfd2a02671f695581432ae083a7",
+    "estado": "igual",
+    "actualizada": "2026-09-30T11:00:00+0200"
+  },
+  "sbs24oc.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?indic_sbs=EMP_NR&time=2024",
+    "sha256": "bd530a084a6ba76f9ca697a1212907fc2a22c25a14ca87fa275079c7f2d1fc89",
+    "estado": "igual",
+    "actualizada": "2026-09-30T11:00:00+0200"
+  },
+  "estado2024.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egais?sex=T&age=Y_GE15&time=2024",
+    "sha256": "9877fe35942d3d95228238e1f6c9d4a17e71b3eea84d5c29b4670a6d8687db68",
+    "estado": "nueva",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "propia2024.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_esgais?sex=T&age=Y_GE15&time=2024",
+    "sha256": "2fd3e0f4f817d53a201feb9a2ba4b22da0e8715388b3251fc2581ab95b686bd5",
+    "estado": "nueva",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "demo2024.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?time=2024&age=TOTAL&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=SAL_NR",
+    "sha256": "62313ce5c3ac069052fbb6f45a57709bb48d45353d6c165a057aed52ebf48995",
+    "estado": "nueva",
+    "actualizada": "2026-10-23T23:00:00+0200"
+  },
+  "asalariados2024.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?time=2024&indic_sbs=SAL_NR",
+    "sha256": "62bdf3d37bc4e7e6231e1a6a8d4fd6551e44ebddef611a2b80165272e30d9ea2",
+    "estado": "nueva",
+    "actualizada": "2026-09-30T11:00:00+0200"
+  },
+  "empresas2025.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_actn21?indic_sbs=ENT_NR&time=2025",
+    "sha256": "75f9e83d568001770562540c3a1ac5180d987e25e916ab4f86072763d0ba77d8",
+    "estado": "igual",
+    "actualizada": "2026-12-09T11:00:00+0100"
+  },
+  "sbs25oc.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_actn21?indic_sbs=EMP_NR&time=2025",
+    "sha256": "2f4c8fe7d52d890f0e4b4888abd5d1609b48c437bbff9c4fc24b5b49eb99fc6c",
+    "estado": "igual",
+    "actualizada": "2026-12-09T11:00:00+0100"
+  },
+  "estado2025.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_egais?sex=T&age=Y_GE15&time=2025",
+    "sha256": "ca59c81a81b1e9973a85ef36a53af0d3c7c55145dd9977b17d49b8dbc7bf74fd",
+    "estado": "nueva",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "propia2025.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_esgais?sex=T&age=Y_GE15&time=2025",
+    "sha256": "349814bf03f93bd049a8c5d01f6522e9f3bb1220617164cde66094cd914476fb",
+    "estado": "nueva",
+    "actualizada": "2026-12-10T23:00:00+0100"
+  },
+  "demo2025.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_sizen21?time=2025&age=TOTAL&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=SAL_NR",
+    "estado": "sin verificar",
+    "error": "404 Client Error: Not Found for url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_sizen21?time=2025&age=TOTAL&indic_sbs=ENT_NR&indic_sbs=EMP_NR&"
+  },
+  "asalariados2025.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovwn21?time=2025&indic_sbs=SAL_NR&geo=ES",
+    "estado": "sin verificar",
+    "error": "Sin observaciones para la selección"
+  },
+  "sbs24.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?indic_sbs=SAL_NR&time=2024",
+    "sha256": "89257784ebb90eae4ab8e4494601e8d5ac85e777c97bceea54cca95b6b2fbefd",
+    "estado": "igual",
+    "actualizada": "2026-09-30T11:00:00+0200"
+  },
+  "sbs25.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_actn21?geo=EU27_2020&time=2025",
+    "sha256": "25213f8d09397b9634017f04587b3d4a191960e8be26854b6c43445a20edc576",
+    "estado": "igual",
+    "actualizada": "2026-12-09T11:00:00+0100"
+  },
+  "ocup21.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsq_egan212d?sex=T&age=Y_GE15&time=2026-Q3",
+    "sha256": "b07abf7c46143a5289ddfabc0161a5a015c918d785911c0bd260c6c0b1bd24ed",
+    "estado": "igual",
+    "actualizada": "2026-12-11T11:00:00+0100"
+  },
+  "sect21.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsq_egan21?sex=T&age=Y_GE15&time=2026-Q3",
+    "sha256": "a4e88ef695afbac048bd008bacbb40b4382271e71fa1870566b5ef9047ffb2a1",
+    "estado": "igual",
+    "actualizada": "2026-12-11T11:00:00+0100"
+  },
+  "asal21.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsq_eegan21?sex=T&time=2026-Q3&time=2026-Q2",
+    "sha256": "6829b09dab82160d23609e1e893009962d7dba6fb2da88b14b3a041f1dfa461e",
+    "estado": "igual",
+    "actualizada": "2026-12-11T11:00:00+0100"
+  },
+  "a64.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64_e?na_item=SAL_DC&unit=THS_PER&time=2025&time=2024&time=2023",
+    "sha256": "f86b30088cd93a48296f0c10942cb1eaf4295a941e1ad49d0f9608a63ff52572",
+    "estado": "igual",
+    "actualizada": "2026-12-02T23:00:00+0100"
+  },
+  "a10.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_a10_e?na_item=SAL_DC&unit=THS_PER&s_adj=SCA&time=2026-Q3",
+    "sha256": "43622bed770e51ee08ddd30bd82d8302bf0c05dba565247b342f6f431f3421b7",
+    "estado": "cambio",
+    "actualizada": "2026-12-16T23:00:00+0100"
+  },
+  "lab.txt": {
+    "url": "https://huggingface.co/api/datasets/Anthropic/EconomicIndex",
+    "sha256": "30c9dfcd746ded176968f7abe15e1c3b0214d9fa68f5559380d66f87be178f66",
+    "estado": "nueva"
+  },
+  "bd_es.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?geo=ES&time=2024",
+    "sha256": "9848d921d9f5dcd04a26204abc0361dd7372fa66b4debc0462ff230cea96c35b",
+    "estado": "nueva",
+    "actualizada": "2026-10-23T23:00:00+0200"
+  },
+  "epa.xlsx": {
+    "url": "https://www.ine.es/ftp/microdatos/epa/dr_EPA_2021.xlsx",
+    "sha256": "7454a85d71f5190c677ed7e62e24611d9db799439c6e817df33308725b54adac",
+    "estado": "nueva"
+  },
+  "epa.html": {
+    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&capsel=1010&cid=1254736176918&idp=1254735976595&menu=resultados&padre=&secc=1254736195129",
+    "sha256": "8fbccf39164219b9f837385ed04d4b310ee558fb950398ce239eab42566c3454",
+    "estado": "revisar actualización"
+  }
+}

@@ -1,0 +1,621 @@
+/* The report's floating island (9.6).
+ * One ink-glass capsule centred over the page: the progress ring and chapter, the
+ * territory and the motion pause. It folds to home, ring and pause while the reader scrolls
+ * down (data-island-state="mini") and opens into the chapter list on a tap.
+ * Every control keeps a 44 px target; the visible circles inside are smaller. */
+
+.report-topbar.report-island {
+  --island-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  --island-height: 48px;
+  --island-glass: rgba(9, 29, 43, 0.9);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-topbar);
+  /* The band is what held scenes measure (scenes.ts); it lets clicks through. */
+  height: calc(var(--island-top) + var(--island-height) + 8px);
+  min-height: 0;
+  padding: var(--island-top) 12px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: none;
+  border: 0;
+  pointer-events: none;
+  /* An element with a view-transition-name is a backdrop root, which would stop the
+     capsule's blur reading the page: the capsule carries the name instead. */
+  view-transition-name: none;
+}
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .report-topbar.report-island {
+    --island-glass: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  }
+}
+
+.report-island__capsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--island-height);
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--island-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(195, 219, 229, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -10px rgba(4, 14, 22, 0.6);
+  color: var(--color-text-ink);
+  pointer-events: auto;
+  view-transition-name: topbar;
+  transition: padding var(--dur-reorder) var(--ease-territory);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .report-island__capsule {
+    background: linear-gradient(180deg, #10293a, #0b2131);
+  }
+}
+
+/* Chapter summary: ring, mark, name. */
+.report-island .report-island__menu {
+  /* The panel centres on the capsule, not on the summary. */
+  position: static;
+}
+
+.report-island__summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-right: 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--dur-touch) var(--ease-touch);
+}
+
+.report-island__summary::-webkit-details-marker {
+  display: none;
+}
+
+.report-island__menu[open] > .report-island__summary {
+  background-color: rgba(195, 219, 229, 0.08);
+}
+
+.report-island__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.report-island__ring svg {
+  display: block;
+  overflow: visible;
+}
+
+.report-island__track,
+.report-island__arc {
+  fill: none;
+  stroke-width: 2.25;
+}
+
+.report-island__track {
+  stroke: rgba(195, 219, 229, 0.16);
+}
+
+.report-island__arc {
+  stroke: var(--color-warm);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--progress, 0));
+  transform: rotate(-90deg);
+  transform-origin: 18px 18px;
+}
+
+.report-island__num {
+  position: absolute;
+  left: 0;
+  width: 44px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-warm);
+  pointer-events: none;
+}
+
+/* The pieces that fold away: a grid track that closes to 0fr. */
+.report-island__fold {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns var(--dur-reorder) var(--ease-territory),
+    opacity var(--dur-label) var(--ease-label);
+}
+
+.report-island__fold-inner {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.report-island__name {
+  padding-left: 2px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.report-island__caret {
+  flex: none;
+  margin-left: 7px;
+  opacity: 0.85;
+  color: var(--color-muted-ink);
+  transition: transform var(--dur-panel-open) var(--ease-panel);
+}
+
+.report-island__menu[open] .report-island__summary .report-island__caret {
+  transform: rotate(180deg);
+}
+
+.report-island__sep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin-inline: 4px 2px;
+  background: rgba(195, 219, 229, 0.18);
+}
+
+.report-island__territory {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-muted-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-touch) var(--ease-touch),
+    color var(--dur-touch) var(--ease-touch);
+}
+
+
+/* Home: the way back to the cover, first in the capsule. */
+.report-island__home {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-muted-ink);
+  transition:
+    background-color var(--dur-touch) var(--ease-touch),
+    color var(--dur-touch) var(--ease-touch);
+}
+
+
+.report-island__fold--home .report-island__sep {
+  margin-inline: 0 4px;
+}
+
+/* The pause: a 44 px target around a 34 px disc. */
+.report-island__pause {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-ink);
+  cursor: pointer;
+}
+
+.report-island__pause::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgba(195, 219, 229, 0.1);
+  transition: background-color var(--dur-touch) var(--ease-touch);
+}
+
+
+.report-island__pause svg {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.report-island__icon-play,
+.report-island__pause[data-paused='true'] .report-island__icon-pause {
+  display: none;
+}
+
+.report-island__pause[data-paused='true'] .report-island__icon-play {
+  display: block;
+  /* The triangle sits optically centred. */
+  transform: translateX(1px);
+}
+
+.report-island__pause[data-paused='true']::before {
+  background: rgba(255, 189, 122, 0.16);
+}
+
+.report-island__pause[data-paused='true'] {
+  color: var(--color-warm);
+}
+
+/* Hover only where there is a pointer: on iOS a hover style can swallow the first tap. */
+@media (hover: hover) {
+  .report-island__summary:hover {
+    background-color: rgba(195, 219, 229, 0.08);
+  }
+
+  .report-island__territory:hover {
+    background-color: rgba(195, 219, 229, 0.08);
+    color: var(--color-text-ink);
+  }
+
+  .report-island__home:hover {
+    background-color: rgba(195, 219, 229, 0.08);
+    color: var(--color-text-ink);
+  }
+
+  .report-island__pause:hover::before {
+    background: rgba(195, 219, 229, 0.18);
+  }
+
+  .report-island__link:hover {
+    background-color: rgba(195, 219, 229, 0.08);
+  }
+}
+
+/* The folded state: Home, ring and pause. */
+/* Home never folds: the way back to the cover stays where the thumb expects it. */
+.report-island[data-island-state='mini'] .report-island__fold:not(.report-island__fold--home) {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.report-island[data-island-state='mini'] .report-island__summary {
+  padding-right: 0;
+}
+
+/* With the menu open the page dims behind it; a tap anywhere closes the menu
+   (chapter-navigation.ts), so the scrim lets the tap through. */
+.report-island::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 14, 22, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-panel-close) var(--ease-panel);
+}
+
+.report-island:has(.report-island__menu[open])::before {
+  opacity: 1;
+  transition-duration: var(--dur-panel-open);
+}
+
+/* The open menu: a card under the capsule. */
+.report-island__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--island-top) - var(--island-height) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border-radius: 22px;
+  /* Inside the capsule's backdrop root a second blur sees nothing: the card is solid. */
+  background: linear-gradient(180deg, #10293a, #0b2131);
+  box-shadow:
+    inset 0 0 0 1px rgba(195, 219, 229, 0.12),
+    0 24px 48px -12px rgba(4, 14, 22, 0.7);
+  transform: translateX(-50%);
+  transform-origin: top center;
+}
+
+.report-island__menu[open] .report-island__panel {
+  animation: island-panel-in var(--dur-panel-open) var(--ease-panel);
+}
+
+@keyframes island-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px) scale(0.97);
+  }
+}
+
+.report-island__list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-island__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--color-text-ink);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color var(--dur-touch) var(--ease-touch);
+}
+
+
+.report-island__link-num {
+  flex: none;
+  width: 30px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--color-muted-ink);
+}
+
+.report-island__link {
+  position: relative;
+}
+
+/* The current section: a lifted row and a warm tick, not a muddy fill. */
+.report-island__link:is([aria-current='location'], [aria-current='page']) {
+  background-color: rgba(195, 219, 229, 0.07);
+}
+
+.report-island__link:is([aria-current='location'], [aria-current='page'])::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-warm);
+}
+
+.report-island__list-break {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(195, 219, 229, 0.12);
+}
+
+.report-island__link-note {
+  margin-left: 6px;
+  color: var(--color-muted-ink);
+  font-size: 0.8125rem;
+}
+
+.report-island__link:is([aria-current='location'], [aria-current='page']) .report-island__link-num {
+  color: var(--color-warm);
+}
+
+
+
+
+/* The opening clears the island (atlas.css padding plus the 56 px the bar used to take in the flow). */
+.report-layout #opening.chapter-frame {
+  padding-top: calc(clamp(24px, 5svh, 64px) + 56px + env(safe-area-inset-top, 0px));
+}
+
+/* The Project: the bar left the flow, so a spacer keeps the page where it was. */
+.report-island__spacer {
+  height: calc(56px + env(safe-area-inset-top, 0px));
+}
+
+.project-island .report-island__territory {
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--color-text-ink);
+}
+
+.report-island__caret--go {
+  margin-left: 6px;
+}
+
+/* Without scripts: no ring value, no territory sheet and no pause to drive. */
+@media (scripting: none) {
+  .report-island__arc {
+    display: none;
+  }
+  /* The report's territory sheet needs scripts; The Project's report link does not. */
+  .report-island:not(.project-island) .report-island__fold--territory,
+  .report-island__pause {
+    display: none;
+  }
+}
+
+/* A narrow phone: the name gives way first, never a control. */
+@media (max-width: 419px) {
+  .report-topbar.report-island {
+    padding-inline: 8px;
+  }
+  .report-island__name {
+    max-width: calc(100vw - 250px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.875rem;
+  }
+  .project-island .report-island__name {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.15;
+    font-size: clamp(0.8125rem, 3.8vw, 0.875rem);
+  }
+  .report-island__caret {
+    margin-left: 5px;
+  }
+  .report-island__territory {
+    padding-inline: 8px 6px;
+  }
+  .report-island__sep {
+    margin-inline: 2px 0;
+  }
+}
+
+/* Manual pause: the island folds and opens with a cut, like everything else. */
+html[data-motion='paused'] .report-island__capsule,
+html[data-motion='paused'] .report-island__fold,
+html[data-motion='paused'] .report-island__caret {
+  transition: none;
+}
+
+html[data-motion='paused'] .report-island__menu[open] .report-island__panel {
+  animation: none;
+}
+
+@media (max-width: 419px) {
+  .report-island__link-note {
+    display: none;
+  }
+}
+
+/* First-visit hints (islands/island-hints.ts): one small label that hops along under the menu. */
+.island-hint {
+  position: absolute;
+  top: calc(var(--island-top) + var(--island-height) + 6px);
+  left: 0;
+  height: 27px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s linear;
+}
+
+.island-hint.is-on {
+  opacity: 1;
+}
+
+.island-hint__pill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1b4052, #143243);
+  box-shadow:
+    inset 0 0 0 1px rgba(195, 219, 229, 0.24),
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 3px 8px -4px rgba(4, 14, 22, 0.7);
+  transform-origin: var(--tail, 50%) -4px;
+}
+
+.island-hint__tail {
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px 0 0;
+  background: #1b4052;
+  box-shadow: inset 1px 1px rgba(195, 219, 229, 0.3);
+  transform: translateX(var(--tail)) rotate(45deg);
+}
+
+.island-hint__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  color: var(--color-text-ink);
+  font: 500 0.8125rem/1 var(--font-body);
+  letter-spacing: -0.003em;
+}
+
+.island-hint__measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  font: 500 0.8125rem/1 var(--font-body);
+  letter-spacing: -0.003em;
+}
+
+.island-hint-target::after {
+  content: '';
+  position: absolute;
+  inset: 3px 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--color-warm);
+  opacity: 0;
+  pointer-events: none;
+  animation: island-hint-ring 1.25s 0.12s ease-out both;
+}
+
+.report-island__territory.island-hint-target {
+  position: relative;
+}
+
+@keyframes island-hint-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  22% {
+    opacity: 0.85;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-motion='paused'] .island-hint-target::after {
+  animation: none;
+  opacity: 0.7;
+}
+
+html[data-motion='paused'] .island-hint {
+  transition: none;
+}
+
+@media (min-width: 768px) {
+  .island-hint {
+    top: calc(var(--island-top) + var(--island-height) + 9px);
+    height: 32px;
+  }
+  .island-hint__text,
+  .island-hint__measure {
+    font-size: 0.875rem;
+  }
+}
+
+@media print {
+  .island-hint {
+    display: none;
+  }
+}
+
+.report-island__pause.island-hint-target::after {
+  inset: 4px;
+}
+
+.report-island__territory.island-hint-target::after {
+  inset: 3px 1.5px 3px 1px;
+}

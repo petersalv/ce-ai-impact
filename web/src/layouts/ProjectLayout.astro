@@ -1,0 +1,292 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import LicenceNote from '../components/LicenceNote.astro';
+import {
+  PROJECT_BLOCKS,
+  PROJECT_SECTIONS,
+  buildPageTitle,
+  getProjectSection,
+  type ProjectSectionId,
+} from '../lib/site';
+import { breadcrumbSchema, type JsonLd } from '../lib/structured-data';
+import { getAllTerritories } from '../lib/territories';
+import '../styles/project.css';
+import '../styles/report-island.css';
+
+type Props = ({ section: 'overview'; heading?: never; lede?: never } | {
+  section: Exclude<ProjectSectionId, 'overview'>;
+  heading: string;
+  lede: string;
+}) & {
+  /** Extra schema.org nodes, such as the Dataset on Data & Sources. */
+  structuredData?: JsonLd[];
+};
+
+const { section: sectionId, heading, lede, structuredData = [] } = Astro.props;
+const essay = sectionId === 'overview';
+const section = getProjectSection(sectionId);
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'The Project', path: '/project/' },
+  ...(sectionId === 'overview' ? [] : [{ name: section.title, path: section.path }]),
+];
+const references = PROJECT_SECTIONS.filter((item) => item.id !== 'overview');
+// On the main page the island follows the block being read; it starts on the first one.
+const here = essay ? PROJECT_BLOCKS[0] : section;
+const index = PROJECT_SECTIONS.findIndex((item) => item.id === sectionId);
+const previous = index > 0 ? PROJECT_SECTIONS[index - 1] : undefined;
+const next = PROJECT_SECTIONS[index + 1];
+const territoryNames = Object.fromEntries(
+  getAllTerritories().map((territory) => [territory.slug, territory.isEu ? 'EU-27' : territory.name]),
+);
+---
+
+<BaseLayout
+  title={buildPageTitle(section.title, 'The Project')}
+  description={section.description}
+  surface="paper"
+  skipLabel="Skip to the content"
+  ogType="article"
+  structuredData={[breadcrumbSchema(breadcrumbs, Astro.site), ...structuredData]}
+>
+  <!-- The same floating island as the report (9.6): Home, the section menu with a reading
+       ring, the way back to the report and the motion pause. -->
+  <header
+    class="report-topbar report-island project-island"
+    data-surface="ink"
+    data-island
+    data-island-state="full"
+  >
+    <div class="report-island__capsule">
+      <span class="report-island__fold report-island__fold--home">
+        <span class="report-island__fold-inner">
+          <a class="report-island__home" href="/" aria-label="Home — AI & Work in Europe" title="Home">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+              <path d="M2.5 7.2 8 2.6l5.5 4.6V13a.9.9 0 0 1-.9.9H9.9V10H6.1v3.9H3.4a.9.9 0 0 1-.9-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <span class="report-island__sep" aria-hidden="true"></span>
+        </span>
+      </span>
+      <details class="report-chapters-menu report-island__menu project-sections-menu">
+        <summary class="report-island__summary">
+          <span class="sr-only">The Project sections, current: </span>
+          <span class="report-island__ring" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="34" height="34" focusable="false">
+              <circle class="report-island__track" cx="18" cy="18" r="15.5"></circle>
+              <circle class="report-island__arc" cx="18" cy="18" r="15.5" pathLength="1" data-scroll-progress></circle>
+            </svg>
+          </span>
+          <span class="report-island__num type-tabular" aria-hidden="true" data-block-number>{here.number}</span>
+          <span class="report-island__fold">
+            <span class="report-island__fold-inner">
+              <span class="report-island__name" data-block-name>{here.title}</span>
+              <svg class="report-island__caret" aria-hidden="true" viewBox="0 0 10 6" width="9" height="6">
+                <path d="M1 1.2 5 4.8l4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </span>
+        </summary>
+        <div class="report-island__panel">
+          <ul class="report-island__list" aria-label="The Project sections">
+            {PROJECT_BLOCKS.map((item) => (
+              <li>
+                <a class="report-island__link" href={`/project/#${item.id}`} data-block-link={item.id}>
+                  <span class="report-island__link-num type-tabular" aria-hidden="true">{item.number}</span>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+            {references.map((item, i) => (
+              <li class:list={{ 'report-island__list-break': i === 0 }}>
+                <a
+                  class="report-island__link"
+                  href={item.path}
+                  aria-current={item.id === sectionId ? 'page' : undefined}
+                >
+                  <span class="report-island__link-num type-tabular" aria-hidden="true">{item.number}</span>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <span class="report-island__fold report-island__fold--territory">
+        <span class="report-island__fold-inner">
+          <span class="report-island__sep" aria-hidden="true"></span>
+          <a
+            class="report-island__territory project-return"
+            href="/report/eu-27/"
+            data-return-report
+            data-return-short
+            data-territories={JSON.stringify(territoryNames)}
+            aria-label="Read the EU-27 report"
+          >
+            Report
+            <svg class="report-island__caret report-island__caret--go" aria-hidden="true" viewBox="0 0 10 10" width="9" height="9">
+              <path d="M1 5h8M5.5 1.5 9 5 5.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </span>
+      </span>
+
+        <button type="button" class="report-island__pause" data-motion-toggle title="Pause motion">
+          <svg class="report-island__icon-pause" aria-hidden="true" viewBox="0 0 10 12" width="10" height="12">
+            <rect x="1" width="3" height="12" rx="1" fill="currentColor"></rect>
+            <rect x="6" width="3" height="12" rx="1" fill="currentColor"></rect>
+          </svg>
+          <svg class="report-island__icon-play" aria-hidden="true" viewBox="0 0 10 12" width="10" height="12">
+            <path d="M1.5 1.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L2.4.7a.6.6 0 0 0-.9.5z" fill="currentColor"></path>
+          </svg>
+          <span class="sr-only" data-motion-label>Pause motion</span>
+        </button>
+    </div>
+  </header>
+  <div class="report-island__spacer" aria-hidden="true"></div>
+
+  <div class:list={["container", "project-shell", { "project-shell--essay": essay }]}>
+    <nav class="project-rail" aria-label="The Project sections">
+      <p class="type-meta project-rail__label">The Project</p>
+      <ol>
+        {PROJECT_BLOCKS.map((item) => (
+          <li>
+            <a href={`/project/#${item.id}`} data-block-link={item.id}>
+              <span class="type-tabular" aria-hidden="true">{item.number}</span>
+              {item.title}
+            </a>
+          </li>
+        ))}
+        {references.map((item, i) => (
+          <li class:list={{ 'project-rail__break': i === 0 }}>
+            <a href={item.path} aria-current={item.id === sectionId ? 'page' : undefined}>
+              <span class="type-tabular" aria-hidden="true">{item.number}</span>
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <main id="main-content" tabindex="-1" class={essay ? 'essay' : 'project-main'}>
+      {!essay && (
+        <header class="project-hero">
+          <p class="type-meta project-eyebrow">The Project · Reference {section.number}</p>
+          <h1>{heading}</h1>
+          <p class="project-lede">{lede}</p>
+        </header>
+      )}
+      <slot />
+
+      <nav id="read-next" class:list={['project-onward', { folio: essay }]} aria-label="Continue reading The Project">
+        <a
+          class="onward-link"
+          data-surface="ink"
+          href={next?.path ?? '/report/eu-27/'}
+          rel={next ? 'next' : undefined}
+          data-return-report={!next || undefined}
+        >
+          <span class="type-meta">{next ? essay ? 'Go deeper' : 'Up next' : 'The Project · Complete'}</span>
+          <span class="onward-title">{next?.title ?? 'Read the report'}</span>
+          <span class="onward-summary">{next?.summary ?? 'Explore the findings for the EU and each of its 27 member states.'}</span>
+          <span class="onward-arrow" aria-hidden="true">
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12h23M14 2l10 10-10 10" />
+            </svg>
+          </span>
+        </a>
+        {previous && (
+          <a class="onward-back" href={previous.path} rel="prev">
+            <span aria-hidden="true">←</span> {previous.title}
+          </a>
+        )}
+        {essay && (
+          <ol class="essay-next__rest" aria-label="The other sections">
+            {PROJECT_SECTIONS.slice(index + 2).map((item) => (
+              <li>
+                <a href={item.path}>
+                  <span class="type-tabular" aria-hidden="true">{item.number}</span>
+                  {item.title}
+                  <span class="section-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </nav>
+      <footer class:list={['project-footer', { folio: essay }]}>
+        {next && (
+          <a href="/report/eu-27/" data-return-report>
+            <span class="report-label">Read the report</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+      <LicenceNote />
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import { readReadingContext, READING_CONTEXT_KEY } from '../islands/reading-context';
+  import { initReportIsland } from '../islands/report-island';
+
+  // With a report read earlier in this visit, both links take the reader back to the same place.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-return-report]');
+  const names = JSON.parse(links[0]?.dataset.territories ?? '{}') as Record<string, string>;
+  // Keep the original country on this history entry while readers check an EU figure.
+  // Hash links create new entries, so remember the return position on each one.
+  try {
+    const origin = history.state?.projectOrigin ?? sessionStorage.getItem(READING_CONTEXT_KEY);
+    if (typeof origin === 'string') {
+      const restore = () => sessionStorage.setItem(READING_CONTEXT_KEY, origin);
+      restore();
+      window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+      const remember = () => {
+        history.replaceState({ ...history.state, projectOrigin: origin }, '');
+      };
+      remember();
+      window.addEventListener('hashchange', remember);
+    }
+  } catch {
+    // Private browsing may disable storage.
+  }
+  const context = readReadingContext(Object.keys(names));
+  if (context) {
+    links.forEach((link) => {
+      link.href = context.href;
+      const name = names[context.slug] ?? 'EU-27';
+      if ('returnShort' in link.dataset) {
+        // The island's link keeps its arrow: only the words change.
+        const label = link.firstChild;
+        if (label) label.textContent = 'Report · ' + context.slug.toUpperCase() + ' ';
+        link.setAttribute('aria-label', `Return to the ${name} report`);
+        return;
+      }
+      const label = link.querySelector('.onward-title, .report-label') ?? link;
+      label.textContent = 'Return to the report';
+      link.setAttribute('aria-label', `${label.textContent} · ${name} report`);
+    });
+  }
+
+  initReportIsland({ progress: true, dismiss: true });
+
+  // On the main page, name the block being read in the island, its menu and the rail.
+  const blocks = document.querySelectorAll('[data-project-block]');
+  const number = document.querySelector('[data-block-number]');
+  const name = document.querySelector('[data-block-name]');
+  const observer = new IntersectionObserver((entries) => {
+    const id = entries.find((entry) => entry.isIntersecting)?.target.id;
+    if (!id) return;
+    document.querySelectorAll<HTMLElement>('[data-block-link]').forEach((link) => {
+      const current = link.dataset.blockLink === id;
+      if (!current) return link.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'location');
+      if (number) number.textContent = link.children[0]?.textContent ?? '';
+      if (name && link.children[1]) name.textContent = link.children[1].textContent;
+    });
+  }, { rootMargin: '-35% 0px -64% 0px' });
+  blocks.forEach((block) => observer.observe(block));
+</script>

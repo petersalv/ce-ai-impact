@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="The Report — Redirecting to EU-27"
+  description="Redirecting to the EU-27 benchmark report."
+  surface="ink"
+  noindex
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0;url=/report/eu-27/" />
+  </Fragment>
+  <main id="main-content" class="chapter-frame" data-surface="ink">
+    <div class="container stack-md">
+      <h1>The Report</h1>
+      <p>
+        Redirecting to the European Union benchmark view.
+        <a class="touch-target touch-target--primary ui-control" href="/report/eu-27/">Continue to EU-27</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

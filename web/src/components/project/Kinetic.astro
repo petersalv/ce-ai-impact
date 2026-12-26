@@ -1,0 +1,23 @@
+---
+/**
+ * The report's kinetic headline without its script: words rise with the scroll
+ * in CSS (project-essay.css). As in the report, a word with a digit never moves.
+ */
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(' ');
+---
+
+<h2 class="kinetic">
+  {
+    words.map((word, i) => (
+      <Fragment>
+        {i > 0 && ' '}
+        <span class={/\d/.test(word) ? undefined : 'kinetic__word'} style={`--i:${i}`}>
+          {word}
+        </span>
+      </Fragment>
+    ))
+  }
+</h2>

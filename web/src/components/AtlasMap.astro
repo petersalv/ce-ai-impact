@@ -1,0 +1,163 @@
+---
+import EvidenceLinks from './EvidenceLinks.astro';
+import '../styles/atlas.css';
+import { formatCompactCount, formatCount, placeName } from '../lib/format';
+import { getAtlasGeometry, getEuSummary } from '../lib/territories';
+import { atlasRing } from '../lib/atlas-focus';
+import type { TerritoryBundle } from '../lib/types';
+
+interface Props {
+  variant: 'home' | 'opening';
+  territory?: TerritoryBundle;
+}
+
+const { variant, territory } = Astro.props;
+const summary = getEuSummary();
+const countries = [...summary.memberStateRankings].sort((a,b) => a.name.localeCompare(b.name, 'en-GB'));
+
+const activeGeo = territory && !territory.isEu ? territory.geo : null;
+// Where the single ring appears when a reader picks a country.
+const geometry = getAtlasGeometry().memberStates;
+const rings = Object.fromEntries(
+  countries.map(({ geo }) => {
+    const { cx, cy, r } = atlasRing(geometry[geo]!);
+    return [geo, `${cx} ${cy} ${r}`];
+  }),
+);
+const isHome = variant === 'home';
+const patternId = isHome ? 'engrave-local-home' : 'engrave-local';
+---
+
+<div
+  class={`atlas-stage ${isHome ? 'atlas-stage--home' : ''}`}
+>
+  <div class="atlas-canvas" data-atlas-stage>
+    <!-- The outer tick ring turns once every three minutes. It is its own layer, under
+         the map, so the browser rotates one flat picture and never redraws the land. -->
+    <div class="atlas-bezel" aria-hidden="true">
+      <svg viewBox="0 0 560 524" focusable="false">
+        <circle cx="280" cy="262" r="251" pathLength="360" stroke-dasharray=".32 1.68" stroke-width="5"/>
+        <circle cx="280" cy="262" r="251" pathLength="360" stroke-dasharray=".46 14.54" stroke-width="12"/>
+      </svg>
+    </div>
+    <svg
+      class="atlas-svg"
+      viewBox="0 0 560 524"
+      role={isHome ? undefined : 'group'}
+      aria-hidden={isHome ? 'true' : undefined}
+      focusable="false"
+      aria-label={
+        isHome
+          ? undefined
+          : territory?.isEu
+            ? 'Engraved map of the 27 European Union member states (Lambert azimuthal equal-area projection)'
+            : `Engraved map of the European Union highlighting ${territory ? placeName(territory.name) : 'the active territory'}`
+      }
+    >
+      <defs>
+        <pattern
+          id={patternId}
+          width="4"
+          height="4"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(35)"
+        >
+          <rect width="4" height="4" fill="#4898b8" />
+          <path d="M1 0V4" stroke="#acf0ff" stroke-width="1.25" />
+        </pattern>
+      </defs>
+
+      <!-- Planes 0–1 recede together when a reader picks a country. -->
+      <g class="atlas-backdrop" aria-hidden="true">
+      <!-- Plane 1: Concentric cartographic arcs (8–16% opacity; 2 arcs at <=360px) -->
+      <g class="atlas-arcs" data-atlas-arcs={!isHome ? '' : undefined} aria-hidden="true">
+        <circle class="atlas-arc" cx="280" cy="262" r="120" />
+        <circle class="atlas-arc" cx="280" cy="262" r="196" />
+        <circle class="atlas-arc atlas-arc--outer atlas-arc--compact-hide" cx="280" cy="262" r="246" />
+        <circle class="atlas-arc atlas-arc--outer atlas-arc--compact-hide" cx="280" cy="262" r="258" />
+        <path
+          class="atlas-arc atlas-arc--outer atlas-arc--compact-hide"
+          d="M0 262H560 M280 0V524"
+          stroke-dasharray="3 6"
+        />
+      </g>
+
+      <g class="atlas-dial" aria-hidden="true">
+        <path class="atlas-meridian" d="M47 336 Q270 400 524 270 M35 222 Q290 300 501 154 M174 33 Q87 261 238 508 M407 42 Q504 228 369 487"/>
+        <path d="M40 43h30m-15-15v30 M485 440h30m-15-15v30"/>
+        <path class="atlas-bearing" d="M489 71v43m-8-27 8-16 8 16" />
+        <text x="489" y="61" text-anchor="middle">N</text>
+      </g>
+      </g>
+      <!-- Entry score: one fine stroke draws Europe's contour once, 60–520 ms.
+           It runs under the land, so the fills hide every inner border and only the
+           coast and the outer borders light up. Invisible at rest: reduced or paused
+           motion and no-script readers see the same map. -->
+      <use class="atlas-trace" href="/assets/atlas-europe.svg#atlas-eu-all" aria-hidden="true" />
+      <!-- Plane 2 & Plane 3: Shared external Natural Earth 1:50m SVG silhouette (zero inline path duplication) -->
+      {isHome ? (
+        <g class="atlas-land" aria-hidden="true">
+          <use
+            href="/assets/atlas-europe.svg#atlas-eu-all"
+            class="atlas-area--decorative"
+            style={`fill:url(#${patternId})`}
+          />
+        </g>
+      ) : (
+        <g class="atlas-land">
+          {countries.map(({ geo, name, slug }) => (
+            <a href={`/report/${slug}/`} data-map-country={name} data-ring={rings[geo]} aria-label={`Read ${name}`}
+              aria-current={activeGeo === geo ? 'page' : undefined}>
+              <use
+                href={`/assets/atlas-europe.svg#geo-${geo}`}
+                class={activeGeo === geo ? 'atlas-area atlas-area--active' : 'atlas-area'}
+                data-geo={geo}
+                style={activeGeo === geo ? undefined : `fill:url(#${patternId})`}
+              />
+            </a>
+          ))}
+        </g>
+      )}
+      {!isHome && (
+        <g class="atlas-ring" data-map-ring aria-hidden="true">
+          <circle class="atlas-ring-halo" cx="0" cy="0" r="14" />
+          <circle class="atlas-ring-line" cx="0" cy="0" r="14" />
+        </g>
+      )}
+    </svg>
+
+    {!isHome && (
+      <div class="atlas-choice" data-map-choice hidden>
+        <a class="touch-target touch-target--primary" data-map-confirm href="/report/eu-27/">Read the EU report</a>
+        <button type="button" class="touch-target" data-map-cancel>Cancel</button>
+      </div>
+    )}
+  </div>
+
+  <!-- Plane 4: Semantic HTML KPI strip (verified figures, tabular-nums) -->
+  {!isHome && territory && (
+    <div class="atlas-kpis" role="group" aria-label={`Business economy totals for ${placeName(territory.name)}`}>
+      <div class="atlas-kpi atlas-kpi--lead">
+        <span class="type-meta">Enterprises</span>
+        <span class="type-kpi atlas-kpi-value" aria-hidden="true">{formatCompactCount(territory.opening.enterprises2024)}</span>
+        <span class="sr-only">{formatCount(territory.opening.enterprises2024)} firms</span>
+      </div>
+      <div class="atlas-kpi">
+        <span class="type-meta">People employed</span>
+        <span class="type-kpi atlas-kpi-value" aria-hidden="true">{formatCompactCount(territory.opening.peopleEmployed2024)}</span>
+        <span class="sr-only">{formatCount(territory.opening.peopleEmployed2024)} people</span>
+      </div>
+      <div class="atlas-kpi">
+        <span class="type-meta">Employees</span>
+        <span class="type-kpi atlas-kpi-value" aria-hidden="true">{formatCompactCount(territory.opening.officialEmployees2024)}</span>
+        <span class="sr-only">
+          {formatCount(territory.opening.officialEmployees2024)} employees
+        </span>
+      </div>
+    </div>
+  )}
+
+  {!isHome && territory && (
+    <div class="atlas-evidence"><EvidenceLinks figure="opening-economy" /></div>
+  )}
+</div>

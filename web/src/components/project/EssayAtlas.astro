@@ -1,0 +1,99 @@
+---
+/**
+ * Two drawings, one over the other. The engraved plate stands still once it is
+ * printed; only the light sheet above it keeps moving, so a phone repaints
+ * a few plain shapes instead of the whole engraving.
+ */
+import { countryPasses, orbitKeyframes, orbitStops } from '../../content/atlas-orbit';
+
+const { id } = Astro.props as { id: string };
+const file = '/assets/atlas-europe.svg';
+const atlas = `${file}#atlas-eu-all`;
+const countries = countryPasses();
+const start = orbitStops(60)[0]!;
+---
+
+<style is:inline set:html={orbitKeyframes()}></style>
+<div class="essay-atlas" aria-hidden="true" data-atlas>
+  <svg viewBox="0 0 640 610" fill="none">
+    <defs>
+      <pattern
+        id={id + '-dot'}
+        width="12"
+        height="12"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(18)"
+      >
+        <g fill="currentColor">
+          <circle cx="2" cy="2" r="1.7"></circle>
+          <circle cx="8" cy="3" r="2.1"></circle>
+          <circle cx="4" cy="8" r="2.2"></circle>
+          <circle cx="10" cy="10" r="1.5"></circle>
+        </g>
+      </pattern>
+      <pattern id={id + '-grid'} width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M0 30V0H30" stroke="currentColor" stroke-width=".6" opacity=".32"></path>
+      </pattern>
+      <linearGradient id={id + '-tone'} x2=".6" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".05"></stop>
+        <stop offset="1" stop-color="currentColor" stop-opacity=".24"></stop>
+      </linearGradient>
+    </defs>
+    <g transform="translate(320 305)" stroke="currentColor">
+      <circle class="atlas-grid" r="274" fill={'url(#' + id + '-grid)'} stroke-opacity=".35"
+      ></circle>
+      <g class="atlas-dial">
+        <circle r="289" opacity=".65" stroke-width="7" stroke-dasharray=".8 5.505"></circle>
+        <circle r="294" stroke-width="17" stroke-dasharray="1 75.97"></circle>
+      </g>
+      <g opacity=".3">
+        {[80, 160, 230].map((r) => <ellipse rx={r} ry="274" />)}
+        {
+          [-210, -140, -70, 0, 70, 140, 210].map((y) => {
+            const x = Math.sqrt(274 ** 2 - y ** 2);
+            return <path d={`M${-x} ${y}Q0 ${y + 48} ${x} ${y}`} />;
+          })
+        }
+      </g>
+      <g class="essay-orbit">
+        <ellipse rx="318" ry="144" transform="rotate(-39)" opacity=".68"></ellipse>
+        <ellipse rx="318" ry="150" transform="rotate(-39)" stroke-dasharray="1 5"></ellipse>
+      </g>
+    </g>
+    <g class="atlas-land" transform="translate(40 43)">
+      <use href={atlas} fill="var(--surface-bg)"></use>
+      <use href={atlas} fill={'url(#' + id + '-tone)'}></use>
+      {
+        countries.map(({ geo, at }) => (
+          <use
+            class="atlas-country"
+            style={`--at:${at.toFixed(3)}`}
+            href={`${file}#geo-${geo}`}
+            fill={`url(#${id}-dot)`}
+            stroke="currentColor"
+            stroke-width=".65"
+          />
+        ))
+      }
+    </g>
+    <g fill="currentColor" font-family="var(--font-mono)" font-size="15" letter-spacing="2">
+      <text x="321" y="12" text-anchor="middle">N</text>
+
+      <text x="610" y="560" text-anchor="end">EU–27</text>
+    </g>
+  </svg>
+  <svg class="atlas-light" viewBox="0 0 640 610">
+    <g transform="translate(40 43)">
+      {
+        countries.map(({ geo, at }) => (
+          <use class="atlas-flash" style={`--at:${at.toFixed(3)}`} href={`${file}#geo-${geo}`} />
+        ))
+      }
+    </g>
+    {
+      [2.2, 3, 4, 6].map((r, i) => (
+        <circle class="atlas-satellite" style={`--lag:${3 - i}`} cx={start.x} cy={start.y} r={r} />
+      ))
+    }
+  </svg>
+</div>

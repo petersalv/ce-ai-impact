@@ -1,0 +1,182 @@
+---
+import { placeName } from '../lib/format';
+import type { SurfacePolarity, TerritoryBundle } from '../lib/types';
+import TerritoryPicker from './TerritoryPicker.astro';
+import '../styles/report-island.css';
+
+interface Props {
+  territory: TerritoryBundle;
+  surface?: SurfacePolarity;
+}
+
+// The island is always ink glass, over ink and paper alike; `surface` stays for callers.
+const { territory } = Astro.props;
+
+// Overview runs from the opening map to the end of Key findings: one entry for both.
+const railItems = [
+  { href: '#opening', short: '00 / 08', mark: '00', name: 'Overview', title: 'Overview' },
+  { href: '#businesses', short: '01 / 08', mark: '01', name: 'Businesses', title: 'Businesses' },
+  { href: '#people-tasks', short: '02 / 08', mark: '02', name: 'People & tasks', title: 'People & tasks' },
+  { href: '#exposure', short: '03 / 08', mark: '03', name: 'Exposure', title: 'Exposure' },
+  { href: '#across-europe', short: '04 / 08', mark: '04', name: 'Across Europe', title: 'Across Europe' },
+  { href: '#pay-protection', short: '05 / 08', mark: '05', name: 'Pay & protection', title: 'Pay' },
+  { href: '#households-finances', short: '06 / 08', mark: '06', name: 'Households & public finances', title: 'Households' },
+  { href: '#impact', short: '07 / 08', mark: '07', name: 'Economic impact', title: 'Impact' },
+  { href: '#closing', short: '08 / 08', mark: '08', name: 'Final figures', title: 'Final figures' },
+] as const;
+
+const triggerCode = territory.isEu ? 'EU-27' : territory.geo;
+---
+
+<!-- The floating island (9.6): one glass capsule that holds the place, the chapter menu,
+     the territory and the motion pause. It folds to the ring and the pause while the reader
+     scrolls down and opens out again on a deliberate scroll up (islands/report-island.ts). -->
+<header
+  class="report-topbar report-island"
+  data-surface="ink"
+  data-report-slug={territory.slug}
+  data-island
+  data-island-state="full"
+>
+  <div class="report-island__capsule">
+    <span class="report-island__fold report-island__fold--home">
+      <span class="report-island__fold-inner">
+        <a class="report-island__home" href="/" aria-label="Home — AI & Work in Europe" title="Home">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+            <path d="M2.5 7.2 8 2.6l5.5 4.6V13a.9.9 0 0 1-.9.9H9.9V10H6.1v3.9H3.4a.9.9 0 0 1-.9-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <span class="report-island__sep" aria-hidden="true"></span>
+      </span>
+    </span>
+    <details class="report-chapters-menu report-island__menu">
+      <summary class="report-island__summary">
+        <span class="sr-only">Chapters menu: </span>
+        <span class="report-island__ring" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" focusable="false">
+            <circle class="report-island__track" cx="18" cy="18" r="15.5"></circle>
+            <circle class="report-island__arc" cx="18" cy="18" r="15.5" pathLength="1" data-scroll-progress></circle>
+          </svg>
+        </span>
+        <span class="report-island__num type-tabular" data-chapter-number-display>00</span>
+        <span class="report-island__fold">
+          <span class="report-island__fold-inner">
+            <span class="report-island__name" data-chapter-name-display>Overview</span>
+            <svg class="report-island__caret" aria-hidden="true" viewBox="0 0 10 6" width="9" height="6">
+              <path d="M1 1.2 5 4.8l4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+        </span>
+      </summary>
+      <div class="report-island__panel">
+        <ul class="report-island__list" aria-label="Report sections">
+          {railItems.map((item) => (
+            <li>
+              <a
+                class="report-island__link"
+                href={item.href}
+                data-chapter-label={item.title}
+                data-chapter-number={item.short}
+                data-chapter-short={item.mark}
+              >
+                <span class="report-island__link-num type-tabular" aria-hidden="true">{item.mark}</span>
+                <span>{item.name}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              class="report-island__link"
+              href="#notes"
+              data-chapter-label="Sources"
+              data-chapter-number="Notes"
+              data-chapter-short="§"
+            >
+              <span class="report-island__link-num" aria-hidden="true">§</span>
+              <span>Notes and sources</span>
+            </a>
+          </li>
+          <li class="report-island__list-break">
+            <a class="report-island__link" href="/project/">
+              <span class="report-island__link-num" aria-hidden="true">→</span>
+              <span>The Project <span class="report-island__link-note">method, data and sources</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <span class="report-island__fold report-island__fold--territory">
+      <span class="report-island__fold-inner">
+        <span class="report-island__sep" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="report-island__territory"
+          data-picker-open
+          aria-haspopup="dialog"
+          aria-controls="territory-picker-modal"
+          aria-expanded="false"
+          aria-label={`${triggerCode}: change territory, currently ${territory.isEu ? 'the European Union' : placeName(territory.name)}`}
+        >
+          <span class="type-tabular">{triggerCode}</span>
+          <svg class="report-island__caret" aria-hidden="true" viewBox="0 0 10 6" width="9" height="6">
+            <path d="M1 1.2 5 4.8l4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </span>
+    </span>
+
+    <!-- Always in the capsule, folded or not: the pause is never more than one tap away (WCAG 2.2.2). -->
+    <button type="button" class="report-island__pause" data-motion-toggle title="Pause motion">
+      <svg class="report-island__icon-pause" aria-hidden="true" viewBox="0 0 10 12" width="10" height="12">
+        <rect x="1" width="3" height="12" rx="1" fill="currentColor"></rect>
+        <rect x="6" width="3" height="12" rx="1" fill="currentColor"></rect>
+      </svg>
+      <svg class="report-island__icon-play" aria-hidden="true" viewBox="0 0 10 12" width="10" height="12">
+        <path d="M1.5 1.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L2.4.7a.6.6 0 0 0-.9.5z" fill="currentColor"></path>
+      </svg>
+      <span class="sr-only" data-motion-label>Pause motion</span>
+    </button>
+  </div>
+</header>
+
+<span class="sr-only" aria-live="polite" data-motion-status></span>
+
+<TerritoryPicker activeTerritory={territory} />
+
+<div class="report-layout">
+  <main id="main-content" tabindex="-1">
+    <noscript>
+      <div class="container" style="padding-block:12px;">
+        <p class="type-note">
+          JavaScript is disabled. All verified figures and tables remain readable; use
+          <a href="#territories">the full territory list below</a> to switch countries.
+        </p>
+      </div>
+    </noscript>
+    <slot />
+  </main>
+</div>
+
+<script>
+  import { initAtlasChoice } from '../islands/atlas-choice';
+
+  import { initOccupationFinder } from '../islands/occupation-finder';
+  import { initAtlasParallax } from '../islands/atlas-parallax';
+  import { initScrollDirector } from '../islands/scroll-director';
+  import { initTerritoryPicker } from '../islands/territory-picker';
+  import { initChapterNavigation } from '../islands/chapter-navigation';
+  import { initReadingContext } from '../islands/reading-context';
+  import { initReportIsland } from '../islands/report-island';
+  import { initIslandHints } from '../islands/island-hints';
+  initReadingContext();
+  initChapterNavigation();
+  initReportIsland();
+  initIslandHints();
+  initScrollDirector();
+  initAtlasParallax();
+  initAtlasChoice();
+
+  initOccupationFinder();
+  initTerritoryPicker();
+</script>
