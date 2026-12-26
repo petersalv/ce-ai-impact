@@ -60,6 +60,13 @@
 }
 .cover-social a:hover::after, .cover-social a:focus-visible::after { opacity: 1; transform: scale(1); }
 .cover-social svg { display: block; }
+@media (max-width: 479px) {
+  /* Four links leave no room for the name on one line: two even lines, clear of the rule. */
+  .cover-wordmark { line-height: 1.12; text-wrap: balance; }
+}
+@media (max-width: 359px) {
+  .cover-wordmark svg { display: none; }
+}
 
 .cover-main {
   display: grid;

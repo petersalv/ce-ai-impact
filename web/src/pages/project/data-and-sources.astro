@@ -10,6 +10,7 @@ import { EDITION_DISPLAY_DATE, SITE_NAME } from '../../lib/site';
 import { splitLastWord } from '../../lib/search-text';
 import { datasetSchema } from '../../lib/structured-data';
 import { AUTHOR_PROFILE } from '../../content/author';
+import { PREPRINT } from '../../content/preprint';
 import { getDataManifest } from '../../lib/territories';
 import type { EvidenceFigureId } from '../../lib/evidence';
 
@@ -101,6 +102,10 @@ function citation(record: (typeof records)[number]): string {
       One file with the EU-27 and its 27 countries: covered employees, employees in highly exposed occupations, their
       share, the country’s rank and the range across assumptions. It is an estimate of technical exposure, not a
       forecast of job losses. You can reuse it under CC BY 4.0 with a link to this site.
+    </p>
+    <p>
+      The study is also written up in <a href={PREPRINT.url} rel="external">a preprint on Zenodo</a>, which has not been
+      peer reviewed.
     </p>
     <p><a class="touch-target" href={EXPOSURE_CSV_PATH} download>Download AI exposure by country (CSV)</a></p>
   </section>

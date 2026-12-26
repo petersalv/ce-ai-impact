@@ -1,3 +1,5 @@
+import { PREPRINT } from './preprint';
+
 /**
  * The author's own words for About Me. Nothing here is inferred.
  * `npm run release:check` fails while this is null.
@@ -9,7 +11,7 @@ export interface AuthorContact {
   text: string;
   url: string;
   /** The same icon as on Home's masthead. */
-  icon: 'mail' | 'linkedin' | 'github';
+  icon: 'mail' | 'linkedin' | 'github' | 'zenodo';
 }
 
 export interface AuthorProfile {
@@ -37,6 +39,7 @@ export const AUTHOR_PROFILE: AuthorProfile | null = {
     { label: 'Email the author', text: 'Email', url: 'mailto:Pedrosanchezal@gmail.com', icon: 'mail' },
     { label: 'The author on LinkedIn', text: 'LinkedIn', url: 'https://www.linkedin.com/in/psanchezal', icon: 'linkedin' },
     { label: 'The project on GitHub', text: 'GitHub', url: 'https://github.com/petersalv/ce-ai-impact', icon: 'github' },
+    { label: 'Preprint on Zenodo, not peer reviewed', text: 'Preprint on Zenodo', url: PREPRINT.url, icon: 'zenodo' },
   ],
   approvedOn: '2026-12-22',
 };

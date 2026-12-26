@@ -90,6 +90,19 @@ describe('Search and AI discovery files', () => {
     expect(buildLlmsText(summary, territories[0]!, territories.slice(1), site)).toContain(EXPOSURE_CSV_PATH);
   });
 
+  it('names the paper on Zenodo as a preprint, never as peer-reviewed work', () => {
+    const territories = [getEuTerritory(), ...getMemberStatesByName()];
+    expect(datasetSchema('Text.', [], site, null).citation).toEqual(
+      expect.objectContaining({
+        url: 'https://doi.org/10.5281/zenodo.25650962',
+        creativeWorkStatus: 'Preprint, not peer reviewed',
+      }),
+    );
+    expect(buildLlmsText(summary, territories[0]!, territories.slice(1), site)).toMatch(
+      /\[Preprint on Zenodo\]\(https:\/\/doi\.org\/10\.5281\/zenodo\.25650962\): .* Not peer reviewed\./,
+    );
+  });
+
   it('describes the study as the only dataset, as Google requires', () => {
     const spain = getAllTerritories().find((t) => t.slug === 'es')!;
     const sources = [{ title: 'Source', organisation: 'Eurostat', url: 'https://example.org/source/' }];

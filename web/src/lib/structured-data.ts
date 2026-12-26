@@ -7,6 +7,7 @@
  */
 import type { AuthorProfile } from '../content/author';
 import { SITE_LICENCE, type SiteLicence } from '../content/licence';
+import { PREPRINT } from '../content/preprint';
 import { EXPOSURE_CSV_PATH } from './exposure-by-country';
 import {
   EDITION_DISPLAY_DATE,
@@ -149,6 +150,15 @@ export function datasetSchema(
       url: source.url,
       publisher: { '@type': 'Organization', name: source.organisation },
     })),
+    citation: withoutEmpty({
+      '@type': 'ScholarlyArticle',
+      name: PREPRINT.title,
+      url: PREPRINT.url,
+      identifier: `doi:${PREPRINT.doi}`,
+      datePublished: PREPRINT.datePublished,
+      creativeWorkStatus: 'Preprint, not peer reviewed',
+      author: authorNode(author, site),
+    }),
     license: licence?.url,
     creator: authorNode(author, site),
   });

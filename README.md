@@ -131,9 +131,15 @@ The website builds without the two full workforce archives (251 MB). The tests d
 
 ## Cite this work
 
-> Sánchez Álvarez, P. (2026). *AI & Work in Europe*. Edition of 22 December 2026. https://aiexposure.eu
+The study is written up in a preprint, which has not been peer reviewed:
+
+> Sánchez Álvarez, P. (2026). *AI Exposure in the European Labour Market: A Task-Based Framework for 27 EU Member States* [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25650962
 
 GitHub also offers this citation in APA and BibTeX under **Cite this repository**.
+
+To cite the website or its data:
+
+> Sánchez Álvarez, P. (2026). *AI & Work in Europe*. Edition of 22 December 2026. https://aiexposure.eu
 
 ## Licence
 
