@@ -21,18 +21,26 @@
 ## See it in thirty seconds
 
 <table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6"><img src="docs/images/ai-work-europe-video.webp" alt="Preview of the report video: task scores, 433 occupations placed by exposure, the EU share of 11.31% and Spain on the map with 10.65%." width="100%"></a>
-      <br><strong>The report</strong><br>
-      <a href="https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6">▶ Watch with sound, 29 seconds</a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://aiexposure.eu/game/"><img src="docs/images/walk-europe-video.webp" alt="Preview of the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="100%"></a>
-      <br><strong>The game</strong><br>
-      <a href="https://aiexposure.eu/game/">▶ Play in your browser</a>
-    </td>
-  </tr>
+<tr>
+<td width="50%" align="center">
+
+**The report**
+
+https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
+
+<a href="https://aiexposure.eu/report/eu-27/">Read the report</a>
+
+</td>
+<td width="50%" align="center">
+
+**The game**
+
+https://github.com/user-attachments/assets/5a8f8941-5c6c-48a8-a430-97d5a745f326
+
+<a href="https://aiexposure.eu/game/">Play in your browser</a>
+
+</td>
+</tr>
 </table>
 
 ## Where does your job sit?
