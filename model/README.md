@@ -4,9 +4,13 @@ This folder holds the code and the archived sources that produce the data in [`E
 
 ## Repeat the study
 
-You need Python 3.10 or later and Node.js 22 or later.
+You need Python 3.10 to 3.13, Node.js 22 or later and [Git LFS](https://git-lfs.com/). The pinned libraries have no ready-made packages for Python 3.14.
 
 ```bash
+git lfs install
+git clone https://github.com/petersalv/ce-ai-impact.git
+cd ce-ai-impact
+git lfs pull
 cd model
 python -m pip install -r requirements.txt
 python run.py
@@ -14,7 +18,15 @@ python run.py
 
 It takes five to ten minutes and writes only inside this folder. At the end it compares its results in `output/data` with the published edition and lists any file that differs. `python run.py --compare` repeats only the comparison.
 
-The comparison accepts differences beyond the ninth significant digit, because the libraries used for the mortgage regressions vary slightly between computers. It skips the `*-sources.json` files, which record the hashes of intermediate files.
+Git LFS downloads the two published workforce archives (251 MB). They are used only in the comparison. Without them the calculation still runs, and the comparison reports those two files as not downloaded.
+
+The comparison accepts differences beyond the ninth significant digit, because the libraries used for the mortgage regressions vary slightly between computers. The occupation tables must match exactly, byte for byte. It skips the `*-sources.json` files, which record the hashes of intermediate files.
+
+## Where the occupation matrix is
+
+`run.py` writes it to `output/data/workforce-2024.zip` and `workforce-2025.zip`. The published copies are in [`English/data`](../English/data). Each archive has one table per country and one for the EU. Each row is an activity and business size, and the columns `pct_1111`, `pct_1112` and so on give the percentage in each four-digit ISCO-08 occupation. `columns.csv` names them.
+
+The 2024 percentages for all sizes refer to employees. To get numbers of employees, multiply them by `employees` in `revenue-sections.csv`, not by `persons_employed` in the same table, which also counts the self-employed. This gives the 11.31% of the study when added up over the 27 countries and the occupations that score above 60.
 
 ## What each part does
 

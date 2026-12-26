@@ -3,7 +3,8 @@
     python run.py              rebuild everything, about ten minutes
     python run.py --compare    only compare output/data with the published edition
 
-Needs Python 3.10 or later with requirements.txt, and Node.js 22 or later.
+Needs Python 3.10 to 3.13 with requirements.txt, and Node.js 22 or later.
+The comparison also needs the two workforce archives, which Git LFS downloads.
 Nothing is downloaded. Every result is written inside this folder.
 """
 import csv, io, json, math, os, subprocess, sys, time, zipfile
@@ -95,6 +96,12 @@ def same_file(new, old):
     return a == b
 
 
+def not_downloaded(path):
+    """True if Git LFS has left a short text pointer in place of the file."""
+    with path.open('rb') as f:
+        return f.read(40).startswith(b'version https://git-lfs')
+
+
 def compare():
     # The source lists hold the hashes of intermediate files, which change with the line endings.
     names = sorted(p.name for p in OUTPUT.iterdir() if not p.name.endswith('-sources.json'))
@@ -103,6 +110,8 @@ def compare():
         old = PUBLISHED / name
         if not old.exists():
             different.append(f'{name}: not in the published edition')
+        elif not_downloaded(old):
+            different.append(f'{name}: not compared. Run "git lfs pull" and then "python run.py --compare"')
         elif not same_file(OUTPUT / name, old):
             different.append(f'{name}: different')
     print(f'\n{len(names) - len(different)} of {len(names)} files match English/data.')
@@ -114,6 +123,8 @@ if __name__ == '__main__':
     if '--compare' not in sys.argv:
         os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
         (ROOT / 'Tools' / 'reference').mkdir(exist_ok=True)
+        if any(map(not_downloaded, PUBLISHED.glob('workforce-20*.zip'))):
+            print('The published workforce archives are not downloaded. Run "git lfs pull" to compare them.\n', flush=True)
         for title, steps in STEPS:
             print(title, flush=True)
             for step in steps:
