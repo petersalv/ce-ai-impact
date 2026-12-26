@@ -1,11 +1,3 @@
-
-
-
-
-
-
-https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
-
 <p align="center">
   <a href="https://aiexposure.eu">
     <img src="web/public/social/ai-work-europe.png" alt="AI & Work in Europe: how exposed is Europe’s workforce to AI? A study of businesses, occupations and tasks across 27 countries." width="860">
@@ -28,15 +20,15 @@ https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
 
 ## See it in thirty seconds
 
-<p align="center">
-  <a href="docs/videos/ai-work-europe.mp4"><img src="docs/images/ai-work-europe-video.webp" alt="Preview of the video about the report: task scores, 433 occupations placed by exposure, the EU share of 11.31% and Spain on the map with 10.65%." width="400"></a>
-  <a href="docs/videos/walk-europe.mp4"><img src="docs/images/walk-europe-video.webp" alt="Preview of the video about the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="400"></a>
-</p>
+<table align="center">
+<tr>
+<td>
 
-<p align="center">
-  ▶ <a href="docs/videos/ai-work-europe.mp4">Watch the report video, 29 seconds</a> ·
-  ▶ <a href="docs/videos/walk-europe.mp4">Watch the game video, 28 seconds</a>
-</p>
+https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
+
+</td>
+</tr>
+</table>
 
 ## Where does your job sit?
 
@@ -60,8 +52,12 @@ The higher the score, the more of the work AI could technically help with or car
 
 <p align="center">
   <a href="https://aiexposure.eu/game/">
-    <img src="docs/images/walk-europe.webp" alt="A 3D miniature of Europe, with each country as an island and its own landmark: the Sagrada Família in front, the Belém Tower to the left, and the Eiffel Tower, the Atomium and a windmill behind." width="860">
+    <img src="docs/images/walk-europe-video.webp" alt="Preview of the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="480">
   </a>
+</p>
+
+<p align="center">
+  <a href="https://aiexposure.eu/game/"><strong>Walk Europe in 3D</strong></a>
 </p>
 
 *Walk Europe* turns the report into a small world. Take a four-minute journey through five countries, wander or fly between the 27 countries, meet the jobs behind the figures, or switch to night and see where the exposed jobs light up. There are no points and no way to lose.
