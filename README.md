@@ -18,6 +18,18 @@
   <a href="https://aiexposure.eu/project/">See how it was made</a>
 </p>
 
+## See it in thirty seconds
+
+<p align="center">
+  <a href="docs/videos/ai-work-europe.mp4"><img src="docs/images/ai-work-europe-video.webp" alt="Preview of the video about the report: task scores, 433 occupations placed by exposure, the EU share of 11.31% and Spain on the map with 10.65%." width="400"></a>
+  <a href="docs/videos/walk-europe.mp4"><img src="docs/images/walk-europe-video.webp" alt="Preview of the video about the game: a balloon flies over a miniature Europe, a crowd in Spain shows highly exposed jobs in blue, and the 27 countries light up at night." width="400"></a>
+</p>
+
+<p align="center">
+  ▶ <a href="docs/videos/ai-work-europe.mp4">Watch the report video, 29 seconds</a> ·
+  ▶ <a href="docs/videos/walk-europe.mp4">Watch the game video, 28 seconds</a>
+</p>
+
 ## Where does your job sit?
 
 A nurse and a data entry clerk will not meet AI in the same way. This study scores 433 occupations from 0 to 100, using what AI could technically do in each task and how people already use it at work.
