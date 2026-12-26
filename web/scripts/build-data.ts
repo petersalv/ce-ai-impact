@@ -1576,27 +1576,6 @@ export function buildVerifiedData(): BuiltDataArtifacts {
         people: parseNullableNumber(r.persons_employed, 'people'),
       };
     });
-    const sectionJ = allSizes.filter((line) => line.includes(';J;'));
-    if (sectionJ.length !== 1) throw new Error('Expected one ICT section in ' + filename);
-    const mixColumns = unitGroups
-      .filter((group) => group.iscoType !== 'unscored')
-      .map((group) => 'pct_' + group.code);
-    const mixRow = parseSemicolonCsv([lines[0], sectionJ[0]].join('\n'), [
-      'coverage_pct',
-      ...mixColumns,
-    ])[0]!;
-    const sectorUnclassified = 100 - parseRequiredNumber(mixRow.coverage_pct, 'coverage');
-    const sectorMix = unitGroups
-      .flatMap((group) => {
-        const field = 'pct_' + group.code;
-        if (mixRow[field] == null) return [];
-        return [
-          { code: group.code, name: group.name, share: parseRequiredNumber(mixRow[field], field) },
-        ];
-      })
-      .sort((a, b) => b.share - a.share);
-    if (Math.abs(sectorMix.reduce((sum, g) => sum + g.share, sectorUnclassified) - 100) > 0.001)
-      throw new Error('Inconsistent ICT mix in ' + filename);
     // Ch. 01: 17 NACE sections
     const geoEntSections = enterprisesSectionByGeo.get(geo);
     const geoPeopleSections = sbsPeople2024Series.geo[geo];
@@ -1863,7 +1842,6 @@ export function buildVerifiedData(): BuiltDataArtifacts {
         'EU-SILC 2025 housing arrears cover households behind on either mortgage or rent payments across the general population.',
     });
 
-    const ictSectionRow = businessSections.find((b) => b.nace === 'J');
 
     return {
       geo,
@@ -1890,11 +1868,6 @@ export function buildVerifiedData(): BuiltDataArtifacts {
         sections: businessSections,
       },
       peopleAndTasks: {
-        sectorMix,
-        sectorUnclassified,
-        spotlightSectorNace: 'J',
-        spotlightSectorName: ictSectionRow?.activity ?? 'Information and communication',
-        spotlightSectorEmployees: ictSectionRow?.includedEmployees ?? null,
         classifiedPct,
         unclassifiedPct: 100 - classifiedPct,
         lfsMajorGroups,

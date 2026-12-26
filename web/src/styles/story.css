@@ -22,7 +22,6 @@
   text-wrap: pretty;
 }
 .story .story-meta,
-.mix-dial span,
 .score-stamp small {
   font: 500 0.75rem/1.5 var(--font-mono);
   letter-spacing: 0.06em;
@@ -175,62 +174,6 @@
 .story-table .data-table td {
   text-align: right;
   white-space: nowrap;
-}
-.mix-plate {
-  display: grid;
-  gap: 20px;
-}
-.mix-dial {
-  position: relative;
-  max-width: 286px;
-  width: 74%;
-  margin: auto;
-}
-.mix-dial svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.mix-dial div {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  justify-items: center;
-}
-.mix-dial b {
-  font: 600 clamp(1.65rem, 6vw, 2.4rem) var(--font-display);
-  letter-spacing: -0.04em;
-}
-.mix-plate table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.94rem;
-}
-.mix-plate :is(td, th) {
-  border-block: 1px solid var(--surface-grid);
-  padding-block: 10px;
-}
-.mix-plate th {
-  font-weight: 450;
-  text-align: left;
-  padding-left: 23px;
-  position: relative;
-}
-.mix-plate i {
-  width: 10px;
-  height: 10px;
-  display: block;
-  position: absolute;
-  left: 2px;
-  top: 16px;
-  background: var(--tone);
-}
-.mix-plate td {
-  text-align: right;
-  font-family: var(--font-mono);
-  padding-left: 6px;
 }
 .notebook {
   background: linear-gradient(to right, transparent 26px, #b6664c66 26px 27px, transparent 27px);

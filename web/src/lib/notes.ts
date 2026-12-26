@@ -64,11 +64,7 @@ export interface NotesModel {
 
 const CHAPTERS: Array<{ label: string; anchor: string; figures: EvidenceFigureId[] }> = [
   { label: '01 · Businesses', anchor: '#businesses', figures: ['opening-economy'] },
-  {
-    label: '02 · People & tasks',
-    anchor: '#people-tasks',
-    figures: ['industry-mix', 'task-scores'],
-  },
+  { label: '02 · People & tasks', anchor: '#people-tasks', figures: ['task-scores'] },
   { label: '03 · Exposure', anchor: '#exposure', figures: ['occupation-scores', 'national-share'] },
   {
     label: '04 · Across Europe',

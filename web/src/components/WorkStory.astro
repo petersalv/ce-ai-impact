@@ -3,7 +3,7 @@ import ChapterBridge from './ChapterBridge.astro';
 import type { ReportScript } from '../content/report-script';
 import type { TerritoryBundle, OccupationsCatalog, EuSummary } from '../lib/types';
 import { activitiesPath } from '../lib/activities';
-import { SECTORS_SHOWN, compareSectors, occupationMix } from '../lib/story';
+import { SECTORS_SHOWN, compareSectors } from '../lib/story';
 import {
   formatCompactCount as compact,
   formatCount as count,
@@ -25,9 +25,6 @@ const { highlight: h } = compareSectors(t);
 const { sections } = t.businesses;
 const { businesses, peopleAndTasks, exposure } = script.segments;
 const examples = occupations.illustrativeOccupations;
-const mix = occupationMix(t);
-const j = t.businesses.sections.find((r) => r.nace === 'J')!;
-const base = t.peopleAndTasks.spotlightSectorEmployees;
 const tones = ['#124ad1', '#00807c', '#8d451a', '#738999', '#c4d1d6'];
 // 02B on a phone: small counts read as words in the lines under the list.
 const place = t.isEu ? 'EU-27' : t.name;
@@ -324,70 +321,6 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         ))
       }
     </div>
-    <details class="story-table"><summary>Inside information and communication</summary>
-    <div class="story-pair">
-      <div class="story-copy">
-        <p class="story-meta">Inside one industry</p>
-        <h3>Information and communication</h3>
-        <p>
-          Each sector employs a mix of occupations. Of the
-          {count(j.peopleEmployed)} people in this one, {count(base)} are paid employees.
-        </p>
-        <EvidenceLinks figure="industry-mix" />
-      </div>
-      <figure class="mix-plate">
-        <div class="mix-dial">
-          <svg viewBox="0 0 220 220" aria-hidden="true" data-ring>
-            <circle
-              cx="110"
-              cy="110"
-              r="104"
-              fill="none"
-              stroke="#718691"
-              stroke-width="4"
-              pathLength="100"
-              stroke-dasharray=".1 .9"></circle>
-            {
-              mix.map((r, i) => (
-                <circle
-                  cx="110"
-                  cy="110"
-                  r="84"
-                  fill="none"
-                  stroke={tones[i]}
-                  stroke-width="26"
-                  pathLength="100"
-                  transform="rotate(-90 110 110)"
-                  stroke-dasharray={`${r.share} 100`}
-                  stroke-dashoffset={-mix.slice(0, i).reduce((sum, g) => sum + g.share, 0)}
-                />
-              ))
-            }
-          </svg>
-          <div><b>{compact(base)}</b><span>employees</span></div>
-        </div>
-        <table>
-          <caption class="sr-only">Estimated share of employees in NACE J</caption>
-          <tbody
-            >{
-              mix.map((r, i) => (
-                <tr>
-                  <>
-                    <th scope="row">
-                      <i style={`--tone:${tones[i]}`} />
-                      {r.name}
-                    </th>
-                    <td>{pct(r.share)}</td>
-                  </>
-                </tr>
-              ))
-            }</tbody
-          >
-        </table>
-        <figcaption class="story-note">Shares of paid employees.</figcaption>
-      </figure>
-    </div>
-    </details>
     <ChapterBridge href="#exposure" question={peopleAndTasks.transition} next="03 · Exposure" />
   </div>
 </section>

@@ -65,19 +65,6 @@ export function compareSectors(t: TerritoryBundle) {
   };
 }
 
-export function occupationMix(t: TerritoryBundle) {
-  const { sectorMix, sectorUnclassified } = t.peopleAndTasks;
-  return [
-    ...sectorMix.slice(0, 3),
-    {
-      code: 'other',
-      name: 'Other identified occupations',
-      share: sectorMix.slice(3).reduce((sum, g) => sum + g.share, 0),
-    },
-    { code: 'unknown', name: 'Unclassified', share: sectorUnclassified },
-  ];
-}
-
 /** Preserve the horizontal score exactly. Pack only the vertical dimension. */
 export function scoreLayout(groups: IscoUnitGroupRecord[]) {
   const lanes: number[] = [];

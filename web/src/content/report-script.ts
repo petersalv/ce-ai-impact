@@ -554,7 +554,7 @@ export function buildReportScript(
     question: 'What does a job actually involve?',
     headline: 'From employees to the tasks they perform',
     illustrativeLabel: 'Illustrative occupation',
-    body: `In ${territory.peopleAndTasks.spotlightSectorName}, the modelled occupational mix classifies ${formatPercent(100 - territory.peopleAndTasks.sectorUnclassified, 1)} of covered employees, leaving ${formatPercent(territory.peopleAndTasks.sectorUnclassified, 1)} unclassified. As an illustrative example, ${illustrativeName} (ISCO 4110) score ${formatCount(illustrativeScore, 2)} out of 100.`,
+    body: `As an illustrative example, the modelled score for ${illustrativeName.toLowerCase()} (ISCO 4110) is ${formatCount(illustrativeScore, 2)} out of 100.`,
     taskVsHoursDisclaimer: TASK_VS_HOURS_DISCLAIMER,
     transition: `We scored ${formatCount(scoredGroups)} occupations this way. How do they compare?`,
   };

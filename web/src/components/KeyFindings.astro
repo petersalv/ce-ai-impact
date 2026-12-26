@@ -17,7 +17,7 @@ const { shareRank, countRank } = territory.acrossEurope;
 const source = territory.isEu ? 'eu-contribution' : 'dual-rank';
 // The summary keeps to the three figures. Partial coverage (Ireland and
 // Portugal) is stated beside the rate in chapter 03 and in the calculation of
-// Note 5, which the dagger flags.
+// the note of the exposure share, which the dagger flags.
 const coverageFlag = Boolean(findings.coverageGapNote);
 const clerical = territory.exposure.byOccupation
   .filter((g) => g.isco.startsWith('4'))

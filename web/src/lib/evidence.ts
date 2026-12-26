@@ -35,7 +35,6 @@ import type {
 
 export type EvidenceFigureId =
   | 'opening-economy'
-  | 'industry-mix'
   | 'task-scores'
   | 'occupation-scores'
   | 'national-share'
@@ -50,7 +49,6 @@ export type EvidenceDataNature = 'Observed' | 'Model estimate' | 'Forecast';
 
 export const EVIDENCE_FIGURE_IDS: readonly EvidenceFigureId[] = [
   'opening-economy',
-  'industry-mix',
   'task-scores',
   'occupation-scores',
   'national-share',
@@ -202,7 +200,7 @@ export function isEvidenceDetailTab(raw: string | null | undefined): raw is Evid
 
 export function getDefaultAnchorForFigure(figure: EvidenceFigureId): string {
   if (Object.hasOwn(contextAnchors,figure)) return contextAnchors[figure as ContextId];
-  if (figure === 'industry-mix' || figure === 'task-scores') return '#people-tasks';
+  if (figure === 'task-scores') return '#people-tasks';
   if (figure === 'occupation-scores') return '#exposure';
   if (figure === 'opening-economy') {
     return '#opening';
@@ -654,39 +652,27 @@ function buildOpeningEconomyFigure(
 }
 
 function buildWorkFigure(
-  id: 'industry-mix' | 'task-scores' | 'occupation-scores',
+  id: 'task-scores' | 'occupation-scores',
   t: TerritoryBundle,
   eu: EuSummary,
   s: SourcesCatalog,
   o: OccupationsCatalog,
 ): EvidenceFigure {
-  const industry = id === 'industry-mix',
-    tasks = id === 'task-scores';
-  const jobs = o.illustrativeOccupations,
-    mix = t.peopleAndTasks;
-  const title = industry
-    ? 'Occupations in information and communication'
-    : tasks
+  const tasks = id === 'task-scores';
+  const jobs = o.illustrativeOccupations;
+  const title = tasks
       ? 'Task scores of two occupations'
       : 'Technical exposure by occupation';
-  const population = industry
-    ? 'Paid employees in NACE J'
-    : tasks
+  const population = tasks
       ? 'Eight equally weighted tasks per occupation'
       : 'ISCO-08 unit groups';
-  const formula = industry
-    ? 'Multiply each occupation’s modelled share by the number of employees in the sector. The three largest groups are selected from the full distribution.'
-    : tasks
+  const formula = tasks
       ? 'Apply the technical advance to each task score, capped at 100. Count scores at or above the task cut. Each task carries the same weight.'
       : 'With all inputs present, the score combines mean task exposure (30%), applicability (15%), task coverage (35%) and autonomy (20%). Missing lab weights move to the task mean.';
-  const summary = industry
-    ? `In ${placeName(t.name)}, ${formatPercent(mix.sectorUnclassified)} of this sector’s workforce cannot be assigned to a four-digit occupation.`
-    : tasks
+  const summary = tasks
       ? `${jobs.map((d) => `${d.name}: ${d.exposedTasks} of ${d.totalTasks} tasks reach ${o.centralTaskCut}.`).join(' ')} These proportions measure listed tasks, irrespective of how much time they take.`
       : `${o.counts.highExposureCentral} occupations score strictly above ${o.thresholdStrictAbove}. The same scores apply in every country.`;
-  const substitution = industry
-    ? `${formatCount(mix.spotlightSectorEmployees)} employees × ${formatPercent(mix.sectorMix[0]!.share, 3)} in ${mix.sectorMix[0]!.name}`
-    : tasks
+  const substitution = tasks
       ? jobs
           .map(
             (d) =>
@@ -694,9 +680,7 @@ function buildWorkFigure(
           )
           .join(' ')
       : `${o.counts.directScored} direct + ${o.counts.inheritedScored} inherited scores. ${o.counts.unscoredArmedForces} groups have no score.`;
-  const archived = industry
-    ? ['data/workforce-2024.zip', 'data/revenue-sections.csv']
-    : tasks
+  const archived = tasks
       ? ['Occupations.html', 'data/exposure-isco.csv']
       : ['data/exposure-isco.csv'];
   const col = (
@@ -704,13 +688,7 @@ function buildWorkFigure(
     label: string,
     displayFormat: CsvColumnFormat = 'text',
   ): CsvColumnDef => ({ key, label, displayFormat, forceString: displayFormat === 'code' });
-  const columns = industry
-    ? [
-        col('code', 'ISCO-08', 'code'),
-        col('name', 'Occupation'),
-        col('share', 'Sector share (%)', 'pct3'),
-      ]
-    : tasks
+  const columns = tasks
       ? [
           col('code', 'ISCO-08', 'code'),
           col('occupation', 'Occupation'),
@@ -727,12 +705,7 @@ function buildWorkFigure(
           col('score', 'Score out of 100', 'dec2'),
           col('source', 'Evidence'),
         ];
-  const rows: CsvDataset['rows'] = industry
-    ? [
-        ...mix.sectorMix.map(({ code, name, share }) => ({ code, name, share })),
-        { code: null, name: 'Unclassified', share: mix.sectorUnclassified },
-      ]
-    : tasks
+  const rows: CsvDataset['rows'] = tasks
       ? jobs.flatMap((d) =>
           d.tasks.map((r) => ({
             code: d.code,
@@ -751,30 +724,20 @@ function buildWorkFigure(
           score: g.exposureScore2027,
           source: g.iscoType,
         }));
-  const refs = industry ? ['workforce', 'employment'] : ['occupations'];
-  const links: EvidenceSourceLink[] = industry
-    ? [
-        {
-          agency: 'Eurostat',
-          label: 'Employment by economic activity and occupation',
-          url: appendGeoQuery(findModule(s, 'workforce')!.urls['/cruce24.json/url']!, t.geo),
-          external: true,
-        },
-      ]
-    : [
-        {
-          agency: 'ILO and NASK',
-          label: 'Generative AI task scores',
-          url: 'https://github.com/pgmyrek/2025_GenAI_scores_ISCO08',
-          external: true,
-        },
-        {
-          agency: 'ILO',
-          label: 'Occupation codes',
-          url: findModule(s, 'exposure')!.urls['/ciuo.csv/url']!,
-          external: true,
-        },
-      ];
+  const links: EvidenceSourceLink[] = [
+    {
+      agency: 'ILO and NASK',
+      label: 'Generative AI task scores',
+      url: 'https://github.com/pgmyrek/2025_GenAI_scores_ISCO08',
+      external: true,
+    },
+    {
+      agency: 'ILO',
+      label: 'Occupation codes',
+      url: findModule(s, 'exposure')!.urls['/ciuo.csv/url']!,
+      external: true,
+    },
+  ];
   return {
     id,
     title,
@@ -782,14 +745,10 @@ function buildWorkFigure(
     territoryGeo: t.geo,
     territorySlug: t.slug,
     territoryName: t.name,
-    primaryKpi: industry
-      ? formatCount(mix.spotlightSectorEmployees)
-      : tasks
+    primaryKpi: tasks
         ? jobs.map((d) => `${d.exposedTasks} / ${d.totalTasks}`).join(' · ')
         : String(o.counts.highExposureCentral),
-    primaryUnit: industry
-      ? population
-      : tasks
+    primaryUnit: tasks
         ? 'Listed tasks reaching the cut'
         : 'Groups above the threshold',
     dataNature: 'Model estimate',
@@ -797,17 +756,13 @@ function buildWorkFigure(
     snapshotDate: SNAPSHOT_DISPLAY_DATE,
     snapshotIso: s.snapshotDate,
     overview: {
-      question: industry
-        ? 'Who works in this sector?'
-        : tasks
+      question: tasks
           ? 'Which tasks reach the cut?'
           : 'Which occupations meet the threshold?',
       summary,
-      scope: industry
-        ? 'One activity, all enterprise sizes, including unclassified employees.'
-        : 'Common occupational catalogue across all 27 countries.',
+      scope: 'Common occupational catalogue across all 27 countries.',
       population,
-      period: industry ? '2024 employment' : '2027 technical assumptions',
+      period: '2027 technical assumptions',
       limit: PERSISTENT_NON_PREDICTION_LIMIT,
       caveats: [],
     },
@@ -815,11 +770,9 @@ function buildWorkFigure(
       tabLabel: 'Calculation',
       formulaWords: formula,
       substitution,
-      aggregationRule: industry
-        ? 'Other occupations combine all identified groups outside the top three. Unclassified employees remain separate.'
-        : 'Counts refer to occupations or tasks. They carry no employment weights.',
+      aggregationRule: 'Counts refer to occupations or tasks. They carry no employment weights.',
       roundingNote: ROUNDING_DISPLAY_NOTE,
-      versionNote: industry ? 'Workforce 2.2' : 'Exposure 4.1',
+      versionNote: 'Exposure 4.1',
       components: tasks
         ? jobs.flatMap((d) =>
             d.components.map((c) => ({
@@ -832,25 +785,11 @@ function buildWorkFigure(
         : [],
       tieNote: null,
     },
-    parameters: industry
-      ? {
-          intro: 'Occupational shares are estimated for the industry as a whole.',
-          items: [
-            {
-              name: 'Industry',
-              value: 'NACE J · All sizes',
-              rationale: 'Each enterprise is counted in one size view.',
-            },
-          ],
-          estimatedScope: 'Survey-based occupational mix applied to employees.',
-          excludedScope: 'No allocation of unclassified employees to unit groups.',
-          sensitivitySummary: null,
-        }
-      : buildCentralModelParameters(t, eu, o),
+    parameters: buildCentralModelParameters(t, eu, o),
     sources: {
       tableCaption: title,
       officialLinks: links,
-      methodRefs: pickMethodRefs(s, refs),
+      methodRefs: pickMethodRefs(s, ['occupations']),
       archivedDatasetRefs: archived,
       citation: buildCitation(t.name, title),
       liveSourceNotice: LIVE_SOURCE_NOTICE,
@@ -1766,7 +1705,6 @@ export function buildEvidenceCatalog(
     snapshotIso: sources.snapshotDate,
     figures: {
       'opening-economy': buildOpeningEconomyFigure(territory, sources),
-      'industry-mix': buildWorkFigure('industry-mix', territory, euSummary, sources, occupations),
       'task-scores': buildWorkFigure('task-scores', territory, euSummary, sources, occupations),
       'occupation-scores': buildWorkFigure(
         'occupation-scores',

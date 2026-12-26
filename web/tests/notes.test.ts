@@ -18,7 +18,7 @@ const catalogFor = (slug: string) =>
   );
 
 describe('Notes and sources (9.6)', () => {
-  it('numbers the 15 figures in chapter order and keeps every caveat', () => {
+  it('numbers the 14 figures in chapter order and keeps every caveat', () => {
     expect(EVIDENCE_FIGURE_IDS.map(noteNumber)).toEqual(EVIDENCE_FIGURE_IDS.map((_, i) => i + 1));
     for (const territory of getAllTerritories()) {
       const catalog = catalogFor(territory.slug);

@@ -66,7 +66,6 @@ export const SOURCE_TOPICS: ReadonlyArray<{ id: SourceTopic; title: string; intr
 export const FIGURE_LABELS: Record<EvidenceFigureId, string> = {
   'one-year': 'One year without wages',
   'opening-economy': 'Business economy totals',
-  'industry-mix': 'Occupations in one business sector',
   'task-scores': 'The tasks of office clerks and developers',
   'occupation-scores': 'Exposure by occupation',
   'national-share': 'Share of employees in highly exposed occupations',
@@ -185,7 +184,14 @@ function definitions(sources: SourcesCatalog): SourceDefinition[] {
         'The survey counts residents and includes public employment. The model adjusts its shares to the business sections covered.',
       ],
       methods: ['workforce'],
-      urlIncludes: ['/lfsa_eisn2?'],
+      queries: [
+        archived(
+          sources,
+          'workforce',
+          '/cruce24.json/url',
+          'LFS 2024 · employment by activity and occupation',
+        ),
+      ],
     },
     {
       id: 'ilo-nask-task-scores',

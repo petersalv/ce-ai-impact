@@ -163,13 +163,8 @@ export interface TerritoryBundle {
     detail: Array<{ code: string; activity: string; firms: number | null; people: number | null }>;
     sections: BusinessSectionRow[];
   };
-  /** Ch. 02 — People & tasks (ICT section distribution + size tiers + ISCO 2512 ref) */
+  /** Ch. 02 — People & tasks (occupation groups + size tiers + ISCO 2512 ref) */
   peopleAndTasks: {
-    sectorMix: Array<{ code: string; name: string; share: number }>;
-    sectorUnclassified: number;
-    spotlightSectorNace: string;
-    spotlightSectorName: string;
-    spotlightSectorEmployees: number | null;
     classifiedPct: number;
     unclassifiedPct: number;
     lfsMajorGroups: LfsMajorGroupShare[];

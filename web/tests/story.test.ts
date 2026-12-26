@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   compareSectors,
   fieldCount,
-  occupationMix,
   scoreLayout,
 } from '../src/lib/story';
 import {
@@ -77,15 +76,6 @@ describe('From businesses to high-exposure employees', () => {
       people_employed: 460833,
     });
   });
-  it('uses the full sector before filtering on exposure and keeps unclassified shares separate', () => {
-    for (const t of territories) {
-      const mix = occupationMix(t);
-      expect(mix.reduce((sum, r) => sum + r.share, 0)).toBeCloseTo(100, 3);
-      expect(mix[4]!.share).toEqual(t.peopleAndTasks.sectorUnclassified);
-    }
-    expect(occupationMix(spain)[0]).toMatchObject({ code: '3512', share: 15.9481309 });
-    expect(occupationMix(spain)[1]!.code).toBe('2512');
-  });
   it('reconstructs both example scores and lists the tasks that reach the cut first', () => {
     for (const [i, score, reached] of [
       [0, 65.5766964286, 7],
@@ -151,9 +141,6 @@ describe('From businesses to high-exposure employees', () => {
     ).figures;
     expect(figures['task-scores'].sources.csvDataset.rows).toHaveLength(16);
     expect(figures['occupation-scores'].sources.csvDataset.rows).toHaveLength(436);
-    expect(figures['industry-mix'].sources.csvDataset.rows).toHaveLength(
-      spain.peopleAndTasks.sectorMix.length + 1,
-    );
     const pt = buildEvidenceCatalog(
       getTerritoryBySlug('pt')!,
       getEuSummary(),
