@@ -1,3 +1,9 @@
+
+
+
+
+https://github.com/user-attachments/assets/ed8af029-1d8a-4ed5-9151-96339ef84ad6
+
 <p align="center">
   <a href="https://aiexposure.eu">
     <img src="web/public/social/ai-work-europe.png" alt="AI & Work in Europe: how exposed is Europe’s workforce to AI? A study of businesses, occupations and tasks across 27 countries." width="860">
