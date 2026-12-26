@@ -136,17 +136,23 @@ describe('reconciliation across all 28 territories & shared catalogs', () => {
     expect(ptManufacturing.enterprises).toBeGreaterThan(0);
     expect(ireland.opening.missingSections).toBe('Ireland (B, D)');
 
-    // Ch. 02 occupations catalog: 436 ISCO (427 direct + 6 inherited + 3 unscored) & 8 grounded ISCO 2512 tasks
+    // Ch. 02 occupations catalog: 436 ISCO (427 direct + 6 inherited + 3 unscored) & 8 grounded tasks for each Ch. 02 example
     expect(occupationsCatalog.counts.totalUnitGroups).toBe(436);
     expect(occupationsCatalog.counts.directScored).toBe(427);
     expect(occupationsCatalog.counts.inheritedScored).toBe(6);
     expect(occupationsCatalog.counts.unscoredArmedForces).toBe(3);
     expect(occupationsCatalog.counts.highExposureCentral).toBe(32);
-    expect(occupationsCatalog.illustrativeOccupation.tasks).toHaveLength(8);
     expect(
-      occupationsCatalog.illustrativeOccupation.tasks.filter((t) => t.passesThreshold),
-    ).toHaveLength(6);
-    expect(occupationsCatalog.illustrativeOccupation.exposureScore2027.toFixed(2)).toBe('62.01');
+      occupationsCatalog.illustrativeOccupations.map((d) => [
+        d.code,
+        d.tasks.length,
+        d.tasks.filter((t) => t.passesThreshold).length,
+        d.exposureScore2027.toFixed(2),
+      ]),
+    ).toEqual([
+      ['4110', 8, 7, '65.58'],
+      ['2512', 8, 6, '62.01'],
+    ]);
 
     // Across ALL 28 territories
     for (const t of territories) {

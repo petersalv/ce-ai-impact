@@ -961,6 +961,54 @@ html:not(.story-live) .swarm :is(label, select, output) {
   font-size: 0.9rem;
 }
 
+/* The occupation followed in 02: only the parts of the checked one show, here and
+   in the first line of 03. Where :has() is missing, both are read in turn. */
+:root:not(:has(#example-2512:checked)) [data-example='2512']:not([data-swarm]) {
+  display: none;
+}
+:root:has(#example-2512:checked) [data-example='4110']:not([data-swarm]) {
+  display: none;
+}
+.example-choice {
+  display: flex;
+  justify-self: stretch;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+.example-choice label {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 4px;
+  border-bottom: 2px solid transparent;
+  color: var(--surface-muted);
+  font: 500 15px/1.28 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+}
+.example-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.example-choice label:has(:checked) {
+  color: var(--sea);
+  border-bottom-color: currentColor;
+  font-weight: 650;
+}
+.example-choice label:has(:focus-visible) {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
 /* The X-ray of an occupation (02B). Static by default: the
    cut line and the weighted band only exist while the scene is live; without
    it the notebook reads exactly as before. */
@@ -1056,7 +1104,7 @@ html:not(.story-live) .swarm :is(label, select, output) {
   grid-row: 3;
   justify-self: start;
   align-self: start;
-  margin: 6px 0 0 62.008%;
+  margin-top: 6px;
   padding-left: 8px;
   font: 600 clamp(1.5rem, 4vw, 2.1rem) / 0.8 var(--font-display);
   color: var(--color-ink);

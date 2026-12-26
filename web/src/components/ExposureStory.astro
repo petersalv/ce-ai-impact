@@ -30,7 +30,8 @@ const coverageLine = exposure.coverageGapNote
   : null;
 const { dots, half } = scoreLayout(o.unitGroups);
 const eu = summary.headline.exposureSharePct;
-const selected = o.illustrativeOccupation;
+const examples = o.illustrativeOccupations;
+const selected = examples[0]!;
 // 03A · Families of work, in the order of the wheel that follows, with their count above the line.
 const noEmployees = new Set(
   getEuTerritory()
@@ -84,7 +85,14 @@ const sets = [
       <span id="occupation-location" aria-hidden="true"></span>
       <div class="story-copy scene-head">
         <h3 class="opener">A line at sixty.</h3>
-        <p>{selected.name} score {count(selected.exposureScore2027, 2)}, just above the line.</p>
+        {
+          examples.map((d) => (
+            <p data-example={d.code}>
+              {d.name} score {count(d.exposureScore2027, 2)}. We draw the line at{' '}
+              {o.thresholdStrictAbove}: any occupation above it counts as highly exposed.
+            </p>
+          ))
+        }
         <p>
           Why {o.thresholdStrictAbove}? It is where the study’s “high” band starts. In all {o.counts.highExposureCentral} occupations
           above it, AI could technically help with or carry out at least seven in ten of the listed tasks.
@@ -98,6 +106,7 @@ const sets = [
       <div
         class="swarm scene-stage"
         data-swarm
+        data-example={selected.code}
         data-unscored={o.counts.unscoredArmedForces}
         data-threshold={o.thresholdStrictAbove}
       >
@@ -139,7 +148,7 @@ const sets = [
                 class:list={{
                   high: g.isHighExposure,
                   inherited: g.iscoType === 'inherited',
-                  marked: g.code === '2512',
+                  marked: g.code === selected.code,
                 }}
               />
             ))
@@ -147,8 +156,8 @@ const sets = [
           <circle
             class="locator"
             r="5"
-            cx={dots.find((g) => g.code === '2512')!.x}
-            cy={dots.find((g) => g.code === '2512')!.y}></circle>
+            cx={dots.find((g) => g.code === selected.code)!.x}
+            cy={dots.find((g) => g.code === selected.code)!.y}></circle>
         </svg>
         <label for="occupation-choice">Select a dot or choose an occupation</label>
         <select id="occupation-choice">
@@ -158,7 +167,7 @@ const sets = [
               .map((g) => (
                 <option
                   value={g.code}
-                  selected={g.code === '2512'}
+                  selected={g.code === selected.code}
                   data-score={count(g.score, 2)}
                   data-kind={g.iscoType}
                   data-name={g.name}
@@ -290,6 +299,10 @@ const sets = [
           <strong>{compact(e.exposedEmployees)}</strong> of {compact(e.includedEmployees)} covered employees
           work in those {o.counts.highExposureCentral} occupations.
         </p>
+        <p>
+          This counts only occupations scoring above {o.thresholdStrictAbove}. Many others also have
+          exposed tasks, but score lower.
+        </p>
         {coverageLine && <p class="coverage-note">{coverageLine}</p>}
       </div>
       <figure class="field scene-stage" style={`--share:${e.exposureSharePct}%;--eu:${eu}%`}>
@@ -336,7 +349,7 @@ const sets = [
     </div>
   </div>
 </section>
-<ExposureMix territory={t}>
+<ExposureMix territory={t} {examples}>
   <div id="exposed-mix" data-story-step>
    {sets.map(set=>(
               <details class="story-table">

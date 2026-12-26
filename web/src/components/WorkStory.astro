@@ -24,7 +24,7 @@ const { territory: t, script, occupations, summary } = Astro.props;
 const { highlight: h } = compareSectors(t);
 const { sections } = t.businesses;
 const { businesses, peopleAndTasks, exposure } = script.segments;
-const d = occupations.illustrativeOccupation;
+const examples = occupations.illustrativeOccupations;
 const mix = occupationMix(t);
 const j = t.businesses.sections.find((r) => r.nace === 'J')!;
 const base = t.peopleAndTasks.spotlightSectorEmployees;
@@ -156,65 +156,95 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
       <div class="story-copy notebook-note scene-head">
         <h3 class="opener">A job is a collection of tasks.</h3>
         <p>
-          Take software developers. Their job comes down to {word(d.totalTasks)} listed tasks. How many
-          could AI technically help with or carry out?
+          Our scores start from the tasks that the International Labour Organization lists for each
+          job. Pick an example to see its tasks.
         </p>
+        <!-- The choice works without JavaScript: story.css shows the parts of the checked one. -->
+        <fieldset class="example-choice">
+          <legend class="sr-only">Occupation to follow</legend>
+          {
+            examples.map((d, i) => (
+              <label>
+                <input
+                  type="radio"
+                  name="example"
+                  id={`example-${d.code}`}
+                  value={d.code}
+                  checked={i === 0}
+                  data-example-choice
+                />
+                <span>{d.name}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        {
+          examples.map((d) => (
+            <p data-example={d.code}>
+              {d.name} have {word(d.totalTasks)} listed tasks. How many could AI help with or do?
+            </p>
+          ))
+        }
       </div>
       <div class="scene-stage xray" data-xray>
-        <div class="xray-plate">
-          <div class="notebook xray-sheet">
-            <div class="story-meta">
-              Task scores <span>Cut ≥ {occupations.centralTaskCut} / 100</span>
-            </div>
-            <p class="story-note">ILO/NASK scores for ISCO 2512. Select a task for details.</p>
-            <div class="xray-list">
-              <span class="xray-cut" aria-hidden="true"
-                ><i>Cut {occupations.centralTaskCut}</i><b></b></span
-              >
-              {
-                d.tasks.map((task) => (
-                  <details class:list={['task', { reached: task.passesThreshold }]}>
-                    <summary>
-                      <>
-                        <span class="task-num">0{task.index}</span>
-                        <span>{task.shortLabel}</span>
-                        <strong>{count(task.centralScore100, 2)}</strong>
-                      </>
-                      <span class="rail" aria-hidden="true">
-                        <i style={`width:${task.centralScore100}%`} />
-                      </span>
-                    </summary>
-                    <p>{task.description}</p>
-                    <p class="story-note">
-                      {task.sourceTag.charAt(0).toUpperCase() + task.sourceTag.slice(1)} · Base{' '}
-                      {count(task.baseScore100, 2)} ·{' '}
-                      {task.passesThreshold ? 'Reaches' : 'Below'} the cut after the{' '}
-                      {occupations.centralAdvancePct}% adjustment.
-                    </p>
-                  </details>
-                ))
-              }
-            </div>
-            <div class="xray-sum" aria-hidden="true">
-              <div class="xray-band">
-                {
-                  d.components.map((c, i) => (
-                    <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
-                  ))
-                }
-                <span class="xray-mark" style={`left:${d.exposureScore2027}%`}></span>
+        {
+          examples.map((d) => (
+            <div class="xray-plate" data-example={d.code}>
+              <div class="notebook xray-sheet">
+                <div class="story-meta">
+                  Task scores <span>Cut ≥ {occupations.centralTaskCut} / 100</span>
+                </div>
+                <p class="story-note">ILO/NASK scores for ISCO {d.code}. Select a task for details.</p>
+                <div class="xray-list">
+                  <span class="xray-cut" aria-hidden="true"
+                    ><i>Cut {occupations.centralTaskCut}</i><b></b></span
+                  >
+                  {
+                    d.tasks.map((task) => (
+                      <details class:list={['task', { reached: task.passesThreshold }]}>
+                        <summary>
+                          <>
+                            <span class="task-num">0{task.index}</span>
+                            <span>{task.shortLabel}</span>
+                            <strong>{count(task.centralScore100, 2)}</strong>
+                          </>
+                          <span class="rail" aria-hidden="true">
+                            <i style={`width:${task.centralScore100}%`} />
+                          </span>
+                        </summary>
+                        <p>{task.description}</p>
+                        <p class="story-note">
+                          {task.sourceTag.charAt(0).toUpperCase() + task.sourceTag.slice(1)} · Base{' '}
+                          {count(task.baseScore100, 2)} ·{' '}
+                          {task.passesThreshold ? 'Reaches' : 'Below'} the cut after the{' '}
+                          {occupations.centralAdvancePct}% adjustment.
+                        </p>
+                      </details>
+                    ))
+                  }
+                </div>
+                <div class="xray-sum" aria-hidden="true">
+                  <div class="xray-band">
+                    {
+                      d.components.map((c, i) => (
+                        <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
+                      ))
+                    }
+                    <span class="xray-mark" style={`left:${d.exposureScore2027}%`}></span>
+                  </div>
+                  <div class="xray-weights">
+                    {
+                      d.components.map((c) => (
+                        <span style={`width:${(c.score * c.weight) / 100}%`}>{c.weight}%</span>
+                      ))
+                    }
+                  </div>
+                  <strong class="xray-stamp" style={`margin-left:${d.exposureScore2027}%`}>{count(d.exposureScore2027, 2)}</strong>
+                </div>
               </div>
-              <div class="xray-weights">
-                {
-                  d.components.map((c) => (
-                    <span style={`width:${(c.score * c.weight) / 100}%`}>{c.weight}%</span>
-                  ))
-                }
-              </div>
-              <strong class="xray-stamp">{count(d.exposureScore2027, 2)}</strong>
             </div>
-          </div>
-        </div>
+          ))
+        }
       </div>
       <div class="story-copy notebook-note scene-body">
         <!-- While the list is held, one line for each step scrolls under it or beside it. -->
@@ -223,18 +253,21 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
             Each task gets a technical exposure score out of 100.
           </li>
           <li data-xray-caption="2">
-            <span class="giant">{d.exposedTasks} <small>of</small> {d.totalTasks}</span>
+            {examples.map((d) => (
+              <span class="giant" data-example={d.code}>{d.exposedTasks} <small>of</small> {d.totalTasks}</span>
+            ))}
             score <b>{occupations.centralTaskCut}</b> or more. We count those tasks as exposed.
           </li>
           <li data-xray-caption="3">
-            Those tasks, plus two other measures, give the whole job a score: <b
-              >{count(d.exposureScore2027, 2)}</b
-            >.
+            Those tasks, plus two other measures, give the whole job a score:{' '}
+            {examples.map((d) => <b data-example={d.code}>{count(d.exposureScore2027, 2)}.</b>)}
           </li>
         </ol>
         <!-- The answer comes after the chart. While the list is held, the second line above shows it. -->
         <div class="xray-call">
-          <p class="giant">{d.exposedTasks} <small>of</small> {d.totalTasks}</p>
+          {examples.map((d) => (
+            <p class="giant" data-example={d.code}>{d.exposedTasks} <small>of</small> {d.totalTasks}</p>
+          ))}
           <p>score {occupations.centralTaskCut} or more. We count those tasks as exposed.</p>
         </div>
         <p>{peopleAndTasks.taskVsHoursDisclaimer}</p>
@@ -246,40 +279,50 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         <p class="story-meta">From tasks to occupations</p>
         <h3>How do tasks become a score?</h3>
         <p>
-          The model combines task coverage, average exposure, applicability and autonomy. Software
-          developers score <strong>{count(d.exposureScore2027, 2)} out of 100</strong>.
+          The tasks give two measures: their average score and how many reach {occupations.centralTaskCut}. Two more
+          come from how people already use AI: how well it fits this work, from Microsoft, and how
+          independently it does it, from Anthropic.{' '}
+          {examples.map((d) => (
+            <span data-example={d.code}>
+              {d.name} score <strong>{count(d.exposureScore2027, 2)} out of 100</strong>.
+            </span>
+          ))}
         </p>
         <EvidenceLinks figure="task-scores" />
       </div>
-      <div class="formula">
-        <table>
-          <caption class="sr-only">Software developers · weighted score</caption>
-          <thead><tr><th>Measure</th><th>Score</th><th>Weight</th></tr></thead>
-          <tbody
-            >{
-              d.components.map((c) => (
-                <tr>
-                  <>
-                    <th scope="row">{c.label}</th>
-                    <td>{count(c.score, 2)}</td>
-                    <td>{c.weight}%</td>
-                  </>
-                </tr>
-              ))
-            }</tbody
-          >
-        </table>
-        <div class="formula-band" aria-hidden="true">
-          {
-            d.components.map((c, i) => (
-              <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
-            ))
-          }
-        </div>
-        <div class="score-stamp">
-          {count(d.exposureScore2027, 2)}<small>Occupation score · ISCO 2512</small>
-        </div>
-      </div>
+      {
+        examples.map((d) => (
+          <div class="formula" data-example={d.code}>
+            <table>
+              <caption class="sr-only">{d.name} · weighted score</caption>
+              <thead><tr><th>Measure</th><th>Score</th><th>Weight</th></tr></thead>
+              <tbody
+                >{
+                  d.components.map((c) => (
+                    <tr>
+                      <>
+                        <th scope="row">{c.label}</th>
+                        <td>{count(c.score, 2)}</td>
+                        <td>{c.weight}%</td>
+                      </>
+                    </tr>
+                  ))
+                }</tbody
+              >
+            </table>
+            <div class="formula-band" aria-hidden="true">
+              {
+                d.components.map((c, i) => (
+                  <i style={`width:${(c.score * c.weight) / 100}%;background:${tones[i]}`} />
+                ))
+              }
+            </div>
+            <div class="score-stamp">
+              {count(d.exposureScore2027, 2)}<small>Occupation score · ISCO {d.code}</small>
+            </div>
+          </div>
+        ))
+      }
     </div>
     <details class="story-table"><summary>Inside information and communication</summary>
     <div class="story-pair">
@@ -287,8 +330,8 @@ if (partial) totals.push(['Employees covered', t.opening.includedEmployees]);
         <p class="story-meta">Inside one industry</p>
         <h3>Information and communication</h3>
         <p>
-          Software developers are one of many occupations in this sector. Of its
-          {count(j.peopleEmployed)} people, {count(base)} are paid employees.
+          Each sector employs a mix of occupations. Of the
+          {count(j.peopleEmployed)} people in this one, {count(base)} are paid employees.
         </p>
         <EvidenceLinks figure="industry-mix" />
       </div>

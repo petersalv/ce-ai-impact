@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { parkIdleKeepAlive } from '../lib/frame-idle';
 import { isMotionPaused } from '../lib/motion-state';
 import { initConstellation } from './constellation';
-import { SCENE_QUERY, registerScene } from './scenes';
+import { SCENE_QUERY, refreshScenes, registerScene } from './scenes';
 import {
   FIELD_MARKS,
   boundary,
@@ -27,6 +27,10 @@ function occupations(root: HTMLElement) {
     output.textContent = option.dataset.score + ' / 100 · ' + option.dataset.kind + ' score';
   }
   choices.addEventListener('change', update);
+  root.addEventListener('example', () => {
+    dots.forEach((d) => d.classList.toggle('marked', d.dataset.code === root.dataset.example));
+    update();
+  });
   svg.addEventListener('click', (event) => {
     const transform = svg.getScreenCTM();
     if (!transform) return;
@@ -219,8 +223,9 @@ const span = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a
 /**
  * The X-ray of an occupation (02B). The title opens in two halves,
  * the eight tasks come out of the gap and draw their scores, a light line runs
- * down the cut at 50 and marks the six that reach it, and the weighted band
- * closes at 62.01. Every state is set from the scroll position alone.
+ * down the cut at 50 and marks those that reach it, and the weighted band
+ * closes at the occupation's score. Both examples take every state, so the
+ * reader can switch at any point. Every state is set from the scroll position alone.
  */
 /** 02B on a phone: how far the first line under the list has risen past the
  * list's lower edge, in lines, to the scene's own progress. The scores draw
@@ -245,16 +250,19 @@ function pace(risen: number): number {
 function tasksScene() {
   const scene = document.querySelector<HTMLElement>('[data-scene="tasks"]');
   if (!scene) return;
-  const tasks = [...scene.querySelectorAll<HTMLElement>('.task')];
-  const rails = tasks.map((t) => t.querySelector<HTMLElement>('.rail i'));
-  const cut = scene.querySelector<HTMLElement>('.xray-cut');
-  const track = scene.querySelector<HTMLElement>('.xray-band');
-  const band = [...scene.querySelectorAll<HTMLElement>('.xray-band i')];
-  const late = [...scene.querySelectorAll<HTMLElement>('.xray-mark, .xray-weights, .xray-stamp')];
+  const sheets = [...scene.querySelectorAll<HTMLElement>('.xray-sheet')].map((sheet) => {
+    const tasks = [...sheet.querySelectorAll<HTMLElement>('.task')];
+    return {
+      tasks,
+      rails: tasks.map((t) => t.querySelector<HTMLElement>('.rail i')),
+      cut: sheet.querySelector<HTMLElement>('.xray-cut'),
+      track: sheet.querySelector<HTMLElement>('.xray-band'),
+      band: [...sheet.querySelectorAll<HTMLElement>('.xray-band i')],
+      late: [...sheet.querySelectorAll<HTMLElement>('.xray-mark, .xray-weights, .xray-stamp')],
+    };
+  });
   const stage = scene.querySelector<HTMLElement>('.scene-stage');
   const captions = [...scene.querySelectorAll<HTMLElement>('[data-xray-caption]')];
-  const n = tasks.length;
-  const animated = [...rails, track, ...band, ...late];
   registerScene(scene, {
     progress: (raw) => {
       // The head names the job, so the list stands from the start and the three
@@ -274,35 +282,60 @@ function tasksScene() {
           line.dataset.state = past ? 'past' : i === 0 || pos < 0.85 ? 'now' : 'next';
         });
       }
-      // 1 · The tasks draw their scores in order.
-      rails.forEach((rail, i) => {
-        if (rail)
-          rail.style.transform = `scaleX(${span(p, 0.28 + i * 0.022, 0.44 + i * 0.022).toFixed(3)})`;
-      });
-      // 2 · The light line runs down the cut; each task it passes takes its colour.
-      const k = span(p, 0.52, 0.76);
-      if (cut) {
-        cut.style.setProperty('--cut', k.toFixed(4));
-        cut.style.setProperty('--cut-on', span(p, 0.49, 0.53).toFixed(3));
+      for (const { tasks, rails, cut, track, band, late } of sheets) {
+        // 1 · The tasks draw their scores in order.
+        rails.forEach((rail, i) => {
+          if (rail)
+            rail.style.transform = `scaleX(${span(p, 0.28 + i * 0.022, 0.44 + i * 0.022).toFixed(3)})`;
+        });
+        // 2 · The light line runs down the cut; each task it passes takes its colour.
+        const k = span(p, 0.52, 0.76);
+        if (cut) {
+          cut.style.setProperty('--cut', k.toFixed(4));
+          cut.style.setProperty('--cut-on', span(p, 0.49, 0.53).toFixed(3));
+        }
+        tasks.forEach((task, i) =>
+          task.classList.toggle('pending', k < (i + 0.5) / tasks.length),
+        );
+        // 3 · The four weighted measures close the band at the occupation score.
+        if (track) track.style.opacity = span(p, 0.74, 0.78).toFixed(3);
+        band.forEach((seg, i) => {
+          seg.style.transform = `scaleX(${span(p, 0.78 + i * 0.05, 0.83 + i * 0.05).toFixed(3)})`;
+        });
+        late.forEach((el) => (el.style.opacity = span(p, 0.93, 1).toFixed(3)));
       }
-      tasks.forEach((task, i) => task.classList.toggle('pending', k < (i + 0.5) / n));
-      // 3 · The four weighted measures close the band at the occupation score.
-      if (track) track.style.opacity = span(p, 0.74, 0.78).toFixed(3);
-      band.forEach((seg, i) => {
-        seg.style.transform = `scaleX(${span(p, 0.78 + i * 0.05, 0.83 + i * 0.05).toFixed(3)})`;
-      });
-      late.forEach((el) => (el.style.opacity = span(p, 0.93, 1).toFixed(3)));
     },
     final: () => {
-      animated.forEach((el) => {
-        el?.style.removeProperty('transform');
-        el?.style.removeProperty('opacity');
-      });
-      cut?.style.removeProperty('--cut');
-      cut?.style.removeProperty('--cut-on');
-      tasks.forEach((task) => task.classList.remove('pending'));
+      for (const { tasks, rails, cut, track, band, late } of sheets) {
+        [...rails, track, ...band, ...late].forEach((el) => {
+          el?.style.removeProperty('transform');
+          el?.style.removeProperty('opacity');
+        });
+        cut?.style.removeProperty('--cut');
+        cut?.style.removeProperty('--cut-on');
+        tasks.forEach((task) => task.classList.remove('pending'));
+      }
     },
   });
+}
+
+/** The occupation followed in Chapter 02. CSS swaps the copy and the figures; the
+ * chart of Chapter 03 names the same one, and the scenes measure again. */
+function exampleChoice(swarm: HTMLElement) {
+  const radios = [...document.querySelectorAll<HTMLInputElement>('[data-example-choice]')];
+  const select = swarm.querySelector('select')!;
+  const sync = () => {
+    const code = radios.find((r) => r.checked)?.value;
+    if (!code || code === swarm.dataset.example) return;
+    // An occupation the reader has already chosen in Chapter 03 stays.
+    if (select.value === swarm.dataset.example) select.value = code;
+    swarm.dataset.example = code;
+    swarm.dispatchEvent(new Event('example'));
+    refreshScenes();
+  };
+  radios.forEach((r) => r.addEventListener('change', sync));
+  // The browser may bring back the other choice on a reload.
+  sync();
 }
 
 export function initWorkStory() {
@@ -316,6 +349,7 @@ export function initWorkStory() {
     swarmScene(swarm);
   }
   tasksScene();
+  exampleChoice(swarm);
   const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-count]')!;
   // Set the field and its held stage up now, before the scroll director
   // measures the page; only the drawing waits for the field to near the screen.

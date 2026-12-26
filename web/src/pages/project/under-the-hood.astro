@@ -16,7 +16,7 @@ import {
 const summary = getEuSummary();
 const manifest = getDataManifest();
 const sources = getSourcesCatalog();
-const occupation = getOccupationsCatalog().illustrativeOccupation;
+const occupation = getOccupationsCatalog().illustrativeOccupations.find((o) => o.code === '2512')!;
 const spain = getTerritoryBySlug('es');
 if (!spain) throw new Error('Spain report missing');
 

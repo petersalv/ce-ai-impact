@@ -37,7 +37,7 @@ export const PERSISTENT_EXPOSURE_DISCLAIMER =
   'Technical exposure is an estimate. It does not predict job losses.';
 
 export const TASK_VS_HOURS_DISCLAIMER =
-  'Six of eight tasks is not six-eighths of the working day. The hours spent on each one are unknown.';
+  'The share of tasks is not a share of the working day. The hours spent on each one are unknown.';
 
 export const SECTORAL_GAP_NON_CAUSAL_NOTE = 'The figures cannot tell us why the gap exists.';
 
@@ -429,9 +429,10 @@ export function buildReportScript(
   occupations?: OccupationsCatalog,
 ): ReportScript {
   const euSharePct = euSummary.headline.exposureSharePct;
-  const illustrativeScore = occupations?.illustrativeOccupation.exposureScore2027 ?? 62.007890625;
-  const illustrativeName = occupations?.illustrativeOccupation.name ?? 'Software developers';
+  const illustrativeScore = occupations?.illustrativeOccupations[0]?.exposureScore2027 ?? 65.5766964286;
+  const illustrativeName = occupations?.illustrativeOccupations[0]?.name ?? 'General office clerks';
   const totalUnitGroups = euSummary.iscoCoverage.totalUnitGroups;
+  const scoredGroups = euSummary.iscoCoverage.directScored + euSummary.iscoCoverage.inheritedScored;
   const highExposureCount = euSummary.centralCase.highExposureOccupationCount;
 
   // 0. Opening
@@ -553,9 +554,9 @@ export function buildReportScript(
     question: 'What does a job actually involve?',
     headline: 'From employees to the tasks they perform',
     illustrativeLabel: 'Illustrative occupation',
-    body: `In ${territory.peopleAndTasks.spotlightSectorName}, the modelled occupational mix classifies ${formatPercent(100 - territory.peopleAndTasks.sectorUnclassified, 1)} of covered employees, leaving ${formatPercent(territory.peopleAndTasks.sectorUnclassified, 1)} unclassified. As an illustrative example, ${illustrativeName} (ISCO 2512) score ${formatCount(illustrativeScore, 2)} out of 100.`,
+    body: `In ${territory.peopleAndTasks.spotlightSectorName}, the modelled occupational mix classifies ${formatPercent(100 - territory.peopleAndTasks.sectorUnclassified, 1)} of covered employees, leaving ${formatPercent(territory.peopleAndTasks.sectorUnclassified, 1)} unclassified. As an illustrative example, ${illustrativeName} (ISCO 4110) score ${formatCount(illustrativeScore, 2)} out of 100.`,
     taskVsHoursDisclaimer: TASK_VS_HOURS_DISCLAIMER,
-    transition: 'How do developers compare with other occupations?',
+    transition: `We scored ${formatCount(scoredGroups)} occupations this way. How do they compare?`,
   };
 
   // 4. Ch. 03 · Exposure

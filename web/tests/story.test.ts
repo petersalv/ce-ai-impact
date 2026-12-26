@@ -86,22 +86,30 @@ describe('From businesses to high-exposure employees', () => {
     expect(occupationMix(spain)[0]).toMatchObject({ code: '3512', share: 15.9481309 });
     expect(occupationMix(spain)[1]!.code).toBe('2512');
   });
-  it('reconstructs the occupation score independently of the 6/8 task ratio', () => {
-    const d = catalogue.illustrativeOccupation;
-    expect(d.components.reduce((s, c) => s + c.weight, 0)).toBe(100);
-    expect(d.components.reduce((s, c) => s + (c.score * c.weight) / 100, 0)).toBeCloseTo(
-      62.007890625,
-      7,
-    );
-    expect(d.tasks.filter((r) => r.centralScore100 >= 50)).toHaveLength(6);
+  it('reconstructs both example scores and lists the tasks that reach the cut first', () => {
+    for (const [i, score, reached] of [
+      [0, 65.5766964286, 7],
+      [1, 62.007890625, 6],
+    ] as const) {
+      const d = catalogue.illustrativeOccupations[i]!;
+      expect(d.components.reduce((s, c) => s + c.weight, 0)).toBe(100);
+      expect(d.components.reduce((s, c) => s + (c.score * c.weight) / 100, 0)).toBeCloseTo(score, 7);
+      const scores = d.tasks.map((t) => t.centralScore100);
+      expect(scores).toEqual([...scores].sort((a, b) => b - a));
+      expect(d.tasks.map((t) => t.passesThreshold)).toEqual(d.tasks.map((_, n) => n < reached));
+      expect(d.tasks.every((t) => t.passesThreshold === t.centralScore100 >= 50)).toBe(true);
+    }
   });
-  it('orders the X-ray so the cut line passes the six reached tasks first', () => {
-    const d = catalogue.illustrativeOccupation;
-    const scores = d.tasks.map((t) => t.centralScore100);
-    expect(scores).toEqual([...scores].sort((a, b) => b - a));
-    expect(d.tasks.map((t) => t.passesThreshold)).toEqual([...Array(6).fill(true), false, false]);
-    expect(d.tasks.every((t) => t.passesThreshold === t.centralScore100 >= 50)).toBe(true);
-    expect(Number(d.exposureScore2027.toFixed(2))).toBe(62.01);
+  it('backs the choice of examples and the note beside the exposure share', () => {
+    const eu = territories.find((t) => t.isEu)!;
+    const largest = [...eu.exposure.byOccupation]
+      .sort((a, b) => b.exposedEmployees - a.exposedEmployees)
+      .slice(0, 2);
+    expect(largest.map((r) => r.isco)).toEqual(
+      catalogue.illustrativeOccupations.map((d) => d.code),
+    );
+    const below = catalogue.unitGroups.filter((g) => !g.isHighExposure && g.exposedTasks);
+    expect(below.length).toBeGreaterThan(100);
   });
   it('places each scored group once and keeps inherited and unscored occupations distinct', () => {
     const { dots } = scoreLayout(catalogue.unitGroups);
@@ -141,7 +149,7 @@ describe('From businesses to high-exposure employees', () => {
       getSourcesCatalog(),
       catalogue,
     ).figures;
-    expect(figures['task-scores'].sources.csvDataset.rows).toHaveLength(8);
+    expect(figures['task-scores'].sources.csvDataset.rows).toHaveLength(16);
     expect(figures['occupation-scores'].sources.csvDataset.rows).toHaveLength(436);
     expect(figures['industry-mix'].sources.csvDataset.rows).toHaveLength(
       spain.peopleAndTasks.sectorMix.length + 1,

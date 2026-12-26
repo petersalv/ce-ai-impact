@@ -318,6 +318,19 @@ export interface GroundedTaskItem {
   sourceTag: 'predicted' | 'reconciled';
 }
 
+/** An occupation the reader can follow in Chapter 02. */
+export interface IllustrativeOccupation {
+  code: '4110' | '2512';
+  components: Array<{ label: string; score: number; weight: number }>;
+  name: string;
+  exposureScore2027: number;
+  exposedTasks: number;
+  totalTasks: number;
+  taskCoveragePct: number;
+  provenance: string;
+  tasks: GroundedTaskItem[];
+}
+
 export interface OccupationsCatalog {
   snapshotDate: string;
   centralAdvancePct: number;
@@ -331,17 +344,8 @@ export interface OccupationsCatalog {
     highExposureCentral: number;
   };
   unitGroups: IscoUnitGroupRecord[];
-  illustrativeOccupation: {
-    code: '2512';
-    components: Array<{ label: string; score: number; weight: number }>;
-    name: string;
-    exposureScore2027: number;
-    exposedTasks: number;
-    totalTasks: number;
-    taskCoveragePct: number;
-    provenance: string;
-    tasks: GroundedTaskItem[];
-  };
+  /** The first one is shown until the reader picks the other. */
+  illustrativeOccupations: IllustrativeOccupation[];
 }
 
 export interface MethodDocumentRef {

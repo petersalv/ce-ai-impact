@@ -67,7 +67,7 @@ export const FIGURE_LABELS: Record<EvidenceFigureId, string> = {
   'one-year': 'One year without wages',
   'opening-economy': 'Business economy totals',
   'industry-mix': 'Occupations in one business sector',
-  'task-scores': 'The tasks of software developers',
+  'task-scores': 'The tasks of office clerks and developers',
   'occupation-scores': 'Exposure by occupation',
   'national-share': 'Share of employees in highly exposed occupations',
   'dual-rank': 'Ranking by rate and by count',

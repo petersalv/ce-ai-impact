@@ -1,13 +1,15 @@
 ---
 import ChapterBridge from './ChapterBridge.astro';
-import type { TerritoryBundle } from '../lib/types';
+import type { IllustrativeOccupation, TerritoryBundle } from '../lib/types';
 import { formatPercent as pct, formatCompactCount as compact, formatCount } from '../lib/format';
 import ReadingPair from './ReadingPair.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
 interface Props {
   territory: TerritoryBundle;
+  /** The occupations followed in Chapter 02. */
+  examples: IllustrativeOccupation[];
 }
-const { territory: t } = Astro.props;
+const { territory: t, examples } = Astro.props;
 const { byOccupation, bySector, exposedEmployees: total } = t.exposure;
 const groups = [
   ['4', 'Clerical support', '#00696b'],
@@ -26,6 +28,11 @@ if (Math.abs(groups.reduce((sum, g) => sum + g.value, 0) - total) > 0.01)
   throw Error('Missing occupation group in ' + t.slug);
 const finance = bySector.find((s) => s.nace === 'K')!;
 const trade = bySector.find((s) => s.nace === 'G')!;
+const followed = examples.map(({ code, name }) => ({
+  code,
+  name,
+  share: byOccupation.find((r) => r.isco === code)!.shareOfExposedPct,
+}));
 const fmt = (n: number) => (n >= 1e6 ? compact(n) : formatCount(n));
 const available = finance.sectorExposureRatePct != null && trade.sectorExposureRatePct != null;
 const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.sectorExposureRatePct) : 0;
@@ -88,7 +95,15 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
         <p>
           Clerical support accounts for {pct(groups[0]!.share)} of exposed employees in {
             t.isEu ? 'the EU' : t.name
-          }. These shares refer to the exposed group alone.
+          }.{' '}
+          {
+            followed.map((d) => (
+              <span data-example={d.code}>
+                {d.name}, the example in chapter 02, make up {pct(d.share)}.
+              </span>
+            ))
+          }{' '}
+          These shares refer to the exposed group alone.
         </p>
         <table class="mix-rows">
           <caption class="sr-only">Share of exposed employees</caption><tbody>

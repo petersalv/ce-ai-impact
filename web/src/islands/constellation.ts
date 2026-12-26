@@ -42,11 +42,11 @@ const WARM = '#ffbd7a';
 const MUTED = '#c3dbe5';
 const TEXT = '#f8f7f2';
 const GRID = 'rgba(195, 219, 229, 0.16)';
-/** Familiar occupations named on the chart, with the text row that keeps them apart. */
+/** Familiar occupations named on the chart ('example' is the one followed in Chapter 02), with the text row that keeps them apart. */
 const LANDMARKS = [
   ['5223', 'top'],
   ['4132', 'second'],
-  ['2512', 'above-axis'],
+  ['example', 'above-axis'],
   ['2341', 'axis'],
 ] as const;
 type LabelRow = (typeof LANDMARKS)[number][1];
@@ -306,7 +306,7 @@ export function initConstellation(root: HTMLElement): boolean {
       return;
     }
     for (const [code, row] of LANDMARKS) {
-      const star = byCode.get(code);
+      const star = byCode.get(code === 'example' ? (root.dataset.example ?? '') : code);
       if (star) name(star, row, shown);
     }
     // The groups without a score, apart from the scale.
@@ -370,6 +370,7 @@ export function initConstellation(root: HTMLElement): boolean {
     family = picked && familyOf(picked.code);
     explore();
   });
+  root.addEventListener('example', paint);
   root.addEventListener('family', (event) => {
     family = (event as CustomEvent<string>).detail || null;
     picked = null;

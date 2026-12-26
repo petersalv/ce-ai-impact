@@ -662,17 +662,17 @@ function buildWorkFigure(
 ): EvidenceFigure {
   const industry = id === 'industry-mix',
     tasks = id === 'task-scores';
-  const dev = o.illustrativeOccupation,
+  const jobs = o.illustrativeOccupations,
     mix = t.peopleAndTasks;
   const title = industry
     ? 'Occupations in information and communication'
     : tasks
-      ? 'Software developers · ISCO 2512'
+      ? 'Task scores of two occupations'
       : 'Technical exposure by occupation';
   const population = industry
     ? 'Paid employees in NACE J'
     : tasks
-      ? 'Eight equally weighted tasks'
+      ? 'Eight equally weighted tasks per occupation'
       : 'ISCO-08 unit groups';
   const formula = industry
     ? 'Multiply each occupation’s modelled share by the number of employees in the sector. The three largest groups are selected from the full distribution.'
@@ -682,12 +682,17 @@ function buildWorkFigure(
   const summary = industry
     ? `In ${placeName(t.name)}, ${formatPercent(mix.sectorUnclassified)} of this sector’s workforce cannot be assigned to a four-digit occupation.`
     : tasks
-      ? `${dev.exposedTasks} of ${dev.totalTasks} tasks reach ${o.centralTaskCut}. This proportion measures listed tasks, irrespective of how much time they take.`
+      ? `${jobs.map((d) => `${d.name}: ${d.exposedTasks} of ${d.totalTasks} tasks reach ${o.centralTaskCut}.`).join(' ')} These proportions measure listed tasks, irrespective of how much time they take.`
       : `${o.counts.highExposureCentral} occupations score strictly above ${o.thresholdStrictAbove}. The same scores apply in every country.`;
   const substitution = industry
     ? `${formatCount(mix.spotlightSectorEmployees)} employees × ${formatPercent(mix.sectorMix[0]!.share, 3)} in ${mix.sectorMix[0]!.name}`
     : tasks
-      ? `${dev.exposedTasks} ÷ ${dev.totalTasks} × 100 = ${formatPercent(dev.taskCoveragePct)}. The combined occupation score is ${formatCount(dev.exposureScore2027, 2)}.`
+      ? jobs
+          .map(
+            (d) =>
+              `${d.name}: ${d.exposedTasks} ÷ ${d.totalTasks} × 100 = ${formatPercent(d.taskCoveragePct)}. The combined occupation score is ${formatCount(d.exposureScore2027, 2)}.`,
+          )
+          .join(' ')
       : `${o.counts.directScored} direct + ${o.counts.inheritedScored} inherited scores. ${o.counts.unscoredArmedForces} groups have no score.`;
   const archived = industry
     ? ['data/workforce-2024.zip', 'data/revenue-sections.csv']
@@ -707,6 +712,8 @@ function buildWorkFigure(
       ]
     : tasks
       ? [
+          col('code', 'ISCO-08', 'code'),
+          col('occupation', 'Occupation'),
           col('index', 'Task', 'int'),
           col('description', 'Task description'),
           col('base', 'Base score', 'dec2'),
@@ -726,14 +733,18 @@ function buildWorkFigure(
         { code: null, name: 'Unclassified', share: mix.sectorUnclassified },
       ]
     : tasks
-      ? dev.tasks.map((r) => ({
-          index: r.index,
-          description: r.description,
-          base: r.baseScore100,
-          score: r.centralScore100,
-          result: r.passesThreshold ? 'Reached' : 'Below',
-          source: r.sourceTag,
-        }))
+      ? jobs.flatMap((d) =>
+          d.tasks.map((r) => ({
+            code: d.code,
+            occupation: d.name,
+            index: r.index,
+            description: r.description,
+            base: r.baseScore100,
+            score: r.centralScore100,
+            result: r.passesThreshold ? 'Reached' : 'Below',
+            source: r.sourceTag,
+          })),
+        )
       : o.unitGroups.map((g) => ({
           code: g.code,
           name: g.name,
@@ -774,7 +785,7 @@ function buildWorkFigure(
     primaryKpi: industry
       ? formatCount(mix.spotlightSectorEmployees)
       : tasks
-        ? `${dev.exposedTasks} / ${dev.totalTasks}`
+        ? jobs.map((d) => `${d.exposedTasks} / ${d.totalTasks}`).join(' · ')
         : String(o.counts.highExposureCentral),
     primaryUnit: industry
       ? population
@@ -810,12 +821,14 @@ function buildWorkFigure(
       roundingNote: ROUNDING_DISPLAY_NOTE,
       versionNote: industry ? 'Workforce 2.2' : 'Exposure 4.1',
       components: tasks
-        ? dev.components.map((c) => ({
-            label: c.label,
-            value: c.score + ' × ' + c.weight + '%',
-            rawValue: String((c.score * c.weight) / 100),
-            note: 'Contribution in points',
-          }))
+        ? jobs.flatMap((d) =>
+            d.components.map((c) => ({
+              label: `${d.name} · ${c.label}`,
+              value: c.score + ' × ' + c.weight + '%',
+              rawValue: String((c.score * c.weight) / 100),
+              note: 'Contribution in points',
+            })),
+          )
         : [],
       tieNote: null,
     },

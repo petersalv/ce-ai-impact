@@ -48,7 +48,7 @@ describe('The Project · how the study was built', () => {
 
   it('states the weights the score really uses', () => {
     const score = reportModels()[1]!.formulas[1]!;
-    const weights = getOccupationsCatalog().illustrativeOccupation.components.map((c) => c.weight);
+    const weights = getOccupationsCatalog().illustrativeOccupations[0]!.components.map((c) => c.weight);
     expect(weights).toHaveLength(4);
     for (const weight of weights) expect(score).toContain(`${weight}%`);
   });

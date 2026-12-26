@@ -17,6 +17,7 @@ import type {
   ExposedSectorBreakdownRow,
   FirmSizeTierSummary,
   GroundedTaskItem,
+  IllustrativeOccupation,
   IscoUnitGroupRecord,
   LfsMajorGroupShare,
   MethodDocumentRef,
@@ -400,29 +401,53 @@ function readAtlasGeometry(): AtlasGeometry {
   return geometry;
 }
 
-/** Short labels for the eight ILO/NASK tasks of software developers, in the source's order. */
-const ISCO_2512_SHORT_LABELS = [
-  'Testing and validation',
-  'Evaluating requirements',
-  'Maintenance procedures',
-  'Programming and documentation',
-  'Designing software systems',
-  'Adapting existing software',
-  'Consulting engineers',
-  'Consulting customers',
-];
+/**
+ * The two occupations a reader can follow in Chapter 02, in the order shown:
+ * the largest and second-largest groups among the EU's highly exposed
+ * employees. Short labels are ours and follow the source's task order.
+ */
+const ILLUSTRATIVE_OCCUPATIONS = [
+  {
+    code: '4110',
+    exposedTasks: 7,
+    shortLabels: [
+      'Transcribing and proofreading',
+      'Checking figures and invoices',
+      'Routine reports and letters',
+      'Answering enquiries',
+      'Recording and filing',
+      'Logging equipment issued',
+      'Photocopying and faxing',
+      'Sorting and sending mail',
+    ],
+  },
+  {
+    code: '2512',
+    exposedTasks: 6,
+    shortLabels: [
+      'Testing and validation',
+      'Evaluating requirements',
+      'Maintenance procedures',
+      'Programming and documentation',
+      'Designing software systems',
+      'Adapting existing software',
+      'Consulting engineers',
+      'Consulting customers',
+    ],
+  },
+] as const;
 
-function extractIsco2512RawTasksFromOccupationsHtml(
+function extractRawTasksFromOccupationsHtml(
   occHtml: string,
+  code: string,
 ): Array<[number, string, 'predicted' | 'reconciled']> {
-  const marker = '"2512":{';
-  const start = occHtml.indexOf(marker);
+  const start = occHtml.indexOf(`"${code}":{`);
   if (start === -1) {
-    throw new Error('Could not find ISCO 2512 record in English/Occupations.html');
+    throw new Error(`Could not find ISCO ${code} record in English/Occupations.html`);
   }
   const tasksKeyIdx = occHtml.indexOf('"tasks":[[', start);
   if (tasksKeyIdx === -1) {
-    throw new Error('Could not find ISCO 2512 tasks array in English/Occupations.html');
+    throw new Error(`Could not find ISCO ${code} tasks array in English/Occupations.html`);
   }
   const arrayStart = tasksKeyIdx + '"tasks":'.length;
   const arrayEnd = occHtml.indexOf(']]', arrayStart) + 2;
@@ -430,7 +455,9 @@ function extractIsco2512RawTasksFromOccupationsHtml(
     [number, string, 'predicted' | 'reconciled']
   >;
   if (parsed.length !== 8) {
-    throw new Error(`Expected 8 ISCO 2512 tasks in English/Occupations.html, got ${parsed.length}`);
+    throw new Error(
+      `Expected 8 ISCO ${code} tasks in English/Occupations.html, got ${parsed.length}`,
+    );
   }
   return parsed;
 }
@@ -1270,7 +1297,7 @@ export function buildVerifiedData(): BuiltDataArtifacts {
     });
   }
 
-  // 13. Shared occupations catalog (436 ISCO unit groups + grounded ISCO 2512 tasks)
+  // 13. Shared occupations catalog (436 ISCO unit groups + grounded tasks of two examples)
   const highOccRows = verifyAndReadCsv('data/exposure-high.csv', 'exposure-high', [
     'code',
     'name',
@@ -1328,63 +1355,66 @@ export function buildVerifiedData(): BuiltDataArtifacts {
   const inheritedScored = unitGroups.filter((u) => u.iscoType === 'inherited').length;
   const directScored = unitGroups.filter((u) => u.iscoType === 'direct').length;
 
-  // Extract verbatim 8 ILO/NASK tasks for ISCO 2512 from SHA-256-verified English/Occupations.html
+  // Verbatim ILO/NASK tasks of the Chapter 02 examples from SHA-256-verified English/Occupations.html
   const { text: occHtml } = verifyAndReadNonCsv('Occupations.html');
-  const rawTasks2512 = extractIsco2512RawTasksFromOccupationsHtml(occHtml);
-  const shortLabels2512 = ISCO_2512_SHORT_LABELS;
-  const isco2512Record = unitGroups.find((u) => u.code === '2512');
-  if (!isco2512Record || isco2512Record.exposureScore2027 === null) {
-    throw new Error('Missing ISCO 2512 record in exposure-isco.csv');
-  }
-
-  const groundedTasks2512: GroundedTaskItem[] = rawTasks2512.map(
-    ([baseFraction, rawDesc, tag], i) => {
-      const baseScore100 = Number((baseFraction * 100).toFixed(4));
-      const centralScore100 = Math.min(100, Number((baseFraction * 100 * 1.075).toFixed(4)));
-      const cleanedDesc = rawDesc.trim().replace(/;$/, '.');
+  const illustrativeOccupations = ILLUSTRATIVE_OCCUPATIONS.map(
+    ({ code, exposedTasks, shortLabels }): IllustrativeOccupation => {
+      const record = unitGroups.find((u) => u.code === code);
+      if (!record || record.exposureScore2027 === null || record.taskCoveragePct === null) {
+        throw new Error(`Missing ISCO ${code} record in exposure-isco.csv`);
+      }
+      const tasks = extractRawTasksFromOccupationsHtml(occHtml, code).map(
+        ([baseFraction, rawDesc, tag], i): GroundedTaskItem => {
+          const centralScore100 = Math.min(100, Number((baseFraction * 100 * 1.075).toFixed(4)));
+          return {
+            index: i + 1,
+            shortLabel: shortLabels[i]!,
+            description: rawDesc.trim().replace(/;$/, '.'),
+            baseScore100: Number((baseFraction * 100).toFixed(4)),
+            centralScore100,
+            passesThreshold: centralScore100 >= 50,
+            sourceTag: tag,
+          };
+        },
+      );
+      const passed = tasks.filter((t) => t.passesThreshold).length;
+      if (
+        passed !== exposedTasks ||
+        record.exposedTasks !== exposedTasks ||
+        record.totalTasks !== tasks.length
+      ) {
+        throw new Error(`ISCO ${code} task threshold mismatch: ${passed} of ${tasks.length}`);
+      }
+      const row = centralIscoRows.find((r) => r.code === code)!;
+      const components = (
+        [
+          ['Mean task score · ILO', 'scenario_ilo_mean_100', 'ilo_mean_weight_pct'],
+          ['Applicability · Microsoft', 'scenario_microsoft_100', 'microsoft_weight_pct'],
+          ['Task coverage · ILO', 'task_coverage_pct', 'ilo_coverage_weight_pct'],
+          ['Autonomy · Anthropic', 'autonomy_100', 'autonomy_weight_pct'],
+        ] as const
+      ).map(([label, key, weight]) => ({
+        label,
+        score: parseRequiredNumber(row[key], key),
+        weight: parseRequiredNumber(row[weight], weight),
+      }));
+      const total = components.reduce((s, c) => s + (c.score * c.weight) / 100, 0);
+      if (Math.abs(total - record.exposureScore2027) > 1e-6) {
+        throw new Error(`ISCO ${code} components do not reconcile`);
+      }
       return {
-        index: i + 1,
-        shortLabel: shortLabels2512[i]!,
-        description: cleanedDesc,
-        baseScore100,
-        centralScore100,
-        passesThreshold: centralScore100 >= 50,
-        sourceTag: tag,
+        code,
+        components,
+        name: record.name,
+        exposureScore2027: record.exposureScore2027,
+        exposedTasks: record.exposedTasks,
+        totalTasks: record.totalTasks,
+        taskCoveragePct: record.taskCoveragePct,
+        provenance: `Verbatim ILO/NASK task descriptions and base scores extracted read-only from SHA-256-verified English/Occupations.html (ISCO ${code}); the short labels are this site’s own.`,
+        tasks,
       };
     },
   );
-
-  const passedCount2512 = groundedTasks2512.filter((t) => t.passesThreshold).length;
-  if (
-    passedCount2512 !== 6 ||
-    isco2512Record.exposedTasks !== 6 ||
-    isco2512Record.totalTasks !== 8
-  ) {
-    throw new Error(
-      `ISCO 2512 task threshold mismatch: ${passedCount2512} of ${groundedTasks2512.length}`,
-    );
-  }
-
-  const dev = centralIscoRows.find((r) => r.code === '2512')!;
-  const components = (
-    [
-      ['Mean task score · ILO', 'scenario_ilo_mean_100', 'ilo_mean_weight_pct'],
-      ['Applicability · Microsoft', 'scenario_microsoft_100', 'microsoft_weight_pct'],
-      ['Task coverage · ILO', 'task_coverage_pct', 'ilo_coverage_weight_pct'],
-      ['Autonomy · Anthropic', 'autonomy_100', 'autonomy_weight_pct'],
-    ] as const
-  ).map(([label, key, weight]) => ({
-    label,
-    score: parseRequiredNumber(dev[key], key),
-    weight: parseRequiredNumber(dev[weight], weight),
-  }));
-  if (
-    Math.abs(
-      components.reduce((s, c) => s + (c.score * c.weight) / 100, 0) -
-        isco2512Record.exposureScore2027,
-    ) > 1e-6
-  )
-    throw new Error('ISCO 2512 components do not reconcile');
   const occupationTaskShards = extractOccupationTaskShards(occHtml, unitGroups, '2026-12-22');
   const occupationsCatalog: OccupationsCatalog = {
     snapshotDate: '2026-12-22',
@@ -1399,18 +1429,7 @@ export function buildVerifiedData(): BuiltDataArtifacts {
       highExposureCentral: highCodeSet.size,
     },
     unitGroups,
-    illustrativeOccupation: {
-      code: '2512',
-      components,
-      name: isco2512Record.name,
-      exposureScore2027: isco2512Record.exposureScore2027,
-      exposedTasks: isco2512Record.exposedTasks,
-      totalTasks: isco2512Record.totalTasks,
-      taskCoveragePct: isco2512Record.taskCoveragePct ?? 75,
-      provenance:
-        'Verbatim ILO/NASK task descriptions and base scores extracted read-only from SHA-256-verified English/Occupations.html (ISCO 2512); the short labels are this site’s own.',
-      tasks: groundedTasks2512,
-    },
+    illustrativeOccupations,
   };
 
   // 14. Shared sources catalog (10 methods/*.md + 7 data/*-sources.json, all SHA-256 verified)
