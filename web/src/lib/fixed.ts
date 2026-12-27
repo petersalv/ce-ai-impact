@@ -9,6 +9,24 @@ export function exerciseFor(t: TerritoryBundle): Exercise {
   return x;
 }
 
+export const CUSHION_MEASURE =
+  'Benefit spending per unemployed person as a share of lost take-home pay';
+
+/**
+ * Benefit spending per unemployed person, after tax, against lost take-home pay. It averages
+ * all unemployment spending over everyone out of work, paid or not, so it is not what a person
+ * who has just lost a job would receive. Chapter 06 lines countries up by it, with that warning
+ * beside the bars. No headline rests on it and no conclusion claims a place in that order, nor in the rise in
+ * debt, which carries the same spending. Below the EU figure it never counts as relief.
+ */
+export const benefitSpending = (x: Exercise): number => (x.netSupport / x.net) * 100;
+
+/** That measure in the 27 countries and the EU, from the highest to the lowest. */
+export const cushionShares = () =>
+  Object.entries(snapshot as unknown as Record<string, Exercise>)
+    .map(([slug, x]) => ({ slug, geo: x.geo, euros: benefitSpending(x) }))
+    .sort((a, b) => b.euros - a.euros);
+
 export const finalMetrics = (x: Exercise) => [
   { name: 'Unemployment', values: x.rate, people: false },
   { name: 'People out of work', values: x.unemployed, people: true },
@@ -64,12 +82,7 @@ export function fixedRows(x: Exercise) {
     ['GDP', x.gdp],
   ] as const)
     add(label, value, '€ million', 'Income and public accounts');
-  add(
-    'Benefit spending per unemployed person as a share of lost take-home pay',
-    (x.netSupport / x.net) * 100,
-    '%',
-    'Income and public accounts',
-  );
+  add(CUSHION_MEASURE, benefitSpending(x), '%', 'Income and public accounts');
   add(
     'Gross wages and employer contributions / GDP',
     x.payShare,

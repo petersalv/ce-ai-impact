@@ -14,8 +14,7 @@
   --surface-accent-strong: var(--sea);
 }
 .report-layout .chapter-frame.mist,
-.report-layout #people-tasks,
-.report-layout #households-finances {
+.report-layout #people-tasks {
   --surface-bg: var(--mist);
 }
 .report-layout main .chapter-frame:not(#opening) {
@@ -157,7 +156,7 @@
 .report-layout main [data-threaded] > .container::after {
   content: '';
   /* No `left`: the static position is the container's text edge at any width.
-     The column does the same where Chapters 05 and 06 turn it into a grid. */
+     The column does the same where a container is a grid. */
   position: absolute;
   grid-column: 1 / -1;
   background: var(--surface-accent);
@@ -260,9 +259,7 @@
   }
 }
 .v7-findings strong,
-.v7-totals strong,
-.v7-number,
-.ledger-sum strong {
+.v7-totals strong {
   font: 600 clamp(38px, 5vw, 80px)/1.12 var(--serif);
   color: var(--sea);
   letter-spacing: -0.05em;
@@ -305,8 +302,7 @@
   padding: 14px 0;
   min-width: 0;
 }
-.v7-totals span,
-.ledger-sum span {
+.v7-totals span {
   font: 12px/1.45 var(--mono);
   color: var(--surface-muted);
 }
@@ -316,10 +312,6 @@
 }
 .v7-totals > div:not(:last-child) strong {
   color: var(--surface-text);
-}
-.night .v7-number,
-.ledger-sum strong {
-  color: var(--color-warm);
 }
 /* Three totals where every paid employee is covered; firms lead alone on a phone. */
 .v7-totals--three {
@@ -429,8 +421,7 @@
   height: 8px;
   background: #bfcac8;
 }
-.pair-track i,
-.job-river i {
+.pair-track i {
   display: block;
   height: 100%;
   background: #52777b;
@@ -595,32 +586,6 @@
   line-height: 1.04;
   letter-spacing: -0.046em;
 }
-.exercise .v7-number {
-  margin-top: 10px;
-}
-.annual-clock {
-  text-align: center;
-  color: #8edbea;
-}
-.annual-clock svg {
-  width: min(90%, 420px);
-  display: block;
-  margin: auto;
-}
-.annual-clock figcaption {
-  margin-top: 12px;
-}
-.job-river {
-  height: 20px;
-  background: #c4d2d0;
-  display: flex;
-  gap: 2px;
-  margin: 20px 0;
-}
-.job-river i + i {
-  background: var(--sea);
-  flex: 1;
-}
 .account-row,
 .delta-ends,
 .delta-row > div:first-child {
@@ -679,46 +644,6 @@
 }
 .delta-track s {
   left: calc(var(--start) + var(--distance));
-}
-.fork-graphic {
-  max-width: 980px;
-  margin: auto;
-  text-align: center;
-}
-.report-layout main .fork-graphic .story-meta {
-  justify-content: center;
-  max-width: none;
-}
-/* Full width, so each bundle (centred at 23.75% / 76.25%) sits over its ledger. */
-.fork-graphic svg {
-  width: 100%;
-  display: block;
-  margin: 10px auto;
-  stroke-width: 1.05;
-}
-.two-ledgers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 5%; /* the bundles above are drawn for this gap */
-  text-align: left;
-}
-.report-layout .story .two-ledgers h3 {
-  margin: 0 0 14px;
-}
-.two-ledgers h3,
-.two-ledgers .ledger-sum {
-  text-align: center;
-}
-.ledger-sum {
-  border-block: 1px solid var(--surface-border);
-  padding-block: 16px;
-}
-.ledger-sum strong {
-  font-size: clamp(23px, 4vw, 58px);
-  margin-top: 10px;
-}
-.two-ledgers > div:first-child strong {
-  color: #8edbea;
 }
 .v7-periods {
   margin-bottom: 20px;
@@ -869,9 +794,6 @@
   .group-wheel strong {
     font-size: clamp(24px, 6.6vw, 32px);
   }
-  .annual-clock svg {
-    max-width: 290px;
-  }
   .pair-line {
     font-size: 14px;
     padding-block: 6px 21px;
@@ -886,34 +808,6 @@
   }
   .story p.pair-scale {
     font-size: 11px;
-  }
-  .fork-graphic svg {
-    stroke-width: 1.45;
-  }
-  .two-ledgers {
-    text-align: center;
-  }
-  .report-layout .story .two-ledgers h3 {
-    font-size: clamp(20px, 5.6vw, 32px);
-  }
-  .two-ledgers .account-row {
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 84px;
-    font-size: 14px;
-    padding-block: 10px;
-  }
-  .two-ledgers .account-row b {
-    font-size: 16px;
-  }
-  .ledger-sum span {
-    display: block;
-    min-height: 36px;
-    font-size: 11px;
-  }
-  .ledger-sum strong {
-    font-size: clamp(22px, 6.4vw, 34px);
   }
   .final-plate tr > * {
     font-size: clamp(12px, 3.35vw, 16px);
@@ -942,9 +836,6 @@
   .report-layout main .container {
     padding-inline: 5vw;
   }
-  .report-layout .story .two-ledgers h3 {
-    font-size: 19px;
-  }
   .pair-line,
   .pair-tabs button,
   .mix-rows button {
@@ -960,9 +851,6 @@
   .final-plate .story-meta,
   .v7-key {
     font-size: 10px;
-  }
-  .ledger-sum strong {
-    font-size: 20px;
   }
   .report-layout #opening .opening-actions a {
     font-size: 13px;
@@ -1031,17 +919,6 @@
   font-weight: 600;
   margin-right: 8px;
 }
-.story .two-ledgers > div {
-  display: grid;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: subgrid;
-  grid-row: span 4;
-}
-.two-ledgers .account-row {
-  align-self: stretch;
-}
 .report-layout main #key-findings h2 {
   font-size: clamp(34px, 5.6vw, 4.7rem);
   line-height: 1.04;
@@ -1057,9 +934,6 @@
   }
   .story p.pair-scale {
     font-size: 10px;
-  }
-  .story .two-ledgers .account-row {
-    font-size: 13px;
   }
 }
 
@@ -1124,24 +998,6 @@
   .guided .pair-track {
     bottom: calc(6px - var(--trim));
   }
-}
-.ledger-sum {
-  position: relative;
-}
-.ledger-sum::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 2px;
-  background: currentColor;
-  transform-origin: left;
-  transform: scaleX(var(--arrival, 0));
-}
-.two-ledgers > :first-child .ledger-sum {
-  color: #8edbea;
-}
-.two-ledgers > :last-child .ledger-sum {
-  color: var(--color-warm);
 }
 @media print {
   .pair-insight::before {

@@ -1,6 +1,7 @@
 import { smallViewport } from '../islands/scenes';
 import { conclusionScene } from '../islands/conclusion-scene';
 import { initReadingControls, readingMotion } from '../islands/reading-scenes';
+import { stressScenes } from '../islands/stress-scenes';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -75,6 +76,7 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       if (!shouldAnimate) return;
       const clearConclusion = conclusionScene();
       const clearReading = readingMotion();
+      const clearStress = stressScenes();
       // Bind directly to scroll progress. No queued reveal when a reader skips a chapter.
       const reveal = (
         trigger: Element,
@@ -96,7 +98,7 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       for (const synthesis of document.querySelectorAll('[data-synthesis-rule]')) {
         reveal(synthesis, [synthesis], { '--synthesis-rule': 0 });
       }
-      // The payslip and in-flow task rails use the shared chart timeline.
+      // The in-flow task rails use the shared chart timeline.
       for (const element of document.querySelectorAll('.formula-band,.track i.here')) {
         reveal(element, [element], { scaleY: 0.4, transformOrigin: '50% 50%' });
       }
@@ -170,6 +172,7 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       }
       return () => {
         clearReading();
+        clearStress();
         clearConclusion();
         splits.forEach((split) => split.revert());
       };
@@ -218,13 +221,24 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
     gsap.matchMediaRefresh();
     syncTimeline();
     ScrollTrigger.refresh();
-    if (passage && passage.el.getClientRects().length) {
-      scrollBy({
-        top: passage.el.getBoundingClientRect().top - passage.box.top,
-        behavior: 'instant',
-      });
+    if (!passage || !passage.el.getClientRects().length) return;
+    const { el, box } = passage;
+    const hold = () => {
+      scrollBy({ top: el.getBoundingClientRect().top - box.top, behavior: 'instant' });
       ScrollTrigger.update();
-    }
+    };
+    hold();
+    // Some figures above settle a frame or two later. Hold the passage until they
+    // have, and let go as soon as the reader scrolls.
+    let scrolled = scrollY;
+    let frames = 6;
+    const follow = () => {
+      if (scrollY !== scrolled) return;
+      if (Math.abs(el.getBoundingClientRect().top - box.top) > 1) hold();
+      scrolled = scrollY;
+      if (--frames) requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
   };
   document.addEventListener('visibilitychange', syncTimeline);
   window.addEventListener('ce:evidence-state', onEvidence);

@@ -86,7 +86,7 @@ const ALLOWED_REPORT_ANCHORS = new Set<string>([
   'pay-protection','support','public-accounts',
   'households-finances',
   'context',
-  'closing','conclusion','impact','workless','flows','borrowing','arrears','industry-comparison',
+  'closing','conclusion','impact','workless','education','flows','borrowing','arrears','industry-comparison',
   'territories','occupation-location','occupation-finder','occupational-mix','sector-comparison','business-comparison',
   'baseline','stress','difference','notes',
 ]);

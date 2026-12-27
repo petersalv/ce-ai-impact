@@ -1,4 +1,4 @@
-import { exerciseFor, fixedRows } from './fixed';
+import { CUSHION_MEASURE, cushionShares, exerciseFor, fixedRows } from './fixed';
 import type { EvidenceFigure, EvidenceMethodRef, EvidenceSourceLink } from './evidence';
 import { buildCsvFilename, type CsvDataset } from './csv-export';
 import {
@@ -527,7 +527,11 @@ export function buildContextFigures(
     },
     warnings:[residence,...(t.isEu?['Partial coverage in Ireland and Portugal. The EBA has no EU observation.']:[]),...(t.isEu&&x.excluded>0?['Comparable earnings are missing for '+formatCount(x.excluded)+' employees in Greece, Cyprus and Latvia. They remain in the unemployment figures.']:[])],
     components:[['Labour force',formatExact(x.force)],['Additional people',formatExact(x.added)],['GDP (€ million)',formatExact(x.gdp)]],
-    rows:fixedRows(x).map(r=>row(r.measure,r.value,r.unit,r.period,r.source)),
+    rows:[
+      ...fixedRows(x).map(r=>row(r.measure,r.value,r.unit,r.period,r.source)),
+      // Chapter 06 sets this measure beside the other editions, so the note carries them all.
+      ...cushionShares().filter(r=>r.slug!==t.slug).map(r=>row(CUSHION_MEASURE,r.euros,'%','2027','Income and public accounts',null,r.geo)),
+    ],
     links:[...forecast.sources.officialLinks,link('budget','/urls/edat.json','Education by employment status','edat_lfs_9902'),
       link('mortgage','/series/bsi_202606.csv','Housing loans · CSV','BSI A22','ECB'),
       link('mortgage','/anexos_eba/0','Risk Dashboard · Q2 2026 PDF','Mortgage annex','EBA')],

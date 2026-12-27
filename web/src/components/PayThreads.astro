@@ -1,0 +1,48 @@
+---
+/**
+ * One year of pay as threads, shared out by amount. It parts into two bundles
+ * for Chapter 06 and gathers two into one for Chapter 07. The drawing is
+ * complete by default; islands/stress-scenes.ts draws it with the scroll.
+ */
+import { THREADS } from '../content/stress-test';
+interface Props {
+  /** Threads in the left bundle. The rest go to the right. */
+  left: number;
+  /** Threads on the left that benefits replace. They dim. */
+  covered?: number;
+  join?: boolean;
+}
+const { left, covered = 0, join = false } = Astro.props;
+const bundles = [
+  { n: left, from: 18 },
+  { n: THREADS - left, from: 198 },
+];
+const thread = (end: number) =>
+  join ? `M${end} 2C${end} 81 180 56 180 130` : `M180 2C180 81 ${end} 56 ${end} 130`;
+---
+
+<svg
+  class:list={['pay-threads', join && 'pay-threads--join']}
+  viewBox="0 0 360 132"
+  fill="none"
+  aria-hidden="true"
+>
+  {
+    bundles.map(({ n, from }, side) => (
+      <g>
+        {Array.from({ length: n }, (_, i) => {
+          const end = +(n < 2 ? from + 72 : from + (i * 144) / (n - 1)).toFixed(2);
+          const dims = side === 0 && i < covered;
+          return (
+            <path
+              class:list={{ covered: dims }}
+              d={thread(end)}
+              pathLength="1"
+              style={`--i:${(i / n).toFixed(3)}${dims ? `;--c:${(i / covered).toFixed(3)}` : ''}`}
+            />
+          );
+        })}
+      </g>
+    ))
+  }
+</svg>

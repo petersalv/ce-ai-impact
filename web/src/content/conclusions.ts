@@ -1,5 +1,5 @@
 import type { Exercise } from '../../scripts/fixed-exercise';
-import { exerciseFor } from '../lib/fixed';
+import { benefitSpending, exerciseFor } from '../lib/fixed';
 import {
   formatCompactCount as compact,
   formatEurCompactFromMeur as money,
@@ -9,6 +9,8 @@ import {
 import { getTerritoryBySlug } from '../lib/territories';
 import type { EvidenceFigureId } from '../lib/evidence';
 import type { TerritoryBundle } from '../lib/types';
+
+export { benefitSpending };
 
 /**
  * The conclusion that closes a report: one sentence, then where the shock
@@ -70,14 +72,6 @@ export const clericalShare = (t: TerritoryBundle): number =>
     .filter((o) => o.isco.startsWith('4'))
     .reduce((sum, o) => sum + o.shareOfExposedPct, 0);
 
-/**
- * Benefit spending per unemployed person, after tax, against lost take-home pay. It averages
- * all unemployment spending over everyone out of work, paid or not, so it is not what a person
- * who has just lost a job would receive. No headline rests on it and no country is ranked by it, nor by the
- * rise in debt, which carries the same spending. Below the EU figure it never counts as relief.
- */
-export const benefitSpending = (x: Exercise): number => (x.netSupport / x.net) * 100;
-
 /** Household income lost in the exercise, as a share of GDP. */
 export const lossShare = (x: Exercise): number => (x.loss / x.gdp) * 100;
 
@@ -118,22 +112,19 @@ const COUNT: Place = { ...MIX, href: '#exposure' };
 const FINANCE: Place = { ...MIX, href: '#sector-comparison' };
 const RATE: Place = { ...MIX, chapter: '04 · Across Europe', href: '#across-europe' };
 const PAY: Place = {
-  chapter: '05 · Pay & protection',
-  href: '#pay-protection',
+  chapter: '06 · Households',
+  href: '#households-finances',
   figure: 'annual-pay',
 };
 const SUPPORT: Place = { ...PAY, href: '#support', figure: 'benefit-coverage' };
-const HOUSEHOLDS: Place = {
-  chapter: '06 · Households & public finances',
-  href: '#households-finances',
-  figure: 'housing-arrears',
-};
-const MORTGAGES: Place = { ...HOUSEHOLDS, figure: 'housing-loans' };
-const ACCOUNTS: Place = { ...HOUSEHOLDS, href: '#public-accounts', figure: 'public-finances' };
-const YEAR: Place = { chapter: '07 · 2027 stress test', href: '#impact', figure: 'one-year' };
+const HOUSEHOLDS: Place = { ...PAY, href: '#arrears', figure: 'housing-arrears' };
+const MORTGAGES: Place = { ...PAY, href: '#support', figure: 'housing-loans' };
+const WAGES: Place = { ...PAY, href: '#flows', figure: 'one-year' };
+const LOSS: Place = { ...WAGES, href: '#households-finances' };
+const YEAR: Place = { chapter: '05 · Jobs', href: '#impact', figure: 'one-year' };
 const JOBS: Place = { ...YEAR, href: '#workless' };
-const WAGES: Place = { ...YEAR, href: '#flows' };
-const DEBT: Place = { ...YEAR, href: '#borrowing' };
+const DEBT: Place = { chapter: '07 · Government', href: '#borrowing', figure: 'one-year' };
+const ACCOUNTS: Place = { ...DEBT, figure: 'public-finances' };
 
 type Draft = [value: string, text: string, place: Place];
 interface Entry {
@@ -240,7 +231,7 @@ const EDITIONS: Record<string, (t: TerritoryBundle, x: Exercise) => Entry> = {
     harder: [
       pct(lossShare(x)),
       `of GDP in lost household income, against ${pct(lossShare(exerciseFor(edition('eu-27'))))} in the EU. Unemployment would go from ${pct(x.rate[0])} to ${pct(x.rate[1])}.`,
-      WAGES,
+      LOSS,
     ],
     softer: [
       pct(x.deficit[1]),
@@ -290,7 +281,7 @@ const EDITIONS: Record<string, (t: TerritoryBundle, x: Exercise) => Entry> = {
     harder: [
       pct(lossShare(x)),
       `of GDP in lost household income, one of the five largest shares in the EU. ${spendingLine(x)}`,
-      WAGES,
+      LOSS,
     ],
     softer: [
       pct(x.debt[0]),

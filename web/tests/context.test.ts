@@ -20,7 +20,7 @@ const figures = (t: TerritoryBundle) => buildEvidenceCatalog(t, eu, sources, occ
 const spain = getTerritoryBySlug('es')!;
 const union = getTerritoryBySlug('eu-27')!;
 
-describe('Chapters 05 and 06', () => {
+describe('Pay, support and public accounts', () => {
   it('carries the same exposed workforce from the sector chart to the pay step', () => {
     const gap = figures(union)['sectoral-gap'];
     expect(

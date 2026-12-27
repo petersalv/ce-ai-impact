@@ -15,7 +15,6 @@ import ReportShell from '../../components/ReportShell.astro';
 import { buildReportScript } from '../../content/report-script';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildReportDescription, buildReportTitle } from '../../lib/site';
-import ContextStory from '../../components/ContextStory.astro';
 import {
   getAllTerritories,
   getEuSummary,
@@ -83,7 +82,7 @@ const structuredData = [
         <div class="spread-narrative level-1-claim">
           <p class="type-meta">The report &nbsp; — &nbsp; {territory.isEu?'EU-27':territory.name}</p>
           <h1 class:list={{ 'long-name': !territory.isEu && territory.name.length > 9 }}>AI &amp; work in <em>{territory.isEu?'Europe':placeName(territory.name)}.</em></h1>
-          <p class="opening-lede">An estimated {formatPercent(territory.exposure.exposureSharePct)} of covered employees work in occupations highly exposed to AI. Which tasks explain that figure? A separate stress test asks what a year without those wages would cost households and governments.</p>
+          <p class="opening-lede">AI could help with many everyday work tasks. An estimated {formatPercent(territory.exposure.exposureSharePct)} of covered employees work in occupations highly exposed to it.</p>
           {!territory.isEu && territory.opening.excludedSectors && <p class="type-note">Excludes {territory.opening.excludedSectors}.</p>}
           <div class="opening-actions">
             <a class="touch-target touch-target--primary ui-control" href="#key-findings">Read the report ↓</a>
@@ -108,9 +107,8 @@ const structuredData = [
       segment={script.segments.acrossEurope}
     />
 
-    <ContextStory {territory} {script} {summary} />
 
-    <EconomicStory {territory} />
+    <EconomicStory {territory} {script} />
     <ClosingSection {territory} />
 
     <!-- 9.6 · Notes and sources: one numbered note per figure -->

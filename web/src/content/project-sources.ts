@@ -43,12 +43,12 @@ export const SOURCE_TOPICS: ReadonlyArray<{ id: SourceTopic; title: string; intr
   {
     id: 'pay-support',
     title: 'Pay, tax and support',
-    intro: 'Earnings, tax and contributions, and the surveys and accounts behind Chapter 05.',
+    intro: 'Earnings, tax and contributions, and the surveys and accounts behind Chapter 06.',
   },
   {
     id: 'housing-finances',
     title: 'Housing and public finances',
-    intro: 'Household arrears, housing loans and the government forecasts behind Chapter 06.',
+    intro: 'Household arrears and housing loans behind Chapter 06, and the government forecasts behind Chapter 07.',
   },
   {
     id: 'stress-test',
@@ -85,10 +85,11 @@ const CHAPTER_BY_ANCHOR: Record<string, string> = {
   '#people-tasks': 'Chapter 02',
   '#exposure': 'Chapter 03',
   '#across-europe': 'Chapter 04',
-  '#pay-protection': 'Chapter 05',
-  '#support': 'Chapter 05',
+  '#impact': 'Chapters 05–07',
   '#households-finances': 'Chapter 06',
-  '#public-accounts': 'Chapter 06',
+  '#support': 'Chapter 06',
+  '#arrears': 'Chapter 06',
+  '#borrowing': 'Chapter 07',
 };
 
 export interface SourceLink {
@@ -148,7 +149,7 @@ function archived(
 }
 
 const STRESS_TEST: SourceLink[] = [
-  { label: '2027 stress test in Chapter 07', url: '/report/eu-27/#impact' },
+  { label: '2027 stress test in Chapters 05–07', url: '/report/eu-27/#impact' },
 ];
 
 function definitions(sources: SourcesCatalog): SourceDefinition[] {

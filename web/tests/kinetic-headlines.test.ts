@@ -10,7 +10,6 @@ describe('kinetic chapter headlines', () => {
       'components/WorkStory.astro',
       'components/ExposureStory.astro',
       'components/Chapter04Europe.astro',
-      'components/ContextStory.astro',
       'components/ClosingSection.astro',
       'components/EconomicStory.astro',
       'components/ExposureMix.astro',

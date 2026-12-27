@@ -237,39 +237,48 @@ try {
     await page.locator('[data-ch04-metric="count"]').click();
     await scroll('#across-europe-ranks', start - range * 0.9);
     await expectState('[data-ch04-metric="count"]', 'aria-pressed', 'true');
-    // The three parts of gross pay enter separately, without changing their widths.
-    // Observe the actual intermediate frames as well as the final percentages.
-    // A jump to the conclusion may already have crossed this once-only figure.
-    await page.goto(origin + '/report/' + slug + '/');
-    await settle();
-    await scroll('[data-payslip]', viewport.height + 5);
-    const pay = await page.locator('[data-payslip]').evaluate(async (slip) => {
-      const marks = [...slip.querySelectorAll('.pay-band > i')];
-      const firstMovement = marks.map(() => -1);
-      const eu = slip.querySelector('.pay-compare');
-      const start = performance.now();
-      scrollBy({ top: slip.getBoundingClientRect().top - 100, behavior: 'instant' });
-      while (performance.now() - start < 2050) {
-        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-        marks.forEach((mark, i) => {
-          const scale = new DOMMatrix(getComputedStyle(mark).transform).a;
-          if (scale > 0 && scale < 1 && firstMovement[i] === -1)
-            firstMovement[i] = performance.now() - start;
-        });
+    // Chapters 05 to 07 follow the finger both ways: each drawing opens empty,
+    // fills with the scroll, empties on the way back and leaves the amounts alone.
+    for (const [figure, property, from, to] of [
+      ['[data-year-clock]', '--year', 72, 12],
+      ['[data-workforce]', '--filled', 88, 48],
+      ['[data-pay-split]', '--drawn', 84, 48],
+      ['[data-pay-split]', '--covered', 44, 16],
+      ['[data-pay-join]', '--drawn', 74, 22],
+    ] as const) {
+      const at = (share: number) => (viewport.height * (from + (to - from) * share)) / 100;
+      const words = await page.locator(figure).locator('strong').allTextContents();
+      for (const share of [-0.1, 0.5, 1.1, 0.5, -0.1]) {
+        await scroll(figure, at(share));
+        const value = await page
+          .locator(figure)
+          .evaluate((el, name) => Number(getComputedStyle(el).getPropertyValue(name)), property);
+        assert(
+          Math.abs(value - Math.min(1, Math.max(0, share))) < 0.02,
+          `${figure} ${property} reads ${value} at ${share}`,
+        );
+        assert.deepEqual(await page.locator(figure).locator('strong').allTextContents(), words);
       }
-      return {
-        firstMovement,
-        settled: marks.every((mark) => getComputedStyle(mark).transform === 'none'),
-        comparison: eu ? getComputedStyle(eu).opacity : null,
-      };
-    });
-    assert.equal(pay.firstMovement.length, 3);
-    assert(
-      pay.firstMovement.every((ms, i) => ms >= 0 && (!i || ms > pay.firstMovement[i - 1]!)),
-      JSON.stringify(pay),
+    }
+    // Pausing in Chapter 05 finishes the drawings and keeps the reader's place.
+    await scroll('#impact', 20);
+    const place = await page.locator('#impact h2').evaluate((el) => el.getBoundingClientRect().top);
+    await page.locator('[data-motion-toggle]').click();
+    await expectState('[data-motion-toggle]', 'data-paused', 'true');
+    assert.equal(
+      await page.locator('[data-clock-date]').textContent(),
+      '1 January to 31 December 2027',
     );
-    assert(pay.settled);
-    assert.equal(pay.comparison, slug === 'es' ? '1' : null);
+    assert(
+      Math.abs(
+        (await page.locator('#impact h2').evaluate((el) => el.getBoundingClientRect().top)) - place,
+      ) < 2,
+      'pausing moves the page',
+    );
+    await page.locator('[data-motion-toggle]').click();
+    // A link from the conclusion opens the disclosure it lands on.
+    await page.evaluate(() => (location.hash = '#support'));
+    await page.waitForFunction(() => document.querySelector<HTMLDetailsElement>('#support')!.open);
     await scroll('#workless', 100);
     const note = page.locator('#workless [data-figure="one-year"]').first();
     await note.click();
@@ -318,9 +327,8 @@ try {
   // In reading order: each jump lands on a figure that has not been reached yet.
   for (const [figure, mark] of [
     ['.ch04-gap-list', '.ch04-gap-list .ch04-bar-fill'],
-    ['[data-payslip]', '[data-payslip] .pay-band > i'],
-    ['.job-river', '.job-river i'],
     ['.delta-row >> nth=0', '.delta-row .delta-track i'],
+    ['[data-cushion="true"]', '[data-cushion="true"] .cushion-bar i'],
   ] as const) {
     await scroll(figure, viewport.height - 30);
     assert(!(await drawn(mark)), figure + ' comes into view already drawn');
@@ -329,19 +337,19 @@ try {
     assert(await drawn(mark), figure + ' does not finish drawing');
   }
   // Each figure draws once per visit: read again, from above or from below, it stays as it is.
-  await scroll('.job-river', 120);
-  assert(await drawn('.job-river i'), 'the drawn figure is wound back when read from above');
+  await scroll('[data-cushion]', 120);
+  assert(await drawn('.cushion-bar i'), 'the drawn figure is wound back when read from above');
   await page.waitForTimeout(400);
-  assert(await drawn('.job-river i'), 'the drawn figure replays when read from above');
-  await scroll('.job-river', viewport.height + 160);
+  assert(await drawn('.cushion-bar i'), 'the drawn figure replays when read from above');
+  await scroll('[data-cushion]', viewport.height + 160);
   await page.waitForTimeout(600);
-  await scroll('.job-river', viewport.height - 30);
-  assert(await drawn('.job-river i'), 'the drawn figure is set up to draw again');
+  await scroll('[data-cushion]', viewport.height - 30);
+  assert(await drawn('.cushion-bar i'), 'the drawn figure is set up to draw again');
   // Words and figures never wait for a figure to draw.
   await page.goto(origin + '/report/es/');
   await settle();
   const faint = await page.evaluate(() =>
-    ['.job-river', '[data-payslip]', '.accounts', '.fork-graphic', '.story-copy > h3']
+    ['.workforce-dots', '.year-of-pay', '.cushion', '.delta-row', '.story-copy > h3']
       .flatMap((selector) => [...document.querySelectorAll(selector)])
       .flatMap((el) => [el, ...(el.parentElement?.querySelectorAll('h3, td, th, b, strong') ?? [])])
       .filter((el) => el.textContent!.trim() && Number(getComputedStyle(el).opacity) < 1)

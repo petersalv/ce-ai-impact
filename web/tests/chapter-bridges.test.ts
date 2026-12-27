@@ -8,7 +8,6 @@ const pages = [
   'ExposureStory',
   'ExposureMix',
   'Chapter04Europe',
-  'ContextStory',
   'EconomicStory',
   'ClosingSection',
 ]
@@ -18,8 +17,8 @@ const bridges = pages.match(/<ChapterBridge[\s\S]*?\/>/g) ?? [];
 const target = (tag: string) => tag.match(/href="#([\w-]+)"/)![1];
 
 describe('bridges between chapters', () => {
-  it('uses one component for every bridge, eight of them to a new chapter', () => {
-    expect(bridges).toHaveLength(11);
+  it('uses one component for every bridge, one to each chapter', () => {
+    expect(bridges).toHaveLength(8);
     expect(pages).not.toMatch(/class="(?:context-)?bridge"/);
     const chapters = bridges.filter((tag) => /\bnext=/.test(tag));
     expect(chapters.map((tag) => tag.match(/next="(\d\d) · /)![1])).toEqual(

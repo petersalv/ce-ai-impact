@@ -39,7 +39,7 @@ describe('The Project · how the study was built', () => {
         .split('\n')
         .slice(1)
         .map((line) => line.split(';')[0]);
-    const note = reportModels()[6]!.note!;
+    const note = reportModels()[5]!.note!;
     const homes = rows('mortgage-housing-panel.csv');
     const banks = rows('mortgage-bank-panel.csv');
     expect(note).toContain(`${homes.length} yearly changes in ${new Set(homes).size} countries`);

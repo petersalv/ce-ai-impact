@@ -20,7 +20,7 @@ export function activeChapter(links = chapterLinks()) {
 export function readingStep() {
   const marker = innerHeight * 0.35;
   const steps = document.querySelectorAll<HTMLElement>(
-    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #workless, #flows, #borrowing, #arrears, #conclusion, #notes',
+    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #conclusion, #notes',
   );
   const step = Array.from(steps)
     .reverse()
@@ -38,7 +38,21 @@ export function readingStep() {
   return { hash: hash === '#opening' ? '' : hash, query };
 }
 
+/** A link to a passage inside a disclosure, or to the disclosure itself, opens it. */
+function openTarget(hash: string): void {
+  const id = decodeURIComponent(hash.slice(1));
+  const disclosure = id ? document.getElementById(id)?.closest('details') : null;
+  if (disclosure) disclosure.open = true;
+}
+
 export function initChapterNavigation(): void {
+  openTarget(location.hash);
+  window.addEventListener('hashchange', () => openTarget(location.hash));
+  document.addEventListener('click', (event) => {
+    const link =
+      event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (link) openTarget(link.hash);
+  });
   const menu = document.querySelector<HTMLDetailsElement>('.report-chapters-menu');
   const summary = menu?.querySelector('summary');
   const number = menu?.querySelector('[data-chapter-number-display]');

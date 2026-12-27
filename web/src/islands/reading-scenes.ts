@@ -455,52 +455,9 @@ export function readingMotion() {
     const bars = many('.ch04-bar-fill, .balance-fill', chart);
     if (bars.length) scene(chart, (t) => drawBars(t, bars), { marks: bars });
   }
-  for (const slip of many('[data-payslip]')) {
-    const strip = many('.pay-band > i', slip);
-    scene(
-      slip,
-      (t) => {
-        t.fromTo(
-          strip,
-          { scaleX: 0, transformOrigin: 'left' },
-          { scaleX: 1, duration: 0.4, stagger: 0.18, clearProps: 'transform,transformOrigin' },
-          0,
-        );
-        // The EU mark lands on the finished band.
-        const eu = many('.eu-mark', slip);
-        if (eu.length)
-          t.fromTo(eu, { opacity: 0 }, { opacity: 1, duration: 0.24, clearProps: 'opacity' }, 0.66);
-      },
-      { marks: strip },
-    );
-  }
-  for (const plot of many('.survey-plot')) {
-    const axes = many('.survey-axis i', plot);
-    if (!axes.length) continue;
-    scene(
-      plot,
-      (t) =>
-        t.fromTo(
-          axes,
-          { clipPath: 'inset(-12px 100% -12px -10px)' },
-          {
-            clipPath: 'inset(-12px -12px -12px -10px)',
-            duration: 0.75,
-            stagger: 0.12,
-            clearProps: 'clipPath',
-          },
-        ),
-      { marks: axes },
-    );
-  }
-  for (const clock of many('.annual-clock svg')) {
-    scene(clock, (t) =>
-      t.fromTo(
-        clock.querySelector('[data-ink]'),
-        { attr: { 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 } },
-        { attr: { 'stroke-dashoffset': 0 }, duration: 0.9 },
-      ),
-    );
+  for (const table of many('[data-cushion]')) {
+    const bars = many('.cushion-bar i', table);
+    scene(table, (t) => drawBars(t, bars), { marks: bars });
   }
   // Start the whole comparison together. Registering adjacent rows as
   // separate scenes would finish row one the moment row two enters.
@@ -526,30 +483,6 @@ export function readingMotion() {
       },
       { marks: many('.delta-track', group) },
     );
-  }
-  for (const river of many('.job-river')) {
-    const parts = many('i', river);
-    scene(river, (t) => drawBars(t, parts), { marks: parts });
-  }
-  for (const host of many('.fork-graphic')) {
-    scene(host.querySelector('svg')!, (t) => {
-      many('svg g', host).forEach((branch, i) => {
-        const col = many('.two-ledgers>div', host)[i]!;
-        const paths = many('path', branch);
-        const at = i * 0.45;
-        t.fromTo(
-          i ? paths : paths.reverse(),
-          { attr: { 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 } },
-          { attr: { 'stroke-dashoffset': 0 }, duration: 0.6, stagger: 0.012 },
-          at,
-        ).fromTo(
-          col.querySelector('.ledger-sum'),
-          { '--arrival': 0 },
-          { '--arrival': 1, duration: 0.45 },
-          at + 0.5,
-        );
-      });
-    });
   }
   // One light per focus line, all set off together: one scene per figure.
   const wires = new Map<SVGSVGElement, { path: SVGPathElement; point: SVGCircleElement }[]>();

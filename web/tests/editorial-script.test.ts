@@ -114,7 +114,6 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
       // Verify active British spellings appear in the reading flow
       const readingText = extractMainReadingText(script);
       expect(readingText).toContain('modelled');
-      expect(script.segments.payAndProtection.safetyNetDivider).toContain('Labour');
     }
   });
 
@@ -133,7 +132,7 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
       expect(script.segments.exposure.persistentDisclaimer).toBe(PERSISTENT_EXPOSURE_DISCLAIMER);
       expect(script.segments.peopleAndTasks.taskVsHoursDisclaimer).toBe(TASK_VS_HOURS_DISCLAIMER);
       expect(script.segments.businesses.unitChangeAnnouncement).toContain('Unit change:');
-      expect(script.segments.payAndProtection.unitChangeAnnouncement).toContain('Annual pay per employee · 2025 euros');
+      expect(script.segments.households.pay).toMatch(/^Modelled take-home pay .* in 2025, about €\d\d of every €100 earned\.$/);
     }
   });
 
@@ -166,9 +165,9 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
     expect(fullText).toContain('9.45%');
     expect(fullText).toContain(SECTORAL_GAP_NON_CAUSAL_NOTE);
     expect(script.segments.acrossEurope.tieNote).toBeNull();
-    expect(script.segments.payAndProtection.safetyNetContext).toContain('37%');
-    expect(script.segments.householdsAndFinances.headline).toContain('5.2%');
-    expect(script.segments.householdsAndFinances.homeLoanNote).toContain('28.1%');
+    expect(script.segments.households.support).toContain('37%');
+    expect(script.segments.households.arrears).toContain('5.2%');
+    expect(script.segments.households.homeLoan).toContain('28.1%');
     expect(script.ui.networkErrorFallback).toBe("We couldn't load Spain. Try again.");
     expect(formatNetworkErrorFallback('Spain')).toBe("We couldn't load Spain. Try again.");
   });
@@ -186,8 +185,6 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
     expect(fullText).toContain('52.79%');
     expect(fullText).toContain('38%');
     expect(fullText).toContain('3.0%');
-    expect(fullText).toContain('84.74%');
-    expect(fullText).toContain('−3.70%');
     expect(fullText).toContain('24.8% of people lived in a home owned with a loan');
     expect(fullText).toContain('ISCO 5244');
     expect(fullText).toContain('mining and energy supply in Ireland');
@@ -228,9 +225,9 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
     for (const slug of ['el', 'cy', 'lv'] as const) {
       const bundle = getTerritoryBySlug(slug)!;
       const script = buildReportScript(bundle, euSummary, sources, occupations);
-      expect(script.segments.payAndProtection.caveatNotes.join(' ')).toContain('ISCO 5244');
-      expect(script.segments.payAndProtection.caveatNotes.join(' ')).toContain('contact centre');
-      expect(script.segments.payAndProtection.caveatNotes.join(' ')).toContain('leave them out of the pay average');
+      expect(script.segments.households.payCaveats.join(' ')).toContain('ISCO 5244');
+      expect(script.segments.households.payCaveats.join(' ')).toContain('contact centre');
+      expect(script.segments.households.payCaveats.join(' ')).toContain('not in these amounts');
     }
 
     // Latvia 23rd / 23rd identical rank label
@@ -283,7 +280,7 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
     }
   });
 
-  it('produces clean British English Ch. 05A pay-gate fallback copy for reference_only and deferred_to_protection', () => {
+  it('produces clean British English Ch. 06 pay-gate fallback copy for reference_only and deferred_to_protection', () => {
     const spain = getTerritoryBySlug('es')!;
 
     const refOnlyBundle: TerritoryBundle = {
@@ -298,10 +295,10 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
       },
     };
     const refScript = buildReportScript(refOnlyBundle, euSummary, sources, occupations);
-    expect(refScript.segments.payAndProtection.payGateStatus).toBe('reference_only');
-    expect(refScript.segments.payAndProtection.body).toContain('published average annual wage');
-    expect(refScript.segments.payAndProtection.body).toContain('€30,192');
-    expect(buildPayGateFallbackCopy(refOnlyBundle)).toBe(refScript.segments.payAndProtection.body);
+    expect(refScript.segments.households.payGateStatus).toBe('reference_only');
+    expect(refScript.segments.households.pay).toContain('published average annual wage');
+    expect(refScript.segments.households.pay).toContain('€30,192');
+    expect(buildPayGateFallbackCopy(refOnlyBundle)).toBe(refScript.segments.households.pay);
 
     const deferredBundle: TerritoryBundle = {
       ...spain,
@@ -315,11 +312,11 @@ describe('Editorial Script & Parametric Territory Bindings (All 28 Territories)'
       },
     };
     const deferredScript = buildReportScript(deferredBundle, euSummary, sources, occupations);
-    expect(deferredScript.segments.payAndProtection.payGateStatus).toBe('deferred_to_protection');
-    expect(deferredScript.segments.payAndProtection.body).toContain('support for people out of work');
-    expect(deferredScript.segments.payAndProtection.safetyNetContext).toContain('37%');
+    expect(deferredScript.segments.households.payGateStatus).toBe('deferred_to_protection');
+    expect(deferredScript.segments.households.pay).toContain('We cannot yet split pay in Spain');
+    expect(deferredScript.segments.households.support).toContain('37%');
 
-    for (const text of [refScript.segments.payAndProtection.body, deferredScript.segments.payAndProtection.body]) {
+    for (const text of [refScript.segments.households.pay, deferredScript.segments.households.pay]) {
       for (const { regex } of US_SPELLING_PATTERNS) {
         expect(regex.test(text)).toBe(false);
       }

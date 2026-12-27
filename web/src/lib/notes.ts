@@ -71,14 +71,14 @@ const CHAPTERS: Array<{ label: string; anchor: string; figures: EvidenceFigureId
   },
 ];
 
-/** Chapters 05 and 06 take the remaining (context) figures in catalogue order. */
+/** Chapters 05 to 07 take the remaining figures, in catalogue order. */
 function chapterFor(id: EvidenceFigureId): { label: string; anchor: string } {
-  if(id==='one-year') return {label:'07 · 2027 stress test',anchor:'#impact'};
+  if (id === 'one-year') return { label: '05–07 · 2027 stress test', anchor: '#impact' };
   const hit = CHAPTERS.find((c) => c.figures.includes(id));
   if (hit) return hit;
-  return id.startsWith('housing') || id === 'public-finances'
-    ? { label: '06 · Households & public finances', anchor: '#households-finances' }
-    : { label: '05 · Pay & protection', anchor: '#pay-protection' };
+  return id === 'public-finances'
+    ? { label: '07 · Government', anchor: '#public-accounts' }
+    : { label: '06 · Households', anchor: '#households-finances' };
 }
 
 export function buildNotes(catalog: EvidenceCatalog): NotesModel {

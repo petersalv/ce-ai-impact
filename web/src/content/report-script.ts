@@ -3,7 +3,7 @@
  *
  * Strictly British English (labour, modelled, centre, programme).
  * Binds 100% to verified typed payloads generated from read-only English/ data.
- * Main reading flow across all 9 narrative segments stays reviewed for clarity
+ * Main reading flow across all 8 narrative segments stays reviewed for clarity
  * for EU-27, Spain, and every other EU member state.
  */
 
@@ -12,7 +12,6 @@ import {
   formatCount,
   formatEur,
   formatEurCompactFromMeur,
-  formatSignedPercent,
   formatCoveragePercent,
   formatOrdinal,
   formatPercent,
@@ -136,39 +135,24 @@ export interface AcrossEuropeSegment extends ReportSegmentBase {
   transition: string;
 }
 
-export interface PayAndProtectionSegment extends ReportSegmentBase {
-  id: 'pay-protection';
-  question: string;
-  headline: string;
-  unitChangeAnnouncement: string;
-  payGateStatus: PayGateResult['status'];
-  body: string;
-  safetyNetDivider: string;
-  safetyNetContext: string;
-  payBasisNote: string;
-  /** Mean gross pay to read beside the exposed figure; null when pay is not split. */
-  averagePayNote: string | null;
-  /** Says why the story turns from counting people to their pay. */
-  payLead: string | null;
-  supportNote: string;
-  spendingDetail: string;
-  caveatNotes: string[];
-  transition: string;
-}
-
-export interface HouseholdsAndFinancesSegment extends ReportSegmentBase {
+/**
+ * Chapter 06, the observed part: pay, support, arrears and mortgages. The
+ * one-year exercise that opens the chapter has its own script (stress-test.ts).
+ */
+export interface HouseholdsSegment extends ReportSegmentBase {
   id: 'households-finances';
-  question: string;
-  headline: string;
-  forecastHeading: string;
-  publicFinancesNote: string;
-  surveyNote: string;
-  residenceNote: string | null;
-  homeLoanNote: string | null;
-  accountsQuestion: string;
-  accountsBody: string;
-  accountsUnitNote: string;
-  transition: string;
+  payGateStatus: PayGateResult['status'];
+  /** Take-home pay in 2025 euros, or why it is not split. */
+  pay: string;
+  /** The jobs whose pay is missing from the amounts. */
+  payCaveats: string[];
+  support: string;
+  spending: string;
+  arrears: string;
+  arrearsBasis: string;
+  homeLoan: string | null;
+  /** Why the surveys and the workplace figures count different people. */
+  residence: string | null;
 }
 
 export interface ClosingSegment extends ReportSegmentBase {
@@ -234,8 +218,7 @@ export interface ReportScript {
     peopleAndTasks: PeopleAndTasksSegment;
     exposure: ExposureSegment;
     acrossEurope: AcrossEuropeSegment;
-    payAndProtection: PayAndProtectionSegment;
-    householdsAndFinances: HouseholdsAndFinancesSegment;
+    households: HouseholdsSegment;
     closing: ClosingSegment;
   };
   ui: ReportUiCopy;
@@ -272,7 +255,7 @@ export function buildPayGateFallbackCopy(territory: TerritoryBundle): string {
   ) {
     return `We cannot yet split pay in ${placeName(territory.name)} into take-home pay, tax and contributions. The published average annual wage for ${payGate.priceYear} is ${formatEur(payGate.referenceMeanWage2025Eur)}.`;
   }
-  return `We cannot yet split pay in ${placeName(territory.name)} into take-home pay, tax and contributions. This chapter starts with support for people out of work.`;
+  return `We cannot yet split pay in ${placeName(territory.name)} into take-home pay, tax and contributions.`;
 }
 
 function buildKeyFindingsContrastItem(
@@ -350,16 +333,6 @@ function buildKeyFindingsContrastItem(
     targetAnchor: '#across-europe',
     dataNature: 'Model estimate',
   };
-}
-
-/** Sets gross pay in exposed occupations against the average; under 1% counts as level. */
-function comparePay(gross: number, mean: number): string {
-  const gap = (gross / mean - 1) * 100;
-  const place =
-    Math.abs(gap) < 1
-      ? 'about the same as'
-      : `${formatPercent(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'}`;
-  return `Gross pay is ${place} the average for all covered employees, ${formatEur(mean)}.`;
 }
 
 function buildAcrossEuropeHeadline(
@@ -640,13 +613,10 @@ export function buildReportScript(
     tieNote,
     caveatNotes: acrossEuropeCaveats,
     transition:
-      territory.payAndProtection.payGate.status === 'reconciled_2025_valued' &&
-      territory.payAndProtection.payGate.perValuedWorker2025Eur
-        ? 'Who depends on their pay?'
-        : 'The rankings tell us about work. What support do people receive when they are out of work?',
+      `What if all ${formatCompactCount(territory.exposure.exposedEmployees)} lost their jobs for a year?`,
   };
 
-  // 6. Ch. 05 · Pay & protection
+  // 6. Ch. 06 · Households: what surveys and accounts say today.
   const { payGate, shortTermBenefitCoveragePct2025: coverage } = territory.payAndProtection;
   const pay = payGate.status === 'reconciled_2025_valued' ? payGate.perValuedWorker2025Eur : null;
   const place = territory.isEu ? 'the EU' : placeName(territory.name);
@@ -656,90 +626,43 @@ export function buildReportScript(
     ? coverage !== null && coverage < 50 ? ', fewer than half' : ''
     : euBenefit === null ? ` in ${place}` : ` in ${place}, compared with ${formatCoveragePercent(euBenefit)} across the EU`;
   const payCaveats: string[] = [];
-  if (pay && excludedSectors) {
+  if (pay && excludedSectors) payCaveats.push(`These amounts exclude ${excludedSectors}.`);
+  if (pay && payGate.hasUnvaluedExclusion)
     payCaveats.push(
-      `Pay also excludes ${excludedSectors}.`,
-    );
-  }
-  if (pay && payGate.hasUnvaluedExclusion) {
-    payCaveats.push(
-      `Exposure includes ${formatCount(payGate.excludedUnvaluedEmployees)} contact centre salespeople (ISCO 5244)${territory.isEu ? ' in Greece, Cyprus and Latvia' : ''}. Their pay falls below the tax tables, so we leave them out of the pay average.`,
-    );
-  }
-  if (territory.geo === 'LU')
-    payCaveats.push(
-      'Workplace estimates include cross-border commuters. The surveys below cover residents.',
+      `Comparable pay is missing for ${formatCount(payGate.excludedUnvaluedEmployees)} contact centre salespeople (ISCO 5244)${territory.isEu ? ' in Greece, Cyprus and Latvia' : ''}. They count in the unemployment figures but not in these amounts.`,
     );
   const hf = territory.householdsAndFinances;
-  const payAndProtection: PayAndProtectionSegment = {
-    id: 'pay-protection',
-    indexLabel: '05 · Pay & protection',
-    title: 'Pay & protection',
-    surface: 'paper',
-    question: 'Who receives support?',
-    headline: pay ? 'From gross pay to take-home pay' : 'Support between jobs',
-    unitChangeAnnouncement: pay
-      ? 'Annual pay per employee · 2025 euros'
-      : 'Labour market context',
+  const households: HouseholdsSegment = {
+    id: 'households-finances',
+    indexLabel: '06 · Households',
+    title: 'Households',
+    surface: 'ink',
     payGateStatus: payGate.status,
-    body: pay
-      ? `In highly exposed occupations, employees keep about ${formatEur((100 * pay.netTakeHome) / pay.gross)} of every €100 after tax and contributions.`
+    pay: pay
+      ? `Modelled take-home pay in these jobs averaged ${formatEur(pay.netTakeHome)} in 2025, about ${formatEur((100 * pay.netTakeHome) / pay.gross)} of every €100 earned.`
       : buildPayGateFallbackCopy(territory),
-    safetyNetDivider: 'Labour market context',
-    safetyNetContext:
+    payCaveats,
+    support:
       coverage === null
         ? `There is no comparable figure for ${place}.`
         : `Among people aged 15–\u206074 unemployed for under a year, ${formatCoveragePercent(coverage)} reported receiving benefits or assistance${supportComparison}.`,
-    payBasisNote: 'Modelled average for highly exposed occupations.',
-    // The Irish and Portuguese means come from national totals, which keep the
-    // sections that the exposure estimate leaves out.
-    averagePayNote:
-      pay && payGate.referenceMeanWage2025Eur !== null
-        ? !territory.isEu && excludedSectors
-          ? `Average gross pay across all employees, including ${excludedSectors}, is ${formatEur(payGate.referenceMeanWage2025Eur)}.`
-          : comparePay(pay.gross, payGate.referenceMeanWage2025Eur)
-        : null,
-    payLead: pay
-      ? 'Households receive take-home pay. Governments collect tax and contributions. A year without those wages would affect both budgets.'
-      : null,
-    supportNote: `${pay ? 'If wages stopped, benefits could cushion the loss. ' : ''}The 2025 survey measures how many people received support. Chapter 07 looks at how much income benefits could replace.`,
-    spendingDetail: `In 2024, spending on regular cash benefits for full unemployment totalled ${formatEurCompactFromMeur(support.expenditureMeur2024)}. That works out at ${formatEur(support.eurosPerUnemployed2024)} per unemployed person, including people who received nothing.`,
-    caveatNotes: payCaveats,
-    transition:
-      hf.housingArrearsPct2025 === null
-        ? 'What do the public accounts tell us?'
-        : 'Who is already struggling to pay for housing?',
-  };
-
-  const householdsAndFinances: HouseholdsAndFinancesSegment = {
-    id: 'households-finances',
-    indexLabel: '06 · Households & public finances',
-    title: 'Households & public finances',
-    surface: 'paper',
-    question: 'Late rent and mortgage payments.',
-    headline:
+    spending: `In 2024, spending on regular cash benefits for full unemployment totalled ${formatEurCompactFromMeur(support.expenditureMeur2024)}. That works out at ${formatEur(support.eurosPerUnemployed2024)} per unemployed person, including people who received nothing.`,
+    arrears:
       hf.housingArrearsPct2025 === null
         ? `No comparable housing figure is available for ${place}.`
         : `In 2025, ${formatPercent(hf.housingArrearsPct2025, 1)} of people in ${place} lived in households that fell behind on rent or mortgage payments for financial reasons.`,
-    forecastHeading: 'European Commission forecast · 2027',
-    publicFinancesNote: `Gross public debt ${formatPercent(hf.forecastGrossDebtPctGdp2027)} of GDP. Government balance ${formatSignedPercent(hf.forecastPublicBalancePctGdp2027)} of GDP.`,
-    surveyNote:
+    arrearsBasis:
       'This survey covers the wider population, including people in work. It asks about the previous 12 months.',
-    residenceNote:
-      territory.geo === 'LU'
-        ? 'This survey counts residents. The workplace figures include cross-border commuters.'
-        : null,
-    homeLoanNote:
+    homeLoan:
       hf.ownersWithLoanPct === null
         ? null
         : hf.ownersWithLoanPct < 10
           ? `Few people have a mortgage to pay when wages stop: ${formatPercent(hf.ownersWithLoanPct, 1)} lived in a home owned with a loan.`
           : `Mortgage payments continue when pay stops. ${formatPercent(hf.ownersWithLoanPct, 1)} of people lived in a home owned with a loan.`,
-    accountsQuestion: 'Where would public finances start?',
-    accountsBody:
-      'If wages stopped, governments would collect less tax and spend more on benefits. The Commission’s 2027 forecast gives us a baseline for both debt and the annual balance.',
-    accountsUnitNote: `Both figures are shares of gross domestic product (GDP).`,
-    transition: `What does high exposure mean for the ${formatCompactCount(territory.exposure.exposedEmployees)} employees we counted?`,
+    residence:
+      territory.geo === 'LU'
+        ? 'These surveys count residents. The workplace figures include cross-border commuters.'
+        : null,
   };
 
   const closingContextLine = territory.isEu
@@ -826,8 +749,7 @@ export function buildReportScript(
       peopleAndTasks,
       exposure,
       acrossEurope,
-      payAndProtection,
-      householdsAndFinances,
+      households,
       closing,
     },
     ui,
@@ -835,7 +757,7 @@ export function buildReportScript(
 }
 
 /**
- * Extracts the complete main reading flow across all 9 narrative segments,
+ * Extracts the complete main reading flow across all 8 narrative segments,
  * including transitions, unit-change announcements, disclaimers, and territory caveats.
  */
 export function extractMainReadingText(script: ReportScript): string {
@@ -881,28 +803,14 @@ export function extractMainReadingText(script: ReportScript): string {
     ...s.acrossEurope.caveatNotes,
     s.acrossEurope.transition,
 
-    s.payAndProtection.question,
-    s.payAndProtection.headline,
-    s.payAndProtection.unitChangeAnnouncement,
-    ...(s.payAndProtection.payLead ? [s.payAndProtection.payLead] : []),
-    s.payAndProtection.body,
-    s.payAndProtection.safetyNetContext,
-    s.payAndProtection.payBasisNote,
-    ...(s.payAndProtection.averagePayNote ? [s.payAndProtection.averagePayNote] : []),
-    s.payAndProtection.supportNote,
-    ...s.payAndProtection.caveatNotes,
-    s.payAndProtection.transition,
-
-    s.householdsAndFinances.question,
-    s.householdsAndFinances.headline,
-    s.householdsAndFinances.surveyNote,
-    ...(s.householdsAndFinances.homeLoanNote ? [s.householdsAndFinances.homeLoanNote] : []),
-    ...(s.householdsAndFinances.residenceNote ? [s.householdsAndFinances.residenceNote] : []),
-    s.householdsAndFinances.accountsQuestion,
-    s.householdsAndFinances.accountsBody,
-    s.householdsAndFinances.publicFinancesNote,
-    s.householdsAndFinances.accountsUnitNote,
-    s.householdsAndFinances.transition,
+    s.households.pay,
+    ...s.households.payCaveats,
+    s.households.support,
+    s.households.spending,
+    s.households.arrears,
+    s.households.arrearsBasis,
+    ...(s.households.homeLoan ? [s.households.homeLoan] : []),
+    ...(s.households.residence ? [s.households.residence] : []),
 
     s.closing.headline,
     ...s.closing.takeaways,
@@ -912,7 +820,7 @@ export function extractMainReadingText(script: ReportScript): string {
 }
 
 /**
- * Counts words in the main reading flow across all 9 narrative segments.
+ * Counts words in the main reading flow across all 8 narrative segments.
  */
 export function countMainReadingWords(script: ReportScript): number {
   const text = extractMainReadingText(script);

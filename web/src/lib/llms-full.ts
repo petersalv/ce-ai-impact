@@ -1,13 +1,13 @@
 /**
  * llms-full.txt (https://llmstxt.org): the main reading of every report in one
  * Markdown file, for AI assistants that read a site in one pass. It repeats the
- * report script word for word, so it says nothing the pages do not say.
+ * scripts of the pages word for word, so it says nothing the pages do not say.
  * The interactive parts (evidence panels, charts, search) stay on
  * the pages, which every report links to.
  */
 import { SECTORAL_GAP_NON_CAUSAL_NOTE, type ReportScript } from '../content/report-script';
-import { payslip } from './context';
-import { formatEur } from './format';
+import { stressTest } from '../content/stress-test';
+import { formatEur, formatPercent as pct } from './format';
 import { buildLlmsIntro } from './llms';
 import { buildReportDescription, resolveSiteUrl } from './site';
 import type { EuSummary, TerritoryBundle } from './types';
@@ -29,7 +29,8 @@ export function buildReportMarkdown(report: LlmsFullReport, site: URL | undefine
   const { territory, script } = report;
   const s = script.segments;
   const name = territory.isEu ? 'EU-27' : territory.name;
-  const pay = payslip(territory);
+  const year = stressTest(territory);
+  const { x } = year;
   return [
     `## ${name}`,
     '',
@@ -79,30 +80,46 @@ export function buildReportMarkdown(report: LlmsFullReport, site: URL | undefine
       ...s.acrossEurope.caveatNotes,
     ),
     ...chapter(
-      s.payAndProtection.title,
-      s.payAndProtection.question,
-      s.payAndProtection.headline,
-      ...(s.payAndProtection.payLead ? [s.payAndProtection.payLead] : []),
-      s.payAndProtection.body,
-      s.payAndProtection.safetyNetContext,
-      s.payAndProtection.payBasisNote,
-      pay &&
-        s.payAndProtection.averagePayNote &&
-        `Gross pay in highly exposed occupations averages ${formatEur(pay.gross)} a year, in 2025 euros. ${s.payAndProtection.averagePayNote}`,
-      s.payAndProtection.supportNote,
-      ...s.payAndProtection.caveatNotes,
+      year.jobs.title,
+      year.jobs.claim,
+      s.acrossEurope.transition,
+      year.jobs.premise,
+      year.jobs.limit,
+      year.jobs.unemploymentClaim,
+      `Forecast ${pct(x.rate[0])}, stress test ${pct(x.rate[1])}. ${year.people.unemployed} people out of work in the 2027 forecast, plus ${year.people.exposed} in the stress test.`,
+      year.jobs.scopeNote,
+      year.jobs.educationClaim,
+      ...year.jobs.groups.map((g) => `${g.label}: ${pct(g.base)} to ${pct(g.stress)}.`),
+      year.jobs.educationNote,
     ),
     ...chapter(
-      s.householdsAndFinances.title,
-      s.householdsAndFinances.question,
-      s.householdsAndFinances.headline,
-      s.householdsAndFinances.surveyNote,
-      s.householdsAndFinances.homeLoanNote,
-      s.householdsAndFinances.residenceNote,
-      s.householdsAndFinances.accountsQuestion,
-      s.householdsAndFinances.accountsBody,
-      s.householdsAndFinances.publicFinancesNote,
-      s.householdsAndFinances.accountsUnitNote,
+      s.households.title,
+      year.households.claim,
+      s.households.pay,
+      ...s.households.payCaveats,
+      ...year.households.ledger.map((row) => `${row.label}: ${row.value}.`),
+      year.households.note,
+      `${year.households.cushionBody} ${name}: ${formatEur(year.households.spending)}. ${year.households.cushionNote}`,
+      `${year.households.arrearsClaim} From ${pct(x.arrears[0])} to ${pct(x.arrears[1])} of people. ${year.households.arrearsNote}`,
+      year.households.arrearsCaution,
+      s.households.support,
+      s.households.spending,
+      s.households.arrears,
+      s.households.arrearsBasis,
+      s.households.homeLoan,
+      s.households.residence,
+    ),
+    ...chapter(
+      year.government.title,
+      year.government.claim,
+      `Tax and contributions lost: ${year.government.receipts}. Gross benefits paid: ${year.government.benefits}.`,
+      year.government.overlap,
+      year.government.gdp,
+      year.government.deficitClaim,
+      year.government.surplusNote,
+      `Public debt: ${pct(x.debt[0])} to ${pct(x.debt[1])} of GDP. ${year.government.basis}`,
+      year.government.gdpShare,
+      year.government.benefitTax,
     ),
     `### ${s.closing.title}`,
     '',

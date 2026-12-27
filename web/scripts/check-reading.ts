@@ -118,13 +118,15 @@ try {
         'across-europe',
         'across-europe-ranks',
         'eu-concentration',
-        'pay-protection',
-        'households-finances',
         'impact',
         'workless',
+        'education',
+        'households-finances',
         'flows',
-        'borrowing',
         'arrears',
+        'support',
+        'public-accounts',
+        'borrowing',
         'closing',
         'conclusion',
       ];
@@ -150,9 +152,13 @@ try {
             target: document.querySelector<HTMLElement>(a.hash)?.innerText,
           }),
         ),
-        gross: document.querySelector('.pay-total strong')?.textContent,
+        pay: document.querySelector('#pay-protection')?.textContent,
+        claims: ['households-finances', 'public-accounts'].map(
+          (id) => document.querySelector(`#${id} h2`)?.textContent,
+        ),
+        dots: [...document.querySelectorAll('.dot-field i')].map((dot) => dot.className),
         sums: Array.from(document.querySelectorAll('.final-sums strong'), (el) => el.textContent),
-        surplus: document.querySelector('#borrowing .story-note')?.textContent,
+        surplus: document.querySelector('#borrowing .story-copy')?.textContent,
 
         noReplay:
           !document.querySelector('.rewatch') && !document.body.innerText.includes('Replay chart'),
@@ -210,8 +216,24 @@ try {
       )
         fail('missing or inconsistent finding at ' + hash);
     }
-    if (check.gross !== formatEur(t.payAndProtection.payGate.perValuedWorker2025Eur!.gross))
-      fail('inconsistent gross pay');
+    if (
+      !check.pay?.includes(
+        formatEur(t.payAndProtection.payGate.perValuedWorker2025Eur!.netTakeHome),
+      )
+    )
+      fail('inconsistent take-home pay');
+    if (
+      !check.claims[0]?.includes(formatEurCompactFromMeur(x.loss)) ||
+      !check.claims[1]?.includes(formatEurCompactFromMeur(x.borrowing))
+    )
+      fail('incorrect headline amounts in 06 or 07');
+    const dots = (name: string) => check.dots.filter((dot) => dot === name).length;
+    if (
+      check.dots.length !== 100 ||
+      dots('dot-before') !== Math.round(x.rate[0]) ||
+      dots('dot-before') + dots('dot-added') !== Math.round(x.rate[1])
+    )
+      fail('incorrect dots in 05');
     if (
       check.sums[0] !== '−' + formatEurCompactFromMeur(x.loss) ||
       check.sums[1] !== '+' + formatEurCompactFromMeur(x.borrowing)

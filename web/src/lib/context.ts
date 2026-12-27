@@ -1,13 +1,13 @@
 import type { EuSummary, TerritoryBundle } from './types';
-import { formatCoveragePercent, formatPercent, formatEur } from './format';
+import { formatCoveragePercent, formatPercent } from './format';
 
 export const contextAnchors = {
-  'annual-pay': '#pay-protection',
+  'annual-pay': '#households-finances',
   'benefit-coverage': '#support',
   'benefit-spending': '#support',
-  'housing-arrears': '#households-finances',
-  'housing-loans': '#households-finances',
-  'public-finances': '#public-accounts',
+  'housing-arrears': '#arrears',
+  'housing-loans': '#support',
+  'public-finances': '#borrowing',
   'one-year': '#impact',
 } as const;
 
@@ -51,14 +51,9 @@ export function payslip(t: TerritoryBundle) {
   const pay = gate.status === 'reconciled_2025_valued' ? gate.perValuedWorker2025Eur : null;
   if (!pay) return null;
   const parts = [
-    { label: 'Take-home pay', value: pay.netTakeHome, style: 'net' },
-    { label: 'Income tax', value: pay.incomeTax, style: 'tax' },
-    { label: 'Employee contributions', value: pay.employeeContributions, style: 'social' },
-  ].map((p) => ({ ...p, amount: formatEur(p.value), share: (100 * p.value) / pay.gross }));
-  return {
-    ...pay,
-    parts,
-    employerWidth: (100 * pay.employerContributionsOutsideGross) / pay.gross,
-    rounded: parts.reduce((s, p) => s + Math.round(p.value), 0) !== Math.round(pay.gross),
-  };
+    { label: 'Take-home pay', value: pay.netTakeHome },
+    { label: 'Income tax', value: pay.incomeTax },
+    { label: 'Employee contributions', value: pay.employeeContributions },
+  ].map((p) => ({ ...p, share: (100 * p.value) / pay.gross }));
+  return { ...pay, parts };
 }

@@ -1,330 +1,373 @@
-.economics {
+/* Chapters 05 to 07: one year without pay. Each figure below is finished at 1;
+   islands/stress-scenes.ts moves the custom properties with the scroll. */
+.exercise {
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
-.economics .story-copy {
-  gap: 12px;
+.report-layout main .exercise h2.claim {
+  max-width: 18ch;
+  font-size: clamp(35px, 4.3vw, 64px);
+  line-height: 1.06;
+  text-wrap: balance;
 }
-.economics .story-copy .giant {
-  font-family: var(--font-body);
-  font-size: clamp(2.6rem, 12vw, 5.25rem);
-  letter-spacing: -0.065em;
+/* A second step inside a chapter: space, no rule. */
+.stress-step {
+  margin-top: clamp(56px, 7vw, 104px);
 }
-.economics .context-warning {
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--surface-muted);
+.report-layout main .exercise .story-pair {
+  align-items: start;
 }
-.economics table {
-  border-collapse: collapse;
-  width: 100%;
-  text-align: left;
-}
-.economics caption {
-  font-size: 1rem;
-  font-weight: 550;
-  line-height: 1.4;
-  text-align: left;
-  padding-bottom: 16px;
-}
-.economics th,
-.economics td {
-  padding: 10px 0;
-  font-weight: 450;
-  font-size: clamp(0.93rem, 1.3vw, 1.15rem);
-  line-height: 1.35;
-  border-bottom: 1px solid var(--surface-border);
-}
-.economics td {
-  text-align: right;
-  font-weight: 600;
-  white-space: nowrap;
-  padding-left: 8px;
-}
-.story .payslip {
-  background: var(--color-plate);
-  border: 1px solid var(--surface-border);
-  border-top: 3px solid var(--color-signal);
-  padding: clamp(14px, 2.4vw, 32px);
-  position: relative;
-}
-.payslip::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 6px;
-  background: repeating-linear-gradient(115deg, var(--surface-border) 0 1px, transparent 1px 5px);
-}
-.pay-total {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  font-weight: 500;
-  line-height: 1.25;
-  margin: 14px 0 8px;
-}
-.pay-total strong {
-  font-size: clamp(1.65rem, 3vw, 2.6rem);
-  letter-spacing: -0.055em;
-  font-weight: 600;
-}
-.story .payslip .pay-average {
-  margin: 0 0 14px;
-  font-size: 0.94rem;
-  line-height: 1.45;
-}
-.pay-band {
-  display: flex;
-  height: clamp(36px, 4vw, 56px);
-  position: relative;
-  isolation: isolate;
-}
-.pay-band i + i {
-  box-shadow: inset 2px 0 var(--color-plate);
-}
-.net {
-  background: var(--color-signal);
-}
-/* Fine engraved lines on the net amount echo the atlas without changing its extent. */
-.pay-band .net {
-  background:
-    repeating-radial-gradient(
-      ellipse at 30% 160%,
-      transparent 0 6px,
-      #ffffff35 7px,
-      transparent 8px 11px
-    ),
-    repeating-radial-gradient(
-      ellipse at 75% -80%,
-      transparent 0 6px,
-      #ffffff29 7px,
-      transparent 8px 11px
-    ),
-    var(--color-signal);
-}
-.tax {
-  background: var(--color-ink);
-}
-.social {
-  background: repeating-linear-gradient(
-    115deg,
-    var(--color-muted-paper) 0 2px,
-    transparent 2px 4px
-  );
-  outline: 1px solid var(--color-muted-paper);
-  outline-offset: -1px;
-}
-.payslip th i {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 8px;
-}
-.payslip tbody tr:first-child {
-  color: var(--color-signal);
-}
-.payslip tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.pay-toggle {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  cursor: pointer;
-  font-size: 0.875rem;
-  color: var(--surface-muted);
-}
-.pay-toggle input {
-  appearance: none;
-  width: 36px;
-  height: 20px;
-  margin: 0;
-  border: 1px solid currentColor;
-  border-radius: 20px;
-  cursor: pointer;
-  color: inherit;
-  background: var(--color-paper);
-}
-.pay-toggle input::before {
-  content: '';
-  display: block;
-  width: 14px;
-  height: 14px;
-  margin: 2px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.pay-toggle input:checked {
-  color: var(--color-signal);
-}
-.pay-toggle input:checked::before {
-  transform: translateX(16px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='paused']) .pay-toggle input::before {
-    transition: transform 0.12s ease-out;
-  }
-}
-@media (forced-colors: active) {
-  .pay-toggle input {
-    appearance: auto;
-  }
-  .pay-toggle input::before {
-    display: none;
-  }
-}
-.fraction,
-.pay-toggle {
-  display: none;
-}
-@supports selector(:has(input)) {
-  .pay-toggle {
-    display: flex;
-  }
-  .payslip:has(:checked) .money {
-    display: none;
-  }
-  .payslip:has(:checked) .fraction {
-    display: inline;
-  }
-}
-.employer {
+.exercise .context-warning {
   color: var(--surface-muted);
   font-size: 0.9rem;
-  margin: 20px 0 8px;
-  border-top: 1px dashed;
-  padding-top: 10px;
+  line-height: 1.5;
 }
-.employer .pay-total {
-  margin: 0;
+
+/* The year: one petal is a month of pay. */
+.annual-clock {
+  --year: 1;
+  text-align: center;
 }
-.employer strong {
-  font-size: 1.125rem;
-  letter-spacing: -0.02em;
-}
-.bracket {
+.annual-clock svg {
   display: block;
-  border: solid currentColor;
-  border-width: 0 2px 2px;
-  height: 8px;
-  margin: 6px 0;
+  width: min(84%, 420px);
+  margin: auto;
 }
-.survey-plot :is(table, caption, tbody) {
+.clock-ring {
+  stroke: var(--color-warm);
+  stroke-width: 3;
+  stroke-dasharray: 1px 1px;
+  stroke-dashoffset: calc((1 - var(--year)) * 1px);
+}
+.clock-month {
+  --lit: clamp(0, 1 - (var(--year) * 12 - var(--month)), 1);
+  fill: var(--color-warm);
+  fill-opacity: calc(0.6 * var(--lit));
+  stroke: var(--color-warm);
+  stroke-opacity: calc(0.3 + 0.7 * var(--lit));
+}
+.clock-hand {
+  stroke: var(--color-warm);
+  stroke-width: 2.5;
+  transform: rotate(calc(var(--year) * 360deg));
+  transform-origin: 0 0;
+}
+.annual-clock figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 18px;
+}
+.clock-date {
+  color: var(--color-warm);
+  font: 500 15px/1.4 var(--font-mono);
+}
+
+/* The labour force in a hundred dots. */
+.rate-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font: 600 clamp(26px, 2.4vw, 36px)/1 var(--font-display);
+}
+.rate-change strong {
+  color: var(--color-warm);
+  font: 600 clamp(60px, 16.5vw, 104px)/1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.workforce-dots {
+  --filled: 1;
+}
+.dot-field {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-template-columns: repeat(20, 1fr);
+  grid-auto-flow: column;
+  gap: clamp(4px, 0.55vw, 8px);
+  margin-bottom: 18px;
+  forced-color-adjust: none;
+}
+.dot-field i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1f4256;
+}
+.dot-field .dot-before {
+  background: #8fb3c2;
+}
+.dot-added {
+  overflow: hidden;
+}
+.dot-added::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-warm);
+  opacity: clamp(0, var(--filled) * var(--added) - var(--n), 1);
+}
+.workforce-dots figcaption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+.workforce-dots figcaption .story-note {
+  grid-column: 1 / -1;
+}
+.dot-key {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.dot-key::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #8fb3c2;
+  forced-color-adjust: none;
+}
+.dot-key--added::before {
+  background: var(--color-warm);
+}
+.dot-key strong {
+  display: block;
+  font: 600 clamp(27px, 2.6vw, 38px)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* One year of pay parts in two (06), and two losses meet in one (07). */
+.year-of-pay {
+  --drawn: 1;
+  --covered: 1;
+  width: 100%;
+  max-width: 560px;
+}
+.year-of-pay > figcaption {
+  text-align: center;
+}
+.pay-threads {
+  display: block;
+  width: 100%;
+  margin-block: 8px;
+  stroke-width: 1.7;
+}
+.pay-threads path {
+  stroke-dasharray: 1px 1px;
+  stroke-dashoffset: calc((1 - clamp(0, var(--drawn) * 1.6 - 0.6 * var(--i), 1)) * 1px);
+}
+.pay-threads g:first-child {
+  stroke: var(--color-ice);
+}
+.pay-threads g:last-child {
+  stroke: var(--color-warm);
+  stroke-opacity: 0.4;
+}
+.pay-threads .covered {
+  stroke-opacity: calc(1 - 0.8 * clamp(0, var(--covered) * 1.5 - 0.5 * var(--c), 1));
+}
+/* The lost receipts arrive first, then the benefits. */
+.pay-threads--join g:first-child {
+  stroke: var(--color-warm);
+}
+.pay-threads--join g:last-child {
+  stroke: #f7e3c9;
+  stroke-opacity: 1;
+}
+.pay-threads--join g:first-child path {
+  stroke-dashoffset: calc((1 - clamp(0, var(--drawn) * 3.2 - 0.6 * var(--i), 1)) * 1px);
+}
+.pay-threads--join g:last-child path {
+  stroke-dashoffset: calc((1 - clamp(0, var(--drawn) * 3.2 - 1.6 - 0.6 * var(--i), 1)) * 1px);
+}
+.thread-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.thread-ends > :last-child {
+  color: var(--surface-muted);
+}
+.thread-ends small {
+  display: block;
+  font-size: 0.9em;
+}
+.thread-ends b {
+  display: block;
+  color: var(--color-warm);
+  font: 600 clamp(25px, 2.7vw, 38px)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.shortfall .thread-ends > * {
+  color: inherit;
+}
+.shortfall .thread-ends > :last-child b {
+  color: #f7e3c9;
+}
+.pay-ledger {
+  margin-block: 18px 14px;
+}
+.pay-ledger p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 11px;
+  border-top: 1px solid var(--surface-border);
+}
+.pay-ledger b,
+.pay-ledger strong {
+  flex: none;
+  white-space: nowrap;
+}
+.pay-ledger b {
+  font: 600 clamp(21px, 1.9vw, 28px)/1.1 var(--font-display);
+}
+.pay-ledger .ledger-covered {
+  color: var(--surface-muted);
+}
+.pay-ledger .ledger-total strong {
+  color: var(--color-ice);
+  font: 600 clamp(33px, 4vw, 58px)/1.05 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.thread-key {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin-right: 10px;
+  vertical-align: 0.28em;
+  background: var(--color-ice);
+  forced-color-adjust: none;
+}
+.ledger-covered .thread-key {
+  opacity: 0.3;
+}
+.shortfall-total {
+  text-align: center;
+}
+.shortfall-total strong {
+  display: block;
+  color: var(--color-warm);
+  font: 600 clamp(38px, 4.6vw, 68px)/1.05 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.shortfall > figcaption {
+  margin-top: 14px;
+}
+
+/* The cushion: €100 of lost take-home pay, and what benefits spend against it. */
+.cushion {
   display: block;
   width: 100%;
 }
-.survey-plot tr {
+.cushion tbody {
+  display: grid;
+  gap: 15px;
+}
+.cushion tr {
   position: relative;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 28px;
-  color: var(--color-signal);
+  padding-bottom: 24px;
 }
-.survey-plot :is(th, td) {
-  border: 0;
+.cushion :is(th, td) {
   padding: 0;
+  font-weight: 450;
+  line-height: 1.2;
+  text-align: left;
 }
-.survey-plot th {
-  font-size: 1.15rem;
+.cushion td {
+  color: #3f7476;
+  font: 600 22px/1 var(--font-display);
+  letter-spacing: -0.02em;
 }
-.survey-plot td {
-  font-weight: 550;
-  font-size: clamp(2.2rem, 4vw, 3.8rem);
-  letter-spacing: -0.06em;
+.cushion .here th {
+  font-weight: 650;
 }
-.survey-plot .benchmark {
-  color: var(--surface-muted);
+.cushion .here td {
+  color: var(--sea);
+  font-size: 31px;
 }
-.survey-axis {
+.cushion-bar,
+.cushion-key i {
+  /* A drawn tile: Safari drops lines from a repeating gradient this fine. */
+  background: #d5e0de
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='13'%3E%3Cpath d='M-6 13 0 0M0 13 6 0M6 13 12 0' stroke='%239db3b1'/%3E%3C/svg%3E");
+  forced-color-adjust: none;
+}
+.cushion-bar {
   position: absolute;
-  inset: auto 6px 14px;
-  height: 13px;
-  border-inline: 1px solid var(--surface-muted);
-  background: repeating-linear-gradient(
-    to right,
-    transparent 0 calc(5% - 1px),
-    var(--surface-border) calc(5% - 1px) 5%
-  );
+  inset: auto 0 0;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 3px;
 }
-.survey-axis::before,
-.survey-axis i {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 100%;
-  border-top: 1px solid var(--surface-muted);
+.cushion-bar i {
+  display: block;
+  height: 100%;
+  background: #7eaaa9;
 }
-.survey-axis i {
-  border-top: 3px solid currentColor;
-  width: var(--position);
-  top: 5px;
+.cushion .here {
+  padding-bottom: 32px;
 }
-.survey-axis i::after {
-  content: '';
-  background: currentColor;
-  position: absolute;
-  top: -9px;
-  right: -8px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+.cushion .here .cushion-bar {
+  height: 26px;
 }
-.benchmark i {
-  border-top-style: dashed;
+.cushion .here .cushion-bar i,
+.cushion-key .is-covered {
+  background: var(--sea);
 }
-.benchmark i::after {
-  border: 3px solid currentColor;
-  background: var(--surface-bg);
+.report-layout main .cushion-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 16px;
+}
+.cushion-key i {
+  display: inline-block;
   width: 14px;
   height: 14px;
-  border-radius: 0;
-  top: -8px;
-  right: -7px;
+  margin: 0 7px -2px 0;
+  border-radius: 2px;
 }
-.survey-ticks {
-  margin-inline: 7px;
-  position: relative;
-  height: 1.5em;
-  font: 400 0.8125rem var(--font-mono);
-  color: var(--surface-muted);
-  margin-bottom: 12px;
+.cushion--all {
+  padding-block: 6px 22px;
 }
-.survey-ticks span {
-  position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
+@media (min-width: 900px) {
+  .cushion--all tbody {
+    display: block;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .cushion--all tr {
+    margin-bottom: 15px;
+    break-inside: avoid;
+  }
 }
-.survey-ticks span:first-child {
-  transform: translateX(-7px);
-}
-.survey-ticks span:last-child {
-  transform: translateX(calc(-100% + 7px));
-}
-.report-layout main .home-loan {
-  margin-top: 20px;
-}
+
+/* Quiet disclosures. */
 .context-note {
-  scroll-margin-top: 64px;
-  border-top: 1px solid var(--surface-border);
-  margin-top: 8px;
-  font-size: 1rem;
+  scroll-margin-top: 78px;
+  border-block: 1px solid var(--surface-border);
+  margin-top: 18px;
 }
-.context-note summary {
-  cursor: pointer;
-  min-height: 48px;
-  padding-block: 12px;
-  color: var(--surface-accent);
-  font-weight: 500;
+.context-note + .context-note {
+  margin-top: 0;
+  border-top: 0;
 }
-.context-note p + p,
-.context-note table {
+.context-note p {
+  line-height: 1.55;
+}
+.context-note > p:last-child {
+  padding-bottom: 16px;
+}
+.context-note p + p:not(.evidence-links) {
   margin-top: 14px;
 }
 @media (hover: hover) {
@@ -332,67 +375,26 @@
     text-decoration: underline;
   }
 }
-/* The bridge under the table is one large link: leave room for the note's whole 44 px target. */
-#public-accounts .evidence-links {
-  margin-bottom: 12px;
-}
-.accounts {
-  border-bottom: 3px double var(--color-text-paper);
-  margin-bottom: 12px;
-}
-.accounts caption {
-  border-bottom: 2px solid currentColor;
-}
-.accounts td {
-  font-size: clamp(1.8rem, 4.2vw, 3.8rem);
-  letter-spacing: -0.06em;
-  font-weight: 500;
-  padding-block: 20px;
-}
-.accounts small {
-  display: block;
-  font: 400 0.875rem/1.5 var(--font-body);
-  color: var(--surface-muted);
-}
-@media (max-width: 359px) {
-  .accounts td {
-    font-size: 1.65rem;
-  }
-}
-@media (forced-colors: active) {
-  .pay-band i,
-  .payslip th i {
-    outline: 1px solid CanvasText;
-    outline-offset: -1px;
-  }
-  .survey-axis i::after {
-    border: 3px solid CanvasText;
-  }
-}
 
-.economics .folio h2 {
-  max-width: 23ch;
-  margin-block: 12px clamp(28px, 3vw, 48px);
+@media (min-width: 900px) {
+  /* The drawings start level with the chapter label and the headline. */
+  .report-layout main .exercise .story-pair {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 8%;
+  }
+  .rate-change strong {
+    font-size: clamp(58px, 6vw, 92px);
+  }
 }
-.economics .story-copy .story-note {
-  font-size: 0.94rem;
-}
-.context-note p {
-  line-height: 1.55;
-}
-.economics .story-meta {
-  letter-spacing: 0.04em;
-}
-#pay-protection {
-  padding-bottom: 0;
-  border: 0;
-}
-#households-finances {
-  padding-top: clamp(36px, 6vw, 80px);
-}
-@media (min-width: 1024px) {
-  .economics {
-    padding-block: clamp(44px, 5vw, 72px);
+@media (max-width: 899px) {
+  .story .year-of-pay {
+    margin-inline: auto;
+  }
+  .report-layout main .exercise .story-pair > div > .delta-row:first-child {
+    margin-top: 0;
+  }
+  .annual-clock svg {
+    max-width: 330px;
   }
 }
 @media (scripting: none) {
@@ -402,98 +404,19 @@
     display: none !important;
   }
   .evidence-noscript-details,
-  [id^="evidence-sources-"] {
+  [id^='evidence-sources-'] {
     scroll-margin-top: 60px;
   }
 }
-
-/* EU-27 take-home share of gross pay as a dashed mark on the band. */
-.pay-band .eu-mark {
-  position: absolute;
-  inset-block: -8px;
-  width: 0;
-  /* EU-27 reference on paper: muted, dashed and labelled. */
-  border-left: 2px dashed var(--color-muted-paper);
-  box-shadow:
-    -1px 0 var(--color-plate),
-    1px 0 var(--color-plate);
-  z-index: 1;
-}
-/* Clears the EU-27 mark, which hangs 8px below the bar. */
-.story .payslip .pay-compare {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin-top: 16px;
-  font-size: 0.94rem;
-}
-.pay-compare strong {
-  color: var(--color-signal);
-}
-.pay-compare span {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--surface-muted);
-}
-@media (forced-colors: active) {
-  .pay-band .eu-mark {
-    border-color: CanvasText;
-    box-shadow: none;
+@media print {
+  .annual-clock {
+    --year: 1 !important;
   }
-}
-
-/* Denser Chapters 05–06 on wide screens. The folio joins the
-   5-column text track and the first plate rises to the folio rule, so the
-   figure starts where the chapter starts (layout studies §2: 5-col copy +
-   7-col plate). Chapter titles use the 48–56 px desktop size. Without a first
-   plate (pay fallback) the folio keeps its full-width band. */
-@media (min-width: 1180px) {
-  .economics .container:has(> .story-pair:not(.story-rule)) {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 8%;
+  .workforce-dots {
+    --filled: 1 !important;
   }
-  .economics .container:has(> .story-pair:not(.story-rule)) > * {
-    grid-column: 1 / -1;
-  }
-  .economics .container:has(> .story-pair:not(.story-rule)) > .folio {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .economics .container:has(> .story-pair:not(.story-rule)) > .folio::after {
-    display: none;
-  }
-  .economics .container:has(> .story-pair:not(.story-rule)) > .folio h2 {
-    font-size: clamp(2.6rem, 3.7vw, 3.5rem);
-    line-height: 1.06;
-    margin-bottom: 32px;
-  }
-  .economics .container:has(> .story-pair:not(.story-rule)) > .story-pair:not(.story-rule) {
-    display: contents;
-  }
-  .economics
-    .container:has(> .story-pair:not(.story-rule))
-    > .story-pair:not(.story-rule)
-    > .story-copy {
-    grid-column: 1;
-    grid-row: 2;
-    align-content: start;
-  }
-  .economics
-    .container:has(> .story-pair:not(.story-rule))
-    > .story-pair:not(.story-rule)
-    > :last-child {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .economics .story-pair.story-rule {
-    align-items: start;
-    margin-top: 56px;
-    padding-top: 48px;
-  }
-  .economics .story-rule .story-copy {
-    align-content: start;
+  .year-of-pay {
+    --drawn: 1 !important;
+    --covered: 1 !important;
   }
 }
