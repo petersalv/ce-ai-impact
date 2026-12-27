@@ -80,7 +80,6 @@ const structuredData = [
     <section id="opening" class="chapter-frame" data-surface="ink" data-chapter-frame>
       <div class="container opening-grid">
         <div class="spread-narrative level-1-claim">
-          <p class="type-meta">The report &nbsp; — &nbsp; {territory.isEu?'EU-27':territory.name}</p>
           <h1 class:list={{ 'long-name': !territory.isEu && territory.name.length > 9 }}>AI &amp; work in <em>{territory.isEu?'Europe':placeName(territory.name)}.</em></h1>
           <p class="opening-lede">AI could help with many everyday work tasks. An estimated {formatPercent(territory.exposure.exposureSharePct)} of covered employees work in occupations highly exposed to it.</p>
           {!territory.isEu && territory.opening.excludedSectors && <p class="type-note">Excludes {territory.opening.excludedSectors}.</p>}

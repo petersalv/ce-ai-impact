@@ -212,9 +212,6 @@
 .report-layout #opening .spread-narrative {
   align-self: center;
 }
-.report-layout #opening .type-meta {
-  color: var(--color-muted-ink);
-}
 .report-layout #opening .opening-actions {
   align-items: center;
   column-gap: 28px;
@@ -740,7 +737,7 @@
   }
   .report-layout #opening h1 {
     font-size: clamp(43px, 13.4vw, 70px);
-    margin: 14px auto;
+    margin: 0 auto 14px;
   }
   .report-layout #opening .opening-actions {
     flex-direction: column;
