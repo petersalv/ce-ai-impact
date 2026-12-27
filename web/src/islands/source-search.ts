@@ -63,9 +63,12 @@ export function initSourceSearch(): void {
   };
 
   root.hidden = false;
-  const initial = new URLSearchParams(window.location.search).get('q') ?? '';
-  input.value = initial.slice(0, 80);
-  apply(input.value, false);
+  const restore = () => {
+    input.value = (new URLSearchParams(location.search).get('q') ?? '').slice(0, 80);
+    apply(input.value, false);
+  };
+  restore();
+  window.addEventListener('popstate', restore);
 
   input.addEventListener('input', () => apply(input.value, true));
   input.addEventListener('keydown', (event) => {

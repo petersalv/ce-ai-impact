@@ -1,4 +1,5 @@
 import { smallViewport } from '../islands/scenes';
+import { readingLine, readingSections } from '../islands/chapter-navigation';
 import { conclusionScene } from '../islands/conclusion-scene';
 import { initReadingControls, readingMotion } from '../islands/reading-scenes';
 import { stressScenes } from '../islands/stress-scenes';
@@ -17,6 +18,37 @@ const chapterEnd = (thread: HTMLElement) =>
 export interface MotionController {
   destroy: () => void;
   refresh: () => void;
+}
+
+// Keep a position between two stable landmarks. A rotation can add or remove
+// several held screens above them before the browser even fires 'resize'.
+function readingPosition(landmarks: NodeListOf<HTMLElement>) {
+  const line = readingLine();
+  const header = 72;
+  let start: HTMLElement | undefined;
+  let top = 0;
+  for (const end of landmarks) {
+    const box = end.getBoundingClientRect();
+    if (!box.height) continue;
+    if (box.top > line) {
+      if (!start) return;
+      const first = start;
+      // Keep a visible section heading below the floating header. Deeper
+      // into a scene, preserve progress even if the sticky stage disappears.
+      if (top >= header && line > header) {
+        const offset = (top - header) / (line - header);
+        return () => first.getBoundingClientRect().top - header - offset * (readingLine() - header);
+      }
+      const fraction = (line - top) / (box.top - top);
+      return () => {
+        const from = first.getBoundingClientRect().top;
+        const to = end.getBoundingClientRect().top;
+        return from + (to - from) * fraction - readingLine();
+      };
+    }
+    start = end;
+    top = box.top;
+  }
 }
 
 /**
@@ -185,16 +217,38 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
   let layoutWidth = innerWidth;
   let layoutHeight = smallViewport();
   let resizeTimer = 0;
+  const landmarks = document.querySelectorAll<HTMLElement>(
+    readingSections + ', [data-comparison], .report-notes__item, .reasons, .elsewhere',
+  );
+  let restore: ReturnType<typeof readingPosition>;
+  const remember = () => {
+    if (!resizeTimer && innerWidth === layoutWidth)
+      restore = scrollY > 0 ? readingPosition(landmarks) : undefined;
+  };
+  const release = () => {
+    if (resizeTimer) restore = undefined;
+  };
+  if ('onscrollend' in document) document.addEventListener('scrollend', remember);
+  else ScrollTrigger.addEventListener('scrollEnd', remember);
+  window.addEventListener('pageshow', remember);
+  window.addEventListener('wheel', release, { passive: true });
+  window.addEventListener('touchmove', release, { passive: true });
   const onResize = () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
+      resizeTimer = 0;
       const height = smallViewport();
-      if (layoutWidth === innerWidth && layoutHeight === height) return;
+      if (layoutWidth === innerWidth && layoutHeight === height) return remember();
       layoutWidth = innerWidth;
       layoutHeight = height;
       // The graphic caps and sticky offsets depend on svh even within a breakpoint.
       gsap.matchMediaRefresh();
       ScrollTrigger.refresh();
+      if (restore) {
+        scrollBy({ top: restore(), behavior: 'instant' });
+        ScrollTrigger.update();
+      }
+      remember();
     }, 180);
   };
   window.addEventListener('resize', onResize);
@@ -252,6 +306,11 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       window.removeEventListener('ce:evidence-state', onEvidence);
       window.removeEventListener('ce:motion-change', onMotionChange);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('scrollend', remember);
+      ScrollTrigger.removeEventListener('scrollEnd', remember);
+      window.removeEventListener('pageshow', remember);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchmove', release);
       window.clearTimeout(resizeTimer);
       mm.revert();
       clearControls();

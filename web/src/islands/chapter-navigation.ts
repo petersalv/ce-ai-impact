@@ -1,5 +1,8 @@
 import { READING_CONTEXT_KEY } from './reading-context';
 
+/** Use the same reading line for navigation, return links and viewport changes. */
+export const readingLine = () => innerHeight * 0.35;
+
 /** The visible chapter owns both the header and the territory links.
  * A fragment identifies the original landing point, not the current scroll position. */
 function chapterLinks() {
@@ -7,7 +10,7 @@ function chapterLinks() {
 }
 
 export function activeChapter(links = chapterLinks()) {
-  const marker = window.innerHeight * 0.35;
+  const marker = readingLine();
   let active = links[0];
   for (const link of links) {
     const section = document.getElementById(link.hash.slice(1));
@@ -16,15 +19,23 @@ export function activeChapter(links = chapterLinks()) {
   return active;
 }
 
+export const readingSections =
+  '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, ' +
+  '#industry-comparison, #conclusion, #country-rankings, #notes';
+
 /** Resolve the part being read even when the last clicked fragment is far behind. */
 export function readingStep() {
-  const marker = innerHeight * 0.35;
-  const steps = document.querySelectorAll<HTMLElement>(
-    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #conclusion, #notes',
-  );
+  const marker = readingLine();
+  const steps = document.querySelectorAll<HTMLElement>(readingSections);
   const step = Array.from(steps)
     .reverse()
-    .find((el) => el.id && el.getClientRects().length && el.getBoundingClientRect().top <= marker);
+    .find((el) => {
+      if (!el.id || !el.getClientRects().length) return false;
+      const box = el.getBoundingClientRect();
+      if (el.id === 'country-rankings' && (!el.hasAttribute('open') || box.bottom < marker))
+        return false;
+      return box.top <= marker;
+    });
   let hash = step ? '#' + step.id : activeChapter()?.hash;
   let query = '';
   for (const host of document.querySelectorAll<HTMLElement>('[data-comparison]')) {
@@ -33,15 +44,25 @@ export function readingStep() {
     hash = '#' + host.id;
     if (host.dataset.side === '1') query = '?view=2';
   }
-  const choice = document.querySelector<HTMLSelectElement>('#occupation-choice')?.value;
-  if (hash === '#occupation-finder' && choice) query = '?occupation=' + encodeURIComponent(choice);
+  // The held chart can put the finder just below the reading line. Only a
+  // visible result represents a choice: the select also has a default value.
+  const finder = document.getElementById('occupation-finder');
+  if (finder?.querySelector('[data-finder-card]:not([hidden])')) {
+    const box = finder.getBoundingClientRect();
+    const choice = document.querySelector<HTMLSelectElement>('#occupation-choice')?.value;
+    if (choice && box.top < innerHeight * 0.6 && box.bottom > marker) {
+      hash = '#occupation-finder';
+      query = '?occupation=' + encodeURIComponent(choice);
+    }
+  }
   return { hash: hash === '#opening' ? '' : hash, query };
 }
 
 /** A link to a passage inside a disclosure, or to the disclosure itself, opens it. */
 function openTarget(hash: string): void {
   const id = decodeURIComponent(hash.slice(1));
-  const disclosure = id ? document.getElementById(id)?.closest('details') : null;
+  const target = document.getElementById(id);
+  const disclosure = id === 'notes' ? target?.querySelector('details') : target?.closest('details');
   if (disclosure) disclosure.open = true;
 }
 

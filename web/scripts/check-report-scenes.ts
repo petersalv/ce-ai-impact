@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { chromium, type Page } from 'playwright-core';
 
 const origin = 'http://report.test';
-const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' },
-);
+const browser = await chromium.launch({
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }),
+  ignoreDefaultArgs: ['--disable-back-forward-cache'],
+});
 const errors: string[] = [];
 async function setup(page: Page) {
   page.setDefaultTimeout(7000);
@@ -211,6 +212,7 @@ try {
       await ring.locator('button').last().click();
       await scroll('#eu-concentration', positions[1]!);
       await expectState('[data-fold]', 'data-step', '3');
+      await expectState('[data-fold-caption="3"]', 'data-state', 'now');
       await scroll('#closing', 72);
     }
     await page.setViewportSize(viewport);
@@ -388,6 +390,16 @@ try {
   await page.waitForURL('**/es/?view=2#sector-comparison');
   await settle();
   await expectState('#sector-comparison', 'data-side', '1');
+  // Cached documents resume without firing another load event.
+  await page.goBack({ waitUntil: 'commit' });
+  await page.waitForURL('**/report/eu-27/', { waitUntil: 'commit' });
+  await settle();
+  assert.equal(
+    await page.locator('[data-picker-backdrop][open], [data-picker-item] [aria-busy]').count(),
+    0,
+  );
+  await page.goForward({ waitUntil: 'commit' });
+  await settle();
   await page.locator('[data-motion-toggle]').click();
   await expectState('[data-motion-toggle]', 'data-paused', 'true');
   // Paused, the close is three plain blocks in flow.
@@ -397,6 +409,68 @@ try {
   await page.goto(origin + '/report/es/?occupation=2512#occupation-finder');
   await settle();
   assert.equal(await page.locator('#occupation-search').inputValue(), 'Software developers');
+  const projectReturn = async (target: string) => {
+    await page.locator('.report-island__summary').click();
+    await page.locator('.report-island__link[href="/project/"]').click();
+    const link = page.locator('[data-return-report]').first();
+    await page.waitForSelector('[data-return-report][href="/report/es/' + target + '"]', {
+      state: 'attached',
+    });
+    await link.click();
+    await page.waitForURL(origin + '/report/es/' + target);
+    await settle();
+  };
+  await page.locator('[data-try="2221"]').click();
+  await projectReturn('?occupation=2221#occupation-finder');
+  assert.equal(await page.locator('#occupation-search').inputValue(), 'Nursing professionals');
+  await scroll('#country-rankings', 120);
+  await page.locator('#country-rankings summary').click();
+  await projectReturn('#country-rankings');
+  await page.locator('#country-rankings[open] table').waitFor();
+  await page.locator('.report-island__summary').click();
+  await page.locator('[data-chapter-label][href="#notes"]').click();
+  await page.locator('.notes-disclosure[open] h2').waitFor();
+  await scroll('#notes-title', 120);
+  await projectReturn('#notes');
+  await page.locator('.notes-disclosure[open] h2').waitFor();
+  assert.equal(await page.locator('[data-chapter-name-display]').textContent(), 'Sources');
+
+  await scroll('#flows', 100);
+  for (const size of [{ width: 844, height: 390 }, viewport]) {
+    await page.setViewportSize(size);
+    await settle();
+    const y = await page.locator('#flows').evaluate((el) => el.getBoundingClientRect().top);
+    assert(Math.abs(y - 100) < (size === viewport ? 3 : 30), 'lost the passage on rotation');
+  }
+  await page.goto(origin + '/project/data-and-sources/');
+  const search = page.locator('#source-search-input');
+  await search.fill('Eurostat');
+  const sources = page.locator('article[data-search-item]:not([hidden])');
+  const count = await sources.count();
+  await page.locator('a[href="#source-eurostat-sbs"]').first().click();
+  await search.fill('Anthropic');
+  assert.notEqual(await sources.count(), count);
+  await page.goBack({ waitUntil: 'commit' });
+  assert.equal(await search.inputValue(), 'Eurostat');
+  assert.equal(await sources.count(), count);
+  await page.goto(origin + '/report/es/');
+  await settle();
+  for (const [width, height] of [[320, 568], [360, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    await settle();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.locator('[data-map-country="Finland"]').dispatchEvent('click', { detail: 1 });
+    const box = await page.locator('[data-map-choice]').boundingBox();
+    assert(box && box.y > 64 && box.y + box.height <= height + 1);
+    await page.locator('[data-map-cancel]').click();
+  }
+  await page.locator('.opening-about').click();
+  await page.waitForURL(origin + '/project/');
+  await page.locator('[data-motion-toggle]').click();
+  await page.goBack({ waitUntil: 'commit' });
+  await expectState('[data-motion-toggle]', 'data-paused', 'true');
+  await page.locator('[data-motion-toggle]').click();
+  console.log('Report and Project return links, rotation and search history passed.');
   for (const javaScriptEnabled of [true, false]) {
     const staticPage = await browser.newPage({
       viewport,

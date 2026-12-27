@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { switchTerritory } from '../src/islands/territory-switch.ts';
+import { cancelTerritorySwitch, switchTerritory } from '../src/islands/territory-switch.ts';
 
 // The next report is checked before the page is left.
 describe('Safe country switch', () => {
@@ -46,6 +46,18 @@ describe('Safe country switch', () => {
     });
     expect(assign).not.toHaveBeenCalled();
     expect(retry).toBeTypeOf('function');
+  });
+
+  it('ignores a queued response after the picker is dismissed', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    const failure = vi.fn();
+    const check = switchTerritory('/report/fr/', failure);
+    cancelTerritorySwitch();
+    await check;
+    expect(fetchMock.mock.calls[0]![1].signal.aborted).toBe(true);
+    expect(assign).not.toHaveBeenCalled();
+    expect(failure).not.toHaveBeenCalled();
   });
 
   it('fails at once when the device is offline, and treats a missing page as a failure', async () => {

@@ -50,6 +50,9 @@ export function initAtlasChoice(): void {
       confirm.textContent = 'Read ' + link.dataset.mapCountry;
       panel.hidden = false;
       confirm.focus({ preventScroll: true });
+      if (panel.getBoundingClientRect().bottom > innerHeight) {
+        panel.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
     });
   });
   cancel.addEventListener('click', clear);

@@ -8,11 +8,6 @@ export function initMotionToggle(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]');
   const statusEl = document.querySelector<HTMLElement>('[data-motion-status]');
 
-  // The head script has already applied this state (MOTION_STATE_SCRIPT), so
-  // this normally changes nothing and nothing is rebuilt on start-up.
-  const initialPaused = prefersReducedMotion() || readStoredPausePreference();
-  setMotionPaused(initialPaused);
-
   const syncButtons = (paused: boolean, announce: boolean): void => {
     // A plain button named by its action. Its words change, so it is not an
     // aria-pressed toggle (WAI-ARIA APG), and the name is the visible text.
@@ -34,7 +29,16 @@ export function initMotionToggle(): void {
     }
   };
 
-  syncButtons(initialPaused, false);
+  // A page restored from the back/forward cache can predate a pause on another page.
+  const restore = () => {
+    const paused = prefersReducedMotion() || readStoredPausePreference();
+    setMotionPaused(paused);
+    syncButtons(paused, false);
+  };
+  restore();
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restore();
+  });
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {

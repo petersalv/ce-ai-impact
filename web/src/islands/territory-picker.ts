@@ -1,6 +1,6 @@
 import { matchesTerritoryQuery, normalizeSearchQuery } from '../lib/territory-search';
 import { readingStep } from './chapter-navigation';
-import { isPlainClick, switchTerritory } from './territory-switch';
+import { cancelTerritorySwitch, isPlainClick, switchTerritory } from './territory-switch';
 
 /**
  * Accessible TerritoryPicker sheet/modal controller (report routes ONLY).
@@ -153,6 +153,8 @@ export function initTerritoryPicker(): () => void {
 
   const closePicker = (): void => {
     if (!backdrop.open) return;
+    cancelTerritorySwitch();
+    clearError();
     backdrop.close();
     triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
     lastTrigger?.focus({ preventScroll: true });
@@ -176,6 +178,7 @@ export function initTerritoryPicker(): () => void {
   });
 
   const onInput = (): void => {
+    cancelTerritorySwitch();
     clearError();
     updateFilter();
   };
@@ -188,8 +191,12 @@ export function initTerritoryPicker(): () => void {
   backdrop.addEventListener('click', onLinkClick);
   backdrop.addEventListener('click', onBackdropClick);
   backdrop.addEventListener('cancel', onCancel);
+  // Store the report itself in the back/forward cache, without a pending choice.
+  window.addEventListener('pagehide', closePicker);
 
   return () => {
+    window.removeEventListener('pagehide', closePicker);
+    closePicker();
     for (const { btn, handler } of triggerHandlers) {
       btn.removeEventListener('click', handler);
     }

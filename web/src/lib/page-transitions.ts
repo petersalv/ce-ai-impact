@@ -28,6 +28,11 @@ export const PAGE_TRANSITION_SCRIPT = `(() => {
     return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
   };
   const atlas = () => document.querySelector('[data-atlas-stage]');
+  const skip = (vt) => {
+    // Cancelling before the first frame rejects ready with AbortError.
+    vt.ready.catch((error) => { if (error.name !== 'AbortError') throw error; });
+    vt.skipTransition();
+  };
   const flag = (value) => {
     try {
       if (value === undefined) {
@@ -42,7 +47,7 @@ export const PAGE_TRANSITION_SCRIPT = `(() => {
   addEventListener('pageswap', (event) => {
     const vt = event.viewTransition;
     if (!vt) return;
-    if (paused()) { vt.skipTransition(); return; }
+    if (paused()) return skip(vt);
     const entry = event.activation && event.activation.entry;
     const to = entry && entry.url ? new URL(entry.url) : null;
     const map = atlas();
@@ -55,7 +60,7 @@ export const PAGE_TRANSITION_SCRIPT = `(() => {
     const map = atlas();
     if (map) map.style.viewTransitionName = '';
     if (!vt) return;
-    if (paused()) { vt.skipTransition(); return; }
+    if (paused()) return skip(vt);
     if (flag() && !location.hash && onScreen(map)) {
       // The map arrives with the transition: skip its entry score (atlas.css).
       document.documentElement.setAttribute('data-atlas-arrived', '');

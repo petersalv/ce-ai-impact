@@ -24,7 +24,7 @@ export function initFold(root: HTMLElement): () => void {
   const description = plot.getAttribute('aria-label')!;
   const events = new AbortController();
   let manual = false;
-  // The line follows the scroll only: a tap changes the ring, not the copy.
+  // The caption and centre always describe the same subtotal, including during a tap.
   const caption = (step: number) =>
     captions.forEach((line, i) => {
       line.dataset.state = i < step - 1 ? 'past' : i === step - 1 ? 'now' : 'next';
@@ -45,6 +45,7 @@ export function initFold(root: HTMLElement): () => void {
     const step = Math.round(position) + 1;
     if (figure.dataset.step === String(step)) return;
     figure.dataset.step = String(step);
+    caption(step);
     plot.setAttribute(
       'aria-label',
       step === 3 ? description : buttons[step - 1]!.getAttribute('aria-label')!,
@@ -78,6 +79,7 @@ export function initFold(root: HTMLElement): () => void {
       { signal: events.signal },
     );
   });
+  caption(Number(figure.dataset.step));
   const leave = new IntersectionObserver(([entry]) => {
     if (entry?.isIntersecting || !manual) return;
     manual = false;
@@ -94,7 +96,6 @@ export function initFold(root: HTMLElement): () => void {
       const frame = contributionFrame(p, totals);
       gsap.killTweensOf(state);
       paint(frame.position);
-      caption(frame.step);
     },
     final() {
       manual = false;

@@ -12,11 +12,17 @@ let pending: AbortController | null = null;
 
 export type SwitchFailureHandler = (retry: () => void) => void;
 
+/** A dismissed picker no longer owns a navigation, even if the response is already queued. */
+export function cancelTerritorySwitch(): void {
+  pending?.abort();
+  pending = null;
+}
+
 export async function switchTerritory(
   href: string,
   onFailure: SwitchFailureHandler,
 ): Promise<void> {
-  pending?.abort();
+  cancelTerritorySwitch();
   const controller = new AbortController();
   pending = controller;
   const timer = window.setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
@@ -37,6 +43,7 @@ export async function switchTerritory(
     onFailure(() => void switchTerritory(href, onFailure));
   } finally {
     window.clearTimeout(timer);
+    if (pending === controller) pending = null;
   }
 }
 

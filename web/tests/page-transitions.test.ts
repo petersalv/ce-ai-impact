@@ -57,6 +57,7 @@ function page({
   const transition = () => {
     const vt = {
       skipped: false,
+      ready: Promise.resolve(),
       skipTransition() {
         vt.skipped = true;
       },
