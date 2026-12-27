@@ -871,11 +871,7 @@
 .fold-key button > span {
   color: var(--color-text-ink);
 }
-.fold-call {
-  font: 600 clamp(1.38rem, 2.2vw, 2rem)/1.18 var(--font-display);
-  letter-spacing: -0.025em;
-}
-/* Keep the conclusion outside the sticky area, including at larger text sizes. */
+/* Keep the sources outside the sticky area, including at larger text sizes. */
 .fold-track {
   display: contents;
 }

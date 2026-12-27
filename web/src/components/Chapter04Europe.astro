@@ -737,7 +737,8 @@ const compactLabel = slope.activeEntry
       <div class="story-copy scene-head">
         <p class="story-meta">Share of the EU total</p>
         <h3>Where are exposed employees concentrated?</h3>
-        <p class:list={[{ 'fold-national': fold.focus }]}>{segment.contribution}</p>
+        <p>Germany, France and Italy have more exposed employees than the other 24 countries combined.</p>
+        {fold.focus && <p class="fold-national">{segment.contribution}</p>}
       </div>
       <div class="fold-track" data-scene-track>
         <div class="scene-stage fold-stage">
@@ -869,12 +870,6 @@ const compactLabel = slope.activeEntry
         </div>
       </div>
       <div class="story-copy scene-body fold-body">
-        <p class="fold-call">
-          {territory.isEu ? 'Together these three countries account for more exposed employees than the other 24 combined.' : 'Germany, France and Italy account for more than half of the EU’s exposed employees.'}
-        </p>
-        <p class="story-note">
-          The other 24 countries account for {formatPercent(fold.otherContributionPct)}.
-        </p>
         <EvidenceLinks figure="eu-contribution" />
       </div>
     </div>
@@ -1048,8 +1043,6 @@ const compactLabel = slope.activeEntry
     <ChapterBridge
       href="#pay-protection"
       question={segment.transition}
-      employees={formatCompactCount(territory.exposure.exposedEmployees)}
-      place={territory.isEu ? 'the EU' : placeName(territory.name)}
       next="05 · Pay & protection"
     />
   </div>

@@ -146,7 +146,7 @@ describe('Search and AI discovery files', () => {
     expect(rule('/_astro/(.*)')).toEqual([
       { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
     ]);
-    // The reader study shows the report in a frame on the same site.
+    // Only the site itself may show its pages in a frame.
     expect(rule('/(.*)')).toContainEqual({ key: 'X-Frame-Options', value: 'SAMEORIGIN' });
   });
 });

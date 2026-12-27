@@ -1004,7 +1004,7 @@ function buildNationalShareFigure(
     calculation: {
       tabLabel: 'Calculation',
       formulaWords:
-        'Sum estimated employees across the 32 ISCO-08 unit groups scoring strictly above 60, divide by covered business employees across available NACE sections, and multiply by 100.',
+        'Use survey data to estimate the mix of occupations in each industry. Sum estimated employees across the 32 ISCO-08 unit groups scoring strictly above 60, divide by covered business employees across available NACE sections, and multiply by 100.',
       substitution,
       aggregationRule: territory.isEu
         ? 'We divide the total number of exposed employees across the 27 member states by their combined covered workforce. Larger workforces carry more weight.'

@@ -66,26 +66,15 @@ try {
       if (done) assert(state.inView && state.filled, 'conclusion cut or with sea in view');
     }
   };
-  // A true mouse viewport as well as a touch viewport. Check both directions
-  // on the transition into pay and the passage retained across a pause.
+  // A true mouse viewport as well as a touch viewport. Check the reading position
+  // at the turn from chapter 04 to 05, retained across a pause.
   const desktop = await browser.newPage({ viewport: { width: 1366, height: 650 } });
   await setup(desktop);
   for (const screen of [desktop, page]) {
     await screen.goto(origin + '/report/es/');
     await screen.evaluate(() => document.fonts.ready);
     await screen.waitForSelector('[data-arrival][data-live]', { state: 'attached' });
-    const plate = screen.locator('.pay-engraving svg');
-    for (const position of [1, 0.9, 0.55, 0.9, 1]) {
-      await plate.evaluate((el, p) => {
-        scrollBy({ top: el.getBoundingClientRect().top - innerHeight * p, behavior: 'instant' });
-      }, position);
-      await screen.waitForFunction((p) => {
-        const path = document.querySelector('.pay-engraving path')!;
-        const amount = parseFloat(getComputedStyle(path).strokeDashoffset);
-        return p === 1 ? amount === 1 : p < 0.6 ? amount === 0 : amount > 0 && amount < 1;
-      }, position);
-    }
-    const turn = screen.locator('#pay-turn');
+    const turn = screen.locator('#across-europe .bridge');
     await turn.evaluate((el) =>
       scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }),
     );
@@ -115,7 +104,7 @@ try {
   await page.setViewportSize(viewport);
   await settle();
   assert.equal(await page.locator('[data-arrival][data-live]').count(), 1);
-  console.log('Pay transition, reading position and conclusion across viewport changes passed.');
+  console.log('Reading position and conclusion across viewport changes passed.');
   for (const slug of ['eu-27', 'es']) {
     await page.goto(origin + '/report/' + slug + '/');
     await settle();
@@ -214,7 +203,7 @@ try {
           assert.equal(await ring.locator('strong:visible').textContent(), '52.79%');
           if (size.width < 900) {
             const box = await ring.boundingBox();
-            const call = await page.locator('.fold-call').boundingBox();
+            const call = await page.locator('.fold-body').boundingBox();
             assert(box && call && box.y + box.height <= call.y);
           }
         }

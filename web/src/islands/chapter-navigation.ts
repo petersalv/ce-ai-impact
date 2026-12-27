@@ -20,7 +20,7 @@ export function activeChapter(links = chapterLinks()) {
 export function readingStep() {
   const marker = innerHeight * 0.35;
   const steps = document.querySelectorAll<HTMLElement>(
-    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #pay-turn, #workless, #flows, #borrowing, #arrears, #conclusion, #notes',
+    '[data-chapter-frame], [data-story-step], #occupation-finder, #occupational-mix, #industry-comparison, #workless, #flows, #borrowing, #arrears, #conclusion, #notes',
   );
   const step = Array.from(steps)
     .reverse()

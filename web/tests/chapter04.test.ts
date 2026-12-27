@@ -271,7 +271,6 @@ describe('Chapter 04 · Europe folds', () => {
     expect(fold.topThreeContributionPct).toBeCloseTo(sum, 9);
     expect(fold.topThreeContributionPct).toBeGreaterThan(50);
     expect(fold.topThreeContributionPct.toFixed(2)).toBe('52.79');
-    expect(fold.otherContributionPct.toFixed(2)).toBe('47.21');
   });
 
   it('locates the selected country on the circumference', () => {
@@ -292,7 +291,7 @@ describe('Chapter 04 · Europe folds', () => {
     const html = fs.readFileSync(esHtmlPath, 'utf8');
     expect(html).toContain('id="eu-concentration"');
     expect(html.match(/data-fold-ribbon="/g)).toHaveLength(27);
-    expect(html).toContain('account for more than half of the EU’s exposed employees');
+    expect(html).toContain('have more exposed employees than the other 24 countries combined');
     expect(html).toMatch(/data-fold-ribbon="ES"[^>]*stroke-dasharray=/);
     expect(html.match(/data-fold-step="/g)).toHaveLength(3);
     expect(html).toContain('data-step="3"');

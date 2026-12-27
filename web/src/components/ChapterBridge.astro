@@ -9,33 +9,12 @@ interface Props {
   question: string;
   /** Label of the chapter that answers. Left out for a step inside a chapter. */
   next?: string;
-  employees?: string;
-  place?: string;
 }
-const { href, question, next, employees, place } = Astro.props;
+const { href, question, next } = Astro.props;
 ---
 
-<a class:list={['bridge', !next && 'bridge--step', employees && 'bridge--pay']} {href} data-bridge>
-  {employees && <span id="pay-turn" aria-hidden="true" style="position:absolute;top:0"></span>}
+<a class:list={['bridge', !next && 'bridge--step']} {href} data-bridge>
   {next && <span class="bridge-next">Next: {next}</span>}
   <span class="bridge-question" data-bridge-question>{question}</span>
-  {employees && (
-    <span class="pay-engraving">
-      <span class="pay-caption">Highly exposed occupations · {place}</span>
-      <strong>{employees} employees</strong>
-      <svg viewBox="0 0 360 94" fill="none" aria-hidden="true">
-        {[0, 1].map(side => (
-          <g transform={side ? 'translate(360 0) scale(-1 1)' : undefined}
-             stroke={side ? 'var(--color-warm)' : 'var(--color-ice)'}>
-            {Array.from({ length: 14 }, (_, i) =>
-              <path pathLength="1" stroke-width=".85"
-               d={`M180 3 C180 ${49 + i * 2.8} ${39 + i * 6.5} ${25 + i * 3} ${39 + i * 6.5} 91`} />
-            )}
-          </g>
-        ))}
-      </svg>
-      <span class="pay-sides"><span>Households</span><span>Government</span></span>
-    </span>
-  )}
   <span class="bridge-thread" data-bridge-thread aria-hidden="true"></span>
 </a>

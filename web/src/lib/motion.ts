@@ -96,12 +96,6 @@ export function createScrollDirector(progressBar: HTMLElement | null): MotionCon
       for (const synthesis of document.querySelectorAll('[data-synthesis-rule]')) {
         reveal(synthesis, [synthesis], { '--synthesis-rule': 0 });
       }
-      // The two strands return in the household and public accounts in chapter 07.
-      // A unitless property preserves fractional path lengths instead of rounding
-      // the entire stroke to either zero or one CSS pixel.
-      for (const svg of document.querySelectorAll('.pay-engraving svg')) {
-        reveal(svg, [svg], { '--pay-draw': 1 });
-      }
       // The payslip and in-flow task rails use the shared chart timeline.
       for (const element of document.querySelectorAll('.formula-band,.track i.here')) {
         reveal(element, [element], { scaleY: 0.4, transformOrigin: '50% 50%' });

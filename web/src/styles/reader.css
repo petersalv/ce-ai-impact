@@ -1223,57 +1223,11 @@
     --edge: 5vw;
   }
 }
-/* The turn from the exposure estimate to the two budgets. */
-.report-layout main .bridge--pay {
-  margin-top: var(--gutter);
-  border-top: 1px solid var(--surface-border);
-  align-items: center;
-  grid-template-columns: 1.15fr 1fr;
-  row-gap: 16px;
-  padding-top: clamp(42px, 7svh, 80px);
-}
-.bridge--pay .bridge-next {
-  align-self: end;
-}
-.report-layout main .bridge--pay .bridge-question {
-  align-self: start;
-  max-width: 12ch;
-}
-.pay-engraving {
-  grid-area: 1 / 2 / 3;
-  width: min(100%, 430px);
-  display: grid;
-  justify-self: center;
-  text-align: center;
-}
-.pay-caption,
-.pay-sides,
 .report-island .report-part {
   font: 500 12px/1.5 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.045em;
   color: var(--color-ice);
-}
-.pay-engraving strong {
-  font: 600 clamp(26px, 3vw, 40px)/1.1 var(--serif);
-  letter-spacing: -0.035em;
-  margin: 8px 0;
-}
-.pay-engraving svg {
-  --pay-draw: 0;
-  width: 100%;
-  margin-bottom: 6px;
-}
-.pay-engraving path {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: var(--pay-draw);
-}
-.pay-sides {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.pay-sides span:last-child {
-  color: var(--color-warm);
 }
 .report-island .report-part {
   display: block;
@@ -1301,24 +1255,6 @@
   grid-template-columns: 1fr;
   opacity: 1;
   padding-right: 10px;
-}
-@media (max-width: 740px) {
-  .report-layout main .bridge--pay {
-    grid-template-columns: 1fr;
-  }
-  .pay-engraving {
-    grid-area: 1 / 1;
-    max-width: 330px;
-    margin-bottom: 20px;
-  }
-  .pay-engraving svg {
-    width: 84%;
-    justify-self: center;
-  }
-  .pay-caption,
-  .pay-sides {
-    font-size: 11px;
-  }
 }
 @media (max-width: 370px) {
   .report-island[data-report-slug] .report-island__name {

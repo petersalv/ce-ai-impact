@@ -1,7 +1,7 @@
 ---
 import ChapterBridge from './ChapterBridge.astro';
 import type { IllustrativeOccupation, TerritoryBundle } from '../lib/types';
-import { formatPercent as pct, formatCompactCount as compact, formatCount, placeName } from '../lib/format';
+import { formatPercent as pct, formatCompactCount as compact, formatCount } from '../lib/format';
 import ReadingPair from './ReadingPair.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
 interface Props {
@@ -12,26 +12,34 @@ interface Props {
 const { territory: t, examples } = Astro.props;
 const { byOccupation, bySector, exposedEmployees: total } = t.exposure;
 const groups = [
-  ['4', 'Clerical support', '#00696b'],
-  ['2', 'Professionals', '#234963'],
-  ['3', 'Technicians and associates', '#9b5729'],
-  ['5', 'Service and sales', '#527782'],
+  ['4', 'Clerical support', '#00696b', 'clerical support workers'],
+  ['2', 'Professionals', '#234963', 'professionals'],
+  ['3', 'Technicians and associates', '#9b5729', 'technicians and associates'],
+  ['5', 'Service and sales', '#527782', 'service and sales workers'],
 ]
-  .map(([key, title, colour]) => {
+  .map(([key, title, colour, people]) => {
     const value = byOccupation
       .filter((r) => r.isco.startsWith(key!))
       .reduce((sum, r) => sum + r.exposedEmployees, 0);
-    return { title, colour, value, share: (100 * value) / total };
+    return { key: key!, people: people!, title, colour, value, share: (100 * value) / total };
   })
-  .filter((g) => g.value > 0);
+  .filter((g) => g.value > 0)
+  // The largest group opens the ring, so the sentence beside it names the same one.
+  .sort((a, b) => b.value - a.value);
 if (Math.abs(groups.reduce((sum, g) => sum + g.value, 0) - total) > 0.01)
   throw Error('Missing occupation group in ' + t.slug);
 const finance = bySector.find((s) => s.nace === 'K')!;
 const trade = bySector.find((s) => s.nace === 'G')!;
+const lead = groups[0]!;
+const leadLine =
+  lead.share > 50 ? `Mostly ${lead.people}.` : `The largest group is ${lead.people}.`;
+const largest = byOccupation.reduce((a, b) => (b.exposedEmployees > a.exposedEmployees ? b : a));
 const followed = examples.map(({ code, name }) => ({
   code,
   name,
   share: byOccupation.find((r) => r.isco === code)!.shareOfExposedPct,
+  // "Alone" only for the largest occupation, and only inside the group just named.
+  alone: code === largest.isco && code.startsWith(lead.key),
 }));
 const fmt = (n: number) => (n >= 1e6 ? compact(n) : formatCount(n));
 const available = finance.sectorExposureRatePct != null && trade.sectorExposureRatePct != null;
@@ -47,17 +55,14 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
     <div class="story-pair wheel-pair" data-wheel style={`--group:${groups[0]!.colour}`}>
       <div class="story-copy wheel-copy">
         <p>
-          Clerical support accounts for {pct(groups[0]!.share)} of exposed employees in {
-            t.isEu ? 'the EU' : placeName(t.name)
-          }.{' '}
+          {leadLine}{' '}
           {
             followed.map((d) => (
               <span data-example={d.code}>
-                {d.name}, the example in chapter 02, make up {pct(d.share)}.
+                {d.name} {d.alone && 'alone '}account for {pct(d.share)}.
               </span>
             ))
-          }{' '}
-          These shares refer to the exposed group alone.
+          }
         </p>
       </div>
       <!-- On a phone the ring and its list are held together while the mark walks down. -->

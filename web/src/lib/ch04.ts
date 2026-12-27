@@ -439,7 +439,6 @@ export interface FoldModel {
   steps: { country: FoldRibbon; share: number; employees: number }[];
   topThreeNames: string[];
   topThreeContributionPct: number;
-  otherContributionPct: number;
   /** The member state of the report, or null on the EU route. */
   focus: FoldRibbon | null;
   /** Number of ribbons, in count order, needed to pass half of the EU total. */
@@ -484,7 +483,6 @@ export function buildFoldModel(euSummary: EuSummary, activeGeo: string): FoldMod
     steps,
     topThreeNames: topThree.map((geo) => ribbons.find((r) => r.geo === geo)!.name),
     topThreeContributionPct,
-    otherContributionPct: 100 - topThreeContributionPct,
     focus: ribbons.find((r) => r.isFocus) ?? null,
     ribbonsToHalf,
   };

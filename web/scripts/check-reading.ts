@@ -118,7 +118,6 @@ try {
         'across-europe',
         'across-europe-ranks',
         'eu-concentration',
-        'pay-turn',
         'pay-protection',
         'households-finances',
         'impact',
@@ -151,7 +150,6 @@ try {
             target: document.querySelector<HTMLElement>(a.hash)?.innerText,
           }),
         ),
-        payTurn: document.querySelector('.pay-engraving strong')?.textContent,
         gross: document.querySelector('.pay-total strong')?.textContent,
         sums: Array.from(document.querySelectorAll('.final-sums strong'), (el) => el.textContent),
         surplus: document.querySelector('#borrowing .story-note')?.textContent,
@@ -212,11 +210,8 @@ try {
       )
         fail('missing or inconsistent finding at ' + hash);
     }
-    if (
-      check.payTurn !== exposed + ' employees' ||
-      check.gross !== formatEur(t.payAndProtection.payGate.perValuedWorker2025Eur!.gross)
-    )
-      fail('inconsistent transition from employees to pay');
+    if (check.gross !== formatEur(t.payAndProtection.payGate.perValuedWorker2025Eur!.gross))
+      fail('inconsistent gross pay');
     if (
       check.sums[0] !== '−' + formatEurCompactFromMeur(x.loss) ||
       check.sums[1] !== '+' + formatEurCompactFromMeur(x.borrowing)

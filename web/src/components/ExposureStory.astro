@@ -82,8 +82,7 @@ const sets = [
         {
           examples.map((d) => (
             <p data-example={d.code}>
-              {d.name} score {count(d.exposureScore2027, 2)}. A task counts as exposed at {o.centralTaskCut} or above. A whole occupation must score more than{' '}
-              {o.thresholdStrictAbove} to count as highly exposed.
+              When an occupation scores above {o.thresholdStrictAbove}. {d.name}, at {count(d.exposureScore2027, 2)}, are over the line.
             </p>
           ))
         }
@@ -303,11 +302,8 @@ const sets = [
         <h3>How many people do those jobs?</h3>
         <p class="giant">{pct(e.exposureSharePct)}</p>
         <p id="coverage">
-          <strong>{compact(e.exposedEmployees)}</strong> of {compact(e.includedEmployees)} covered employees
-          work in the {o.counts.highExposureCentral} occupations scoring above {o.thresholdStrictAbove}.
-        </p>
-        <p>
-          We use survey data to estimate the mix of occupations in each industry, then add up the employees in those above the threshold.
+          An estimated <strong>{compact(e.exposedEmployees)}</strong> of {compact(e.includedEmployees)} covered employees
+          work in those {o.counts.highExposureCentral} occupations.
         </p>
         {coverageLine && <p class="coverage-note">{coverageLine}</p>}
       </div>
