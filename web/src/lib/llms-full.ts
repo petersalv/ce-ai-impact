@@ -45,7 +45,7 @@ export function buildReportMarkdown(report: LlmsFullReport, site: URL | undefine
     ...paragraphs(s.keyFindings.coverageGapNote, s.keyFindings.rankCoverageNote),
     ...chapter(
       s.businesses.title,
-      s.businesses.claim.join(' '),
+      s.businesses.claim,
       s.businesses.claimBody,
       s.businesses.headline,
       s.businesses.body,

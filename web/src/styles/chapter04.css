@@ -22,6 +22,23 @@
   padding: var(--space-4);
 }
 
+.ch04-map-hint {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-note);
+  color: var(--color-text-ink);
+}
+.ch04-map-hint__touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .ch04-map-hint__touch {
+    display: inline;
+  }
+  .ch04-map-hint__mouse {
+    display: none;
+  }
+}
+
 .ch04-map-svg {
   display: block;
   width: 100%;
@@ -87,12 +104,41 @@
 
 /* The country chosen on the map, outlined above its neighbours */
 .ch04-geo-selected {
-  fill: none;
+  fill: rgba(248, 247, 242, 0.16);
   stroke: var(--color-text-ink);
   stroke-width: 2.4;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+
+/* The short demonstration (islands/map-demo.ts): a light touch on each country */
+.ch04-touch {
+  fill: rgba(248, 247, 242, 0.4);
+  stroke: var(--color-text-ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.ch04-touch.is-on {
+  animation: ch04-touch 0.8s ease-out both;
+}
+@keyframes ch04-touch {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
 }
 
 .ch04-tap {
@@ -132,11 +178,11 @@
 }
 
 .ch04-legend__swatch--far-below {
-  background: repeating-linear-gradient(45deg, #102a3b, #102a3b 2px, #214a63 2px, #214a63 4px);
+  background: repeating-linear-gradient(-45deg, #102a3b, #102a3b 2px, #214a63 2px, #214a63 4px);
 }
 
 .ch04-legend__swatch--below {
-  background: repeating-linear-gradient(-45deg, #1d4157, #1d4157 2px, #2f607b 2px, #2f607b 4px);
+  background: repeating-linear-gradient(45deg, #1d4157, #1d4157 2px, #2f607b 2px, #2f607b 4px);
 }
 
 .ch04-legend__swatch--near-eu {
@@ -182,6 +228,15 @@
 .ch04-map-facts dd span {
   display: block;
 }
+/* Narrow phones: the last line of each measure can take two, so keep room for both */
+@media (max-width: 374px) {
+  .story .ch04-map-facts dl {
+    column-gap: var(--space-2);
+  }
+  .ch04-map-facts dd span:last-child {
+    min-height: 3.1em;
+  }
+}
 .ch04-map-facts dd strong {
   display: block;
   font-size: 1.5rem;
@@ -189,6 +244,9 @@
 }
 .story .ch04-map-facts p {
   margin: var(--space-3) 0 0;
+}
+.story .ch04-map-facts p:empty {
+  display: none;
 }
 
 /* Leave room for full names before placing the reading column beside the chart. */
@@ -680,7 +738,7 @@
   font-weight: 600;
 }
 
-/* 04C · The circumference is the EU total. The outer rule tracks the sum. */
+/* 04C · The circumference is the EU total. The gold fills it country by country. */
 .fold {
   display: grid;
   gap: 12px;
@@ -704,8 +762,7 @@
 .fold-sector {
   stroke: #64889b;
 }
-.fold-gold,
-.fold-trace {
+.fold-gold {
   stroke: var(--color-warm);
 }
 .fold-engraving {
@@ -750,9 +807,11 @@
   line-height: 1.4;
 }
 .fold-key {
+  --gap: clamp(7px, 1.2vw, 16px);
+  position: relative;
   width: min(100%, 510px);
   display: grid;
-  gap: clamp(7px, 1.2vw, 16px);
+  gap: var(--gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .fold-key button {
@@ -782,20 +841,31 @@
 .fold-key button b {
   font: 500 clamp(0.94rem, 1.45vw, 1.16rem)/1.4 var(--font-mono);
 }
-.fold-key [aria-pressed='true']::before {
+/* The gold runs along the three rules as it fills the ring, led by one marker. */
+.fold-key button::before {
   position: absolute;
   content: '';
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--color-warm);
+  transform: scaleX(var(--fill, 1));
+  transform-origin: left;
+}
+.fold-mark {
+  position: absolute;
   width: 8px;
   height: 8px;
-  left: calc(50% - 4px);
-  top: -5px;
+  top: -3px;
+  left: calc(
+    (100% - 2 * var(--gap)) / 3 * (var(--fold-at, 2) + 1) + var(--gap) * var(--fold-at, 2) - 4px
+  );
   transform: rotate(45deg);
   background: var(--color-warm);
+  pointer-events: none;
 }
 .fold-key button:first-child,
 .fold:not([data-step='1']) button:nth-child(2),
 .fold[data-step='3'] button:last-child {
-  border-color: var(--color-warm);
   color: var(--color-warm);
 }
 .fold-key button > span {
@@ -818,44 +888,41 @@
   z-index: 1;
   background: var(--surface-bg);
 }
-/* Phones: the three steps scroll under the held ring, so the space below the
-   key always says what the ring shows. Each line is no taller than the ring,
-   so a finished line stays hidden behind it, and half a line of space before
-   the first keeps each one in full view while it is the current step. */
+/* Phones: the line for each step takes the same place under the held ring, so
+   the copy and the figure change together and no empty screen passes between. */
 .fold-steps {
   display: none;
 }
-.fold-scene[data-scene-live='narrow'] .fold-steps {
-  --fold-line: min(34svh, var(--stage-height, 34svh));
+.fold-scene[data-scene-live='narrow'] .fold-track::after {
+  content: '';
   display: block;
+  height: 110svh;
+}
+.fold-scene[data-scene-live='narrow'] .fold-steps {
+  display: grid;
   list-style: none;
   margin: 0;
-  padding: calc(var(--fold-line) / 2) 0 0;
-}
-.fold-scene[data-scene-live='narrow'] .fold-stage::after {
-  content: '';
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 24px;
-  pointer-events: none;
-  background: linear-gradient(var(--surface-bg), transparent);
+  padding: 16px 0 0;
 }
 .fold-steps li {
-  min-height: var(--fold-line);
-  padding-top: 20px;
+  grid-area: 1 / 1;
   font: 600 clamp(1.2rem, 5.2vw, 1.5rem) / 1.25 var(--font-display);
   letter-spacing: -0.02em;
-  transition: opacity 0.2s ease-out;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
 }
 .fold-steps b {
   color: var(--color-warm);
   font-weight: inherit;
 }
 .fold-steps li[data-state='next'] {
-  opacity: 0.35;
+  opacity: 0;
+  transform: translateY(8px);
 }
 .fold-steps li[data-state='past'] {
   opacity: 0;
+  transform: translateY(-8px);
 }
 .scene.fold-scene[data-scene-live='narrow'] > .scene-body {
   padding-top: 0;

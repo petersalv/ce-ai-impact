@@ -85,8 +85,8 @@ export interface KeyFindingsSegment extends ReportSegmentBase {
 
 export interface BusinessesSegment extends ReportSegmentBase {
   id: 'businesses';
-  /** Opening claim in two lines, in whole per cent. The chart below it gives two decimals. */
-  claim: [firms: string, people: string];
+  claim: string;
+  /** The sector behind the claim, in whole per cent. The chart below it gives two decimals. */
   claimBody: string;
   headline: string;
   unitChangeAnnouncement: string;
@@ -517,7 +517,8 @@ export function buildReportScript(
   // The sector that a count of firms understates most: manufacturing in the EU and 22 countries.
   const { highlight: lead } = compareSectors(territory);
   const businessesHeadline = `${shortNaceName(lead)} accounts for ${formatPercent(lead.firm, 2)} of businesses but ${formatPercent(lead.people, 2)} of people employed.`;
-  const leadPlace = territory.isEu ? 'the EU' : placeName(territory.name);
+  const leadName = sectorPhrase(lead.nace).replace(/^./, (c) => c.toUpperCase());
+  const leadPlural = leadName.endsWith('services');
   const leadMissing = territory.exposure.bySector.some((r) => r.missing && r.nace === lead.nace);
 
   const businessesCaveats = coverageGapNote ? [coverageGapNote] : [];
@@ -527,12 +528,12 @@ export function buildReportScript(
     indexLabel: '01 · The workforce',
     title: 'The workforce',
     surface: 'paper',
-    claim: [`${formatCount(lead.firm)}% of firms.`, `${formatCount(lead.people)}% of people employed.`],
+    claim: 'We count people, not firms.',
     claimBody:
-      `That is ${sectorPhrase(lead.nace)} in ${leadPlace}. ` +
+      `${leadName} ${leadPlural ? 'are' : 'is'} only ${formatCount(lead.firm)}% of firms, but ${leadPlural ? 'they account' : 'it accounts'} for ${formatCount(lead.people)}% of people employed.` +
       (leadMissing
-        ? 'A corner shop and a car plant each count as one firm. That is why this report counts people. Our estimate still leaves this sector out, because Eurostat publishes no employee figures for it.'
-        : 'A corner shop and a car plant each count as one firm. That is why this report counts people.'),
+        ? ' Our estimate still leaves this sector out, because Eurostat publishes no employee figures for it.'
+        : ''),
     headline: businessesHeadline,
     unitChangeAnnouncement: 'Unit change: from share of enterprises to share of people employed.',
     stepLabels: {
@@ -849,7 +850,7 @@ export function extractMainReadingText(script: ReportScript): string {
     ...(s.keyFindings.rankCoverageNote ? [s.keyFindings.rankCoverageNote] : []),
     s.keyFindings.transition,
 
-    ...s.businesses.claim,
+    s.businesses.claim,
     s.businesses.claimBody,
     s.businesses.headline,
     s.businesses.unitChangeAnnouncement,

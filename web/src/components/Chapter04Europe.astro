@@ -85,7 +85,13 @@ const anchors: Record<string, [number, number]> = Object.fromEntries(
 const coverageNotes = new Map(
   getMemberStates().map((m) => [m.geo, partialCoverageLine(m) ?? undefined]),
 );
-const mapHint = 'Select a country to see its key figures here.';
+// Three countries, far apart and in different bands, show that the map can be used
+// (islands/map-demo.ts). The country of the report is already lit, so it is left out.
+const mapDemo = ['FR', 'IT', 'PL', 'ES']
+  .filter((geo) => geo !== territory.geo)
+  .slice(0, 3)
+  .map((geo) => [geo, ...anchors[geo]!].join(' '))
+  .join(',');
 const mapFacts = (row: (typeof slope.allRankedByShare)[number]) => ({
   name: row.name,
   share: formatPercent(row.exposureSharePct, 2),
@@ -102,7 +108,7 @@ const homeFacts = slope.activeEntry
       name: territory.name,
       share: formatPercent(euSummary.headline.exposureSharePct, 2),
       shareRank: '27 member states',
-      gap: 'Reference for the map',
+      gap: 'Map reference',
       count: formatCompactCount(euSummary.headline.exposedEmployees),
       countRank: '27 member states',
       weight: '100% of EU total',
@@ -204,8 +210,14 @@ const compactLabel = slope.activeEntry
         />
       </div>
       <div class="ch04-map-shell">
+        <p class="ch04-map-hint" data-map-hint>
+          <span class="ch04-map-hint__touch">Tap</span><span class="ch04-map-hint__mouse"
+            >Select</span
+          > a country to see its key figures.
+        </p>
         <svg
           class="ch04-map-svg"
+          data-ch04-demo={mapDemo}
           viewBox="0 0 560 524"
           role="group"
           aria-label={`Diverging choropleth map of EU-27 technical AI exposure relative to the ${formatPercent(euSummary.headline.exposureSharePct)} EU-27 benchmark`}
@@ -292,6 +304,7 @@ const compactLabel = slope.activeEntry
               ))
           }
           <use class="ch04-geo-selected" aria-hidden="true" data-ch04-selected></use>
+          <circle class="ch04-touch" r="17" aria-hidden="true" data-ch04-touch></circle>
         </svg>
 
         <div class="ch04-map-facts" aria-live="polite">
@@ -314,7 +327,7 @@ const compactLabel = slope.activeEntry
               </dd>
             </div>
           </dl>
-          <p class="type-note" data-map-hint data-map-field="note">{mapHint}</p>
+          <p class="type-note" data-map-field="note"></p>
           <noscript><a href="#country-rankings">See all countries and ranks</a></noscript>
         </div>
 
@@ -759,10 +772,10 @@ const compactLabel = slope.activeEntry
                     ))
                   }
                   {
-                    fold.steps.map(({ country: r }, i) => (
+                    fold.steps.map(({ country: r }) => (
                       <circle
                         class="fold-gold"
-                        data-fold-arc={i + 1}
+                        data-fold-arc={r.pct}
                         r="132"
                         pathLength="100"
                         stroke-width="42"
@@ -787,12 +800,6 @@ const compactLabel = slope.activeEntry
                       />
                     ))
                   }
-                  <circle
-                    class="fold-trace"
-                    r="157"
-                    pathLength="100"
-                    stroke-width="2"
-                    stroke-dasharray={`${fold.topThreeContributionPct} 100`}></circle>
                   <path d="M-104 0H-173" stroke="var(--color-text-ink)" stroke-width="1.5"></path>
                   {
                     fold.focus && (
@@ -846,19 +853,20 @@ const compactLabel = slope.activeEntry
                   </button>
                 ))
               }
+              <i class="fold-mark" aria-hidden="true"></i>
             </figcaption>
           </figure>
+          <!-- Held on a phone, one line for each step takes the same place under the ring. -->
+          <ol class="fold-steps" aria-hidden="true">
+            {
+              foldLines.map((line, i) => (
+                <li data-fold-caption={i + 1}>
+                  {line.lead} <b>{line.value}</b>.
+                </li>
+              ))
+            }
+          </ol>
         </div>
-        <!-- Held on a phone, one line for each step scrolls under the ring. -->
-        <ol class="fold-steps" aria-hidden="true">
-          {
-            foldLines.map((line, i) => (
-              <li data-fold-caption={i + 1}>
-                {line.lead} <b>{line.value}</b>.
-              </li>
-            ))
-          }
-        </ol>
       </div>
       <div class="story-copy scene-body fold-body">
         <p class="fold-call">

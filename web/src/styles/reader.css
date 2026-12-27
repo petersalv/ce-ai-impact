@@ -486,13 +486,87 @@
 .group-wheel strong {
   font: 600 clamp(25px, 6.7vw, 40px)/1 var(--serif);
   letter-spacing: -0.045em;
-  color: var(--sea);
+  color: var(--group);
 }
 .group-wheel span {
   font: clamp(9px, 2.5vw, 12px) var(--mono);
 }
-.mix-rows tr {
+/* Rules on the cells: collapsed row borders draw unevenly on phone screens. */
+.story .mix-rows {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.mix-rows :is(th, td) {
   border-top: 1px solid var(--surface-border);
+}
+.mix-rows tr:last-child > * {
+  border-bottom: 1px solid var(--surface-border);
+}
+.wheel-pair,
+.wheel-stage {
+  align-items: center;
+}
+.wheel-stage {
+  display: grid;
+  gap: 20px;
+}
+.mix-table {
+  position: relative;
+  isolation: isolate;
+}
+/* The bar is as long as the group's share of the row, and moves with the rule
+   outside the ring (islands/group-wheel.ts). */
+.mix-mark {
+  position: absolute;
+  inset: -3px 0 auto;
+  z-index: -1;
+  height: 3px;
+  background: var(--group);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: background-color 0.2s;
+}
+.wheel-trace {
+  stroke: var(--group);
+  transition: stroke 0.2s;
+}
+.wheel-held .wheel-track::after {
+  content: '';
+  display: block;
+  height: 90svh;
+}
+.wheel-held .wheel-stage {
+  position: sticky;
+  top: var(--wheel-top);
+}
+.wheel-held .group-wheel {
+  width: min(100%, var(--wheel-fit));
+}
+@media (min-width: 900px) {
+  .story-pair.wheel-pair {
+    grid-template-areas: 'ring copy' 'ring list' 'ring source';
+    grid-template-rows: 1fr auto 1fr;
+    row-gap: 20px;
+  }
+  .wheel-track,
+  .wheel-stage {
+    display: contents;
+  }
+  .wheel-pair .group-wheel {
+    grid-area: ring;
+  }
+  .wheel-copy {
+    grid-area: copy;
+    align-self: end;
+  }
+  .mix-table {
+    grid-area: list;
+  }
+  .wheel-source {
+    grid-area: source;
+    align-self: start;
+  }
 }
 .mix-rows button {
   display: flex;
@@ -503,7 +577,7 @@
 }
 .mix-rows button[aria-pressed='true'] {
   font-weight: 700;
-  color: var(--sea);
+  color: var(--group);
 }
 .mix-rows button i {
   height: 11px;

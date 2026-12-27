@@ -40,3 +40,12 @@ export function windowStart(length: number, chosen: number, current: number): nu
   if (chosen < 0 || (chosen >= start && chosen < start + FAMILY_ROWS)) return start;
   return Math.min(last, Math.max(0, chosen - 1));
 }
+
+/** Familiar jobs offered as one-tap examples, on both sides of the line. */
+export const TRY_FIRST = [
+  ['2221', 'Nurses'],
+  ['2642', 'Journalists'],
+  ['8332', 'Truck drivers'],
+  ['2643', 'Translators'],
+  ['5120', 'Cooks'],
+] as const;

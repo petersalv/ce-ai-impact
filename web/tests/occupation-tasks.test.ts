@@ -107,6 +107,8 @@ describe('Constellation layout', () => {
       expect(list).toHaveLength(433);
       for (const s of list) {
         expect(s.x).toBeCloseTo(view.x(s.score), 9);
+        expect(s.x).toBeGreaterThanOrEqual(view.left);
+        expect(s.x).toBeLessThanOrEqual(view.right);
         expect(s.y).toBeGreaterThanOrEqual(view.top);
         expect(s.y).toBeLessThanOrEqual(view.bottom);
         expect(s.y0).toBeGreaterThanOrEqual(view.top);
@@ -115,7 +117,10 @@ describe('Constellation layout', () => {
       const sorted = [...list].sort((a, b) => a.score - b.score);
       for (let i = 1; i < sorted.length; i++)
         expect(sorted[i]!.x).toBeGreaterThanOrEqual(sorted[i - 1]!.x);
-      expect(view.x(60)).toBeGreaterThan(view.x(0));
+      expect(view.x(0)).toBe(view.left);
+      expect(view.x(view.max)).toBeCloseTo(view.right, 9);
+      // The phone scale ends at 80, so the highest score lands near the edge.
+      expect(view.max).toBe(width < 480 ? 80 : 100);
       expect(list.filter((s) => s.high && s.score > 60)).toHaveLength(32);
     }
   });

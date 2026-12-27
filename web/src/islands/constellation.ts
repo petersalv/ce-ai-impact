@@ -1,4 +1,5 @@
 import { familyOf } from '../lib/occupation-families';
+import { isMotionPaused } from '../lib/motion-state';
 import { refreshScenes, registerScene } from './scenes';
 
 /**
@@ -99,12 +100,16 @@ export interface Layout {
   top: number;
   bottom: number;
   radius: number;
+  /** Last score on the scale. */
+  max: number;
   x: (score: number) => number;
 }
 
 export function layoutStars(stars: Star[], width: number, height: number): Layout {
   const radius = width < 480 ? 1.9 : width < 1000 ? 2.4 : 2.9;
   const side = width < 480 ? 10 : 24;
+  // No occupation reaches 80: on phones the scale ends there, so the stars use the whole width.
+  const max = width < 480 ? 80 : 100;
   const layout: Layout = {
     width,
     height,
@@ -114,7 +119,8 @@ export function layoutStars(stars: Star[], width: number, height: number): Layou
     top: 50,
     bottom: height - 26,
     radius,
-    x: (score) => side + (score / 100) * (width - 2 * side),
+    max,
+    x: (score) => side + (score / max) * (width - 2 * side),
   };
   const gap = radius * 2 + 1.4;
   const lanes: number[] = [];
@@ -192,6 +198,14 @@ export function initConstellation(root: HTMLElement): boolean {
   let progress = 1;
   let family: string | null = null;
   let picked: Star | null = null;
+  /** The occupation pointed at while the finder shows how it works. */
+  let shownStar: Star | null = null;
+  /** The ring travels from one occupation to the next. */
+  const GLIDE = 420;
+  let ring: { x: number; y: number } | null = null;
+  let origin: { x: number; y: number } | null = null;
+  let glideStart = 0;
+  let frame = 0;
   /** The reader has taken over: the scroll no longer drives the chart. */
   let explored = false;
 
@@ -227,6 +241,29 @@ export function initConstellation(root: HTMLElement): boolean {
     ctx!.globalAlpha = 1;
   }
 
+  /** Where the ring is now: at its star, or on the way there. */
+  function ringAt(star: Star): Star {
+    const k = origin ? ease((performance.now() - glideStart) / GLIDE) : 1;
+    if (!origin || k >= 1) {
+      origin = null;
+      ring = { x: star.x, y: star.y };
+      return star;
+    }
+    ring = { x: origin.x + (star.x - origin.x) * k, y: origin.y + (star.y - origin.y) * k };
+    return { ...star, ...ring };
+  }
+  /** Paints the ring at its new star, moving there when there is one to leave and motion is on. */
+  function glide(): void {
+    cancelAnimationFrame(frame);
+    origin = ring && !isMotionPaused() ? ring : null;
+    glideStart = performance.now();
+    const step = () => {
+      paint();
+      if (origin) frame = requestAnimationFrame(step);
+    };
+    step();
+  }
+
   function paint(): void {
     if (!ctx || !layout || !sprite) return;
     const view = layout;
@@ -240,7 +277,7 @@ export function initConstellation(root: HTMLElement): boolean {
     ctx.textBaseline = 'alphabetic';
     ctx.globalAlpha = clamp(p / 0.12);
     ctx.lineWidth = 1;
-    for (let v = 0; v <= 100; v += 20) {
+    for (let v = 0; v <= view.max; v += 20) {
       const x = view.x(v);
       ctx.strokeStyle = GRID;
       ctx.setLineDash([1, 3]);
@@ -250,7 +287,7 @@ export function initConstellation(root: HTMLElement): boolean {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = v === threshold ? WARM : MUTED;
-      ctx.textAlign = v === 0 ? 'left' : v === 100 ? 'right' : 'center';
+      ctx.textAlign = v === 0 ? 'left' : v === view.max ? 'right' : 'center';
       ctx.fillText(String(v), x, height - 8);
     }
     ctx.globalAlpha = 1;
@@ -298,8 +335,12 @@ export function initConstellation(root: HTMLElement): boolean {
 
     // 4 · Names: the reader's choice, the top of a family, or the landmarks.
     const shown = clamp((p - 0.84) / 0.1);
+    // The finder's demonstration waits for this.
+    root.toggleAttribute('data-drawn', shown === 1);
     if (!shown) return;
-    if (picked) return name(picked, 'top', 1, true);
+    if (picked) return name(ringAt(picked), 'top', 1, true);
+    if (shownStar) return name(ringAt(shownStar), 'top', 1, true);
+    ring = null;
     if (family !== null) {
       const top = stars.filter(on).sort((a, b) => b.score - a.score)[0];
       if (top) name(top, 'top', 1);
@@ -363,7 +404,8 @@ export function initConstellation(root: HTMLElement): boolean {
   const explore = () => {
     explored = true;
     progress = 1;
-    paint();
+    shownStar = null;
+    glide();
   };
   select.addEventListener('change', () => {
     picked = byCode.get(select.value) ?? null;
@@ -371,6 +413,12 @@ export function initConstellation(root: HTMLElement): boolean {
     explore();
   });
   root.addEventListener('example', paint);
+  // The finder's short demonstration: nothing is chosen, and an empty code ends it.
+  root.addEventListener('preview', (event) => {
+    if (explored) return;
+    shownStar = byCode.get((event as CustomEvent<string>).detail) ?? null;
+    glide();
+  });
   root.addEventListener('family', (event) => {
     family = (event as CustomEvent<string>).detail || null;
     picked = null;

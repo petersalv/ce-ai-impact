@@ -635,7 +635,8 @@ html:not(.story-live) .swarm :is(label, select, output) {
   top: 0;
 }
 .finder-controls,
-.finder-result {
+.finder-result,
+.finder-browse {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
@@ -653,6 +654,7 @@ html:not(.story-live) .swarm :is(label, select, output) {
   padding: 4px max(var(--space-4), calc(50vw - 50%));
 }
 .finder-families button,
+.finder-tries button,
 .finder-more {
   flex: none;
   min-height: 44px;
@@ -680,13 +682,75 @@ html:not(.story-live) .swarm :is(label, select, output) {
 .finder-more {
   justify-self: start;
 }
+/* One-tap examples: each trades its question mark for its score, in the same space. */
+.finder-tries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+}
+.finder-tries button {
+  min-height: 56px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border-color: transparent;
+  background: #16384b;
+}
+.finder-tries .finder-surprise {
+  border: 1px dashed var(--color-ice);
+  background: none;
+  color: var(--color-ice);
+}
+.finder-tries [data-try] {
+  transition: background-color 0.35s, border-color 0.35s;
+}
+.finder-tries [data-demo] {
+  border-color: var(--color-ice);
+  background: #1f4a61;
+}
+.finder-tries [aria-pressed='true'] {
+  border-color: var(--surface-text);
+}
+.finder-tries b {
+  display: block;
+  margin-top: 3px;
+  font: 500 0.88rem var(--font-mono);
+  color: var(--color-ice);
+}
+.finder-tries b[data-high] {
+  color: var(--color-warm);
+}
+.finder-none[hidden],
+.finder-result:not(:has(.finder-card:not([hidden]))) {
+  display: none;
+}
+.finder-browse {
+  margin-top: 12px;
+}
+.finder-browse h4 {
+  margin: 0;
+  font: 600 1.25rem/1.2 var(--font-display);
+}
+.finder-name {
+  font: 600 1.25rem/1.25 var(--font-display);
+}
+.finder-rank {
+  color: var(--surface-muted);
+}
 .finder-more[hidden] {
   display: none;
 }
 @media (min-width: 900px) {
   .scene.constellation-scene > .finder {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
     column-gap: 64px;
+  }
+  .finder-browse {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+  .finder-tries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .finder-families {
     flex-wrap: wrap;
@@ -750,22 +814,29 @@ html:not(.story-live) .swarm :is(label, select, output) {
     outline: 1px solid #7ddeff66;
   }
 }
-.finder-readout {
+.finder-readout,
+.finder-score {
   display: flex;
   align-items: baseline;
   gap: 8px;
   scroll-margin-top: calc(var(--stage-height, 0px) + var(--scene-top, 66px) + 20px);
   font: 600 1.25rem/1.2 var(--font-display);
 }
-.finder-readout strong {
+.finder-readout strong,
+.finder-score strong {
   font-size: 2.3rem;
   line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   color: var(--color-ice);
 }
-.finder-readout[data-high] strong {
+.finder-readout[data-high] strong,
+.finder-score[data-high] strong {
   color: var(--color-warm);
+}
+.finder-browse .finder-readout strong {
+  font-size: 1.25rem;
+  letter-spacing: 0;
 }
 .finder-rows {
   margin: 0;
@@ -839,6 +910,7 @@ html:not(.story-live) .swarm :is(label, select, output) {
     outline: 2px solid Highlight;
   }
   .finder-families [aria-pressed='true'],
+  .finder-tries [aria-pressed='true'],
   .finder-rows [aria-pressed='true'] {
     outline: 2px solid Highlight;
   }

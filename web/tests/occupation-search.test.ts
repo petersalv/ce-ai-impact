@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { searchOccupations } from '../src/lib/occupation-search';
-import { byListOrder } from '../src/lib/occupation-families';
+import { TRY_FIRST, byListOrder } from '../src/lib/occupation-families';
 import { getAllTerritories, getEuTerritory, getOccupationsCatalog } from '../src/lib/territories';
 
 const scored = getOccupationsCatalog().unitGroups.filter((g) => g.exposureScore2027 !== null);
@@ -51,6 +51,36 @@ describe('find your occupation', () => {
     expect(JSON.stringify([getAllTerritories(), getOccupationsCatalog()])).not.toMatch(
       /aministr|aents|associatepp/,
     );
+  });
+
+  it('leads everyday job words to their unit group', () => {
+    expect(names('nurses')[0]).toBe('Nursing professionals');
+    expect(names('doctor')).toEqual([
+      'Generalist medical practitioners',
+      'Specialist medical practitioners',
+    ]);
+    for (const [word, code] of [
+      ['firefighter', '5411'],
+      ['social worker', '2635'],
+      ['lecturers', '2310'],
+      ['solicitor', '2611'],
+      ['nanny', '5311'],
+      ['nannies', '5311'],
+      ['call centre', '4222'],
+      ['warehouse', '4321'],
+      ['web designer', '2513'],
+    ] as const)
+      expect(
+        searchOccupations(scored, word).map((g) => g.code),
+        word,
+      ).toContain(code);
+  });
+
+  it('offers familiar examples on both sides of the line', () => {
+    const high = TRY_FIRST.map(([code]) => scored.find((g) => g.code === code)?.isHighExposure);
+    expect(high).toContain(true);
+    expect(high).toContain(false);
+    expect(high).not.toContain(undefined);
   });
 
   it('returns nothing for an empty or unknown query and caps the list', () => {

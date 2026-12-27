@@ -50,20 +50,33 @@ describe('From businesses to high-exposure employees', () => {
       expect(people, t.name).toContain(highlight);
       const { claim, claimBody } = buildReportScript(t, getEuSummary(), getSourcesCatalog(), catalogue).segments
         .businesses;
-      expect(claim).toEqual([
-        `${Math.round(firm)}% of firms.`,
-        `${Math.round(share)}% of people employed.`,
-      ]);
+      expect(claim).toBe('We count people, not firms.');
+      expect(claimBody, t.name).toContain(`only ${Math.round(firm)}% of firms, but `);
+      expect(claimBody, t.name).toContain(` for ${Math.round(share)}% of people employed.`);
       const missing = t.exposure.bySector.some((r) => r.missing && r.nace === highlight.nace);
       expect(missing, t.name).toBe(t.geo === 'PT');
-      expect(claimBody, t.name).toContain('this report counts people');
       expect(claimBody.includes('leaves this sector out'), t.name).toBe(missing);
     }
     const body = (slug: string) =>
       buildReportScript(getTerritoryBySlug(slug)!, getEuSummary(), getSourcesCatalog(), catalogue).segments.businesses
         .claimBody;
-    expect(body('eu-27')).toMatch(/^That is manufacturing in the EU\./);
-    expect(body('nl')).toMatch(/^That is health and social work in the Netherlands\./);
+    expect(body('eu-27')).toBe(
+      'Manufacturing is only 6% of firms, but it accounts for 18% of people employed.',
+    );
+    expect(body('nl')).toMatch(/^Health and social work is only 11% of firms, but it accounts for /);
+    expect(body('el')).toMatch(/^Accommodation and food services are only 12% of firms, but they account for /);
+    expect(body('mt')).toMatch(/^Administrative services are only /);
+  });
+  it('explains paid and covered employees with statements that hold in every report', () => {
+    for (const t of territories) {
+      const { peopleEmployed2024, officialEmployees2024, includedEmployees, excludedSectors } = t.opening;
+      // "Most people employed are paid employees."
+      expect(officialEmployees2024 / peopleEmployed2024, t.name).toBeGreaterThan(0.6);
+      // "Our estimate covers every paid employee counted here", but for rounding in the source.
+      const gap = Math.abs(officialEmployees2024 - includedEmployees);
+      if (excludedSectors) expect(gap, t.name).toBeGreaterThan(1);
+      else expect(gap, t.name).toBeLessThanOrEqual(1);
+    }
   });
   it('offers every NACE level as a file, with verified counts for J62 in Spain', () => {
     const { rows, columns } = activitiesDataset(spain, getSourcesCatalog());

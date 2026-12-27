@@ -10,7 +10,7 @@ import type { ExposureSegment } from '../content/report-script';
 import ExposureMix from './ExposureMix.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
 import { getEuTerritory } from '../lib/territories';
-import { FAMILY_ROWS, OCCUPATION_FAMILIES, byListOrder, familyOf } from '../lib/occupation-families';
+import { FAMILY_ROWS, OCCUPATION_FAMILIES, TRY_FIRST, byListOrder, familyOf } from '../lib/occupation-families';
 interface Props {
   territory: TerritoryBundle;
   occupations: OccupationsCatalog;
@@ -94,7 +94,7 @@ const sets = [
           <strong class="giant">{o.counts.highExposureCentral}</strong>
           <span>of {dots.length} occupations score above {o.thresholdStrictAbove}</span>
         </p>
-        <p class="story-note">Each dot is one occupation. Further right, more exposed to AI.</p>
+        <p class="story-note">Each dot is one occupation, scored from 0 to 100. Further right, more exposed to AI.</p>
       </div>
       <div
         class="swarm scene-stage"
@@ -191,9 +191,68 @@ const sets = [
       >
         <div class="finder-controls">
           <h3 data-scene-track>Where do you fit in?</h3>
+          <div class="finder-box">
+            <input
+              id="occupation-search"
+              type="search"
+              role="combobox"
+              aria-label="Search for your occupation"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="occupation-options"
+              aria-describedby="occupation-hint"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+              placeholder="Type your job"
+              data-finder-input
+            />
+            <ul
+              id="occupation-options"
+              role="listbox"
+              aria-label="Matching occupations"
+              hidden
+              data-finder-list
+            >
+            </ul>
+          </div>
+          <span id="occupation-hint" class="sr-only">
+            {dots.length} scored occupations. Use the arrow keys to move through matches.
+          </span>
+          <span class="sr-only" aria-live="polite" data-finder-status></span>
+          <p class="finder-none" data-finder-none hidden>
+            No match. Try a broader word, or one of these.
+          </p>
+          <div class="finder-tries" role="group" aria-label="Occupations to try">
+            {TRY_FIRST.map(([code, label]) => (
+              <button type="button" aria-pressed="false" data-try={code}>{label} <b aria-hidden="true">?</b></button>
+            ))}
+            <button type="button" class="finder-surprise" data-finder-surprise>Surprise me</button>
+          </div>
+        </div>
+        <div class="finder-result">
+          <div class="finder-card" data-finder-card hidden>
+            <p class="finder-name" data-finder-name></p>
+            <p class="finder-score" data-finder-score><strong></strong> <span></span></p>
+            <p class="finder-rank" data-finder-rank></p>
+            <p data-finder-inherited hidden></p>
+            <details data-finder-tasklist>
+              <summary data-finder-tasks></summary>
+              <p class="story-meta">
+                ILO and NASK task list <span>● reaches {o.centralTaskCut} ○ below</span>
+              </p>
+              <ol></ol>
+              <p class="finder-range" data-finder-range></p>
+            </details>
+            <a class="story-link finder-locate" href="#occupation-location">Locate on the chart ↑</a>
+          </div>
+        </div>
+        <div class="finder-browse">
+          <h4>Browse by type of work</h4>
           <div class="finder-families" role="group" aria-label="Type of work">
             <button type="button" aria-pressed="true" data-family="">
-              All <b aria-hidden="true">{above.length}</b><span class="sr-only">, {above.length} above {o.thresholdStrictAbove}</span>
+              Above {o.thresholdStrictAbove} <b aria-hidden="true">{above.length}</b>
             </button>
             {
               families.map((f) => (
@@ -211,38 +270,6 @@ const sets = [
               ))
             }
           </div>
-          <div class="finder-box">
-            <input
-              id="occupation-search"
-              type="search"
-              role="combobox"
-              aria-label="Search for your occupation"
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-controls="occupation-options"
-              aria-describedby="occupation-hint"
-              autocomplete="off"
-              autocapitalize="none"
-              spellcheck="false"
-              enterkeyhint="search"
-              placeholder="Search a job, such as nurse"
-              data-finder-input
-            />
-            <ul
-              id="occupation-options"
-              role="listbox"
-              aria-label="Matching occupations"
-              hidden
-              data-finder-list
-            >
-            </ul>
-          </div>
-          <span id="occupation-hint" class="sr-only">
-            {dots.length} scored occupations. Use the arrow keys to move through matches.
-          </span>
-          <span class="sr-only" aria-live="polite" data-finder-status></span>
-        </div>
-        <div class="finder-result">
           <p class="finder-readout" data-finder-readout data-high>
             <strong>{above.length}</strong>
             <span>above {o.thresholdStrictAbove}, in {highFamilies} types of work</span>
@@ -259,18 +286,6 @@ const sets = [
               ))
             }
           </ul>
-          <div class="finder-card" data-finder-card hidden>
-            <p data-finder-inherited hidden></p>
-            <details data-finder-tasklist>
-              <summary data-finder-tasks></summary>
-              <p class="story-meta">
-                ILO and NASK task list <span>● reaches {o.centralTaskCut} ○ below</span>
-              </p>
-              <ol></ol>
-              <p class="finder-range" data-finder-range></p>
-            </details>
-            <a class="story-link finder-locate" href="#occupation-location">Locate on the chart ↑</a>
-          </div>
           <button type="button" class="finder-more" data-finder-more>Show all {above.length}</button>
         </div>
       </div>

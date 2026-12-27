@@ -44,54 +44,8 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
       <p class="story-meta">03 · Inside the estimate<span class="folio-place"> · {t.isEu ? 'EU-27' : t.name}</span></p><h2 class="sr-only">Inside the estimate</h2>
     </header>
     <h3 class="opener">Who makes&nbsp;up the {compact(total)}?</h3>
-    <div class="story-pair" data-wheel>
-      <figure class="group-wheel">
-        <svg viewBox="0 0 300 300" fill="none" aria-hidden="true">
-          <circle
-            cx="150"
-            cy="150"
-            r="145"
-            stroke="#698490"
-            pathLength="180"
-            stroke-dasharray=".25 .75"
-            stroke-width="4"></circle>
-          <g stroke="#267074" stroke-width=".34" opacity=".48"
-            >{
-              Array.from({ length: 72 }, (_, i) => (
-                <ellipse
-                  cx="150"
-                  cy="150"
-                  rx="136"
-                  ry="73"
-                  transform={`rotate(${i * 2.5} 150 150)`}
-                />
-              ))
-            }</g
-          >
-          {
-            groups.map((g, i) => (
-              <circle
-                cx="150"
-                cy="150"
-                r="104"
-                data-arc
-                stroke={g.colour}
-                stroke-width="22"
-                pathLength="100"
-                stroke-dasharray={g.share + ' 100'}
-                stroke-dashoffset={-groups.slice(0, i).reduce((a, r) => a + r.share, 0)}
-                transform="rotate(-90 150 150)"
-              />
-            ))
-          }
-          <circle cx="150" cy="150" r="66" stroke="#9eb6b4"></circle>
-        </svg>
-        <figcaption aria-live="polite">
-          <strong>{pct(groups[0]!.share)}</strong><span
-            >{fmt(groups[0]!.value)} of {compact(total)}</span>
-        </figcaption>
-      </figure>
-      <div class="story-copy">
+    <div class="story-pair wheel-pair" data-wheel style={`--group:${groups[0]!.colour}`}>
+      <div class="story-copy wheel-copy">
         <p>
           Clerical support accounts for {pct(groups[0]!.share)} of exposed employees in {
             t.isEu ? 'the EU' : placeName(t.name)
@@ -105,29 +59,93 @@ const ratio = available ? Number(finance.sectorExposureRatePct) / Number(trade.s
           }{' '}
           These shares refer to the exposed group alone.
         </p>
-        <table class="mix-rows">
-          <caption class="sr-only">Share of exposed employees</caption><tbody>
-            {
-              groups.map((g, i) => (
-                <tr>
-                    <th scope="row">
-                      <button
-                        type="button"
-                        data-wheel-value={fmt(g.value) + ' of ' + compact(total)}
-                        aria-pressed={i === 0 ? 'true' : 'false'}
-                      >
-                        <i style={`background:${g.colour}`} />
-                        {g.title}
-                      </button>
-                    </th>
-                    <td>{pct(g.share)}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-        <EvidenceLinks figure="national-share" />
       </div>
+      <!-- On a phone the ring and its list are held together while the mark walks down. -->
+      <div class="wheel-track">
+        <div class="wheel-stage">
+          <figure class="group-wheel">
+            <svg viewBox="0 0 300 300" fill="none" aria-hidden="true">
+              <circle
+                cx="150"
+                cy="150"
+                r="145"
+                stroke="#698490"
+                pathLength="180"
+                stroke-dasharray=".25 .75"
+                stroke-width="4"></circle>
+              <g stroke="#267074" stroke-width=".34" opacity=".48"
+                >{
+                  Array.from({ length: 72 }, (_, i) => (
+                    <ellipse
+                      cx="150"
+                      cy="150"
+                      rx="136"
+                      ry="73"
+                      transform={`rotate(${i * 2.5} 150 150)`}
+                    />
+                  ))
+                }</g
+              >
+              {
+                groups.map((g, i) => (
+                  <circle
+                    cx="150"
+                    cy="150"
+                    r="104"
+                    data-arc={g.share}
+                    stroke={g.colour}
+                    stroke-width="22"
+                    pathLength="100"
+                    stroke-dasharray={g.share + ' 100'}
+                    stroke-dashoffset={-groups.slice(0, i).reduce((a, r) => a + r.share, 0)}
+                    transform="rotate(-90 150 150)"
+                  />
+                ))
+              }
+              <circle
+                class="wheel-trace"
+                cx="150"
+                cy="150"
+                r="139.5"
+                stroke-width="3"
+                pathLength="100"
+                stroke-dasharray={groups[0]!.share + ' 100'}
+                transform="rotate(-90 150 150)"
+                data-wheel-trace></circle>
+              <circle cx="150" cy="150" r="66" stroke="#9eb6b4"></circle>
+            </svg>
+            <figcaption aria-live="off">
+              <strong>{pct(groups[0]!.share)}</strong><span
+                >{fmt(groups[0]!.value)} of {compact(total)}</span>
+            </figcaption>
+          </figure>
+          <div class="mix-table">
+            <table class="mix-rows">
+              <caption class="sr-only">Share of exposed employees</caption><tbody>
+                {
+                  groups.map((g, i) => (
+                    <tr>
+                        <th scope="row">
+                          <button
+                            type="button"
+                            data-wheel-value={fmt(g.value) + ' of ' + compact(total)}
+                            aria-pressed={i === 0 ? 'true' : 'false'}
+                          >
+                            <i style={`background:${g.colour}`} />
+                            {g.title}
+                          </button>
+                        </th>
+                        <td>{pct(g.share)}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+            <i class="mix-mark" aria-hidden="true" data-wheel-mark></i>
+          </div>
+        </div>
+      </div>
+      <div class="wheel-source"><EvidenceLinks figure="national-share" /></div>
     </div>
     <slot />
   </div>

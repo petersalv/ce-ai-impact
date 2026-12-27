@@ -60,6 +60,10 @@ export interface SceneHandler {
   stacked?: boolean;
   /** Share of the window by which the sequence starts before the stage is held. */
   lead?: number;
+  /** Room to leave under a stacked stage that carries its own copy. */
+  reading?: number;
+  /** Largest share of the small viewport for a stacked graphic. */
+  share?: number;
   /** Stacked, let the stage scroll with the page at its full size instead of holding it. */
   flow?: boolean;
 }
@@ -100,7 +104,7 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
       handler.final();
       return;
     }
-    const top = stickyTop(wide);
+    let top = stickyTop(wide);
     scene.style.setProperty('--scene-top', `${top}px`);
     scene.dataset.sceneLive = wide ? 'wide' : 'narrow';
     const release = () => {
@@ -114,14 +118,14 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
     // the whole height and the stage only has to stay on screen.
     const held = wide || !handler.flow;
     const room = held
-      ? window.innerHeight - top - (wide ? WIDE_MARGIN : MIN_READING)
+      ? window.innerHeight - top - (wide ? WIDE_MARGIN : (handler.reading ?? MIN_READING))
       : Infinity;
     const fit = Array.from(stage.querySelectorAll('[data-scene-fit]')).find(
       (el) => el.getBoundingClientRect().height > 0,
     );
     if (fit && held) {
       const svh = smallViewport();
-      const cap = wide ? WIDE_SHARE * svh : STACKED_SHARE * svh;
+      const cap = (wide ? WIDE_SHARE : (handler.share ?? STACKED_SHARE)) * svh;
       const overhead = stage.offsetHeight - fit.getBoundingClientRect().height;
       const size = Math.min(cap, phone ? PHONE_MAX : Infinity, room - overhead - 2);
       scene.style.setProperty('--scene-fit', `${Math.floor(size)}px`);
@@ -132,6 +136,12 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
       return;
     }
     scene.style.setProperty('--stage-height', stage.offsetHeight+'px');
+    // A stage with its own copy rests a little lower, so the spare room is shared
+    // above and below it instead of gathering under the last line.
+    if (!wide && handler.reading !== undefined) {
+      top += Math.max(0, Math.round((smallViewport() - top - stage.offsetHeight) * 0.35));
+      scene.style.setProperty('--scene-top', `${top}px`);
+    }
     const offset = () => (wide ? 0 : (head?.offsetHeight ?? 0) + 28);
     const trigger = ScrollTrigger.create({
       trigger: scene,

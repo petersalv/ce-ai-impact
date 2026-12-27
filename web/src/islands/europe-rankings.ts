@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { isMotionPaused } from '../lib/motion-state';
 import { initFold } from './ch04-fold';
 import { initRankMorph } from './ch04-morph';
+import { initMapDemo } from './map-demo';
 
 /**
  * Interactive controller for Chapter 04 (04A Choropleth key figures, 04B/04C Slopegraph
@@ -32,12 +33,16 @@ export function initEuropeRankings(): () => void {
       });
     };
 
+    const light = (el: SVGUseElement | null): void => {
+      if (el) outline?.setAttribute('href', el.getAttribute('href') ?? '');
+      else outline?.removeAttribute('href');
+      showFacts(el);
+    };
+
     const toggle = (el: SVGUseElement): void => {
       selected = selected === el ? null : el;
       for (const geo of mapGeos) geo.setAttribute('aria-pressed', String(geo === selected));
-      if (selected) outline?.setAttribute('href', selected.getAttribute('href') ?? '');
-      else outline?.removeAttribute('href');
-      showFacts(selected);
+      light(selected);
     };
 
     for (const geoEl of mapGeos) {
@@ -80,6 +85,8 @@ export function initEuropeRankings(): () => void {
       area.addEventListener('click', onTap);
       cleanups.push(() => area.removeEventListener('click', onTap));
     }
+
+    cleanups.push(initMapDemo(root, light));
 
     // 2. 04B/04C Count <-> EU Contribution % reversible labels (IDENTICAL vertical order)
     const metricBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ch04-metric]'));

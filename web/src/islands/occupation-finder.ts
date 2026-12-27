@@ -1,3 +1,4 @@
+import { initFinderDemo } from './finder-demo';
 import { FAMILY_ROWS, byListOrder, familyOf, windowStart } from '../lib/occupation-families';
 import { searchOccupations } from '../lib/occupation-search';
 
@@ -52,6 +53,8 @@ export function initOccupationFinder(): void {
   const readout = field('readout');
   const rows = field('rows');
   const more = field('more');
+  const none = field('none');
+  const tries = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-try]'));
   const families = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-family]'));
   const scene = root.closest<HTMLElement>('[data-scene]');
   const chart = scene?.querySelector<HTMLElement>('[data-swarm]');
@@ -115,6 +118,7 @@ export function initOccupationFinder(): void {
     input.setAttribute('aria-expanded', String(open));
     active = -1;
     input.removeAttribute('aria-activedescendant');
+    none.hidden = open || !input.value.trim();
     status.textContent = input.value.trim()
       ? open
         ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`
@@ -132,14 +136,12 @@ export function initOccupationFinder(): void {
     const all = ranked.filter((e) => (family ? familyOf(e.code) === family : e.high));
     const above = all.filter((e) => e.high).length;
     for (const b of families) b.setAttribute('aria-pressed', String(b.dataset.family === family));
-    const [figure, text] = chosen
-      ? [chosen.score, `${chosen.high ? '' : 'not '}above ${threshold}`]
-      : family
-        ? [String(above), `of ${all.length} above ${threshold}`]
-        : [String(above), `above ${threshold}, in ${root.dataset.families} types of work`];
+    const [figure, text] = family
+      ? [String(above), `of ${all.length} above ${threshold}`]
+      : [String(above), `above ${threshold}, in ${root.dataset.families} types of work`];
     readout.querySelector('strong')!.textContent = figure;
     readout.querySelector('span')!.textContent = text;
-    readout.toggleAttribute('data-high', chosen ? chosen.high : above > 0);
+    readout.toggleAttribute('data-high', above > 0);
     start = windowStart(all.length, chosen ? all.indexOf(chosen) : -1, start);
     rows.replaceChildren(
       ...(expanded ? all : all.slice(start, start + FAMILY_ROWS)).map((entry) => {
@@ -183,6 +185,27 @@ export function initOccupationFinder(): void {
     chosen = entry;
     draw();
     reveal();
+    field('name').textContent = entry.name;
+    const score = field('score');
+    score.querySelector('strong')!.textContent = entry.score;
+    score.querySelector('span')!.textContent = `${entry.high ? '' : 'not '}above ${threshold}`;
+    score.toggleAttribute('data-high', entry.high);
+    const lower = entries.filter((e) => e.value < entry.value).length;
+    field('rank').textContent = !lower
+      ? `The lowest score of the ${entries.length} occupations.`
+      : entries.some((e) => e.value > entry.value)
+        ? `Scores higher than ${lower} of the ${entries.length} occupations.`
+        : `The highest score of the ${entries.length} occupations.`;
+    // An example already tried keeps its score.
+    for (const b of tries) {
+      const tried = b.dataset.try === entry.code;
+      b.setAttribute('aria-pressed', String(tried));
+      if (!tried) continue;
+      const value = b.querySelector('b')!;
+      value.textContent = entry.score;
+      value.removeAttribute('aria-hidden');
+      value.toggleAttribute('data-high', entry.high);
+    }
     const inherited = field('inherited');
     inherited.hidden = Boolean(entry.tasks);
     if (entry.tasks)
@@ -251,6 +274,7 @@ export function initOccupationFinder(): void {
 
   const choose = (entry: Entry): void => {
     input.value = entry.name;
+    none.hidden = true;
     close();
     select.value = entry.code;
     select.dispatchEvent(new Event('change'));
@@ -259,6 +283,16 @@ export function initOccupationFinder(): void {
     if (touch.matches) input.blur();
   };
 
+  for (const button of tries)
+    button.addEventListener('click', () => {
+      const entry = byCode.get(button.dataset.try ?? '');
+      if (entry) choose(entry);
+    });
+  field('surprise').addEventListener('click', () => {
+    const others = entries.filter((e) => e !== chosen && !e.noEmployees);
+    choose(others[Math.floor(Math.random() * others.length)]!);
+  });
+
   for (const button of families)
     button.addEventListener('click', () => {
       family = button.dataset.family ?? '';
@@ -266,6 +300,8 @@ export function initOccupationFinder(): void {
       start = 0;
       expanded = false;
       input.value = '';
+      none.hidden = true;
+      for (const b of tries) b.setAttribute('aria-pressed', 'false');
       close();
       card.hidden = true;
       draw();
@@ -277,8 +313,15 @@ export function initOccupationFinder(): void {
     const code = (event.target as Element).closest<HTMLElement>('[data-code]')?.dataset.code;
     const entry = code ? byCode.get(code) : undefined;
     if (!entry) return;
+    const row = () => rows.querySelector<HTMLElement>(`[data-code="${code}"]`);
+    const before = row()?.getBoundingClientRect().top ?? 0;
     choose(entry);
-    rows.querySelector<HTMLElement>(`[data-code="${code}"]`)?.focus({ preventScroll: true });
+    row()?.focus({ preventScroll: true });
+    // The result above may have grown: the row stays under the finger.
+    window.scrollBy({
+      top: (row()?.getBoundingClientRect().top ?? before) - before,
+      behavior: 'instant',
+    });
   });
   more.addEventListener('click', () => {
     expanded = !expanded;
@@ -286,7 +329,11 @@ export function initOccupationFinder(): void {
     if (!expanded) readout.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
   // A phone keyboard and a held chart leave no room for the field: let the chart go meanwhile.
-  input.addEventListener('focus', () => scene?.toggleAttribute('data-typing', touch.matches));
+  input.addEventListener('focus', () => {
+    scene?.toggleAttribute('data-typing', touch.matches);
+    // The last occupation gives way to the next word typed.
+    input.select();
+  });
   input.addEventListener('blur', () => scene?.removeAttribute('data-typing'));
 
   // A dot on the chart, the list or this search: one card for the current choice.
@@ -295,6 +342,7 @@ export function initOccupationFinder(): void {
     if (entry) show(entry);
   });
 
+  if (chart) initFinderDemo(root, chart, select);
   const restored = byCode.get(new URLSearchParams(location.search).get('occupation') ?? '');
   if (restored) choose(restored);
   input.addEventListener('input', render);

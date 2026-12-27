@@ -83,14 +83,15 @@ const taskWeight = scored[0]!.groups[0]!.rows.reduce((sum, row) => sum + row.wei
       {totals.map(([label, value]) => <div><span>{label}</span><strong>{compact(value)}</strong></div>)}
     </div>
     <p class="totals-note">
-      Covered employees are the paid employees in our estimate: {compact(t.exposure.includedEmployees)} in
-      2024. We estimate that {pct(t.exposure.exposureSharePct)} of them work in highly exposed occupations.
+      Most people employed are paid employees; the rest work for themselves. Our estimate covers {
+        partial ? `${pct(coveredPct, 1)} of paid employees` : 'every paid employee counted here'
+      }. Of these covered employees, {pct(t.exposure.exposureSharePct)} work in highly exposed occupations.
     </p>
-    {partial && <p class="story-note">The estimate covers {pct(coveredPct, 1)} of paid employees.{!t.isEu && ` Eurostat publishes no employee figures for ${t.opening.excludedSectors}, so we leave them out.`}</p>}
+    {partial && !t.isEu && <p class="story-note">Eurostat publishes no employee figures for {t.opening.excludedSectors}, so we leave them out.</p>}
     <EvidenceLinks figure={['opening-economy', 'national-share']} />
     <div class="story-pair compare-spread">
       <div class="story-copy">
-        <h3>{businesses.claim[0]}{' '}<br />{businesses.claim[1]}</h3>
+        <h3>{businesses.claim}</h3>
         <p>{businesses.claimBody}</p>
       </div>
       <ReadingPair territory={t} kind="business"/>

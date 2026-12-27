@@ -1,3 +1,4 @@
+import { initWheel, wheelMotion } from './group-wheel';
 import gsap from 'gsap';
 import { smallViewport } from './scenes';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -36,23 +37,7 @@ export function initReadingControls() {
       cleanups.push(() => button.removeEventListener('click', select));
     });
   }
-  for (const host of many('[data-wheel]')) {
-    const buttons = many('button[data-wheel-value]', host);
-    const arcs = many<SVGCircleElement>('[data-arc]', host);
-    buttons.forEach((button, i) => {
-      const select = () => {
-        buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(i === n)));
-        arcs.forEach((a, n) => (a.style.opacity = n === i ? '1' : '.42'));
-        host.querySelector('figcaption strong')!.textContent = button
-          .closest('tr')!
-          .querySelector('td')!.textContent;
-        host.querySelector('figcaption span')!.textContent = button.dataset.wheelValue!;
-        host.dispatchEvent(new CustomEvent('wheelchoice', { detail: i }));
-      };
-      button.addEventListener('click', select);
-      cleanups.push(() => button.removeEventListener('click', select));
-    });
-  }
+  for (const host of many('[data-wheel]')) cleanups.push(initWheel(host));
   return () => cleanups.forEach((fn) => fn());
 }
 
@@ -392,28 +377,11 @@ export function readingMotion() {
     });
   }
   for (const wheel of many('.group-wheel')) {
-    const controls = wheel.closest('[data-wheel]')!;
-    const select = (event: Event) => {
-      const arc = many('[data-arc]', wheel)[(event as CustomEvent<number>).detail];
-      if (!arc) return;
-      play(wheel, (t) => {
-        t.fromTo(
-          arc,
-          { attr: { 'stroke-width': 29 } },
-          { attr: { 'stroke-width': 22 }, duration: 0.48 },
-          0,
-        ).fromTo(
-          wheel.querySelector('figcaption'),
-          { opacity: 0.4 },
-          { opacity: 1, duration: 0.16, ease: 'none', clearProps: 'opacity' },
-          0,
-        );
-      });
-    };
-    controls.addEventListener('wheelchoice', select);
-    cleanups.push(() => controls.removeEventListener('wheelchoice', select));
+    const host = wheel.closest<HTMLElement>('[data-wheel]')!;
+    cleanups.push(wheelMotion(host));
     // One sweep round the wheel: each group's arc starts where the last one ends.
     const arcs = many<SVGCircleElement>('[data-arc]', wheel);
+    const trace = wheel.querySelector<SVGCircleElement>('[data-wheel-trace]')!;
     const dashes = arcs.map((arc) => arc.getAttribute('stroke-dasharray')!);
     const total = dashes.reduce((sum, dash) => sum + parseFloat(dash), 0);
     scene(wheel, (t) => {
@@ -432,6 +400,8 @@ export function readingMotion() {
       };
       paint();
       t.to(state, { swept: total, duration: 0.9, onUpdate: paint });
+      // The rule that marks the selected group closes the drawing.
+      t.fromTo(trace, { opacity: 0 }, { opacity: 1, duration: 0.3, clearProps: 'opacity' }, 0.7);
     });
   }
   for (const tasks of many('.xray-list')) {
