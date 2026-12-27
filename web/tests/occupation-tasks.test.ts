@@ -11,6 +11,7 @@ import {
 import { layoutStars, type Star } from '../src/islands/constellation.ts';
 import {
   FAMILY_ROWS,
+  FAMILY_ROWS_TALL,
   OCCUPATION_FAMILIES,
   familyOf,
   windowStart,
@@ -101,6 +102,9 @@ describe('Constellation layout', () => {
     for (const [width, height] of [
       [390, 264],
       [1440, 378],
+      // Compact, under the finder.
+      [390, 192],
+      [1440, 160],
     ] as const) {
       const list = stars();
       const view = layoutStars(list, width, height);
@@ -123,6 +127,16 @@ describe('Constellation layout', () => {
       expect(view.max).toBe(width < 480 ? 80 : 100);
       expect(list.filter((s) => s.high && s.score > 60)).toHaveLength(32);
     }
+  });
+
+  it('trades the landmark names and the size of the stars for room when compact', () => {
+    const full = layoutStars(stars(), 390, 340);
+    const compact = layoutStars(stars(), 390, 160);
+    expect(full.names).toBe(1);
+    expect(compact.names).toBe(0);
+    expect(compact.radius).toBeLessThan(full.radius);
+    expect(compact.radius).toBeGreaterThanOrEqual(1.3);
+    expect(compact.x(60)).toBe(full.x(60));
   });
 
   it('starts from the same loose cloud on every visit', () => {
@@ -152,5 +166,7 @@ describe('03A · Families of work in the finder', () => {
     expect(windowStart(92, 60, 0)).toBe(59);
     expect(windowStart(92, 91, 0)).toBe(92 - FAMILY_ROWS);
     expect(windowStart(2, 1, 0)).toBe(0);
+    expect(windowStart(92, FAMILY_ROWS_TALL - 1, 0, FAMILY_ROWS_TALL)).toBe(0);
+    expect(windowStart(92, 91, 0, FAMILY_ROWS_TALL)).toBe(92 - FAMILY_ROWS_TALL);
   });
 });

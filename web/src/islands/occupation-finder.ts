@@ -1,5 +1,13 @@
 import { initFinderDemo } from './finder-demo';
-import { FAMILY_ROWS, byListOrder, familyOf, windowStart } from '../lib/occupation-families';
+import {
+  FAMILY_ROWS,
+  FAMILY_ROWS_TALL,
+  OCCUPATION_FAMILIES,
+  byListOrder,
+  familyOf,
+  windowStart,
+} from '../lib/occupation-families';
+import { isMotionPaused } from '../lib/motion-state';
 import { searchOccupations } from '../lib/occupation-search';
 
 /**
@@ -59,6 +67,9 @@ export function initOccupationFinder(): void {
   const scene = root.closest<HTMLElement>('[data-scene]');
   const chart = scene?.querySelector<HTMLElement>('[data-swarm]');
   const touch = window.matchMedia('(pointer: coarse)');
+  /** Beside the search the whole list scrolls in its own box; on phones it runs down the page. */
+  const beside = window.matchMedia('(min-width: 900px)');
+  const tall = window.matchMedia('(min-width: 900px) and (min-height: 800px)');
   const threshold = root.dataset.threshold ?? '60';
   const taskCut = root.dataset.taskCut ?? '50';
 
@@ -136,15 +147,18 @@ export function initOccupationFinder(): void {
     const all = ranked.filter((e) => (family ? familyOf(e.code) === family : e.high));
     const above = all.filter((e) => e.high).length;
     for (const b of families) b.setAttribute('aria-pressed', String(b.dataset.family === family));
-    const [figure, text] = family
-      ? [String(above), `of ${all.length} above ${threshold}`]
-      : [String(above), `above ${threshold}, in ${root.dataset.families} types of work`];
-    readout.querySelector('strong')!.textContent = figure;
-    readout.querySelector('span')!.textContent = text;
+    readout.querySelector('strong')!.textContent =
+      OCCUPATION_FAMILIES.find(([key]) => key === family)?.[1] ?? 'Highest scores';
+    const figure = document.createElement('b');
+    figure.textContent = String(above);
+    readout
+      .querySelector('span')!
+      .replaceChildren(figure, ` of ${family ? all.length : entries.length} above ${threshold}`);
     readout.toggleAttribute('data-high', above > 0);
-    start = windowStart(all.length, chosen ? all.indexOf(chosen) : -1, start);
+    const shown = tall.matches ? FAMILY_ROWS_TALL : FAMILY_ROWS;
+    start = windowStart(all.length, chosen ? all.indexOf(chosen) : -1, start, shown);
     rows.replaceChildren(
-      ...(expanded ? all : all.slice(start, start + FAMILY_ROWS)).map((entry) => {
+      ...(expanded ? all : all.slice(start, start + shown)).map((entry) => {
         const li = document.createElement('li');
         const button = document.createElement('button');
         button.type = 'button';
@@ -165,9 +179,19 @@ export function initOccupationFinder(): void {
         return li;
       }),
     );
-    more.hidden = all.length <= FAMILY_ROWS;
+    more.hidden = all.length <= shown;
     more.textContent = expanded ? 'Show fewer' : `Show all ${all.length}`;
+    rows.toggleAttribute('data-expanded', expanded);
+    // In its own box, the whole list keeps the chosen row in view without moving the page.
+    const row = rows.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!expanded || !beside.matches || !row) return;
+    const box = rows.getBoundingClientRect();
+    const at = row.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom)
+      rows.scrollTop += at.top - box.top - (box.height - at.height) / 2;
   };
+  tall.addEventListener('change', draw);
+  if (tall.matches) draw();
   /** On phones the families run sideways: bring the pressed one into the row. */
   const reveal = (): void => {
     const row = root.querySelector<HTMLElement>('.finder-families');
@@ -282,15 +306,34 @@ export function initOccupationFinder(): void {
     // Put the keyboard away, so the chart comes back into view.
     if (touch.matches) input.blur();
   };
+  /** After a search or an example, bring the result into sight, by no more than it needs. */
+  const present = (): void => {
+    const move = (): void => {
+      const plate = scene?.hasAttribute('data-scene-live')
+        ? chart?.querySelector('[data-constellation]')
+        : null;
+      const from = (plate?.getBoundingClientRect().bottom ?? 0) + 12;
+      const { top, bottom } = card.getBoundingClientRect();
+      const behavior = isMotionPaused() ? 'instant' : 'smooth';
+      if (top < from) root.scrollIntoView({ block: 'start', behavior });
+      else if (bottom + 12 > window.innerHeight)
+        window.scrollBy({ top: Math.min(bottom + 12 - window.innerHeight, top - from), behavior });
+    };
+    // One frame later the scenes have measured the taller finder, which would cut the scroll short.
+    requestAnimationFrame(() => requestAnimationFrame(move));
+  };
 
   for (const button of tries)
     button.addEventListener('click', () => {
       const entry = byCode.get(button.dataset.try ?? '');
-      if (entry) choose(entry);
+      if (!entry) return;
+      choose(entry);
+      present();
     });
   field('surprise').addEventListener('click', () => {
     const others = entries.filter((e) => e !== chosen && !e.noEmployees);
     choose(others[Math.floor(Math.random() * others.length)]!);
+    present();
   });
 
   for (const button of families)
@@ -317,6 +360,8 @@ export function initOccupationFinder(): void {
     const before = row()?.getBoundingClientRect().top ?? 0;
     choose(entry);
     row()?.focus({ preventScroll: true });
+    // Beside the list, the result takes no room from it: the page stays still.
+    if (beside.matches) return;
     // The result above may have grown: the row stays under the finger.
     window.scrollBy({
       top: (row()?.getBoundingClientRect().top ?? before) - before,
@@ -326,7 +371,8 @@ export function initOccupationFinder(): void {
   more.addEventListener('click', () => {
     expanded = !expanded;
     draw();
-    if (!expanded) readout.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!expanded && !beside.matches)
+      readout.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
   // A phone keyboard and a held chart leave no room for the field: let the chart go meanwhile.
   input.addEventListener('focus', () => {
@@ -339,7 +385,9 @@ export function initOccupationFinder(): void {
   // A dot on the chart, the list or this search: one card for the current choice.
   select.addEventListener('change', () => {
     const entry = byCode.get(select.value);
-    if (entry) show(entry);
+    if (!entry) return;
+    input.value = entry.name;
+    show(entry);
   });
 
   if (chart) initFinderDemo(root, chart, select);
@@ -357,6 +405,7 @@ export function initOccupationFinder(): void {
       if (list.hidden || !matches.length) return;
       event.preventDefault();
       choose(matches[Math.max(0, active)]!);
+      present();
     } else if (event.key === 'Escape') {
       if (!list.hidden) {
         event.preventDefault();
@@ -369,7 +418,9 @@ export function initOccupationFinder(): void {
   list.addEventListener('click', (event) => {
     const li = (event.target as Element).closest<HTMLElement>('[role="option"]');
     const entry = li?.dataset.code ? byCode.get(li.dataset.code) : undefined;
-    if (entry) choose(entry);
+    if (!entry) return;
+    choose(entry);
+    present();
   });
   root.addEventListener('focusout', (event) => {
     if (!root.contains(event.relatedTarget as Node | null)) close();

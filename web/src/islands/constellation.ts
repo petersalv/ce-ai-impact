@@ -51,6 +51,9 @@ const LANDMARKS = [
   ['2341', 'axis'],
 ] as const;
 type LabelRow = (typeof LANDMARKS)[number][1];
+/** Compact chart under the finder: never lower than this, and with this room left below it. */
+const COMPACT_MIN = 160;
+const FINDER_ROOM = 410;
 const MONO = '"IBM Plex Mono", "IBM Plex Mono Fallback", Consolas, monospace';
 
 const clamp = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x);
@@ -100,6 +103,8 @@ export interface Layout {
   top: number;
   bottom: number;
   radius: number;
+  /** How far the landmark names show: 1 with room for them, 0 once the chart is compact. */
+  names: number;
   /** Last score on the scale. */
   max: number;
   x: (score: number) => number;
@@ -110,15 +115,17 @@ export function layoutStars(stars: Star[], width: number, height: number): Layou
   const side = width < 480 ? 10 : 24;
   // No occupation reaches 80: on phones the scale ends there, so the stars use the whole width.
   const max = width < 480 ? 80 : 100;
+  // Two rows of names fit above the stars; a compact chart keeps one, for the reader's choice.
+  const names = clamp((height - 220) / 30);
   const layout: Layout = {
     width,
     height,
     left: side,
     right: width - side,
-    // Two rows of names fit above the stars.
-    top: 50,
+    top: 30 + 20 * names,
     bottom: height - 26,
     radius,
+    names,
     max,
     x: (score) => side + (score / max) * (width - 2 * side),
   };
@@ -139,6 +146,8 @@ export function layoutStars(stars: Star[], width: number, height: number): Layou
   const room = (layout.bottom - layout.top) / 2 - radius;
   // Where the window is wide the rows open up to fill the height; on phones they close in to fit.
   const step = half ? Math.min(gap * 3, room / half) : gap;
+  // Closed in, the stars get smaller instead of running into each other.
+  layout.radius = Math.min(radius, Math.max(1.3, (step - 0.6) / 2));
   const rand = seeded(20261218);
   placed.forEach((star, i) => {
     const lane = laneOf.get(star)!;
@@ -335,6 +344,7 @@ export function initConstellation(root: HTMLElement): boolean {
 
     // 4 · Names: the reader's choice, the top of a family, or the landmarks.
     const shown = clamp((p - 0.84) / 0.1);
+    const named = shown * view.names;
     // The finder's demonstration waits for this.
     root.toggleAttribute('data-drawn', shown === 1);
     if (!shown) return;
@@ -348,11 +358,11 @@ export function initConstellation(root: HTMLElement): boolean {
     }
     for (const [code, row] of LANDMARKS) {
       const star = byCode.get(code === 'example' ? (root.dataset.example ?? '') : code);
-      if (star) name(star, row, shown);
+      if (star && named) name(star, row, named);
     }
     // The groups without a score, apart from the scale.
-    if (!unscored) return;
-    ctx.globalAlpha = shown;
+    if (!unscored || !named) return;
+    ctx.globalAlpha = named;
     ctx.strokeStyle = ctx.fillStyle = MUTED;
     ctx.lineWidth = 1;
     for (let i = 0; i < unscored; i++) {
@@ -439,8 +449,11 @@ export function initConstellation(root: HTMLElement): boolean {
 
   registerScene(root.closest<HTMLElement>('[data-scene]') ?? root, {
     stacked: true,
-    // Finished by the time the families of work are under it, ready to explore.
-    lead: 0.3,
+    // Finished before it is held, so it can be read at full size before the finder arrives.
+    lead: 0.45,
+    // Under it, the search, the result and the list need the window more than the chart does.
+    compact: ({ svh, phone, top }) =>
+      Math.max(COMPACT_MIN, Math.min(0.29 * svh, phone ? 210 : 270, svh - top - FINDER_ROOM)),
     progress: (p) => {
       if (explored) return;
       if (Math.abs(p - progress) < 0.002 && p < 1) return;

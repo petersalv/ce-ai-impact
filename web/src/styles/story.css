@@ -626,9 +626,34 @@ html:not(.story-live) .swarm :is(label, select, output) {
   min-height: 0;
   padding-top: 0;
 }
-/* A link to the finder lands under the held chart. */
+/* The chart gives its room to the finder as it arrives (scenes.ts, compact): the
+   stage keeps its place in the page and only the plate inside it gets shorter. */
+.scene.constellation-scene[data-scene-live] > .scene-stage {
+  height: var(--stage-height);
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+  contain: layout;
+}
+.scene[data-scene-live] .constellation-bleed {
+  position: relative;
+  pointer-events: auto;
+  box-shadow: 0 14px 14px -12px rgba(9, 29, 43, 0.35);
+}
+/* What passes under the chart does not come out again above it, behind the menu. */
+.scene[data-scene-live]:not([data-typing]) .constellation-bleed::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 1px);
+  height: var(--scene-top, 66px);
+  background: var(--surface-bg);
+  opacity: var(--scene-given, 0);
+  pointer-events: none;
+}
+/* A link to the finder lands under the compact chart. */
 .report-layout main #occupation-finder {
-  scroll-margin-top: calc(var(--stage-height, 0px) + var(--scene-top, 66px) + 16px);
+  scroll-margin-top: calc(var(--stage-held, 0px) + var(--scene-top, 66px) + 16px);
 }
 .scene.constellation-scene[data-typing] > .scene-stage {
   position: relative;
@@ -666,31 +691,31 @@ html:not(.story-live) .swarm :is(label, select, output) {
   font: 0.94rem/1.2 var(--font-body);
   cursor: pointer;
 }
-.finder-families b {
-  margin-left: 4px;
-  font: 500 0.88rem var(--font-mono);
-  color: var(--color-warm);
-}
 .finder-families [aria-pressed='true'] {
   background: var(--surface-text);
   border-color: var(--surface-text);
   color: var(--color-ink);
 }
-.finder-families [aria-pressed='true'] b {
-  color: #8d451a;
-}
+/* A link and not another button, so it is not taken for one more filter. */
 .finder-more {
+  padding-inline: 0;
+  border: 0;
+  color: var(--color-ice);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  /* Read before the list, seen after it on phones, where the whole list runs down the page. */
+  order: 1;
   justify-self: start;
 }
 /* One-tap examples: each trades its question mark for its score, in the same space. */
 .finder-tries {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 .finder-tries button {
-  min-height: 56px;
-  padding: 6px 4px;
+  min-height: 46px;
+  padding: 4px 2px;
   border-radius: 12px;
   border-color: transparent;
   background: #16384b;
@@ -712,8 +737,8 @@ html:not(.story-live) .swarm :is(label, select, output) {
 }
 .finder-tries b {
   display: block;
-  margin-top: 3px;
-  font: 500 0.88rem var(--font-mono);
+  margin-top: 2px;
+  font: 500 0.84rem/1.15 var(--font-mono);
   color: var(--color-ice);
 }
 .finder-tries b[data-high] {
@@ -730,32 +755,114 @@ html:not(.story-live) .swarm :is(label, select, output) {
   margin: 0;
   font: 600 1.25rem/1.2 var(--font-display);
 }
+/* The result: the score as a figure, the name and its side of the line beside it. */
 .finder-name {
-  font: 600 1.25rem/1.25 var(--font-display);
+  grid-area: 1 / 2;
+  align-self: end;
+  font: 600 1.15rem/1.2 var(--font-display);
+}
+.finder-card .finder-score {
+  display: contents;
+}
+.finder-score strong {
+  grid-area: 1 / 1 / span 2;
+  align-self: center;
+}
+.finder-score span {
+  grid-area: 2 / 2;
+  align-self: start;
+  font: 500 0.94rem/1.3 var(--font-body);
+  color: var(--color-ice);
+}
+.finder-score[data-high] span {
+  color: var(--color-warm);
 }
 .finder-rank {
   color: var(--surface-muted);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 .finder-more[hidden] {
   display: none;
 }
+@media (min-width: 600px) {
+  .finder-tries {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 @media (min-width: 900px) {
   .scene.constellation-scene > .finder {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
-    column-gap: 64px;
+    gap: 14px 56px;
+  }
+  .finder .finder-controls h3 {
+    font-size: 2.1rem;
+    line-height: 1.15;
+  }
+  .finder-controls,
+  .finder-browse {
+    gap: 12px;
   }
   .finder-browse {
     grid-area: 1 / 2 / span 2;
+    grid-template-columns: minmax(0, 1fr) auto;
     margin-top: 0;
+    padding-top: 9px;
+  }
+  .finder-browse > * {
+    grid-column: 1 / -1;
+  }
+  /* The count and "Show all" share a line; the whole list then scrolls in its own box. */
+  .finder-browse .finder-readout {
+    grid-area: 3 / 1;
+    align-self: center;
+  }
+  .finder-browse .finder-more {
+    grid-area: 3 / 2;
+    order: 0;
+  }
+  .finder-rows[data-expanded] {
+    max-height: max(225px, 100svh - 560px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted-ink) transparent;
+    padding-right: 12px;
+  }
+  .finder-rows[data-expanded] button:focus-visible {
+    outline-offset: -3px;
   }
   .finder-tries {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Nine types in three columns, the last as wide as its longest name; "All types" sits
+     apart, on the line of the title. */
   .finder-families {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    gap: 6px;
+    overflow: visible;
     margin: 0;
     padding: 0;
+  }
+  .finder-families button {
+    padding-inline: 11px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .finder-families [data-family=''] {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+  }
+}
+/* With a mouse the filters can be closer, so the list fits a laptop window. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .finder-families button,
+  .finder-browse .finder-more {
+    min-height: 36px;
+    padding-block: 5px;
   }
 }
 .finder-box {
@@ -819,7 +926,7 @@ html:not(.story-live) .swarm :is(label, select, output) {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  scroll-margin-top: calc(var(--stage-height, 0px) + var(--scene-top, 66px) + 20px);
+  scroll-margin-top: calc(var(--stage-held, 0px) + var(--scene-top, 66px) + 20px);
   font: 600 1.25rem/1.2 var(--font-display);
 }
 .finder-readout strong,
@@ -834,9 +941,27 @@ html:not(.story-live) .swarm :is(label, select, output) {
 .finder-score[data-high] strong {
   color: var(--color-warm);
 }
+/* The title of the list: what it shows, and how much of it is above the line. */
+.finder-browse .finder-readout {
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
 .finder-browse .finder-readout strong {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
   letter-spacing: 0;
+  color: inherit;
+}
+.finder-readout span {
+  font: 0.94rem/1.3 var(--font-body);
+  color: var(--surface-muted);
+}
+.finder-readout b {
+  font: 500 0.94rem var(--font-mono);
+  color: var(--color-ice);
+}
+.finder-readout[data-high] b {
+  color: var(--color-warm);
 }
 .finder-rows {
   margin: 0;
@@ -879,13 +1004,20 @@ html:not(.story-live) .swarm :is(label, select, output) {
 }
 .finder-card {
   display: grid;
-  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 16px;
   border-top: 1px solid var(--rule);
   padding-top: 10px;
 }
 .finder-card :is([hidden]),
 .finder-card[hidden] {
   display: none;
+}
+.finder-card > :not(.finder-name, .finder-score) {
+  grid-column: 1 / -1;
+}
+.finder-card > .finder-rank {
+  margin-top: 8px;
 }
 .finder-card summary {
   min-height: 44px;
@@ -932,7 +1064,7 @@ html:not(.story-live) .swarm :is(label, select, output) {
 .constellation {
   display: block;
   width: 100%;
-  height: clamp(220px, 40svh, 380px);
+  height: clamp(250px, 40svh, 380px);
   cursor: crosshair;
 }
 .scene[data-scene-live] .constellation {
@@ -1171,32 +1303,52 @@ html:not(.story-live) .swarm :is(label, select, output) {
 .xray-scene[data-scene-live] > .scene-stage {
   box-shadow: none;
 }
-/* Three lines set the pace of the held list, one for each step: the scores,
-   the cut and the combined score. Below 900 px each one rests under the list
-   while its step runs, then slides behind it. From 900 px they scroll beside
-   it, like the copy of the other scenes. */
+/* Held, the scene is one composed screen: the list, and three lines that take turns
+   in one place, under the list or, from 900 px, under the question beside it. The
+   grid cell they share is taller than the screen by --xray-track, the scroll that
+   turns the lines. islands/work-story.ts measures the parts, so all of them are
+   released together and no part leaves a gap behind. */
 .xray-steps {
   display: none;
 }
+.xray-scene[data-scene-live] {
+  --xray-track: 160svh;
+  --xray-hold: calc(var(--xray-stage, 400px) + var(--xray-body, 200px));
+  --xray-top: var(--scene-top, 66px);
+  grid-template-rows: auto minmax(calc(var(--xray-hold) + var(--xray-track)), auto);
+}
+.scene.xray-scene[data-scene-live] > .scene-stage {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: start;
+  top: var(--xray-top);
+  margin-bottom: var(--xray-body, 200px);
+}
+.scene.xray-scene[data-scene-live] > .scene-body {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--xray-top) + var(--xray-stage, 400px));
+  min-height: 0;
+  margin-top: var(--xray-stage, 400px);
+  padding-top: 12px;
+}
+/* The rows share the height left (92 px at most, on a tall tablet), so the list
+   fills the screen it holds. */
+.xray-scene[data-scene-live] .task summary {
+  min-height: clamp(30px, (100svh - 400px) / 8, 92px);
+  align-content: center;
+}
 .xray-scene[data-scene-live] .xray-steps {
-  --xray-line: 56svh;
-  display: block;
+  display: grid;
   list-style: none;
   margin: 0;
-  padding: 11svh 0 0;
+  padding: 0;
 }
 .xray-steps li {
-  min-height: var(--xray-line);
-  padding-top: 20px;
-  transition: opacity 0.2s ease-out;
-}
-/* The last line hands over to the copy without a full step of air. */
-.xray-steps li:last-child {
-  min-height: calc(var(--xray-line) * 0.75);
-}
-.xray-scene[data-scene-live='narrow'] .xray-steps li > div {
-  position: sticky;
-  top: calc(var(--scene-top, 66px) + var(--stage-height, 50svh) + 20px);
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
 }
 .xray-steps li,
 .xray-call p:last-child {
@@ -1224,39 +1376,76 @@ html:not(.story-live) .swarm :is(label, select, output) {
   color: var(--color-signal);
   font-weight: inherit;
 }
+/* Close in size to the other two lines, so the place they share holds no gap. */
+.xray-scene[data-scene-live] .xray-steps .giant {
+  margin-bottom: 2px;
+  font-size: 2.5rem;
+}
+.xray-scene[data-scene-live] .scene-body > p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 .xray-steps li[data-state='next'] {
-  opacity: 0.35;
+  opacity: 0;
+  transform: translateY(14px);
 }
 .xray-steps li[data-state='past'] {
   opacity: 0;
+  transform: translateY(-14px);
+}
+/* Until the band closes, its empty track says what it will hold. */
+.xray-wait {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+  padding-top: 4px;
+  font: 500 0.6875rem var(--font-mono);
+  color: var(--color-muted-paper);
 }
 /* Each task's own bar already separates the rows. */
 .xray-scene[data-scene-live] .task {
   border: 0;
 }
-.xray-scene[data-scene-live='narrow'] > .scene-stage::after {
-  content: '';
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 24px;
-  pointer-events: none;
-  background: linear-gradient(var(--surface-bg), transparent);
-}
 @media (min-width: 900px) {
+  .xray-scene[data-scene-live] {
+    --xray-track: 180svh;
+    --xray-hold: max(
+      var(--xray-stage, 480px),
+      calc(var(--xray-head, 320px) + var(--xray-body, 200px))
+    );
+    /* Centred in the window when there is room to spare. */
+    --xray-top: max(var(--scene-top, 88px), calc((100svh - var(--xray-hold)) / 2));
+    grid-template-rows: minmax(calc(var(--xray-hold) + var(--xray-track)), auto);
+  }
   .scene.xray-scene[data-scene-live] > .scene-head {
+    grid-area: 1 / 1 / 2 / 2;
+    position: sticky;
+    top: var(--xray-top);
+    margin-bottom: calc(var(--xray-hold) - var(--xray-head, 320px));
     padding-top: 0;
   }
-  .xray-scene[data-scene-live] .xray-steps {
-    --xray-line: 44svh;
-    padding-top: 12svh;
+  .scene.xray-scene[data-scene-live] > .scene-stage {
+    grid-area: 1 / 2 / 2 / 3;
+    margin-bottom: calc(var(--xray-hold) - var(--xray-stage, 480px));
   }
-  .xray-steps li {
-    padding-top: 0;
+  .scene.xray-scene[data-scene-live] > .scene-body {
+    grid-area: 1 / 1 / 2 / 2;
+    top: calc(var(--xray-top) + var(--xray-head, 320px));
+    margin-top: var(--xray-head, 320px);
+    margin-bottom: calc(var(--xray-hold) - var(--xray-head, 320px) - var(--xray-body, 200px));
+    padding-top: 20px;
   }
-  .xray-steps li:last-child {
-    min-height: calc(var(--xray-line) * 0.6);
+  .xray-scene[data-scene-live] .xray-steps .giant {
+    font-size: 3rem;
   }
-  .xray-steps li[data-state='past'] {
-    opacity: 0.35;
+  .xray-scene[data-scene-live] .task summary {
+    min-height: clamp(36px, (100svh - 260px) / 9, 62px);
+    font-size: clamp(0.875rem, 0.5rem + 1svh, 1.0625rem);
+  }
+  /* The next step's copy starts level with its table and stays beside it. */
+  #occupation-formula > .story-copy {
+    align-self: start;
+    position: sticky;
+    top: 96px;
   }
 }

@@ -64,6 +64,11 @@ export interface SceneHandler {
   reading?: number;
   /** Largest share of the small viewport for a stacked graphic. */
   share?: number;
+  /**
+   * Smallest height of a stacked graphic that gives way to a tool under it. The body
+   * pushes the graphic up as it arrives, down to this height, and back down on the way up.
+   */
+  compact?: (room: { svh: number; phone: boolean; top: number }) => number;
   /** Stacked, let the stage scroll with the page at its full size instead of holding it. */
   flow?: boolean;
 }
@@ -112,6 +117,13 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
       scene.style.removeProperty('--scene-top');
       scene.style.removeProperty('--scene-fit');
       scene.style.removeProperty('--stage-height');
+      scene.style.removeProperty('--stage-held');
+      stage
+        .querySelectorAll<HTMLElement>('[data-scene-fit]')
+        .forEach((el) => {
+          el.style.removeProperty('--scene-fit');
+          el.style.removeProperty('--scene-given');
+        });
       handler.final();
     };
     // Stacked, the stage leaves 220 px to read; beside the copy the text has
@@ -120,7 +132,7 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
     const room = held
       ? window.innerHeight - top - (wide ? WIDE_MARGIN : (handler.reading ?? MIN_READING))
       : Infinity;
-    const fit = Array.from(stage.querySelectorAll('[data-scene-fit]')).find(
+    const fit = Array.from(stage.querySelectorAll<HTMLElement>('[data-scene-fit]')).find(
       (el) => el.getBoundingClientRect().height > 0,
     );
     if (fit && held) {
@@ -141,6 +153,32 @@ export function registerScene(scene: HTMLElement, handler: SceneHandler): () => 
     if (!wide && handler.reading !== undefined) {
       top += Math.max(0, Math.round((smallViewport() - top - stage.offsetHeight) * 0.35));
       scene.style.setProperty('--scene-top', `${top}px`);
+    }
+    const body = scene.querySelector<HTMLElement>('.scene-body');
+    if (handler.compact && fit && body && !wide && held) {
+      // The stage keeps its place in the page and only the graphic inside it shrinks,
+      // so nothing below moves and the reader's scroll stays where it was.
+      const full = parseFloat(scene.style.getPropertyValue('--scene-fit'));
+      const arrival = top + stage.offsetHeight + (parseFloat(getComputedStyle(scene).rowGap) || 0);
+      let small = full;
+      // Measured again with the triggers, so a window made shorter gets a shorter graphic.
+      const fold = (): number => {
+        small = Math.min(full, Math.round(handler.compact!({ svh: smallViewport(), phone, top })));
+        scene.style.setProperty('--stage-held', `${stage.offsetHeight - (full - small)}px`);
+        return arrival - Math.max(1, full - small);
+      };
+      const squeeze = ({ progress }: ScrollTrigger) => {
+        fit.style.setProperty('--scene-fit', `${Math.round(full - (full - small) * progress)}px`);
+        fit.style.setProperty('--scene-given', progress.toFixed(3));
+      };
+      ScrollTrigger.create({
+        trigger: body,
+        start: `top ${arrival}px`,
+        end: () => `top ${fold()}px`,
+        invalidateOnRefresh: true,
+        onUpdate: squeeze,
+        onRefresh: squeeze,
+      });
     }
     const offset = () => (wide ? 0 : (head?.offsetHeight ?? 0) + 28);
     const trigger = ScrollTrigger.create({

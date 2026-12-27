@@ -265,6 +265,7 @@ const taskWeight = scored[0]!.groups[0]!.rows.reduce((sum, row) => sum + row.wei
                       ))
                     }
                   </div>
+                  <span class="xray-wait">Score for the whole job</span>
                   <strong class="xray-stamp" style={`margin-left:${d.exposureScore2027}%`}>{count(d.exposureScore2027, 2)}</strong>
                 </div>
               </div>
@@ -273,7 +274,7 @@ const taskWeight = scored[0]!.groups[0]!.rows.reduce((sum, row) => sum + row.wei
         }
       </div>
       <div class="story-copy notebook-note scene-body">
-        <!-- While the list is held, one line for each step scrolls under it or beside it. -->
+        <!-- While the list is held, the three lines take turns under it or beside it. -->
         <ol class="xray-steps" aria-hidden="true">
           <li data-xray-caption="1">
             <div>Each task gets a technical exposure score out of 100.</div>

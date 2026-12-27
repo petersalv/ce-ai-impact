@@ -220,32 +220,24 @@ function swarmScene(root: HTMLElement) {
 /** 0–1 position of p between a and b. */
 const span = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
-/** 02B: how far the first line has risen past its edge, in lines, to the scene's
- * own progress. The scores draw with the first line, the cut runs with the
- * second and the weighted band closes with the third. */
-type Stops = readonly (readonly [risen: number, progress: number])[];
-const BESIDE: Stops = [
-  [-0.4, 0.28],
-  [0.15, 0.52],
-  [1.15, 0.76],
-  [1.9, 1],
-];
-/** Under the list each line rests while its step runs, and the figure waits
- * between steps while one line gives way to the next. */
-const UNDER: Stops = [
-  [-0.25, 0.28],
+/** 02B: the scroll through the held scene to the figure's own progress. The scores
+ * draw with the first line, the cut runs with the second and the weighted band closes
+ * with the third. The figure waits while each line is read. */
+const PACE: readonly (readonly [scroll: number, progress: number])[] = [
+  [0, 0.28],
+  [0.18, 0.52],
   [0.3, 0.52],
-  [0.7, 0.52],
-  [1.35, 0.76],
-  [1.7, 0.76],
-  [2.2, 1],
+  [0.5, 0.76],
+  [0.68, 0.76],
+  [0.9, 1],
 ];
-function pace(risen: number, stops: Stops): number {
-  if (risen <= stops[0]![0]) return stops[0]![1];
-  for (let i = 1; i < stops.length; i++) {
-    const [x1, y1] = stops[i]!;
-    const [x0, y0] = stops[i - 1]!;
-    if (risen < x1) return y0 + ((risen - x0) / (x1 - x0)) * (y1 - y0);
+/** Where the second and the third line take over. */
+const TURNS = [0.3, 0.68];
+function pace(scroll: number): number {
+  for (let i = 1; i < PACE.length; i++) {
+    const [x1, y1] = PACE[i]!;
+    const [x0, y0] = PACE[i - 1]!;
+    if (scroll < x1) return y0 + (Math.max(0, scroll - x0) / (x1 - x0)) * (y1 - y0);
   }
   return 1;
 }
@@ -266,41 +258,36 @@ function tasksScene() {
       tasks,
       rails: tasks.map((t) => t.querySelector<HTMLElement>('.rail i')),
       cut: sheet.querySelector<HTMLElement>('.xray-cut'),
-      track: sheet.querySelector<HTMLElement>('.xray-band'),
       band: [...sheet.querySelectorAll<HTMLElement>('.xray-band i')],
+      wait: sheet.querySelector<HTMLElement>('.xray-wait'),
       late: [...sheet.querySelectorAll<HTMLElement>('.xray-mark, .xray-weights, .xray-stamp')],
     };
   });
-  const stage = scene.querySelector<HTMLElement>('.scene-stage');
   const captions = [...scene.querySelectorAll<HTMLElement>('[data-xray-caption]')];
+  // story.css holds the three parts as one block, and needs their heights for it.
+  const parts = (['head', 'stage', 'body'] as const).map(
+    (name) => [name, scene.querySelector<HTMLElement>(`.scene-${name}`)!] as const,
+  );
+  const measure = () => {
+    let changed = false;
+    for (const [name, el] of parts) {
+      const height = `${el.offsetHeight}px`;
+      if (scene.style.getPropertyValue(`--xray-${name}`) === height) continue;
+      scene.style.setProperty(`--xray-${name}`, height);
+      changed = true;
+    }
+    return changed;
+  };
   registerScene(scene, {
-    progress: (raw) => {
-      // The head names the job, so the list stands from the start and the three
-      // lines set the pace: under the list, or beside it from 900 px.
-      const first = captions[0]?.getBoundingClientRect();
-      let p = raw;
-      if (stage && first && first.height > 0) {
-        const beside = scene.dataset.sceneLive === 'wide';
-        // A line is current from when it is well in view until the list covers all
-        // of it or, beside it, until it rises past the middle of the window.
-        const edge = beside ? window.innerHeight * 0.4 : stage.getBoundingClientRect().bottom;
-        const at = (first.top - edge) / first.height;
-        p = pace(-at, beside ? BESIDE : UNDER);
-        // Read every position before writing, so the browser lays the page out once a frame.
-        const covered = captions.map(
-          (line) => !beside && line.firstElementChild!.getBoundingClientRect().bottom <= edge,
-        );
-        captions.forEach((line, i) => {
-          const pos = at + i;
-          const past = beside ? pos < (i < captions.length - 1 ? -0.6 : -2) : covered[i];
-          line.dataset.state = past
-            ? 'past'
-            : i === 0 || pos < (beside ? 0.85 : 0.5)
-              ? 'now'
-              : 'next';
-        });
-      }
-      for (const { tasks, rails, cut, track, band, late } of sheets) {
+    progress: (scroll) => {
+      // The head names the job, so the list stands from the start and the scroll
+      // through the held scene turns the lines.
+      const p = pace(scroll);
+      const now = TURNS.filter((turn) => scroll >= turn).length;
+      captions.forEach((line, i) => {
+        line.dataset.state = i < now ? 'past' : i === now ? 'now' : 'next';
+      });
+      for (const { tasks, rails, cut, wait, band, late } of sheets) {
         // 1 · The tasks draw their scores in order.
         rails.forEach((rail, i) => {
           if (rail)
@@ -316,7 +303,7 @@ function tasksScene() {
           task.classList.toggle('pending', k < (i + 0.5) / tasks.length),
         );
         // 3 · The four weighted measures close the band at the occupation score.
-        if (track) track.style.opacity = span(p, 0.74, 0.78).toFixed(3);
+        if (wait) wait.style.opacity = (1 - span(p, 0.76, 0.8)).toFixed(3);
         band.forEach((seg, i) => {
           seg.style.transform = `scaleX(${span(p, 0.78 + i * 0.05, 0.83 + i * 0.05).toFixed(3)})`;
         });
@@ -324,8 +311,8 @@ function tasksScene() {
       }
     },
     final: () => {
-      for (const { tasks, rails, cut, track, band, late } of sheets) {
-        [...rails, track, ...band, ...late].forEach((el) => {
+      for (const { tasks, rails, cut, wait, band, late } of sheets) {
+        [...rails, wait, ...band, ...late].forEach((el) => {
           el?.style.removeProperty('transform');
           el?.style.removeProperty('opacity');
         });
@@ -335,6 +322,10 @@ function tasksScene() {
       }
     },
   });
+  const sizes = new ResizeObserver(() => {
+    if (measure()) refreshScenes();
+  });
+  parts.forEach(([, el]) => sizes.observe(el));
 }
 
 /** The occupation followed in Chapter 02. CSS swaps the copy and the figures; the

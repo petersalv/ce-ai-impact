@@ -30,14 +30,20 @@ export const byListOrder = (
   Number(a.noEmployees) - Number(b.noEmployees) ||
   b.value - a.value;
 
-/** Rows shown before "Show all". */
+/** Rows shown before "Show all", and in a window wide and tall enough for more. */
 export const FAMILY_ROWS = 3;
+export const FAMILY_ROWS_TALL = 5;
 
 /** First row of the short list: keep it still while it already shows the chosen row. */
-export function windowStart(length: number, chosen: number, current: number): number {
-  const last = Math.max(0, length - FAMILY_ROWS);
+export function windowStart(
+  length: number,
+  chosen: number,
+  current: number,
+  rows = FAMILY_ROWS,
+): number {
+  const last = Math.max(0, length - rows);
   const start = Math.min(Math.max(0, current), last);
-  if (chosen < 0 || (chosen >= start && chosen < start + FAMILY_ROWS)) return start;
+  if (chosen < 0 || (chosen >= start && chosen < start + rows)) return start;
   return Math.min(last, Math.max(0, chosen - 1));
 }
 

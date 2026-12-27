@@ -10,7 +10,7 @@ import type { ExposureSegment } from '../content/report-script';
 import ExposureMix from './ExposureMix.astro';
 import EvidenceLinks from './EvidenceLinks.astro';
 import { getEuTerritory } from '../lib/territories';
-import { FAMILY_ROWS, OCCUPATION_FAMILIES, TRY_FIRST, byListOrder, familyOf } from '../lib/occupation-families';
+import { FAMILY_ROWS, OCCUPATION_FAMILIES, TRY_FIRST, byListOrder } from '../lib/occupation-families';
 interface Props {
   territory: TerritoryBundle;
   occupations: OccupationsCatalog;
@@ -26,7 +26,7 @@ const { dots, half } = scoreLayout(o.unitGroups);
 const eu = summary.headline.exposureSharePct;
 const examples = o.illustrativeOccupations;
 const selected = examples[0]!;
-// 03A · Families of work, in the order of the wheel that follows, with their count above the line.
+// 03A · The occupations above the line, highest score first: the list as the page opens.
 const noEmployees = new Set(
   getEuTerritory()
     .exposure.byOccupation.filter((r) => Math.round(r.exposedEmployees) === 0)
@@ -36,13 +36,6 @@ const above = dots
   .filter((g) => g.isHighExposure)
   .map((g) => ({ ...g, value: g.score, high: true, noEmployees: noEmployees.has(g.code) }))
   .sort(byListOrder);
-const families = OCCUPATION_FAMILIES.map(([key, name]) => ({
-  key,
-  name,
-  above: above.filter((g) => familyOf(g.code) === key).length,
-}));
-const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-const highFamilies = words[families.filter((f) => f.above > 0).length];
 const sets = [
   {
     label: 'Occupation',
@@ -186,7 +179,6 @@ const sets = [
         data-occupation-finder
         data-threshold={o.thresholdStrictAbove}
         data-task-cut={o.centralTaskCut}
-        data-families={highFamilies}
       >
         <div class="finder-controls">
           <h3 data-scene-track>Where do you fit in?</h3>
@@ -250,29 +242,18 @@ const sets = [
         <div class="finder-browse">
           <h4>Browse by type of work</h4>
           <div class="finder-families" role="group" aria-label="Type of work">
-            <button type="button" aria-pressed="true" data-family="">
-              Above {o.thresholdStrictAbove} <b aria-hidden="true">{above.length}</b>
-            </button>
+            <button type="button" aria-pressed="true" data-family="">All types</button>
             {
-              families.map((f) => (
-                <button type="button" aria-pressed="false" data-family={f.key}>
-                  {f.name}
-                  {f.above > 0 && (
-                    <>
-                      <b aria-hidden="true">{f.above}</b>
-                      <span class="sr-only">
-                        , {f.above} above {o.thresholdStrictAbove}
-                      </span>
-                    </>
-                  )}
-                </button>
+              OCCUPATION_FAMILIES.map(([key, name]) => (
+                <button type="button" aria-pressed="false" data-family={key}>{name}</button>
               ))
             }
           </div>
           <p class="finder-readout" data-finder-readout data-high>
-            <strong>{above.length}</strong>
-            <span>above {o.thresholdStrictAbove}, in {highFamilies} types of work</span>
+            <strong>Highest scores</strong>
+            <span><b>{above.length}</b> of {dots.length} above {o.thresholdStrictAbove}</span>
           </p>
+          <button type="button" class="finder-more" data-finder-more>Show all {above.length}</button>
           <ul class="finder-rows" aria-label="Occupations by score" data-finder-rows>
             {
               above.slice(0, FAMILY_ROWS).map((g) => (
@@ -285,7 +266,6 @@ const sets = [
               ))
             }
           </ul>
-          <button type="button" class="finder-more" data-finder-more>Show all {above.length}</button>
         </div>
       </div>
       <EvidenceLinks figure="occupation-scores" />
