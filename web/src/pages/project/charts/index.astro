@@ -1,0 +1,52 @@
+---
+import AnchorHeading from '../../../components/project/AnchorHeading.astro';
+import { CHART_SIZE, getShareCharts } from '../../../content/charts';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { SITE_NAME } from '../../../lib/site';
+import { chartListSchema } from '../../../lib/structured-data';
+import '../../../styles/charts.css';
+
+const charts = getShareCharts();
+---
+
+<ProjectLayout
+  section="charts"
+  heading="Charts to share"
+  lede="Six findings from the study, each in an animated chart of a few seconds. Download them as GIF or video and post them wherever you like."
+  structuredData={[chartListSchema(charts, Astro.site)]}
+>
+  <ol class="chart-cards">
+    {
+      charts.map((chart, i) => (
+        <li>
+          <a href={chart.path}>
+            <img
+              src={chart.still}
+              alt={chart.alt}
+              width={CHART_SIZE.width}
+              height={CHART_SIZE.height}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+              decoding="async"
+            />
+            <h2>{chart.title}</h2>
+            <span class="chart-cards__go">
+              Play, download or share <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="project-section" aria-labelledby="reuse">
+    <AnchorHeading id="reuse" text="How to use them" />
+    <p>
+      You can post and adapt the charts freely, also in the press and in class, if you cite {
+        SITE_NAME
+      }
+      and link to the page of the chart. LinkedIn and X take the GIF as an image. For Instagram, use the
+      video.
+    </p>
+  </section>
+</ProjectLayout>

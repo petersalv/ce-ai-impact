@@ -857,16 +857,14 @@
   margin: 12px 0 0;
   padding-left: 1.2em;
 }
-.assumption h4 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+.assumption__more details + details summary {
+  border-top: 0;
 }
-.assumption h4 + p {
-  margin-top: 6px;
+.assumption__more details ul {
+  margin-block: 16px;
 }
 
-/* 03 · The year in the stress test: twelve months, then the ones it leaves out. */
+/* 03 · How the study reaches its rate: the text beside the table. */
 .assumption {
   display: grid;
   gap: 18px;
@@ -881,29 +879,10 @@
   margin-block: 12px 0;
   text-wrap: pretty;
 }
-.assumption__year {
-  display: grid;
-  grid-template-columns: repeat(18, minmax(0, 1fr));
-  gap: 4px;
-  align-self: start;
-  max-width: 420px;
-}
-.assumption__year i {
-  height: 26px;
-  border-radius: 3px;
-  background: var(--surface-accent);
-}
-.assumption__year i:nth-child(n + 13) {
-  border: 1px dashed var(--surface-muted);
-  background: none;
-}
 @container essay (min-width: 820px) {
   .assumption {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: clamp(40px, 6vw, 90px);
-  }
-  .assumption__year {
-    margin-top: 6px;
   }
   .assumption--range {
     row-gap: 22px;
@@ -916,22 +895,6 @@
     grid-column: 2;
   }
 }
-@supports (animation-timeline: view()) and (animation-range: cover 12% cover 30%) {
-  @media (prefers-reduced-motion: no-preference) {
-    html:not([data-motion='paused']) .assumption__year {
-      view-timeline: --year;
-    }
-    html:not([data-motion='paused']) .assumption__year i {
-      animation: month-set auto ease-out both;
-      animation-timeline: --year;
-      animation-range: cover calc(8% + var(--i) * 1.2%) cover calc(16% + var(--i) * 1.2%);
-    }
-  }
-}
-@keyframes month-set {
-  from { opacity: 0; transform: scaleY(0.2); }
-}
-
 /* 01 · The one sentence a reader should keep: a hypothesis, not a forecast. */
 .what-if {
   display: grid;

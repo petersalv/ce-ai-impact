@@ -6,6 +6,7 @@
  * while the author gives no name.
  */
 import type { AuthorProfile } from '../content/author';
+import { CHARTS_PATH, CHARTS_PUBLISHED, CHART_SIZE, type ShareChart } from '../content/charts';
 import { SITE_LICENCE, type SiteLicence } from '../content/licence';
 import { PREPRINT } from '../content/preprint';
 import { EXPOSURE_CSV_PATH } from './exposure-by-country';
@@ -162,6 +163,73 @@ export function datasetSchema(
     license: licence?.url,
     creator: authorNode(author, site),
   });
+}
+
+/**
+ * One chart as an image and as a video, so both can be listed. `embedUrl` stays out: the video
+ * file itself is what search engines read.
+ */
+export function chartSchema(
+  chart: ShareChart,
+  site: URL | undefined,
+  author: AuthorProfile | null,
+  licence: SiteLicence | null = SITE_LICENCE,
+): JsonLd[] {
+  const page = resolveSiteUrl(chart.path, site);
+  const creator = authorNode(author, site);
+  const shared = {
+    name: chart.title,
+    description: chart.alt,
+    caption: chart.finding,
+    ...CHART_SIZE,
+    inLanguage: LANGUAGE,
+    isAccessibleForFree: true,
+    license: licence?.url,
+    acquireLicensePage: licence ? page : undefined,
+    creditText: SITE_NAME,
+    creator,
+    author: creator,
+    spatialCoverage: { '@type': 'Place', name: 'European Union' },
+    isBasedOn: { '@type': 'CreativeWork', name: DATASET_NAME, url: resolveSiteUrl(DATASET_PATH, site) },
+    datePublished: CHARTS_PUBLISHED,
+    mainEntityOfPage: page,
+  };
+  return [
+    withoutEmpty({
+      '@context': CONTEXT,
+      '@type': 'ImageObject',
+      ...shared,
+      contentUrl: resolveSiteUrl(chart.gif, site),
+      thumbnailUrl: resolveSiteUrl(chart.still, site),
+      encodingFormat: 'image/gif',
+      representativeOfPage: true,
+    }),
+    withoutEmpty({
+      '@context': CONTEXT,
+      '@type': 'VideoObject',
+      ...shared,
+      contentUrl: resolveSiteUrl(chart.video, site),
+      thumbnailUrl: [chart.still, chart.shareImage].map((path) => resolveSiteUrl(path, site)),
+      encodingFormat: 'video/mp4',
+      uploadDate: `${CHARTS_PUBLISHED}T09:00:00+01:00`,
+      duration: `PT${Math.round(chart.seconds)}S`,
+    }),
+  ];
+}
+
+export function chartListSchema(charts: readonly ShareChart[], site: URL | undefined): JsonLd {
+  return {
+    '@context': CONTEXT,
+    '@type': 'ItemList',
+    name: 'Charts to share',
+    url: resolveSiteUrl(CHARTS_PATH, site),
+    itemListElement: charts.map((chart, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: chart.title,
+      url: resolveSiteUrl(chart.path, site),
+    })),
+  };
 }
 
 /** Safe inside a <script> element: no "</script>" or HTML comment can close it early. */

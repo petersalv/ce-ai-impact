@@ -24,7 +24,7 @@ export const SOCIAL_IMAGE = {
 /** Browser theme colours match the two surfaces. */
 export const THEME_COLOURS = { ink: '#091d2b', paper: '#f8f7f2' } as const;
 
-export type ProjectSectionId = 'overview' | 'under-the-hood' | 'data-and-sources';
+export type ProjectSectionId = 'overview' | 'under-the-hood' | 'data-and-sources' | 'charts';
 
 export interface ProjectSection {
   id: ProjectSectionId;
@@ -36,7 +36,10 @@ export interface ProjectSection {
   description: string;
 }
 
-/** The main page, read in one go, and the two reference pages that every evidence note links to. */
+/**
+ * The main page, read in one go, the two reference pages that every evidence note links to and
+ * the charts to share. Each chart also has a page of its own (`content/charts.ts`).
+ */
 export const PROJECT_SECTIONS: readonly ProjectSection[] = [
   {
     id: 'overview',
@@ -64,6 +67,15 @@ export const PROJECT_SECTIONS: readonly ProjectSection[] = [
     summary: 'Every official source, the exact query and the figures that use it.',
     description:
       'Search the official sources behind the report by organisation, topic, year or code, with exact queries, archived files and the figures that use them.',
+  },
+  {
+    id: 'charts',
+    number: 'C',
+    title: 'Charts to share',
+    path: '/project/charts/',
+    summary: 'The main findings in six animated charts, ready to download and post.',
+    description:
+      'Six animated charts on AI and work in the European Union, free to download and share as GIF or video, each with its figures, its limits and its sources.',
   },
 ] as const;
 

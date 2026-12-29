@@ -241,34 +241,14 @@ const short = (value: number) => (value < 1_000_000 ? count(value) : compact(val
         <div>
           <h3 id="exposure-range">How the study reaches {range.central}</h3>
           <p>
-            The report estimates that {range.central} of the EU employees it covers work in highly exposed
-            occupations. Two choices about AI shape that central estimate:
-          </p>
-          <ul>
-            <li>
-              <strong>How much AI improves by 2027.</strong> The study raises every task score by
-              {range.advance}%.
-            </li>
-            <li>
-              <strong>When a task counts as one AI could help with.</strong> The study asks for a score
-              of at least {range.cut} out of 100.
-            </li>
-          </ul>
-          <p>
-            To show how much these choices matter, the study also tests a lower and a higher value
-            for each. The {range.cases} combinations give results from {range.min} to {range.max},
-            and the report uses the one in the middle of both choices: {range.central}. The study
-            does not say how likely each result is. Technical exposure is an estimate. It does not
-            predict job losses.
-          </p>
-          <p>
-            One more choice stays the same in every combination: an occupation is highly exposed
-            when its own score is above {range.threshold}. Moving that line would also change the
-            result.
+            Two choices set the share of EU employees in highly exposed occupations: how much AI
+            improves by 2027 and the score a task needs to count. The study tests three values for
+            each. The {range.cases} combinations go from {range.min} to {range.max}, and the report
+            uses the middle value of both: {range.central}.
           </p>
         </div>
         <table class="range">
-          <caption>Share of EU employees in highly exposed occupations</caption>
+          <caption class="sr-only">Share of EU employees in highly exposed occupations</caption>
           <thead>
             <tr>
               <td></td>
@@ -292,50 +272,50 @@ const short = (value: number) => (value < 1_000_000 ? count(value) : compact(val
             }
           </tbody>
         </table>
-        <div>
-          <h4>Why {range.advance}%?</h4>
-          <p>
-            It is an assumption, not a measurement. The ILO task scores date from 2025 and the
-            scenario is for 2027, so the study allows for modest progress: the midpoint between none
-            and {range.highestAdvance}%. With no progress at all, the EU figure would be {
-              range.noProgress
-            }
-            instead of {range.central}. With {range.highestAdvance}%, it would be {
-              range.mostProgress
-            }.
-          </p>
-          <p>
-            The scale comes from
-            <a
-              href="https://www.anthropic.com/research/economic-index-december-2026-report"
-              rel="external">a survey of Claude users by Anthropic</a
-            >. In October 2026, about 650 people estimated that AI could do 44.2% of their work
-            tasks on its own. In April, they had expected 50.8% by April 2027. That is about
-            {range.highestAdvance}% more, the highest case tested here, and the study takes half of
-            it. These are people’s estimates, and applying them to task scores is a choice of the
-            study.
-          </p>
-        </div>
-      </aside>
-      <aside class="assumption" aria-labelledby="a-full-year">
-        <div class="assumption__year" aria-hidden="true">
-          {Array.from({ length: 18 }, (_, i) => <i style={`--i:${i}`} />)}
-        </div>
-        <div>
-          <h3 id="a-full-year">Why a full year without work?</h3>
-          <p>
-            The 2027 stress test gives everyone the same twelve months. That is an assumption: some
-            people would find work sooner and others later. Long spells do happen. In 2024, around
-            one in three unemployed people in the EU had been out of work for a year or more,
-            <a
-              href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20251111-2"
-              rel="external">according to Eurostat</a
-            >.
-          </p>
-          <p>
-            Changing career can take longer when skills belong to one occupation. Software
-            developers could be an example. This study does not measure how long it would take them.
-          </p>
+        <div class="assumption__more">
+          <details>
+            <summary>What the choices mean</summary>
+            <ul>
+              <li>
+                <strong>How much AI improves by 2027.</strong> The study raises every task score by
+                {range.advance}%.
+              </li>
+              <li>
+                <strong>When a task counts as one AI could help with.</strong> The study asks for a score
+                of at least {range.cut} out of 100.
+              </li>
+              <li>
+                <strong>When an occupation is highly exposed.</strong> Its own score must be above {
+                  range.threshold
+                }. This stays the same in every combination. Moving that line would also change the
+                result.
+              </li>
+            </ul>
+          </details>
+          <details>
+            <summary>Why {range.advance}%?</summary>
+            <p>
+              It is an assumption, not a measurement. The ILO task scores date from 2025 and the
+              scenario is for 2027, so the study allows for modest progress: the midpoint between
+              none and {range.highestAdvance}%. With no progress at all, the EU figure would be {
+                range.noProgress
+              }
+              instead of {range.central}. With {range.highestAdvance}%, it would be {
+                range.mostProgress
+              }.
+            </p>
+            <p>
+              The scale comes from
+              <a
+                href="https://www.anthropic.com/research/economic-index-december-2026-report"
+                rel="external">a survey of Claude users by Anthropic</a
+              >. In October 2026, about 650 people estimated that AI could do 44.2% of their work
+              tasks on its own. In April, they had expected 50.8% by April 2027. That is about
+              {range.highestAdvance}% more, the highest case tested here, and the study takes half
+              of it. These are people’s estimates, and applying them to task scores is a choice of
+              the study.
+            </p>
+          </details>
         </div>
       </aside>
     </section>

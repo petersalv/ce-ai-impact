@@ -1,0 +1,176 @@
+---
+import { statSync } from 'node:fs';
+import type { GetStaticPaths } from 'astro';
+import AnchorHeading from '../../../components/project/AnchorHeading.astro';
+import { AUTHOR_PROFILE } from '../../../content/author';
+import { CHART_SIZE, getShareCharts, type ShareChart } from '../../../content/charts';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { formatCount } from '../../../lib/format';
+import { EDITION_DISPLAY_DATE, EDITION_ISO_DATE } from '../../../lib/site';
+import { chartSchema } from '../../../lib/structured-data';
+import '../../../styles/charts.css';
+
+export const getStaticPaths = (() =>
+  getShareCharts().map((chart, i, all) => ({
+    params: { chart: chart.slug },
+    props: { chart, next: all[i + 1], total: all.length },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  chart: ShareChart;
+  next: ShareChart | undefined;
+  total: number;
+}
+const { chart, next, total } = Astro.props;
+const { table } = chart;
+const megabytes = (file: string) => `${formatCount(statSync(`public${file}`).size / 1e6, 1)} MB`;
+// The first column names the row; the rest are figures, except the line of a two-part budget.
+const isNumber = (column: number) => column >= (table.columns[1] === 'Line' ? 2 : 1);
+---
+
+<ProjectLayout
+  section="charts"
+  heading={chart.title}
+  lede={chart.finding}
+  child={{
+    title: chart.title,
+    description: chart.description,
+    path: chart.path,
+    eyebrow: `Charts to share · ${chart.number} of ${formatCount(total)}`,
+    socialImage: { path: chart.shareImage, alt: chart.alt },
+    next: next && { title: next.title, summary: next.finding, path: next.path },
+  }}
+  structuredData={chartSchema(chart, Astro.site, AUTHOR_PROFILE)}
+>
+  <div class="chart-stage">
+    <div class="chart-player">
+      <video
+        controls
+        loop
+        muted
+        playsinline
+        preload="none"
+        poster={chart.poster}
+        src={chart.video}
+        width={CHART_SIZE.width}
+        height={CHART_SIZE.height}
+        aria-label={chart.alt}
+      >
+        <a href={chart.gif}>{chart.alt}</a>
+      </video>
+      <button class="chart-play" type="button" data-play hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30">
+          <path d="M7 4.5v15L20 12z" fill="currentColor"></path>
+        </svg>
+        <span class="sr-only">Play the chart</span>
+      </button>
+    </div>
+    <div class="chart-actions">
+      <a class="chart-action chart-action--main" href={chart.gif} download>
+        Download GIF <span>{megabytes(chart.gif)}</span>
+      </a>
+      <a class="chart-action" href={chart.video} download>
+        Download video <span>MP4 · {megabytes(chart.video)}</span>
+      </a>
+      <button class="chart-action" type="button" data-copy-link hidden>Copy link</button>
+      <a class="chart-action" href={chart.report.href}>
+        See it in the report <span>{chart.report.label}</span>
+      </a>
+      <p class="sr-only" role="status" data-copy-status></p>
+    </div>
+  </div>
+
+  <section class="project-section" aria-labelledby="what-it-shows">
+    <AnchorHeading id="what-it-shows" text="What it shows" />
+    {chart.explanation.map((text) => <p>{text}</p>)}
+  </section>
+
+  <section class="project-section" aria-labelledby="figures">
+    <AnchorHeading id="figures" text="The figures" />
+    <div class="table-scroll" tabindex="0" role="region" aria-label="The figures">
+      <table class="data-table chart-table">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            {
+              table.columns.map((column, i) => (
+                <th scope="col" class:list={{ num: isNumber(i) }}>
+                  {column}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            table.rows.map(([name, ...cells]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                {cells.map((cell, i) => (
+                  <td class:list={{ num: isNumber(i + 1) }}>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="project-section" aria-labelledby="limits">
+    <AnchorHeading id="limits" text="How to read it" />
+    <ul class="feature-list">
+      {chart.limits.map((text) => <li>{text}</li>)}
+    </ul>
+    <p class="chart-credit">
+      {
+        AUTHOR_PROFILE?.name && (
+          <>
+            Chart by <a href="/project/#about-me">{AUTHOR_PROFILE.name}</a>.{' '}
+          </>
+        )
+      }
+      Data edition of <time datetime={EDITION_ISO_DATE}>{EDITION_DISPLAY_DATE}</time>, from {
+        chart.sources
+      }.{' '}
+      <a href="/project/data-and-sources/">All the sources</a>.
+    </p>
+  </section>
+</ProjectLayout>
+
+<script>
+  // The chart moves only when asked. Until then one large button stands in for the browser's
+  // controls, which would cover the source line; without this script the controls stay.
+  const video = document.querySelector('video');
+  const play = document.querySelector<HTMLButtonElement>('[data-play]');
+  if (video && play) {
+    video.controls = false;
+    play.hidden = false;
+    video.addEventListener(
+      'play',
+      () => {
+        video.controls = true;
+        if (document.activeElement === play) video.focus();
+        play.hidden = true;
+      },
+      { once: true },
+    );
+    play.addEventListener('click', () => void video.play());
+  }
+
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  const status = document.querySelector('[data-copy-status]');
+  if (button && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const address = location.origin + location.pathname;
+      const copied = await navigator.clipboard.writeText(address).then(
+        () => true,
+        () => false,
+      );
+      button.textContent = copied ? 'Link copied' : 'Copy the address from the browser';
+      if (status) status.textContent = button.textContent;
+      setTimeout(() => (button.textContent = 'Copy link'), 2500);
+    });
+  }
+</script>

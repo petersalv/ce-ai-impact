@@ -38,7 +38,8 @@ describe('Search and AI discovery files', () => {
       expect(text).toContain(script.segments.exposure.body);
       for (const line of script.segments.closing.takeaways) expect(text).toContain(`- ${line}`);
     }
-    expect(text.match(/^## /gm)).toHaveLength(28);
+    // One heading per report, then the charts to share.
+    expect(text.match(/^## /gm)).toHaveLength(29);
     expect(text.match(/It does not predict job losses\./g)!.length).toBeGreaterThan(28);
     expect(text).not.toMatch(/undefined|NaN|null|\[object/);
   });

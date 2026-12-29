@@ -20,30 +20,42 @@ type Props = ({ section: 'overview'; heading?: never; lede?: never } | {
 }) & {
   /** Extra schema.org nodes, such as the Dataset on Data & Sources. */
   structuredData?: JsonLd[];
+  /** A page inside a reference section, such as one chart: its own metadata and neighbours. */
+  child?: {
+    title: string;
+    description: string;
+    path: string;
+    eyebrow: string;
+    socialImage: { path: string; alt: string };
+    next?: { title: string; summary: string; path: string } | undefined;
+  };
 };
 
-const { section: sectionId, heading, lede, structuredData = [] } = Astro.props;
+const { section: sectionId, heading, lede, structuredData = [], child } = Astro.props;
 const essay = sectionId === 'overview';
 const section = getProjectSection(sectionId);
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'The Project', path: '/project/' },
   ...(sectionId === 'overview' ? [] : [{ name: section.title, path: section.path }]),
+  ...(child ? [{ name: child.title, path: child.path }] : []),
 ];
+const current = child ? 'true' : 'page';
 const references = PROJECT_SECTIONS.filter((item) => item.id !== 'overview');
 // On the main page the island follows the block being read; it starts on the first one.
 const here = essay ? PROJECT_BLOCKS[0] : section;
 const index = PROJECT_SECTIONS.findIndex((item) => item.id === sectionId);
-const previous = index > 0 ? PROJECT_SECTIONS[index - 1] : undefined;
-const next = PROJECT_SECTIONS[index + 1];
+const previous = child ? section : index > 0 ? PROJECT_SECTIONS[index - 1] : undefined;
+const next = child ? child.next : PROJECT_SECTIONS[index + 1];
 const territoryNames = Object.fromEntries(
   getAllTerritories().map((territory) => [territory.slug, territory.isEu ? 'EU-27' : territory.name]),
 );
 ---
 
 <BaseLayout
-  title={buildPageTitle(section.title, 'The Project')}
-  description={section.description}
+  title={child ? buildPageTitle(child.title) : buildPageTitle(section.title, 'The Project')}
+  description={child?.description ?? section.description}
+  socialImage={child?.socialImage}
   surface="paper"
   skipLabel="Skip to the content"
   ogType="article"
@@ -102,7 +114,7 @@ const territoryNames = Object.fromEntries(
                 <a
                   class="report-island__link"
                   href={item.path}
-                  aria-current={item.id === sectionId ? 'page' : undefined}
+                  aria-current={item.id === sectionId ? current : undefined}
                 >
                   <span class="report-island__link-num type-tabular" aria-hidden="true">{item.number}</span>
                   <span>{item.title}</span>
@@ -160,7 +172,7 @@ const territoryNames = Object.fromEntries(
         ))}
         {references.map((item, i) => (
           <li class:list={{ 'project-rail__break': i === 0 }}>
-            <a href={item.path} aria-current={item.id === sectionId ? 'page' : undefined}>
+            <a href={item.path} aria-current={item.id === sectionId ? current : undefined}>
               <span class="type-tabular" aria-hidden="true">{item.number}</span>
               {item.title}
             </a>
@@ -172,7 +184,7 @@ const territoryNames = Object.fromEntries(
     <main id="main-content" tabindex="-1" class={essay ? 'essay' : 'project-main'}>
       {!essay && (
         <header class="project-hero">
-          <p class="type-meta project-eyebrow">The Project · Reference {section.number}</p>
+          <p class="type-meta project-eyebrow">{child?.eyebrow ?? `The Project · Reference ${section.number}`}</p>
           <h1>{heading}</h1>
           <p class="project-lede">{lede}</p>
         </header>
@@ -187,7 +199,7 @@ const territoryNames = Object.fromEntries(
           rel={next ? 'next' : undefined}
           data-return-report={!next || undefined}
         >
-          <span class="type-meta">{next ? essay ? 'Go deeper' : 'Up next' : 'The Project · Complete'}</span>
+          <span class="type-meta">{next ? essay ? 'Go deeper' : child ? 'Next chart' : 'Up next' : 'The Project · Complete'}</span>
           <span class="onward-title">{next?.title ?? 'Read the report'}</span>
           <span class="onward-summary">{next?.summary ?? 'Explore the findings for the EU and each of its 27 member states.'}</span>
           <span class="onward-arrow" aria-hidden="true">
@@ -197,8 +209,8 @@ const territoryNames = Object.fromEntries(
           </span>
         </a>
         {previous && (
-          <a class="onward-back" href={previous.path} rel="prev">
-            <span aria-hidden="true">←</span> {previous.title}
+          <a class="onward-back" href={previous.path} rel={child ? undefined : 'prev'}>
+            <span aria-hidden="true">←</span> {child ? 'All the charts' : previous.title}
           </a>
         )}
         {essay && (

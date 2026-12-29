@@ -1,10 +1,11 @@
 /**
- * llms-full.txt (https://llmstxt.org): the main reading of every report in one
- * Markdown file, for AI assistants that read a site in one pass. It repeats the
+ * llms-full.txt (https://llmstxt.org): the main reading of every report and the charts
+ * to share in one Markdown file, for AI assistants that read a site in one pass. It repeats the
  * scripts of the pages word for word, so it says nothing the pages do not say.
- * The interactive parts (evidence panels, charts, search) stay on
+ * The interactive parts (evidence panels, drawings, search) stay on
  * the pages, which every report links to.
  */
+import { getShareCharts, type ShareChart } from '../content/charts';
 import { SECTORAL_GAP_NON_CAUSAL_NOTE, type ReportScript } from '../content/report-script';
 import { stressTest } from '../content/stress-test';
 import { formatEur, formatPercent as pct } from './format';
@@ -130,6 +131,29 @@ export function buildReportMarkdown(report: LlmsFullReport, site: URL | undefine
   ];
 }
 
+/** One chart as text: what it shows, its figures and where its files are. */
+export function buildChartMarkdown(chart: ShareChart, site: URL | undefined): string[] {
+  const url = (path: string): string => resolveSiteUrl(path, site);
+  const row = (cells: readonly string[]) => `| ${cells.join(' | ')} |`;
+  return [
+    `### ${chart.title}`,
+    '',
+    `Page: ${url(chart.path)}`,
+    `GIF: ${url(chart.gif)}`,
+    `Video: ${url(chart.video)}`,
+    '',
+    ...paragraphs(chart.finding, ...chart.explanation, ...chart.limits),
+    `${chart.table.caption}:`,
+    '',
+    row(chart.table.columns),
+    row(chart.table.columns.map(() => '---')),
+    ...chart.table.rows.map(row),
+    '',
+    `Source: ${chart.sources}.`,
+    '',
+  ];
+}
+
 export function buildLlmsFullText(
   euSummary: EuSummary,
   reports: readonly LlmsFullReport[],
@@ -138,9 +162,12 @@ export function buildLlmsFullText(
   const lines = [
     ...buildLlmsIntro(euSummary),
     '',
-    `This file holds the main reading of all ${reports.length} reports, word for word. Each report page also opens the calculation and the official sources behind every figure. A shorter map of the site is at ${resolveSiteUrl('/llms.txt', site)}.`,
+    `This file holds the main reading of all ${reports.length} reports, word for word, and then the six charts to share with their figures. Each report page also opens the calculation and the official sources behind every figure. A shorter map of the site is at ${resolveSiteUrl('/llms.txt', site)}.`,
     '',
     ...reports.flatMap((report) => buildReportMarkdown(report, site)),
+    '## Charts to share',
+    '',
+    ...getShareCharts().flatMap((chart) => buildChartMarkdown(chart, site)),
   ];
   return lines.join('\n');
 }

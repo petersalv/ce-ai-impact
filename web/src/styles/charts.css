@@ -1,0 +1,160 @@
+/* The Project · C · Charts to share: the six cards, and one page per chart. */
+
+.chart-cards {
+  display: grid;
+  gap: 40px clamp(20px, 3vw, 32px);
+  margin: 0;
+  padding: var(--space-8) 0 var(--space-10);
+  list-style: none;
+}
+.project-main .chart-cards a {
+  display: grid;
+  gap: 14px;
+  color: var(--surface-text);
+  text-decoration: none;
+}
+.chart-cards img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--color-ink);
+}
+.chart-cards h2 {
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.chart-cards__go {
+  color: var(--color-signal);
+  font-size: var(--text-note);
+  font-weight: 600;
+}
+.project-main .chart-cards a:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.chart-stage {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8) var(--space-10);
+  border-bottom: 1px solid var(--surface-grid);
+}
+.chart-player {
+  position: relative;
+  max-width: 480px;
+}
+.chart-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.chart-play[hidden] {
+  display: none;
+}
+.chart-play svg {
+  box-sizing: content-box;
+  padding: 23px;
+  border-radius: 50%;
+  background: var(--color-warm);
+  box-shadow: 0 0 0 8px rgba(9, 29, 43, 0.55);
+}
+.chart-play:hover svg {
+  background: var(--color-ice);
+}
+.chart-stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: var(--color-ink);
+}
+.chart-actions {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 480px;
+}
+.project-main .chart-action:not(.touch-target) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--color-signal);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-signal);
+  font: 600 1rem var(--font-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.project-main .chart-action[hidden] {
+  display: none;
+}
+.chart-action span {
+  font-size: var(--text-note);
+  font-weight: 400;
+  color: var(--surface-muted);
+}
+.project-main .chart-action--main:not(.touch-target) {
+  background: var(--color-signal);
+  color: var(--color-plate);
+}
+.chart-action--main span {
+  color: inherit;
+}
+.project-main .chart-action:not(.chart-action--main):is(:hover, :focus-visible) {
+  background: #e6ecfa;
+}
+
+.chart-table caption {
+  padding: var(--space-4);
+  color: var(--surface-muted);
+  text-align: left;
+}
+.chart-table tbody th {
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--surface-text);
+}
+.chart-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.chart-credit {
+  font-size: var(--text-note);
+  color: var(--surface-muted);
+}
+
+@media (min-width: 640px) {
+  .chart-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 760px) {
+  .chart-stage {
+    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .chart-table :is(th, td) {
+    padding: 10px 8px;
+  }
+  .chart-table :is(th, td):first-child {
+    padding-left: 12px;
+  }
+}

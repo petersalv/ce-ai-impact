@@ -3,6 +3,7 @@
  * assistants and other tools. Google Search does not use it; other services
  * may. Every figure comes from the same data as the pages.
  */
+import { getShareCharts } from '../content/charts';
 import { SITE_LICENCE, type SiteLicence } from '../content/licence';
 import { PREPRINT } from '../content/preprint';
 import { EXPOSURE_CSV_PATH } from './exposure-by-country';
@@ -66,13 +67,17 @@ export function buildLlmsText(
     '',
     ...PROJECT_SECTIONS.map((s) => `- [${s.title}](${url(s.path)}): ${s.description}`),
     '',
+    '## Charts to share',
+    '',
+    ...getShareCharts().map((c) => `- [${c.title}](${url(c.path)}): ${c.finding} ${c.limits[0]}`),
+    '',
     '## Optional',
     '',
     `- [Methods](${url('/project/under-the-hood/#methods')}): the nine archived methods, with the figures that use each one.`,
     `- [Sources](${url('/project/data-and-sources/#index')}): every official source with its code, years and exact query.`,
     `- [Preprint on Zenodo](${PREPRINT.url}): “${PREPRINT.title}”. Not peer reviewed.`,
     `- [Results by country (CSV)](${url(EXPOSURE_CSV_PATH)}): covered and highly exposed employees, share, rank and range for the EU-27 and its 27 countries.`,
-    `- [Full text](${url('/llms-full.txt')}): the main reading of all 28 reports in one Markdown file.`,
+    `- [Full text](${url('/llms-full.txt')}): the main reading of all 28 reports and the six charts with their figures, in one Markdown file.`,
     '',
   ];
   return lines.join('\n');

@@ -90,13 +90,14 @@ describe('Titles and share descriptions', () => {
 });
 
 describe('The Project', () => {
-  it('has the main page and its two reference pages, in order, with unique paths', () => {
+  it('has the main page, its two reference pages and the charts, in order, with unique paths', () => {
     expect(PROJECT_SECTIONS.map((s) => s.id)).toEqual([
       'overview',
       'under-the-hood',
       'data-and-sources',
+      'charts',
     ]);
-    expect(new Set(PROJECT_SECTIONS.map((s) => s.path)).size).toBe(3);
+    expect(new Set(PROJECT_SECTIONS.map((s) => s.path)).size).toBe(4);
     for (const section of PROJECT_SECTIONS)
       expect(section.path).toMatch(/^\/project\/([a-z-]+\/)?$/);
   });
