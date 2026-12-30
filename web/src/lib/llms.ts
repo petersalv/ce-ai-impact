@@ -77,7 +77,7 @@ export function buildLlmsText(
     `- [Sources](${url('/project/data-and-sources/#index')}): every official source with its code, years and exact query.`,
     `- [Preprint on Zenodo](${PREPRINT.url}): “${PREPRINT.title}”. Not peer reviewed.`,
     `- [Results by country (CSV)](${url(EXPOSURE_CSV_PATH)}): covered and highly exposed employees, share, rank and range for the EU-27 and its 27 countries.`,
-    `- [Full text](${url('/llms-full.txt')}): the main reading of all 28 reports and the six charts with their figures, in one Markdown file.`,
+    `- [Full text](${url('/llms-full.txt')}): the main reading of all 28 reports and the eight charts with their figures, in one Markdown file.`,
     '',
   ];
   return lines.join('\n');

@@ -10,6 +10,7 @@ import {
   chartJobs,
   exposedOccupations,
   getShareCharts,
+  testedOccupations,
 } from '../src/content/charts.ts';
 import { cushionRows } from '../src/content/stress-test.ts';
 import { exerciseFor } from '../src/lib/fixed.ts';
@@ -29,6 +30,10 @@ const drawn = JSON.parse(
   net: Record<string, number>;
   jobs: [code: number, people: number][];
   education: { people: number; base: number; stress: number }[];
+  countries: Record<string, number>;
+  sectors: Record<string, number>;
+  cases: number[];
+  core: number;
 };
 
 /** Width and height in the header of a GIF or a WebP, or in the frame header of a baseline JPEG. */
@@ -75,7 +80,24 @@ describe('Charts to share', () => {
     ]);
     expect(share(jobs.slice(0, 3).reduce((sum, job) => sum + job.people, 0))).toBe(51);
 
-    // 3 · Tasks lit on each row.
+    // 3 · 27 countries from 7% to 15%, and industries from 52% to 3%.
+    const states = getMemberStatesByName();
+    expect(drawn.countries).toEqual(
+      Object.fromEntries(states.map((t) => [t.geo, t.exposure.exposureSharePct])),
+    );
+    expect(drawn.sectors).toEqual(
+      Object.fromEntries(exposure.bySector.map((row) => [row.nace, row.sectorExposureRatePct])),
+    );
+    const shares = Object.values(drawn.countries);
+    expect([Math.min(...shares), Math.max(...shares)].map(Math.round)).toEqual([7, 15]);
+    expect([drawn.countries.LT, drawn.countries.LU]).toEqual([
+      Math.min(...shares),
+      Math.max(...shares),
+    ]);
+    expect([drawn.sectors.K, drawn.sectors.I].map((rate) => Math.round(rate!))).toEqual([52, 3]);
+    expect(drawn.sectors.K).toBe(Math.max(...Object.values(drawn.sectors)));
+
+    // 4 · Tasks lit on each row.
     expect(chartJobs().map((job) => `${job.exposed}/${job.total}`)).toEqual([
       '5/5',
       '7/8',
@@ -88,7 +110,20 @@ describe('Charts to share', () => {
       '0/10',
     ]);
 
-    // 4 · The rates, the people behind them and the gap: 8 points, then 3.
+    // 5 · The nine tests, and 4.5 million in the 13 occupations that pass them all.
+    expect(drawn.cases).toEqual(
+      exposure.sensitivityCases.map((row) => Math.round(row.exposedEmployees)),
+    );
+    const always = testedOccupations().filter((row) => row.cases === 9);
+    expect(always).toHaveLength(13);
+    expect(always.slice(0, 4).map((row) => row.code)).toEqual(['4311', '4312', '2513', '4211']);
+    expect(Math.round(always.reduce((sum, row) => sum + row.people, 0))).toBe(drawn.core);
+    expect([drawn.core, Math.max(...drawn.cases)].map((n) => (n / 1e6).toFixed(1))).toEqual([
+      '4.5',
+      '26.3',
+    ]);
+
+    // 6 · The rates, the people behind them and the gap: 8 points, then 3.
     const groups = x.groups.filter((g) => g.base !== null);
     expect(drawn.education.map((g) => g.people)).toEqual(groups.map((g) => Math.round(g.people)));
     for (const rates of [groups, drawn.education])
@@ -100,7 +135,7 @@ describe('Charts to share', () => {
     expect((groups[0]!.base! - groups[2]!.base!).toFixed(0)).toBe('8');
     expect((groups[0]!.stress! - groups[2]!.stress!).toFixed(0)).toBe('3');
 
-    // 5 · Every country's net benefits: one above half, 18 at €25 or less.
+    // 7 · Every country's net benefits: one above half, 18 at €25 or less.
     const geo = new Map(getMemberStatesByName().map((t) => [t.slug, t.geo as string]));
     for (const row of cushionRows())
       expect(row.euros, row.name).toBeCloseTo(drawn.net[geo.get(row.slug) ?? 'EU']!, 6);
@@ -108,13 +143,13 @@ describe('Charts to share', () => {
     expect(euros.filter((row) => row.euros > 50).map((row) => row.slug)).toEqual(['de']);
     expect(euros.filter((row) => Math.round(row.euros) <= 25)).toHaveLength(18);
 
-    // 6 · Billions of euros in the two budgets.
+    // 8 · Billions of euros in the two budgets.
     const billions = [x.net, x.netSupport, x.loss, x.revenue, x.benefits, x.borrowing];
     expect(billions.map((v) => Math.round(v / 1000))).toEqual([428, 198, 230, 318, 216, 534]);
   });
 
   it('has its files, at the sizes that social networks accept', () => {
-    expect(new Set(charts.map((c) => c.slug)).size).toBe(6);
+    expect(new Set(charts.map((c) => c.slug)).size).toBe(8);
     for (const chart of charts) {
       const file = (url: string) => path.join(WEB_ROOT, 'public', url);
       expect(imageSize(file(chart.gif))).toEqual([864, 1080]);

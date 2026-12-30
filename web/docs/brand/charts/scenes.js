@@ -1,6 +1,6 @@
 /* eslint-disable */
 /**
- * The six animated charts of /project/charts/, drawn on a canvas as pure functions of time.
+ * The eight animated charts of /project/charts/, drawn on a canvas as pure functions of time.
  * render-charts.mjs sets the figures (V, from data.json), opens scenes.html and captures the frames.
  */
 const W=864,H=1080,M=56,INK='#091d2b',WARM='#ffbd7a',ICE='#7ddeff',TXT='#f8f7f2',MUT='#a9c4d0',DIM='#2b4a5c',LINE='#29485a';
@@ -128,10 +128,10 @@ const s4=(()=>{const T=13.2,r=rng(21),tw=220,gap=46,yb=884,u=32,E=V.education,C=
   gapAt(cl(1-sg(t,2.1,2.4,p=>p)+sg(t,12.75,13.15,p=>p)),E[2].base,E[0].base,'8 points',TXT);gapAt(sg(t,9.3,9.9)*f,E[2].stress,E[0].stress,'3 points',TXT);
   const sm=sg(t,7,7.7)*(1-sg(t,9,9.3));if(sm>0){const y=Y(E[0].base);g.globalAlpha=sm;g.strokeStyle=TXT;g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.moveTo(X(0),y);g.lineTo(lerp(X(0),X(2)+tw,sm),y);g.stroke();g.setLineDash([]);g.globalAlpha=1}
   tx('Unemployment rate. Low education: lower secondary school or less.',M,957,{f:'400 20px IN',c:MUT});
-  titles(t,T,[[0,['A degree protects you','from unemployment.'],['EU unemployment rate by education, 2027 forecast.']],
+  titles(t,T,[[0,['Graduates have the lowest','unemployment rate.'],['EU unemployment rate by education, 2027 forecast.']],
    [2.2,['Now remove every job','highly exposed to AI.'],['15.6 million jobs, for one year. 1 dot = 100,000.']],
    [6.9,['Graduates would end up where','*low education* started.'],['12.2% out of work. Low education started at 12.1%.']],
-   [9.2,['A degree’s advantage would','shrink from 8 points to *3.*'],['Gap in unemployment with low education.']]],60)}}})();
+   [9.2,['The gap with low education','would shrink from 8 points to *3.*'],['In unemployment rates, 2027 forecast against stress test.']]],60)}}})();
 
 /* 3 tasks */
 const s5=(()=>{const T=12.8,J=[['Software developer',6,8],['Nurse',0,10],['Bookkeeping clerk',5,5],['Electrician',0,8],['Journalist',7,10],['Lawyer',1,10],['Office clerk',7,8],['Shop assistant',2,5],['Accountant',4,8]];
@@ -150,6 +150,44 @@ const s5=(()=>{const T=12.8,J=[['Software developer',6,8],['Nurse',0,10],['Bookk
    [2.1,['So we checked them','one by one.'],['Lit squares: tasks AI could technically help with.']],
    [5.1,['Office clerk: *7 of 8.*','Nurse: *0 of 10.*'],['Tasks AI could technically help with.']],
    [8.4,['How many of *yours*','could AI help with?'],['Look up your job at aiexposure.eu']]],62)}}})();
+
+/* 3 industries: 27 countries on one axis; zoom out and the industries shoot past them */
+const s7=(()=>{const T=12.8,S=[['K','Finance'],['J','Tech and media'],['M','Professional services'],['L','Real estate'],['G','Retail and wholesale'],['C','Manufacturing'],['F','Construction'],['Q','Health and care'],['I','Hotels and restaurants']],K=Object.keys(V.countries).sort((a,b)=>V.countries[a]-V.countries[b]),yb=905,B0=462,bh=49;
+ const flag=(k,x,y,q,a=1)=>{g.save();g.globalAlpha=a;g.beginPath();g.arc(x,y,q,0,7);g.clip();g.drawImage(FL[k],x-q,y-q,2*q,2*q);g.restore()};
+ // swarm rows: each flag takes the first free one; zoomed out, five rows by turns
+ const rows=(px,q)=>{const P=[];K.forEach(k=>{const x=V.countries[k]*px;let n=0;while(P.some(p=>p.n==n&&Math.abs(p.x-x)<2*q+3))n++;P.push({k,x,n})});return P.map(p=>p.n)},wide=rows(752/16.4,21);
+ return{T,draw(t){frame('EU-27',SRC,'Technical exposure, not a forecast of job losses');
+  const back=sg(t,11.4,12.4),f=1-sg(t,11.2,11.5,p=>p),z=sg(t,2.5,4)*(1-back),mx=lerp(16.4,58.5,z),X=v=>M+v*752/mx;
+  const ax=lerp(760,yb,z);
+  (z<.5?[0,5,10,15]:[0,10,20,30,40,50]).forEach(v=>{const a=Math.abs(z-.5)*2;if(X(v)>W-M+2)return;g.globalAlpha=a*.55;g.fillStyle=LINE;g.fillRect(X(v)-.75,lerp(420,330,z),1.5,ax-lerp(420,330,z));g.globalAlpha=1;tx(v+'%',X(v),ax+30,{f:'500 21px MO',c:MUT,a,al:v?'center':'left'})});
+  g.fillStyle='#5d7f90';g.fillRect(M,ax,W-2*M,2);
+  const lo=X(V.countries[K[0]]),hi=X(V.countries[K[26]]),bd=sg(t,3.8,4.4)*(1-back);
+  if(bd>0){g.globalAlpha=bd*.9;g.fillStyle='#17384a';g.fillRect(lo-10,332,hi-lo+20,yb-332);g.globalAlpha=1}
+  K.forEach((k,i)=>{const x=X(V.countries[k]),q=lerp(21,9.5,z),hop=Math.abs(Math.sin(t*2.4+i*.7))*3*(1-z);flag(k,x,lerp(730-wide[i]*47-hop,432-(i%5)*21,z),q)});
+  const la=cl(1-sg(t,2.3,2.6,p=>p)+sg(t,12.3,12.75,p=>p));tx('Lithuania 7%',lo-24,820,{f:'600 25px IN',a:la});tx('Luxembourg 15%',W-M,820,{f:'600 25px IN',a:la,al:'right'});
+  tx('27 countries: 7% to 15%',hi+22,424,{f:'600 25px IN',a:sg(t,4,4.4)*f});
+  S.forEach(([c,n],i)=>{const v=V.sectors[c],s=4.6+(S.length-1-i)*.2,p=sg(t,s,s+1.1,q=>1+(1.9)*Math.pow(q-1,3)+.9*Math.pow(q-1,2))*(1-back),y=B0+i*bh,w=Math.max(0,p)*v*752/58.5;if(t<s||p<=.001)return;
+   const top=i==0,end=i==S.length-1,hot=sg(t,7.2,7.7)*(1-back),col=mix(ICE,top||end?WARM:'#3f7389',hot);g.fillStyle=col;g.beginPath();g.roundRect(M,y,Math.max(3,w),33,[0,7,7,0]);g.fill();
+   const a=sg(t,s+.5,s+.9)*f,inn=v>30;tx(n,inn?M+14:M+w+14,y+25,{f:'600 24px IN',a,c:inn?(top?INK:mix(INK,TXT,hot)):TXT});tx(Math.round(v)+'%',inn?M+w+12:W-M,y+26,{f:'600 30px SS',a,al:inn?'left':'right',c:top||end?mix(TXT,WARM,hot):TXT})});
+  titles(t,T,[[0,['Which country is the','most exposed to AI?'],['Share of employees in highly exposed jobs.']],
+   [2.5,['Now zoom out and look','at your *industry.*'],['Same measure, same scale. 9 of 17 industries shown.']],
+   [7.1,['Finance *52%.* Hotels and','restaurants *3%.*'],['Your industry says more than your country.']]],62)}}})();
+
+/* 5 nine tests: the crowd breathes with the assumptions; a core never switches off */
+const s8=(()=>{const T=13.2,U=50000,N=Math.round(Math.max(...V.cases)/U),C=Math.round(V.core/U),cx=322,cy=634,c=11.4,P=[...Array(N)].map((_,i)=>[cx+Math.cos(i*2.399963)*c*Math.sqrt(i+.5),cy+Math.sin(i*2.399963)*c*Math.sqrt(i+.5)]);
+ const ord=[4,0,1,2,3,5,7,8,6],A=['no progress','+7.5%','+15%'],Q=[45,50,55],t0=2.5,dt=.62,te=t0+dt*8;
+ const cnt=t=>{let v=V.cases[ord[0]];for(let i=1;i<9;i++)v=lerp(v,V.cases[ord[i]],sg(t,t0+(i-1)*dt,t0+(i-1)*dt+.3));return v};
+ return{T,draw(t){frame('EU-27',SRC,'Technical exposure, not a forecast of job losses');
+  const back=sg(t,11.9,12.8),f=1-sg(t,11.7,12,p=>p),core=sg(t,7.6,8.4)*(1-back),v=lerp(lerp(cnt(t),V.core,core),V.cases[4],back),L=v/U,step=t<t0?0:Math.min(8,1+Math.floor((t-t0)/dt)),k=back>.5?4:ord[step];
+  P.forEach(([x,y],i)=>{const on=cl((L-i)/14+.5),inC=i<C,hot=inC?sg(t,7.4+i*.004,7.9+i*.004)*(1-back):0;let R=lerp(2.1,4.5,on);if(inC)R+=hot*1.1+Math.sin(t*5-i*.12)*.5*hot;dot(x,y,R,inC?mix(ICE,WARM,hot):mix('#23495c',ICE,on))});
+  const a1=1-sg(t,7.5,7.8,p=>p)+sg(t,12.5,13,p=>p),rx=606;
+  tx((v/1e6).toFixed(1)+'m',W-M,470,{f:'600 74px SS',a:cl(a1),al:'right'});tx('employees',W-M,504,{f:'400 24px IN',c:MUT,a:cl(a1),al:'right'});
+  const all=sg(t,7.6,8.1)*(1-back);for(let i=0;i<9;i++){const x=W-M-154+(i%3)*66,y=570+Math.floor(i/3)*66-all*0,lit=i==k?1:0;const vis=1-sg(t,8.2,8.5)+sg(t,12.4,12.9);if(vis<=0)continue;g.globalAlpha=cl(vis);g.fillStyle=mix(mix('#17384a',ICE,lit),WARM,all);g.beginPath();g.roundRect(x-22,y-22,50,50,10);g.fill();g.globalAlpha=1}
+  tx('AI by 2027:',W-M,794,{f:'400 22px IN',c:MUT,a:cl(a1),al:'right'});tx(A[Math.floor(k/3)],W-M,822,{f:'600 24px IN',a:cl(a1),al:'right'});tx('A task counts from:',W-M,866,{f:'400 22px IN',c:MUT,a:cl(a1),al:'right'});tx(Q[k%3]+' of 100',W-M,894,{f:'600 24px IN',a:cl(a1),al:'right'});
+  const names=['Bookkeeping','Finance clerks','Web developers','Bank tellers','Data entry','and 8 more'];tx('13 occupations',rx,470,{f:'600 26px IN',c:WARM,a:sg(t,8.5,8.9)*f});names.forEach((n,i)=>tx(n,rx,518+i*44,{f:'600 26px IN',a:sg(t,8.7+i*.12,9.05+i*.12)*f,c:i==5?MUT:TXT}));
+  titles(t,T,[[0,['15.6 million is an estimate.','How *solid* is it?'],['Employees in highly exposed jobs. 1 dot = 50,000.']],
+   [2.3,['So we changed our two','key assumptions.'],['How fast AI improves and when a task counts.']],
+   [7.5,['*4.5 million* stay highly','exposed in all nine tests.'],['The total moves between 4.5 and 26.3 million.']]],60)}}})();
 
 /* 6 two budgets */
 const s6=(()=>{const T=13.4,r=rng(5),n=20,p=17.2,y0=410,HX=M+4,GX=W-M-n*p+4,D=[];
@@ -177,7 +215,7 @@ const s6=(()=>{const T=13.4,r=rng(5),n=20,p=17.2,y0=410,HX=M+4,GX=W-M-n*p+4,D=[]
    [4.9,['Governments step in','with benefits.'],['Just as their tax income shrinks.']],
    [7.4,['One lost salary.','*Two* holes to fill.'],['Benefits count in both budgets.']]],62)}}})();
 
-const SC=[s1,s2,s5,s4,s3,s6];
+const SC=[s1,s2,s7,s5,s8,s4,s3,s6];
 window.init=async s=>{S=s;cv.width=W*s;cv.height=H*s;g=cv.getContext('2d');await Promise.all(['600 20px SS','italic 600 20px SS','400 20px IN','600 20px IN','500 20px MO'].map(f=>document.fonts.load(f,'A€×→')));await Promise.all(Object.values(FL).map(i=>i.decode()));return SC.map(s=>s.T)};
 window.draw=(n,t)=>{g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;SC[n].draw(t);};
 window.shot=(n,t)=>{draw(n,t);return cv.toDataURL('image/png').slice(22)};

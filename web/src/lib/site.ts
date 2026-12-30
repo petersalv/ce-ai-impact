@@ -73,9 +73,9 @@ export const PROJECT_SECTIONS: readonly ProjectSection[] = [
     number: 'C',
     title: 'Charts to share',
     path: '/project/charts/',
-    summary: 'The main findings in six animated charts, ready to download and post.',
+    summary: 'The main findings in eight animated charts, ready to download and post.',
     description:
-      'Six animated charts on AI and work in the European Union, free to download and share as GIF or video, each with its figures, its limits and its sources.',
+      'Eight animated charts on AI and work in the European Union, free to download and share as GIF or video, each with its figures, its limits and its sources.',
   },
 ] as const;
 

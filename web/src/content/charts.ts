@@ -1,5 +1,5 @@
 /**
- * The six animated charts of /project/charts/: their words, their figures as a table and
+ * The eight animated charts of /project/charts/: their words, their figures as a table and
  * their files. Every figure comes from the study's data; docs/brand/charts/ draws the media,
  * and tests/charts.test.ts fails when a figure printed on them no longer matches.
  */
@@ -13,7 +13,7 @@ import {
   formatEurCompactFromMeur as money,
   formatPercent as pct,
 } from '../lib/format';
-import { getEuSummary, getEuTerritory } from '../lib/territories';
+import { getEuSummary, getEuTerritory, getMemberStatesByName } from '../lib/territories';
 import { cushionRows } from './stress-test';
 
 export const CHARTS_PATH = '/project/charts/';
@@ -29,7 +29,7 @@ export interface ShareChart {
   slug: string;
   number: string;
   path: string;
-  /** The question it answers in the story that the six charts tell, in order. */
+  /** The question it answers in the story that the eight charts tell, in order. */
   question: string;
   /** Page heading, and the title search engines show. */
   title: string;
@@ -67,20 +67,37 @@ export const SCORE_BANDS = [
   { label: 'Above 60 (highly exposed)', employees: 15_629_377 },
 ] as const;
 
-/** The highly exposed occupations with their employees, largest first, from the EU rows of the archive. */
-export function exposedOccupations() {
-  const [header, ...rows] = readFileSync(
-    resolve('../English/data/unemployment-occupations.csv'),
-    'utf8',
-  )
+/** One table of the archive, as rows keyed by column. */
+function archive(file: string): Record<string, string>[] {
+  const [header, ...rows] = readFileSync(resolve('../English/data', file), 'utf8')
     .replace(/^\uFEFF/, '')
     .trim()
     .split(/\r?\n/)
     .map((line) => line.split(';'));
-  const at = (name: string) => header!.indexOf(name);
-  return rows
-    .filter((row) => row[at('geo')] === 'EU27_2020')
-    .map((row) => ({ code: row[at('code')]!, people: Number(row[at('additional_unemployed')]) }))
+  return rows.map((row) => Object.fromEntries(header!.map((name, i) => [name, row[i]!])));
+}
+
+/** The highly exposed occupations with their employees, largest first, from the EU rows of the archive. */
+export function exposedOccupations() {
+  return archive('unemployment-occupations.csv')
+    .filter((row) => row.geo === 'EU27_2020')
+    .map((row) => ({ code: row.code!, people: Number(row.additional_unemployed) }))
+    .sort((a, b) => b.people - a.people);
+}
+
+/**
+ * The occupations of the nine cases (three rates of AI progress by three task cuts): in how many
+ * of them each one is highly exposed, and its employees in the EU. Largest first.
+ */
+export function testedOccupations() {
+  const cases = new Map<string, number>();
+  for (const { isco } of archive('scenario-groups.csv'))
+    cases.set(isco!, (cases.get(isco!) ?? 0) + 1);
+  const people = new Map<string, number>();
+  for (const row of archive('scenario-weights.csv'))
+    people.set(row.isco!, (people.get(row.isco!) ?? 0) + Number(row.employees));
+  return [...cases]
+    .map(([code, count]) => ({ code, cases: count, people: people.get(code) ?? 0 }))
     .sort((a, b) => b.people - a.people);
 }
 
@@ -175,6 +192,21 @@ function drafts(): Draft[] {
   });
   const [low, medium, graduates] = education as [Group, Group, Group];
   const lead = [low.base - graduates.base, low.stress - graduates.stress].map(Math.round);
+  const whole = (value: number) => `${Math.round(value)}%`;
+  const industries = exposure.bySector
+    .map((row) => ({ ...row, rate: row.sectorExposureRatePct! }))
+    .sort((a, b) => b.rate - a.rate);
+  const industry = (nace: string) => whole(industries.find((row) => row.nace === nace)!.rate);
+  const countries = getMemberStatesByName().sort(
+    (a, b) => a.exposure.exposureSharePct - b.exposure.exposureSharePct,
+  );
+  const [lowest, highest] = [countries[0]!, countries.at(-1)!];
+  const worstRank = Math.max(...highest.exposure.sensitivityCases.map((row) => row.shareRank!));
+  const tested = testedOccupations();
+  const always = tested.filter((row) => row.cases === 9);
+  const core = always.reduce((sum, row) => sum + row.people, 0);
+  const clerkCases = tested.find((row) => row.code === '4110')!.cases;
+  const cases = exposure.sensitivityEmployees;
   const jobs = chartJobs();
   const job = (name: string) => jobs.find((row) => row.name === name)!;
   const clerk = job('Office clerk');
@@ -247,6 +279,34 @@ function drafts(): Draft[] {
       report: ['exposure', 'Exposure to AI'],
     },
     {
+      slug: 'industry-gap',
+      question: 'Which industries?',
+      seconds: 12.8,
+      title: 'Your industry says more about AI exposure than your country',
+      description: `In finance, ${industry('K')} of EU employees work in occupations highly exposed to AI. In hotels and restaurants, ${industry('I')}. Countries only go from ${whole(lowest.exposure.exposureSharePct)} to ${whole(highest.exposure.exposureSharePct)}. A chart to share.`,
+      alt: `Animated chart. The flags of the 27 EU countries sit between 7% and 15% of employees in highly exposed jobs. The scale zooms out and nine industries appear, from finance with 52% to hotels and restaurants with 3%.`,
+      finding: `${industry('K')} of EU employees in finance and insurance work in highly exposed occupations, against ${industry('I')} in hotels and restaurants. The 27 countries go from ${whole(lowest.exposure.exposureSharePct)} in ${lowest.name} to ${whole(highest.exposure.exposureSharePct)} in ${highest.name}.`,
+      explanation: [
+        'Each industry needs its own mix of occupations. Banks and insurers employ many clerks, advisers and analysts. Hotels and restaurants employ mostly cooks, waiters and cleaners.',
+        `The chart shows nine of the ${industries.length} industries covered. The table has them all.`,
+      ],
+      limits: [
+        EXPOSURE_LIMIT,
+        `The order of the countries depends on the assumptions. ${highest.name} comes first in the central case and falls to number ${worstRank} in one of the nine cases tested.`,
+        'Education and health count only the part that belongs to the business economy.',
+      ],
+      table: {
+        caption: 'Employees in occupations highly exposed to AI, by industry, EU-27',
+        columns: ['Industry', 'Share'],
+        rows: [
+          ...industries.map((row) => [row.activity.replace(' (95 and 96)', ''), pct(row.rate, 1)]),
+          ['All industries', pct(exposure.exposureSharePct, 1)],
+        ],
+      },
+      sources: 'Eurostat, ILO, Microsoft and Anthropic',
+      report: ['exposure', 'Exposure to AI'],
+    },
+    {
       slug: 'tasks-not-jobs',
       question: 'Which tasks?',
       seconds: 12.8,
@@ -271,10 +331,41 @@ function drafts(): Draft[] {
       report: ['occupation-finder', 'Look up your occupation'],
     },
     {
+      slug: 'nine-tests',
+      question: 'How sure are we?',
+      seconds: 13.2,
+      title: `${(core / 1e6).toFixed(1)} million employees are highly exposed in all nine tests`,
+      description: `The study tests nine combinations of its two key assumptions. The total goes from ${compact(cases.min)} to ${compact(cases.max)} employees, and ${always.length} occupations stay highly exposed to AI in every test. A chart to share.`,
+      alt: `Animated chart. A disc of dots, each one 50,000 employees, grows and shrinks through nine tests, from 4.5 to 26.3 million. At its centre, 4.5 million stay lit in all of them. They work in 13 occupations.`,
+      finding: `${compact(core)} EU employees work in ${always.length} occupations that stay highly exposed in all nine cases tested. The central case has ${compact(cases.central)}.`,
+      explanation: [
+        'Two choices set the total: how much AI improves by 2027 and the score a task needs to count. The study tries three values for each.',
+        `The ${always.length} occupations include bookkeeping, finance, data entry and bank clerks, web developers and financial analysts. General office clerks, the largest group, are highly exposed in ${clerkCases} of the 9.`,
+      ],
+      limits: [
+        EXPOSURE_LIMIT,
+        'The nine cases show how far the result depends on the assumptions. They are not a margin of error, and none of them has a probability.',
+      ],
+      table: {
+        caption:
+          'Employees in highly exposed occupations, by AI progress and by the score a task needs to count',
+        columns: ['AI progress by 2027', '45', '50', '55'],
+        rows: [0, 7.5, 15].map((advance) => [
+          advance ? `+${advance}%` : 'None',
+          ...exposure.sensitivityCases
+            .filter((row) => row.advancePct === advance)
+            .sort((a, b) => a.taskCut - b.taskCut)
+            .map((row) => compact(row.exposedEmployees)),
+        ]),
+      },
+      sources: 'Eurostat, ILO, Microsoft and Anthropic',
+      report: ['exposure', 'Exposure to AI'],
+    },
+    {
       slug: 'degree-advantage',
       question: 'What if those jobs vanished?',
       seconds: 13.2,
-      title: 'In the stress test, a degree would lose most of its advantage',
+      title: 'Graduates and low education: a smaller jobless gap in the stress test',
       description: `If every EU job highly exposed to AI vanished for a year, graduate unemployment would go from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}, close to where low education starts. Not a forecast.`,
       alt: `Animated chart. Three tanks show unemployment by education. Dots for 15.6 million lost jobs rain into them and the levels rise: low education from 12.1% to 15.2%, medium from 5.8% to 13.2% and graduates from 4.1% to 12.2%.`,
       finding: `If every highly exposed job vanished for a year, unemployment among EU graduates would go from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}. People with low education start from ${pct(low.base, 1)}.`,

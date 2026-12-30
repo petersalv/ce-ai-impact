@@ -42,7 +42,7 @@ Luxembourg, Malta and Cyprus, which get a ring because they are small on the map
 
 ## Charts to share
 
-`charts/scenes.js` draws the six animated charts of `/project/charts/` as functions of time, with
+`charts/scenes.js` draws the eight animated charts of `/project/charts/` as functions of time, with
 the figures in `charts/data.json` and a few written in the scenes. `tests/charts.test.ts` fails
 when they no longer match the study. After a new edition, update the figures, then:
 

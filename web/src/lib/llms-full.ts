@@ -162,7 +162,7 @@ export function buildLlmsFullText(
   const lines = [
     ...buildLlmsIntro(euSummary),
     '',
-    `This file holds the main reading of all ${reports.length} reports, word for word, and then the six charts to share with their figures. Each report page also opens the calculation and the official sources behind every figure. A shorter map of the site is at ${resolveSiteUrl('/llms.txt', site)}.`,
+    `This file holds the main reading of all ${reports.length} reports, word for word, and then the eight charts to share with their figures. Each report page also opens the calculation and the official sources behind every figure. A shorter map of the site is at ${resolveSiteUrl('/llms.txt', site)}.`,
     '',
     ...reports.flatMap((report) => buildReportMarkdown(report, site)),
     '## Charts to share',

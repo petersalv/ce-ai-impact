@@ -27,20 +27,22 @@ const FPS = 25;
 const SCENES = [
   ['one-in-nine', 64, 0, 8.6, '1 in 9 employees work in jobs highly exposed to AI'],
   ['three-jobs', 64, 0, 9.6, 'Three jobs hold half of the employees highly exposed to AI'],
+  ['industry-gap', 128, 0, 10, 'Your industry says more about AI exposure than your country'],
   ['tasks-not-jobs', 64, 0, 9.8, 'Which tasks could AI help with? Nine jobs compared'],
+  ['nine-tests', 64, 0, 10.5, '4.5 million employees are highly exposed in all nine tests'],
   [
     'degree-advantage',
     64,
     0,
     10.6,
-    'In the stress test, a degree would lose most of its advantage',
+    'Graduates and low education: a smaller jobless gap in the stress test',
   ],
   ['safety-nets', 128, 0, 10.6, 'Same €100 of lost pay, 27 different safety nets'],
   ['two-budgets', 64, 0, 9.8, 'One lost salary leaves two budgets to fill'],
 ];
 const STRESS = 'A stress test, not a forecast.';
 const EXPOSURE = 'Technical exposure, not a forecast of job losses.';
-const limits = [EXPOSURE, EXPOSURE, EXPOSURE, STRESS, STRESS, STRESS];
+const limits = [EXPOSURE, EXPOSURE, EXPOSURE, EXPOSURE, EXPOSURE, STRESS, STRESS, STRESS];
 
 const flag = process.argv.indexOf('--chrome');
 const executablePath = flag > 0 ? process.argv[flag + 1] : process.env.CHROME_PATH;
