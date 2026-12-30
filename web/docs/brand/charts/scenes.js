@@ -55,79 +55,85 @@ const s1=(()=>{const T=12,U=50000,r=rng(7),D=[],base=900,bw=(W-2*M)/20;
    [5.2,['*15.6 million* people','work above the line.'],['More than everyone living in Belgium.']]],58)}}})();
 function v0(x){return x/4}
 
-/* 2 not coders */
-const s2=(()=>{const T=12.5,r=rng(3),N=625,A=[['of',438],['it',100],['ot',87]],D=[];const GA=2.399963;
- const ph=(k,c)=>[Math.cos(k*GA)*c*Math.sqrt(k+.5),Math.sin(k*GA)*c*Math.sqrt(k+.5)];
- const C={it:[675,428],ot:[690,748],of:[300,655]},c=10.9;let o=[...Array(N).keys()];for(let i=N-1;i;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
- let k=0;A.forEach(([n,m])=>{for(let i=0;i<m;i++,k++){const a=ph(o[k],c),b=ph(i,c);D.push({n,i,ax:432+a[0],ay:640+a[1],bx:C[n][0]+b[0],by:C[n][1]+b[1],j:r()})}});
- const st={it:1.9,ot:3.7,of:4.9};
- return{T,draw(t){frame('EU-27',SRC,'Technical exposure, not a forecast of job losses');const e=sg(t,11.2,12.3);
-  D.forEach(d=>{const s=st[d.n]+d.j*.5;const q=sg(t,s,s+1)*(1-sg(t,11.1+d.j*.3,12+d.j*.3));const x=lerp(d.ax-(d.n=='it'?0:132*sg(t,1.8,2.9)*(1-e)),d.bx,q),y=lerp(d.ay,d.by,q)-Math.sin(q*Math.PI)*26*d.j;
-   let col=WARM;if(d.n=='it')col=mix(WARM,ICE,q);if(d.n=='ot')col=mix(WARM,'#6d93a5',q);
-   if(d.n=='of'){const hl=sg(t,7.6+d.i*.0012,8+d.i*.0012)*(1-e);col=d.i<197?mix(WARM,'#fff3e2',hl):mix(WARM,'#b97a3c',hl)}
-   dot(x,y,lerp(4.5,4.5,q),col)});
-  const f=1-sg(t,11,11.3,p=>p),L=(k,s)=>sg(t,s,s+.4,out)*f;
-  const la=L('it',3.05);tx('*16%*',C.it[0],594,{f:'600 60px SS',a:la,al:'center',em:ICE});tx('Software & IT',C.it[0],626,{f:'600 25px IN',a:la,al:'center'});
-  const lb=L('ot',4.85);tx('*14%*',C.ot[0],906,{f:'600 60px SS',a:lb,al:'center',em:'#a9c4d0'});tx('Finance & others',C.ot[0],938,{f:'600 25px IN',a:lb,al:'center'});
-  const lc=L('of',5.9);tx('*70%*',M,416,{f:'600 104px SS',a:lc});tx('Office & clerical',M+4,944,{f:'600 25px IN',a:lc*(1-sg(t,7.6,7.9)),al:'left'});
-  const ld=L('g',8)*1;tx('White: general office clerks, 32%',M+4,944,{f:'600 25px IN',a:ld});
-  titles(t,T,[[0,['Picture a job exposed to AI.','Did you picture a *coder?*'],['15.6m EU employees in highly exposed jobs. 1 dot = 25,000.']],
-   [2,['Only 16% work','in software or IT.'],[]],
-   [5.2,['*7 in 10* do office','and clerical work.'],['The quiet side of the AI debate.']],
-   [7.7,['Nearly 1 in 3 is a','*general office clerk.*'],['About twice as many as all software and IT jobs.']]],60)}}})();
+/* 2 three jobs: 433 occupations, 32 above the line, swollen to the people in them */
+const s2=(()=>{const T=12.6,r=rng(9),NAME={4110:[['General','office clerks'],34],2512:[['Software','developers'],25],4311:[['Bookkeeping','clerks'],21],4225:[['Enquiry','clerks'],22],4312:[['Finance','clerks'],22],4313:[['Payroll','clerks'],21],2412:[['Financial','advisers'],18]};
+ const J=V.jobs,sum=J.reduce((a,j)=>a+j[1],0),N=433,cell=i=>[432+Math.cos(i*2.399963)*13.7*Math.sqrt(i+.5),628+Math.sin(i*2.399963)*13.7*Math.sqrt(i+.5)],o=[...Array(N).keys()];
+ for(let i=N-1;i;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+ const B=J.map(([code,n],k)=>{const[gx,gy]=cell(o[k]);return{code,top:k<3,R:Math.max(3,Math.sqrt(n/sum*221000/Math.PI)),gx,gy,x:gx,y:gy,vx:0,vy:0}}),rest=o.slice(J.length).map((i)=>({p:cell(i),j:r()}));
+ const t0=4.1,tSplit=6.7,tEnd=11,F=[],grow=(t,b)=>lerp(9,b.R,sg(t,t0,t0+1.5));
+ for(let f=0;f<=(tEnd-t0)*25+2;f++){const t=t0+f/25,sp=t>tSplit;
+  for(let q=0;q<4;q++){B.forEach(b=>{const cx=sp?(b.top?226:644):432,cy=612,k=cl((t-t0)/.8)*.006;b.vx=(b.vx+(cx-b.x)*k*(sp?1.5:.75))*.86;b.vy=(b.vy+(cy-b.y)*k*(sp?.8:1.5))*.86;b.x+=b.vx;b.y+=b.vy});
+   for(let it=0;it<6;it++)for(let i=0;i<B.length;i++){const a=B[i];for(let j=i+1;j<B.length;j++){const b=B[j];if(t>tSplit+1&&a.top!=b.top)continue;const ra=grow(t,a),rb=grow(t,b);let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=ra+rb+3-d;if(m>0){const wa=rb*rb/(ra*ra+rb*rb);dx/=d;dy/=d;a.x-=dx*m*wa;a.y-=dy*m*wa;b.x+=dx*m*(1-wa);b.y+=dy*m*(1-wa)}}
+    const R=grow(t,a);a.x=cl(a.x,M+R,W-M-R);a.y=cl(a.y,322+R,900-R)}}
+  F.push(B.map(b=>[b.x,b.y]))}
+ return{T,draw(t){frame('EU-27',SRC,'Technical exposure, not a forecast of job losses');
+  const e=sg(t,11.05,12.1),pick=sg(t,2,2.7),f=1-sg(t,10.85,11.1,p=>p),hot=sg(t,tSplit,tSplit+.7)*(1-e),base='#5fa3bd';
+  rest.forEach(d=>{const s=t0-.5+d.j*.8,q=sg(t,s,s+.5)*(1-sg(t,11.4+d.j*.4,12+d.j*.4));dot(...d.p,lerp(lerp(8,5,pick*(1-e)),0,q),mix(base,'#24475a',pick*(1-e)))});
+  [...B].reverse().forEach(b=>{const i=B.indexOf(b);let x=b.gx,y=b.gy,R=lerp(8,9,pick)+Math.sin(Math.PI*sg(t,2+i*.03,2.5+i*.03))*5;
+   if(t>t0){const k=Math.min(F.length-1,(Math.min(t,tEnd)-t0)*25),a=F[Math.floor(k)][i],c=F[Math.ceil(k)][i],w=k%1;x=lerp(a[0],c[0],w);y=lerp(a[1],c[1],w);R=grow(t,b)}
+   x=lerp(x,b.gx,e);y=lerp(y,b.gy,e);R=lerp(R,8,e);
+   dot(x,y,R,mix(b.top?mix(base,WARM,pick):mix(mix(base,WARM,pick),'#2f647b',hot),base,e));
+   const L=NAME[b.code];if(L){const a=sg(t,5.7+i*.07,6.1+i*.07,out)*f,s=L[1],n=i<3?3:2,h=s*1.12;const top=y-(n-1)*h/2+s*.34-(i<3?s*.25:0),c=b.top?INK:mix(INK,TXT,hot);
+    L[0].forEach((l,q)=>tx(l,x,top+q*h,{f:`600 ${s}px IN`,c,a,al:'center'}));if(i<3)tx(Math.round(J[i][1]/sum*100)+'%',x,top+2*h+s*.5,{f:`600 ${s*1.65}px SS`,c,a,al:'center'})}});
+  const s=sg(t,7.5,7.9,out)*f;tx('*3 jobs: 51%*',226,952,{f:'600 40px SS',a:s,al:'center'});tx('Other 29: 49%',644,952,{f:'600 40px SS',a:s,al:'center',c:MUT});
+  titles(t,T,[[0,['Which jobs are most','exposed to AI?'],['We scored 433 occupations. Each dot is one of them.']],
+   [2,['Only *32* count as','highly exposed.'],['They score above 60 out of 100.']],
+   [4.2,['*15.6 million* employees','work in those 32.'],['The bigger the circle, the more people.']],
+   [6.8,['Half of them do one','of just *three jobs.*'],['Share of EU employees in highly exposed occupations.']]],62)}}})();
 
-/* 3 safety net */
-const FL={};const s3=(()=>{const T=12,y1=395,y0=895,K=Object.keys(V.net).filter(k=>k!='EU').sort((a,b)=>V.net[b]-V.net[a]),cw=(W-2*M)/27,Y=v=>lerp(y0,y1,v/100),R=13;
+/* 5 safety net: 27 rows of fifty €2 dots; what benefits would not replace falls away */
+const FL={};const s3=(()=>{const T=12.8,K=Object.keys(V.net).filter(k=>k!='EU'),R=[...K].sort((a,b)=>V.net[b]-V.net[a]),A=[...K].sort((a,b)=>a.localeCompare(b)),r=rng(4),y0=338,ph=21.7,pw=14.35,X0=92;
+ const BIG=[['DE','Germany'],['FR','France'],['NL','Netherlands'],['IT','Italy'],['ES','Spain'],['EL','Greece'],['PL','Poland'],['RO','Romania']],bh=71;
  K.forEach(k=>{const im=new Image();im.src=`../../../node_modules/flag-icons/flags/1x1/${k=='EL'?'gr':k.toLowerCase()}.svg`;FL[k]=im});
- const flag=(k,x,y,r)=>{g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();g.drawImage(FL[k],x-r,y-r,2*r,2*r);g.restore();g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
+ const flag=(k,x,y,q,a)=>{if(a<=.01)return;g.save();g.globalAlpha=a;g.beginPath();g.arc(x,y,q,0,7);g.clip();g.drawImage(FL[k],x-q,y-q,2*q,2*q);g.restore()};
+ const D={};K.forEach(k=>D[k]=[...Array(50)].map((_,i)=>({j:r(),v:(r()-.5)*90,keep:i<Math.round(V.net[k]/2)})));
  return{T,draw(t){frame('EU-27','Eurostat, European Commission · 22 Dec 2026','Stress test, not a forecast. Averages, not entitlements');
-  const back=sg(t,10.8,11.7),fin=sg(t,6.3,6.8,out)*(1-sg(t,10.5,10.8,p=>p));
-  const la=1-sg(t,1.7,1.9,p=>p)*.65*(1-back);g.globalAlpha=la;g.fillStyle=TXT;g.fillRect(M,y1+R+1,W-2*M,2.5);g.globalAlpha=1;
-  tx('€100 of lost pay',M,y1-24,{f:'600 23px IN',c:TXT});
-  g.fillStyle='#5d7f90';g.fillRect(M,y0+R+1,W-2*M,2);tx('€0',M,y0+R+32,{f:'600 21px IN',c:MUT});
-  const qa=1-sg(t,1.6,1.9,p=>p)+sg(t,11.5,11.95,p=>p);tx('€?',W/2,745,{f:'600 260px SS',al:'center',c:'#2a5367',a:cl(qa)});
-  K.forEach((k,i)=>{const x=M+cw*(i+.5),v=V.net[k],yv=Y(v),s=1.9+i*.085,d=yv-y1,tf=.2+.75*Math.sqrt(d/500);let y,nd=0,land=t>=s+tf;
-   if(t<s)y=y1;else if(!land)y=y1+d*Math.pow((t-s)/tf,2);else{const u=t-s-tf;nd=Math.max(-1,Math.exp(-4.2*u)*Math.sin(13*u))*(12+d*.045);if(u>1.5)nd=0;y=yv+(nd>0?Math.min(nd,y0+R-yv+6):nd*1.1)}
-   y=lerp(y,y1,back);const on=sg(t,s-.2,s+.1)*(1-back),lit=(land?1:0)*(1-back);
-   const h0=y0+R-(yv+R);if(on>0){g.fillStyle=mix(INK,land?'#1f6079':'#17384a',on);g.fillRect(x-cw/2+2,yv+R+2,cw-4,h0)}
-   if(on>0){g.strokeStyle=mix(INK,ICE,on);g.lineWidth=3;g.beginPath();g.moveTo(x-cw/2+2,yv+R+1);g.quadraticCurveTo(x,yv+R+1+Math.max(0,nd)*2,x+cw/2-2,yv+R+1);g.stroke()}
-   flag(k,x,y,R);
-   if(land){const a=sg(t,s+tf+.3,s+tf+.6)*(1-sg(t,10.5,10.8,p=>p));tx(''+Math.round(v),x,yv-R-8,{f:'600 17px IN',al:'center',a,c:k=='RO'||k=='DE'?WARM:TXT})}});
-  [['DE','Germany','€78'],['ES','Spain','€25'],['RO','Romania','€2']].forEach(([k,n,v],i)=>{const a=sg(t,6.3+i*.35,6.7+i*.35,out)*(1-sg(t,10.5,10.8,p=>p));if(a<=0)return;const y=478+i*74;g.save();g.globalAlpha=a;flag(k,440,y-17,22);g.restore();tx(n,478,y-5,{f:'600 32px IN',a});tx(v,W-M,y,{f:'600 60px SS',a,al:'right',c:WARM})});
-  titles(t,T,[[0,['€100 of lost pay. How much','would benefits replace?'],['Stress test: highly exposed jobs vanish for a year.']],
-   [2,['Same €100.','27 different safety nets.'],['Average net benefits per unemployed person.']],
-   [6.3,['Same €100. *Germany* puts','back €78. *Romania*, €2.'],['Averages include people who get no benefits.','Germany includes means-tested support.']]],56)}}})();
+  const back=sg(t,11.5,12.5),f=1-sg(t,11.3,11.55,p=>p),half=sg(t,5.7,6.2)*(1-sg(t,8.1,8.4)),zoom=sg(t,8.4,9.4)*(1-back);
+  [...K].reverse().forEach(k=>{const a=A.indexOf(k),b=R.indexOf(k),n=BIG.findIndex(q=>q[0]==k),so=sg(t,4.3+b*.018,5.2+b*.018)*(1-back),z=n<0?0:zoom;
+   const Y=lerp(y0+lerp(a,b,so)*ph,y0+34+n*bh,z),al=n<0?1-sg(t,8.2,8.6)+sg(t,12,12.5):1;if(al<=.01)return;
+   const only=half*(k=='DE'?0:1);flag(k,lerp(M+10,M+58,z),Y,lerp(9.5,20,z),al*(1-only*.55));
+   D[k].forEach((d,i)=>{const x=lerp(X0+i*pw+pw/2,362+Math.floor(i/2)*15,z),y=Y+lerp(0,i%2?7.5:-7.5,z),st=2.1+(1-i/50)*1.1+d.j*.7,u=t-st;let c=k=='DE'?mix(ICE,WARM,sg(t,5.7,6.1)*(1-back)):mix(ICE,'#3f7389',only);if(z>0)c=mix(c,WARM,z);
+    if(d.keep||u<=0){g.globalAlpha=al;dot(x,y,lerp(5.1,6,z),mix(c,ICE,back));g.globalAlpha=1;return}
+    if(back<=0&&u<1.25&&Y-40*u+620*u*u<966){g.globalAlpha=1-cl((u-.8)/.45);dot(x+d.v*u,Y-40*u+620*u*u,5.1,ICE);g.globalAlpha=1}
+    const ho=n<0?sg(t,8.2,8.5):0;if(u>.1){g.globalAlpha=(1-ho)*.9*(1-back);dot(x,y,lerp(1.5,1.8,z),'#4a7386');g.globalAlpha=1}
+    if(back>0)dot(x,y,5.1*sg(t,11.7+d.j*.5,12.1+d.j*.5),ICE)});
+   if(z>0){const a=sg(t,9+n*.09,9.35+n*.09,out)*f;tx(''+(b+1),M+24,Y+8,{f:'500 23px MO',c:MUT,a,al:'right'});tx(BIG[n][1],M+90,Y+10,{f:'600 29px IN',a});tx('€'+Math.round(V.net[k]),W-M,Y+15,{f:'600 48px SS',c:WARM,a,al:'right'})}});
+  if(half>0){const x=X0+25*pw;g.globalAlpha=half;g.fillStyle=TXT;g.fillRect(x-1,y0-12,2,ph*27);g.globalAlpha=1;tx('€50, half',x+12,y0+ph*4+7,{f:'600 25px IN',a:half});tx('€78',X0+V.net.DE/100*50*pw+12,y0+10,{f:'600 34px SS',c:WARM,a:half})}
+  tx('Averages include people who get no benefits. Germany includes means-tested aid.',M,957,{f:'400 19px IN',c:MUT,a:sg(t,5.5,5.9)*f});
+  titles(t,T,[[0,['You lose €100 of pay. How much','would benefits *give back?*'],['Each row is an EU country. Each dot is €2.']],
+   [2.1,['If highly exposed jobs vanished,','*this* is what would come back.'],['Average net benefits per unemployed person, one year.']],
+   [5.7,['Only *Germany* would give','back more than half.'],['Of every €100 of lost take-home pay.']],
+   [8.5,['Germany €78. Spain €25.','*Romania €2.*'],['18 of the 27 countries would give back €25 or less.']]],58)}}})();
 
-/* 4 graduates */
-const s4=(()=>{const T=12.4,r=rng(11),cw=(W-2*M)/25,F=[],ord=[...Array(100).keys()];for(let i=99;i;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
- // the people who fall: first 4 already out, next 8 in the stress test
- const out4=ord.slice(0,4),ex=ord.slice(4,12);
- const man=(x,y,a,c,h=1)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle=c;g.beginPath();g.arc(0,-21,6.6,0,7);g.fill();g.beginPath();g.roundRect(-8,-12,16,34,[8,8,4,4]);g.fill();g.restore()};
- const G=i=>[M+cw*(i%25+.5),372+Math.floor(i/25)*66],slot=k=>[M+cw*(k+.5)*1.0,732];
+/* 4 degree: three tanks, one per education level; the jobs above them rain in and lift the rate */
+const s4=(()=>{const T=13.2,r=rng(21),tw=220,gap=46,yb=884,u=32,E=V.education,C=['#a9c4d0',ICE,WARM],X=i=>M+i*(tw+gap),Y=v=>yb-v*u,D=[];
+ E.forEach((q,i)=>{const n=Math.round(q.people/1e5);for(let k=0;k<n;k++){const inRow=Math.min(15,n-Math.floor(k/15)*15);D.push({i,k,n,x:X(i)+tw/2+(k%15-(inRow-1)/2)*14,y:326+Math.floor(k/15)*14,s:3.5+(k/n)*2.2+r()*.35})}});
+ const fall=d=>Math.sqrt(2*(Y(E[d.i].base+(E[d.i].stress-E[d.i].base)*d.k/d.n)-d.y)/1500);
+ const st=D.map(d=>({...d,hit:d.s+fall(d)}));
+ const level=(i,t)=>{const q=E[i],L=st.filter(d=>d.i==i);return q.base+(q.stress-q.base)*L.reduce((a,d)=>a+sg(t,d.hit,d.hit+.35,out),0)/L.length};
  return{T,draw(t){frame('EU-27','Eurostat, European Commission · 22 Dec 2026','Stress test, not a forecast. Education split is estimated');
-  const back=sg(t,11.2,12.2),f=1-sg(t,10.9,11.2,p=>p);
-  for(let i=0;i<100;i++){const[x,y]=G(i);const k4=out4.indexOf(i),k=ex.indexOf(i);
-   if(k4>=0||k>=0){g.globalAlpha=k4>=0?1:sg(t,3+k*.24,3.2+k*.24)*(1-back);g.strokeStyle='#355a6d';g.lineWidth=1.5;g.setLineDash([3,4]);g.beginPath();g.roundRect(x-9,y-27,18,50,9);g.stroke();g.setLineDash([]);g.globalAlpha=1}
-   if(k4>=0){const[a,b]=slot(k4);man(a,b,0,WARM);continue}
-   if(k<0){man(x,y,0,ICE);continue}
-   const st=3+k*.24,u=cl((t-st)/.85),[a,b]=slot(4+k);let X=x,Y=y,A=0,c=ICE;
-   if(t>=st){const lean=cl((t-st)/.22);if(u<1){const q=cl((t-st-.12)/.73);X=lerp(x,a,q);Y=lerp(y,b,q*q)-Math.sin(q*Math.PI)*18;A=(x<a?1:-1)*(lean*.5+q*5.78);c=mix(ICE,WARM,q)}else{const v=t-st-.85;X=a;Y=b-Math.abs(Math.sin(v*11))*13*Math.exp(-6*v);c=WARM}}
-   if(back>0){X=lerp(X,x,back);Y=lerp(Y,y,back);c=mix(WARM,ICE,back)}F[k]=[X,Y,A,c]}
-  F.forEach(q=>t>=0&&man(...q));
-  g.fillStyle='#5d7f90';g.fillRect(M,760,W-2*M,2);
-  const n=4+ex.filter((_,k)=>t>=3+k*.24+.85).length,nn=back>.5?4:n;
-  tx('Out of work',M,674,{f:'600 25px IN',c:WARM});tx('in every 100 graduates',W-M,664,{f:'600 25px IN',c:MUT,al:'right'});
-  const pz=n>4&&back==0?Math.exp(-7*((t-3-.85)%.24+ (t>5.6?1:0))):0;
-  g.save();g.translate(W-M,752);g.scale(1+pz*.05,1+pz*.05);tx('*'+nn+'*',0,0,{f:'600 100px SS',al:'right'});g.restore();
-  const l=(s0,x,h,v,c)=>{const e=sg(t,s0,s0+.4,out)*f;tx(h,x,808,{f:'600 23px IN',c:TXT,a:e});tx(v[0],x,866,{f:'600 56px SS',c,a:e});tx(v[1],x,906,{f:'400 23px IN',c:MUT,a:e})};
-  [['Low education','12.1%',M,'#a9c4d0'],['Medium education','5.8%',M+270,ICE],['Graduates','4.1%',M+540,WARM]].forEach(([h,v,x,c])=>{const a=cl(1-sg(t,5.8,6.1,p=>p)+sg(t,11.9,12.35,p=>p));tx(h,x,808,{f:'600 23px IN',a});tx(v,x,866,{f:'600 56px SS',c,a});if(x==M)tx('Unemployment rate, 2027 forecast',M,906,{f:'400 23px IN',c:MUT,a})});
-  l(6.2,M,'Low education',['×1.3','12.1% → 15.2%'],'#a9c4d0');l(6.6,M+270,'Medium education',['×2.3','5.8% → 13.2%'],ICE);l(7,M+540,'Graduates',['×3.0','4.1% → 12.2%'],WARM);
-  tx('Unemployment rate: 2027 forecast → stress test',M,950,{f:'400 21px IN',c:MUT,a:sg(t,6.2,6.6)*f});
-  titles(t,T,[[0,['A degree protects you','from unemployment.'],['2027 forecast: 4 in every 100 EU graduates out of work.']],
-   [2.1,['What if every job highly','exposed to AI vanished?'],['One year without work for 15.6 million people.']],
-   [5.9,['Graduates’ unemployment','would *triple.*'],['No other education group would be hit as hard.']]],58)}}})();
+  const back=sg(t,11.9,12.9),f=1-sg(t,11.7,11.95,p=>p),v=E.map((q,i)=>lerp(level(i,t),q.base,back));
+  const rough=sg(t,3.9,4.4)*(1-sg(t,6.2,8.2,p=>p))+back*(1-back)*2;
+  E.forEach((q,i)=>{const x=X(i),s=Y(v[i]),W0=2*Math.PI*t/T,wv=a=>(2.2+rough*7*(i?1:.45))*Math.sin(a*.045+W0*9+i)+(1+rough*4)*Math.sin(a*.083-W0*13+i*2);
+   g.fillStyle='#0f2a3a';g.beginPath();g.roundRect(x,350,tw,yb-350,[0,0,16,16]);g.fill();
+   g.save();g.beginPath();g.roundRect(x,300,tw,yb-300,[0,0,16,16]);g.clip();
+   [[mix(INK,C[i],.55),-9,40],[C[i],0,0]].forEach(([c,dy,sh])=>{g.fillStyle=c;g.beginPath();g.moveTo(x,yb);for(let a=0;a<=tw;a+=4)g.lineTo(x+a,s+dy+wv(a+sh));g.lineTo(x+tw,yb);g.fill()});g.restore();
+   tx(v[i].toFixed(1)+'%',x+tw/2,s+(i==1?104:76),{f:'600 58px SS',c:INK,al:'center'});
+   tx(['Low education','Medium education','Graduates'][i],x+tw/2,yb+36,{f:'600 25px IN',al:'center'})});
+  st.forEach(d=>{const a=sg(t,2.3+d.k*.008,2.6+d.k*.008,out)*(1-back);if(a<=0||t>d.hit+.4)return;const w=t-d.s,c='#fff3e2';
+   if(w<0)dot(d.x,d.y,5*a,c);else if(t<d.hit)dot(d.x,d.y+750*w*w,5,c);else{const q=(t-d.hit)/.4,s=Y(v[d.i])-6;[-1,1].forEach(m=>dot(d.x+m*22*q,s-70*q*(1-q),3*(1-q),c))}});
+  // the gap between low education and graduates, before and after
+  const gapAt=(a,lo,hi,l,c)=>{if(a<=0)return;const yl=Y(lo),yh=Y(hi),x=X(2)+52;g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=2.5;g.setLineDash([7,6]);g.beginPath();g.moveTo(X(0)+tw,yh);g.lineTo(lerp(X(0)+tw,X(2)+tw,a),yh);g.stroke();g.setLineDash([]);
+   g.beginPath();g.moveTo(x,yh+4);g.lineTo(x,yl-16);g.moveTo(x-8,yl-25);g.lineTo(x,yl-15);g.lineTo(x+8,yl-25);g.stroke();g.globalAlpha=1;tx(l,x+16,(yh+yl)/2+6,{f:'600 27px IN',c,a})};
+  gapAt(cl(1-sg(t,2.1,2.4,p=>p)+sg(t,12.75,13.15,p=>p)),E[2].base,E[0].base,'8 points',TXT);gapAt(sg(t,9.3,9.9)*f,E[2].stress,E[0].stress,'3 points',TXT);
+  const sm=sg(t,7,7.7)*(1-sg(t,9,9.3));if(sm>0){const y=Y(E[0].base);g.globalAlpha=sm;g.strokeStyle=TXT;g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.moveTo(X(0),y);g.lineTo(lerp(X(0),X(2)+tw,sm),y);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+  tx('Unemployment rate. Low education: lower secondary school or less.',M,957,{f:'400 20px IN',c:MUT});
+  titles(t,T,[[0,['A degree protects you','from unemployment.'],['EU unemployment rate by education, 2027 forecast.']],
+   [2.2,['Now remove every job','highly exposed to AI.'],['15.6 million jobs, for one year. 1 dot = 100,000.']],
+   [6.9,['Graduates would end up where','*low education* started.'],['12.2% out of work. Low education started at 12.1%.']],
+   [9.2,['A degree’s advantage would','shrink from 8 points to *3.*'],['Gap in unemployment with low education.']]],60)}}})();
 
-/* 5 tasks */
+/* 3 tasks */
 const s5=(()=>{const T=12.8,J=[['Software developer',6,8],['Nurse',0,10],['Bookkeeping clerk',5,5],['Electrician',0,8],['Journalist',7,10],['Lawyer',1,10],['Office clerk',7,8],['Shop assistant',2,5],['Accountant',4,8]];
  const srt=J.map((j,i)=>i).sort((a,b)=>J[b][1]/J[b][2]-J[a][1]/J[a][2]||J[a][2]-J[b][2]),rk=[];srt.forEach((i,k)=>rk[i]=k);
  const y0=352,rh=66,sq=34,gp=6,x0=318;
@@ -171,7 +177,7 @@ const s6=(()=>{const T=13.4,r=rng(5),n=20,p=17.2,y0=410,HX=M+4,GX=W-M-n*p+4,D=[]
    [4.9,['Governments step in','with benefits.'],['Just as their tax income shrinks.']],
    [7.4,['One lost salary.','*Two* holes to fill.'],['Benefits count in both budgets.']]],62)}}})();
 
-const SC=[s1,s2,s3,s4,s5,s6];
+const SC=[s1,s2,s5,s4,s3,s6];
 window.init=async s=>{S=s;cv.width=W*s;cv.height=H*s;g=cv.getContext('2d');await Promise.all(['600 20px SS','italic 600 20px SS','400 20px IN','600 20px IN','500 20px MO'].map(f=>document.fonts.load(f,'A€×→')));await Promise.all(Object.values(FL).map(i=>i.decode()));return SC.map(s=>s.T)};
 window.draw=(n,t)=>{g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;SC[n].draw(t);};
 window.shot=(n,t)=>{draw(n,t);return cv.toDataURL('image/png').slice(22)};

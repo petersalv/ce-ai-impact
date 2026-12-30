@@ -5,7 +5,8 @@
  * Needs Chrome, ffmpeg and gifsicle, plus two packages that are not project dependencies:
  *   npm install --no-save flag-icons @fontsource/source-serif-4
  *   node docs/brand/charts/render-charts.mjs --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
- * Run from web/. Add --stills to leave the GIF and MP4 files as they are.
+ * Run from web/. Add --stills to leave the GIF and MP4 files as they are, or --only and a file
+ * name to draw one chart.
  */
 /* global document, window -- page.evaluate callbacks run inside the browser page. */
 import { Buffer } from 'node:buffer';
@@ -25,20 +26,27 @@ const FPS = 25;
 // second of the still. The title is the one on the page (src/content/charts.ts).
 const SCENES = [
   ['one-in-nine', 64, 0, 8.6, '1 in 9 employees work in jobs highly exposed to AI'],
-  ['not-the-coders', 64, 0, 9.8, 'Most jobs highly exposed to AI are office work, not coding'],
-  ['safety-nets', 128, 0, 9.8, 'Same €100 of lost pay, 27 different safety nets'],
-  ['degree-advantage', 64, 0, 9.8, 'In the stress test, graduate unemployment would triple'],
+  ['three-jobs', 64, 0, 9.6, 'Three jobs hold half of the employees highly exposed to AI'],
   ['tasks-not-jobs', 64, 0, 9.8, 'Which tasks could AI help with? Nine jobs compared'],
+  [
+    'degree-advantage',
+    64,
+    0,
+    10.6,
+    'In the stress test, a degree would lose most of its advantage',
+  ],
+  ['safety-nets', 128, 0, 10.6, 'Same €100 of lost pay, 27 different safety nets'],
   ['two-budgets', 64, 0, 9.8, 'One lost salary leaves two budgets to fill'],
 ];
 const STRESS = 'A stress test, not a forecast.';
 const EXPOSURE = 'Technical exposure, not a forecast of job losses.';
-const limits = [EXPOSURE, EXPOSURE, STRESS, STRESS, EXPOSURE, STRESS];
+const limits = [EXPOSURE, EXPOSURE, EXPOSURE, STRESS, STRESS, STRESS];
 
 const flag = process.argv.indexOf('--chrome');
 const executablePath = flag > 0 ? process.argv[flag + 1] : process.env.CHROME_PATH;
 if (!executablePath) throw new Error('Pass --chrome <path to Chrome> or set CHROME_PATH.');
 const stillsOnly = process.argv.includes('--stills');
+const only = process.argv.includes('--only') && process.argv[process.argv.indexOf('--only') + 1];
 
 mkdirSync(OUT, { recursive: true });
 const data = JSON.parse(readFileSync(join(HERE, 'data.json'), 'utf8'));
@@ -60,6 +68,7 @@ const template = readFileSync(join(HERE, 'social-card.html'), 'utf8');
 const temp = mkdtempSync(join(tmpdir(), 'charts-'));
 
 for (const [n, [slug, colours, lossy, still, title]] of SCENES.entries()) {
+  if (only && only !== slug) continue;
   const target = (ending) => join(OUT, `${slug}${ending}`);
   const png = await frame(n, still);
   for (const [image, ending, quality] of [

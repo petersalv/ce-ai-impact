@@ -1,6 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/project/charts/not-the-coders/",
+      "destination": "/project/charts/three-jobs/",
+      "permanent": true
+    },
+    {
+      "source": "/charts/not-the-coders:rest(.*)",
+      "destination": "/charts/three-jobs:rest",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

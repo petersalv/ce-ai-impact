@@ -18,8 +18,8 @@ import { cushionRows } from './stress-test';
 
 export const CHARTS_PATH = '/project/charts/';
 export const CHART_SIZE = { width: 864, height: 1080 } as const;
-/** The day the charts go live on the domain. Set it again when they are published. */
-export const CHARTS_PUBLISHED = '2026-12-29';
+/** The day the set of charts last went live on the domain. Set it again when they are published. */
+export const CHARTS_PUBLISHED = '2026-12-30';
 
 const EXPOSURE_LIMIT = 'Technical exposure is an estimate. It does not predict job losses.';
 const STRESS_LIMIT =
@@ -29,6 +29,8 @@ export interface ShareChart {
   slug: string;
   number: string;
   path: string;
+  /** The question it answers in the story that the six charts tell, in order. */
+  question: string;
   /** Page heading, and the title search engines show. */
   title: string;
   /** Meta description, at most 200 characters. */
@@ -65,8 +67,8 @@ export const SCORE_BANDS = [
   { label: 'Above 60 (highly exposed)', employees: 15_629_377 },
 ] as const;
 
-/** Highly exposed employees by occupation group, from the EU rows of the archive. */
-export function exposedByOccupation() {
+/** The highly exposed occupations with their employees, largest first, from the EU rows of the archive. */
+export function exposedOccupations() {
   const [header, ...rows] = readFileSync(
     resolve('../English/data/unemployment-occupations.csv'),
     'utf8',
@@ -76,22 +78,22 @@ export function exposedByOccupation() {
     .split(/\r?\n/)
     .map((line) => line.split(';'));
   const at = (name: string) => header!.indexOf(name);
-  const eu = rows
+  return rows
     .filter((row) => row[at('geo')] === 'EU27_2020')
-    .map((row) => ({ code: row[at('code')]!, people: Number(row[at('additional_unemployed')]) }));
-  const sum = (test: (code: string) => boolean) =>
-    eu.reduce((total, row) => total + (test(row.code) ? row.people : 0), 0);
-  const total = sum(() => true);
-  const office = sum((code) => code.startsWith('4'));
-  const software = sum((code) => code.startsWith('25'));
-  return {
-    total,
-    office,
-    software,
-    clerks: sum((code) => code === '4110'),
-    others: total - office - software,
-  };
+    .map((row) => ({ code: row[at('code')]!, people: Number(row[at('additional_unemployed')]) }))
+    .sort((a, b) => b.people - a.people);
 }
+
+/** The largest highly exposed occupations, as the chart and its table name them. */
+const LARGEST_JOBS: Record<string, string> = {
+  4110: 'General office clerks',
+  2512: 'Software developers',
+  4311: 'Accounting and bookkeeping clerks',
+  4225: 'Enquiry clerks',
+  4312: 'Statistical, finance and insurance clerks',
+  4313: 'Payroll clerks',
+  2412: 'Financial and investment advisers',
+};
 
 /** The nine occupations on the chart, by ISCO-08 unit group. */
 export const CHART_JOBS = [
@@ -148,21 +150,31 @@ function drafts(): Draft[] {
   const { min, max } = exposure.sensitivitySharePct;
   const covered = exposure.includedEmployees;
   const scored = SCORE_BANDS.reduce((sum, band) => sum + band.employees, 0);
-  const groups = exposedByOccupation();
-  const share = (people: number) => pct((people / groups.total) * 100, 1);
+  const occupations = exposedOccupations();
+  const total = occupations.reduce((sum, job) => sum + job.people, 0);
+  const topThree = occupations.slice(0, 3).reduce((sum, job) => sum + job.people, 0);
+  const share = (people: number) => pct((people / total) * 100, 1);
+  const largest = occupations.slice(0, Object.keys(LARGEST_JOBS).length).map((job) => {
+    const name = LARGEST_JOBS[job.code];
+    if (!name) throw new Error(`Name ISCO ${job.code} in LARGEST_JOBS`);
+    return { ...job, name };
+  });
+  const listed = largest.reduce((sum, job) => sum + job.people, 0);
   const cushions = cushionRows();
+  const quarter = cushions.filter((row) => row.slug !== 'eu-27' && Math.round(row.euros) <= 25);
   const cushion = (slug: string) => eur(cushions.find((row) => row.slug === slug)!.euros);
   const x = exerciseFor(eu);
-  const education = ['Low', 'Medium', 'Tertiary'].map((key) => {
+  type Group = { name: string; base: number; stress: number };
+  const education: Group[] = ['Low', 'Medium', 'Tertiary'].map((key) => {
     const group = x.groups.find((g) => g.label === key)!;
     return {
       name: key === 'Tertiary' ? 'Graduates (tertiary education)' : `${key} education`,
       base: group.base!,
       stress: group.stress!,
-      times: (group.stress! / group.base!).toFixed(1),
     };
   });
-  const graduates = education[2]!;
+  const [low, medium, graduates] = education as [Group, Group, Group];
+  const lead = [low.base - graduates.base, low.stress - graduates.stress].map(Math.round);
   const jobs = chartJobs();
   const job = (name: string) => jobs.find((row) => row.name === name)!;
   const clerk = job('Office clerk');
@@ -171,6 +183,7 @@ function drafts(): Draft[] {
   return [
     {
       slug: 'one-in-nine',
+      question: 'How many people?',
       seconds: 12,
       title: '1 in 9 employees work in jobs highly exposed to AI',
       description: `About ${compact(exposure.exposedEmployees)} employees in EU businesses, 1 in 9, work in occupations highly exposed to AI. An animated chart to download and share. Not a forecast of job losses.`,
@@ -202,80 +215,40 @@ function drafts(): Draft[] {
       report: ['exposure', 'Exposure to AI'],
     },
     {
-      slug: 'not-the-coders',
-      seconds: 12.52,
-      title: 'Most jobs highly exposed to AI are office work, not coding',
-      description: `${share(groups.office)} of EU employees in occupations highly exposed to AI do office and clerical work. Software and IT make up ${share(groups.software)}. An animated chart to share.`,
-      alt: 'Animated chart. A cloud of dots, each one 25,000 EU employees in highly exposed jobs, splits in three: 70% office and clerical, 16% software and IT, 14% finance and others. Nearly 1 in 3 is a general office clerk.',
-      finding: `Of the ${compact(groups.total)} EU employees in highly exposed occupations, ${share(groups.office)} do office and clerical work. Software and IT professionals are ${share(groups.software)}.`,
+      slug: 'three-jobs',
+      question: 'Which jobs?',
+      seconds: 12.6,
+      title: 'Three jobs hold half of the employees highly exposed to AI',
+      description: `General office clerks, software developers and bookkeeping clerks make up ${share(topThree)} of EU employees in occupations highly exposed to AI. An animated chart to share.`,
+      alt: `Animated chart. Of 433 dots, one per occupation, 32 light up and swell to the number of people who work in them. Three hold 51% of the total: general office clerks 32%, software developers 10% and bookkeeping clerks 9%.`,
+      finding: `Of the ${compact(total)} EU employees in highly exposed occupations, ${share(topThree)} do one of three jobs: general office clerk, software developer or bookkeeping clerk.`,
       explanation: [
-        `General office clerks alone are ${share(groups.clerks)}, nearly 1 in 3. They are about twice as many as all the software and IT professionals in the group.`,
-        'The debate about AI often starts with programmers. Most of the exposure is in the office next door: accounts, payroll, data entry and customer enquiries.',
+        `The study scores ${count(scoredGroups)} occupations, and only ${centralCase.highExposureOccupationCount} are highly exposed. General office clerks alone are nearly 1 in 3 of the people in them.`,
+        'Software developers come second. For each of them there are about three general office clerks.',
       ],
       limits: [
         EXPOSURE_LIMIT,
         'The number of employees in each occupation is a model estimate, built from official statistics for each country and sector.',
       ],
       table: {
-        caption: 'EU employees in occupations highly exposed to AI, by type of work',
-        columns: ['Type of work', 'Employees', 'Share'],
+        caption: 'EU employees in occupations highly exposed to AI, by occupation',
+        columns: ['Occupation', 'Employees', 'Share'],
         rows: [
-          ['Office and clerical', compact(groups.office), share(groups.office)],
-          ['of which general office clerks', compact(groups.clerks), share(groups.clerks)],
-          ['Software and IT professionals', compact(groups.software), share(groups.software)],
-          ['Finance and others', compact(groups.others), share(groups.others)],
-          ['Total', compact(groups.total), pct(100, 1)],
+          ...largest.map((job) => [job.name, compact(job.people), share(job.people)]),
+          [
+            `The other ${centralCase.highExposureOccupationCount - largest.length}`,
+            compact(total - listed),
+            share(total - listed),
+          ],
+          ['Total', compact(total), pct(100, 1)],
         ],
       },
       sources: 'Eurostat, ILO, Microsoft and Anthropic',
       report: ['exposure', 'Exposure to AI'],
     },
     {
-      slug: 'safety-nets',
-      seconds: 12,
-      title: 'Same €100 of lost pay, 27 different safety nets',
-      description: `In a stress test, average net benefits would replace ${cushion('de')} of every €100 of lost pay in Germany and ${cushion('ro')} in Romania. All 27 EU countries compared in one animated chart.`,
-      alt: 'Animated chart. The flags of the 27 EU countries fall from a line that stands for €100 of lost pay and stop where average net benefits catch them: €78 in Germany, €25 in Spain, €2 in Romania.',
-      finding: `For every €100 of take-home pay lost in the stress test, average net benefits would come to ${cushion('de')} in Germany, ${cushion('es')} in Spain and ${cushion('ro')} in Romania. The EU average is ${cushion('eu-27')}.`,
-      explanation: [
-        'The same loss of pay would weigh very differently on households from one country to the next.',
-        'The figure divides what each country spends on unemployment benefits, after tax, by everyone who is out of work, and compares it with the pay lost.',
-      ],
-      limits: [
-        STRESS_LIMIT,
-        'These are averages per unemployed person and include people who receive nothing. They are not what one person would get.',
-        'Germany’s figure includes means-tested support.',
-      ],
-      table: {
-        caption: 'Average net benefits for every €100 of lost take-home pay, stress test',
-        columns: ['Country', 'Net benefits'],
-        rows: cushions.map((row) => [row.name, eur(row.euros)]),
-      },
-      sources: 'Eurostat and European Commission',
-      report: ['households-finances', 'Households'],
-    },
-    {
-      slug: 'degree-advantage',
-      seconds: 12.4,
-      title: 'In the stress test, graduate unemployment would triple',
-      description: `If every EU job highly exposed to AI vanished for a year, unemployment among graduates would go from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}. A stress test, not a forecast.`,
-      alt: 'Animated chart. A crowd of 100 graduates: 4 are out of work in the 2027 forecast and 12 in the stress test. Unemployment is multiplied by 1.3 with low education, 2.3 with medium education and 3.0 for graduates.',
-      finding: `If every highly exposed job vanished for a year, unemployment among EU graduates would triple, from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}.`,
-      explanation: [
-        'In plain numbers, 4 in every 100 graduates are out of work in the 2027 forecast. In the stress test they would be 12.',
-        `No other education group would be hit as hard. Unemployment would be multiplied by ${education[1]!.times} with medium education and by ${education[0]!.times} with low education, although that group would still have the highest rate.`,
-      ],
-      limits: [STRESS_LIMIT, 'The split by education level is estimated.'],
-      table: {
-        caption: 'EU unemployment rate by education level, 2027',
-        columns: ['Education', 'Forecast', 'Stress test', 'Times'],
-        rows: education.map((g) => [g.name, pct(g.base), pct(g.stress), `×${g.times}`]),
-      },
-      sources: 'Eurostat and European Commission',
-      report: ['education', 'Jobs, by education'],
-    },
-    {
       slug: 'tasks-not-jobs',
+      question: 'Which tasks?',
       seconds: 12.8,
       title: 'Which tasks could AI help with? Nine jobs compared',
       description: `AI could technically help with ${clerk.exposed} of an office clerk’s ${clerk.total} tasks and ${nurse.exposed === 0 ? 'none' : nurse.exposed} of a nurse’s ${nurse.total}. Nine occupations compared, task by task, in one animated chart.`,
@@ -298,7 +271,58 @@ function drafts(): Draft[] {
       report: ['occupation-finder', 'Look up your occupation'],
     },
     {
+      slug: 'degree-advantage',
+      question: 'What if those jobs vanished?',
+      seconds: 13.2,
+      title: 'In the stress test, a degree would lose most of its advantage',
+      description: `If every EU job highly exposed to AI vanished for a year, graduate unemployment would go from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}, close to where low education starts. Not a forecast.`,
+      alt: `Animated chart. Three tanks show unemployment by education. Dots for 15.6 million lost jobs rain into them and the levels rise: low education from 12.1% to 15.2%, medium from 5.8% to 13.2% and graduates from 4.1% to 12.2%.`,
+      finding: `If every highly exposed job vanished for a year, unemployment among EU graduates would go from ${pct(graduates.base, 1)} to ${pct(graduates.stress, 1)}. People with low education start from ${pct(low.base, 1)}.`,
+      explanation: [
+        `In the 2027 forecast, the unemployment rate of graduates is ${lead[0]} percentage points below that of people with low education. In the stress test the gap would be ${lead[1]} points.`,
+        `Graduates and people with medium education hold most of the highly exposed jobs, so their rates would rise the most. Medium education would go from ${pct(medium.base, 1)} to ${pct(medium.stress, 1)}. Low education would still have the highest rate.`,
+      ],
+      limits: [
+        STRESS_LIMIT,
+        'The split by education level is estimated.',
+        'Low education means lower secondary school or less.',
+      ],
+      table: {
+        caption: 'EU unemployment rate by education level, 2027',
+        columns: ['Education', 'Forecast', 'Stress test'],
+        rows: education.map((g) => [g.name, pct(g.base), pct(g.stress)]),
+      },
+      sources: 'Eurostat and European Commission',
+      report: ['education', 'Jobs, by education'],
+    },
+    {
+      slug: 'safety-nets',
+      question: 'What would households get back?',
+      seconds: 12.8,
+      title: 'Same €100 of lost pay, 27 different safety nets',
+      description: `In a stress test, average net benefits would replace ${cushion('de')} of every €100 of lost pay in Germany and ${cushion('ro')} in Romania. All 27 EU countries compared in one animated chart.`,
+      alt: `Animated chart. One row of 50 dots per EU country, each dot €2 of lost pay. The part that average net benefits would not replace falls away and the rows sort themselves: Germany keeps ${cushion('de')} of every €100, Spain ${cushion('es')} and Romania ${cushion('ro')}.`,
+      finding: `For every €100 of take-home pay lost in the stress test, average net benefits would come to ${cushion('de')} in Germany, ${cushion('es')} in Spain and ${cushion('ro')} in Romania. The EU average is ${cushion('eu-27')}.`,
+      explanation: [
+        `Germany is the only country where benefits would replace more than half of the lost pay. In ${quarter.length} of the 27 they would replace €25 or less.`,
+        'The figure divides what each country spends on unemployment benefits, after tax, by everyone who is out of work, and compares it with the pay lost.',
+      ],
+      limits: [
+        STRESS_LIMIT,
+        'These are averages per unemployed person and include people who receive nothing. They are not what one person would get.',
+        'Germany’s figure includes means-tested support.',
+      ],
+      table: {
+        caption: 'Average net benefits for every €100 of lost take-home pay, stress test',
+        columns: ['Country', 'Net benefits'],
+        rows: cushions.map((row) => [row.name, eur(row.euros)]),
+      },
+      sources: 'Eurostat and European Commission',
+      report: ['households-finances', 'Households'],
+    },
+    {
       slug: 'two-budgets',
+      question: 'Who would pay?',
       seconds: 13.4,
       title: 'One lost salary leaves two budgets to fill',
       description: `In a one-year stress test, EU households would lose ${money(x.loss)} after benefits, and governments would have to find ${money(x.borrowing)}. An animated chart to share.`,

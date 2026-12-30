@@ -8,7 +8,7 @@ import {
   CHARTS_PUBLISHED,
   SCORE_BANDS,
   chartJobs,
-  exposedByOccupation,
+  exposedOccupations,
   getShareCharts,
 } from '../src/content/charts.ts';
 import { cushionRows } from '../src/content/stress-test.ts';
@@ -23,7 +23,13 @@ const site = new URL('https://example.org');
 const charts = getShareCharts();
 const drawn = JSON.parse(
   fs.readFileSync(path.join(WEB_ROOT, 'docs/brand/charts/data.json'), 'utf8'),
-) as { edition: string; bins: Record<string, number>; net: Record<string, number> };
+) as {
+  edition: string;
+  bins: Record<string, number>;
+  net: Record<string, number>;
+  jobs: [code: number, people: number][];
+  education: { people: number; base: number; stress: number }[];
+};
 
 /** Width and height in the header of a GIF or a WebP, or in the frame header of a baseline JPEG. */
 function imageSize(file: string): [number, number] {
@@ -54,31 +60,22 @@ describe('Charts to share', () => {
     const { directScored, inheritedScored } = getEuSummary().iscoCoverage;
     expect(directScored + inheritedScored).toBe(433);
 
-    // 2 · 70%, 16%, 14% and nearly 1 in 3.
-    const groups = exposedByOccupation();
-    const share = (n: number) => Math.round((n / groups.total) * 100);
-    expect(Math.abs(groups.total - exposure.exposedEmployees)).toBeLessThan(1);
-    expect([groups.office, groups.software, groups.others, groups.clerks].map(share)).toEqual([
-      70, 16, 14, 32,
+    // 2 · 32 occupations; three of them hold 32%, 10% and 9%, and 51% together.
+    const jobs = exposedOccupations();
+    const total = jobs.reduce((sum, job) => sum + job.people, 0);
+    const share = (n: number) => Math.round((n / total) * 100);
+    expect(Math.abs(total - exposure.exposedEmployees)).toBeLessThan(1);
+    expect(drawn.jobs).toEqual(jobs.map((job) => [Number(job.code), Math.round(job.people)]));
+    expect(jobs).toHaveLength(getEuSummary().centralCase.highExposureOccupationCount);
+    expect(jobs).toHaveLength(32);
+    expect(jobs.slice(0, 3).map((job) => [job.code, share(job.people)])).toEqual([
+      ['4110', 32],
+      ['2512', 10],
+      ['4311', 9],
     ]);
+    expect(share(jobs.slice(0, 3).reduce((sum, job) => sum + job.people, 0))).toBe(51);
 
-    // 3 · Every country's net benefits.
-    const geo = new Map(getMemberStatesByName().map((t) => [t.slug, t.geo as string]));
-    for (const row of cushionRows())
-      expect(row.euros, row.name).toBeCloseTo(drawn.net[geo.get(row.slug) ?? 'EU']!, 6);
-
-    // 4 · The rates and how many times they grow.
-    expect(
-      x.groups
-        .filter((g) => g.base !== null)
-        .map((g) => [g.base!.toFixed(1), g.stress!.toFixed(1), (g.stress! / g.base!).toFixed(1)]),
-    ).toEqual([
-      ['12.1', '15.2', '1.3'],
-      ['5.8', '13.2', '2.3'],
-      ['4.1', '12.2', '3.0'],
-    ]);
-
-    // 5 · Tasks lit on each row.
+    // 3 · Tasks lit on each row.
     expect(chartJobs().map((job) => `${job.exposed}/${job.total}`)).toEqual([
       '5/5',
       '7/8',
@@ -90,6 +87,26 @@ describe('Charts to share', () => {
       '0/8',
       '0/10',
     ]);
+
+    // 4 · The rates, the people behind them and the gap: 8 points, then 3.
+    const groups = x.groups.filter((g) => g.base !== null);
+    expect(drawn.education.map((g) => g.people)).toEqual(groups.map((g) => Math.round(g.people)));
+    for (const rates of [groups, drawn.education])
+      expect(rates.map((g) => [g.base!.toFixed(1), g.stress!.toFixed(1)])).toEqual([
+        ['12.1', '15.2'],
+        ['5.8', '13.2'],
+        ['4.1', '12.2'],
+      ]);
+    expect((groups[0]!.base! - groups[2]!.base!).toFixed(0)).toBe('8');
+    expect((groups[0]!.stress! - groups[2]!.stress!).toFixed(0)).toBe('3');
+
+    // 5 · Every country's net benefits: one above half, 18 at €25 or less.
+    const geo = new Map(getMemberStatesByName().map((t) => [t.slug, t.geo as string]));
+    for (const row of cushionRows())
+      expect(row.euros, row.name).toBeCloseTo(drawn.net[geo.get(row.slug) ?? 'EU']!, 6);
+    const euros = cushionRows().filter((row) => row.slug !== 'eu-27');
+    expect(euros.filter((row) => row.euros > 50).map((row) => row.slug)).toEqual(['de']);
+    expect(euros.filter((row) => Math.round(row.euros) <= 25)).toHaveLength(18);
 
     // 6 · Billions of euros in the two budgets.
     const billions = [x.net, x.netSupport, x.loss, x.revenue, x.benefits, x.borrowing];

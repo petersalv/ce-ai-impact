@@ -12,7 +12,7 @@ const charts = getShareCharts();
 <ProjectLayout
   section="charts"
   heading="Charts to share"
-  lede="Six findings from the study, each in an animated chart of a few seconds. Download them as GIF or video and post them wherever you like."
+  lede="Six animated charts tell the story of the study, from who is exposed to AI to who would pay if those jobs vanished. Download them as GIF or video and post them wherever you like."
   structuredData={[chartListSchema(charts, Astro.site)]}
 >
   <ol class="chart-cards">
@@ -29,6 +29,9 @@ const charts = getShareCharts();
               fetchpriority={i === 0 ? 'high' : undefined}
               decoding="async"
             />
+            <p class="chart-cards__step">
+              {i + 1}. {chart.question}
+            </p>
             <h2>{chart.title}</h2>
             <span class="chart-cards__go">
               Play, download or share <span aria-hidden="true">→</span>
