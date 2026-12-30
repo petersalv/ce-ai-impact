@@ -20,15 +20,17 @@ const charts = getShareCharts();
       charts.map((chart, i) => (
         <li>
           <a href={chart.path}>
-            <img
-              src={chart.still}
-              alt={chart.alt}
-              width={CHART_SIZE.width}
-              height={CHART_SIZE.height}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : undefined}
-              decoding="async"
-            />
+            <span class="chart-cards__media" data-video={chart.video}>
+              <img
+                src={chart.still}
+                alt={chart.alt}
+                width={CHART_SIZE.width}
+                height={CHART_SIZE.height}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+            </span>
             <p class="chart-cards__step">
               {i + 1}. {chart.question}
             </p>
@@ -53,3 +55,43 @@ const charts = getShareCharts();
     </p>
   </section>
 </ProjectLayout>
+
+<script>
+  // Each chart plays, silent, while most of it is on screen. The still stays underneath: readers who
+  // pause motion or save data keep it, and so does a phone that blocks autoplay to save battery.
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+  const onScreen = new Set<HTMLElement>();
+  // Set before first paint, also when the system asks for reduced motion.
+  const paused = () => document.documentElement.dataset.motion === 'paused';
+
+  function update(card: HTMLElement) {
+    let video = card.querySelector('video');
+    if (!onScreen.has(card) || paused()) return video?.pause();
+    if (!video) {
+      video = document.createElement('video');
+      video.muted = video.loop = video.playsInline = true;
+      video.ariaHidden = 'true';
+      video.src = card.dataset.video!;
+      video.addEventListener('playing', () => card.classList.add('is-playing'), { once: true });
+      card.append(video);
+    }
+    video.play().catch(() => {});
+  }
+
+  if (!connection?.saveData) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const card = target as HTMLElement;
+          if (isIntersecting) onScreen.add(card);
+          else onScreen.delete(card);
+          update(card);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    const cards = document.querySelectorAll<HTMLElement>('[data-video]');
+    cards.forEach((card) => observer.observe(card));
+    window.addEventListener('ce:motion-change', () => cards.forEach(update));
+  }
+</script>

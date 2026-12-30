@@ -13,11 +13,26 @@
   color: var(--surface-text);
   text-decoration: none;
 }
-.chart-cards img {
-  width: 100%;
-  height: auto;
+.chart-cards__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
   border-radius: 12px;
   background: var(--color-ink);
+}
+.chart-cards :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-cards video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.chart-cards .is-playing video {
+  opacity: 1;
 }
 .chart-cards h2 {
   font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
